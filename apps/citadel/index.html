@@ -1,0 +1,1835 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>W.O.L.F. Citadel 3D // Sovereign WebGL Engine</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;900&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <style>
+    :root {
+      --bg: #050807;
+      --panel: rgba(12, 19, 16, 0.92);
+      --panel-solid: #0d1511;
+      --panel2: #131f19;
+      --border: rgba(212, 166, 74, 0.28);
+      --gold: #d4a64a;
+      --gold-bright: #ffd470;
+      --light: #a8c686;
+      --dark: #e08b84;
+      --cyan: #67e8f9;
+      --violet: #d8b4fe;
+      --text: #e6eee7;
+      --muted: #8a9b90;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      margin: 0; padding: 0; min-height: 100vh;
+      background: radial-gradient(circle at 50% 0%, #101b15 0%, #050807 72%);
+      color: var(--text);
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      overflow-x: hidden;
+    }
+    .font-display { font-family: 'Cinzel', Georgia, serif; }
+    .mono { font-family: 'JetBrains Mono', monospace; font-variant-numeric: tabular-nums; }
+    button, input, select { font: inherit; color: inherit; }
+    button { cursor: pointer; }
+    .hidden { display: none !important; }
+
+    header {
+      position: sticky; top: 0; z-index: 60;
+      background: rgba(6, 10, 8, 0.94); backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .hdr {
+      max-width: 1480px; margin: 0 auto; padding: 8px 14px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
+    }
+    .brand {
+      display: flex; align-items: center; gap: 8px;
+      font-family: 'Cinzel', serif; font-weight: 900; letter-spacing: 0.14em;
+      color: var(--gold); font-size: 0.95rem;
+    }
+    .badge-3d {
+      font-family: 'JetBrains Mono', monospace; font-size: 0.65rem; font-weight: 700;
+      padding: 2px 6px; border-radius: 5px; letter-spacing: 0.06em;
+      background: rgba(56, 189, 248, 0.14); border: 1px solid rgba(103, 232, 249, 0.45);
+      color: var(--cyan);
+    }
+    nav { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+    .nav-btn {
+      background: none; border: 0; border-bottom: 2px solid transparent;
+      padding: 5px 3px; color: var(--muted); font-weight: 700; font-size: 0.82rem;
+    }
+    .nav-btn.active { color: #fff; border-bottom-color: var(--gold); }
+
+    .btn {
+      min-height: 32px; padding: 5px 10px; border-radius: 8px;
+      border: 1px solid var(--border); background: #131c18;
+      font-size: 0.76rem; font-weight: 700; transition: border-color 140ms, background 140ms, transform 90ms;
+    }
+    .btn:hover:not(:disabled) { border-color: var(--gold); }
+    .btn:active:not(:disabled) { transform: scale(0.97); }
+    .btn:disabled { opacity: 0.4; cursor: not-allowed; }
+    .btn-gold { background: #7d5b1e; border-color: var(--gold); color: #fff; }
+    .btn-primary { background: #2c4123; border-color: #79965c; color: #fff; }
+    .btn-god { background: #0f242c; border-color: #38bdf8; color: #67e8f9; }
+    .btn-god.armed {
+      background: #155e75; border-color: #a5f3fc; color: #fff;
+      box-shadow: 0 0 20px rgba(56, 189, 248, 0.55);
+    }
+
+    .seg {
+      display: inline-flex; background: #090f0c; border: 1px solid var(--border);
+      border-radius: 8px; padding: 2px; gap: 2px;
+    }
+    .seg button {
+      border: 0; background: transparent; color: var(--muted);
+      padding: 4px 8px; border-radius: 6px; font-size: 0.7rem; font-weight: 700;
+    }
+    .seg button.active { background: #203025; color: var(--gold-bright); }
+
+    main { max-width: 1480px; margin: 0 auto; padding: 12px; }
+    .arena-grid {
+      display: grid; grid-template-columns: 1fr 320px; gap: 14px; align-items: start;
+    }
+    @media (max-width: 980px) {
+      .arena-grid { grid-template-columns: 1fr; }
+    }
+
+    .card {
+      background: var(--panel-solid); border: 1px solid var(--border);
+      border-radius: 14px; padding: 13px;
+    }
+    .card h3 {
+      margin: 0 0 9px; font-size: 0.75rem; letter-spacing: 0.12em;
+      text-transform: uppercase; color: var(--gold);
+    }
+    .row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .stack { display: flex; flex-direction: column; gap: 10px; }
+
+    /* 3D VIEWPORT */
+    .stage-wrap {
+      position: relative;
+      border-radius: 16px; overflow: hidden;
+      border: 1px solid var(--border);
+      background: radial-gradient(circle at 50% 45%, #112019 0%, #050807 80%);
+      height: clamp(430px, 72vh, 720px);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.78);
+      touch-action: none;
+    }
+    #webglHost {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+    }
+    #webglHost canvas { display: block; width: 100%; height: 100%; }
+
+    .hud-top {
+      position: absolute; top: 10px; left: 10px; right: 10px; z-index: 20;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
+      pointer-events: none;
+    }
+    .hud-pill {
+      pointer-events: auto;
+      background: rgba(7, 12, 10, 0.84); backdrop-filter: blur(10px);
+      border: 1px solid var(--border); border-radius: 10px;
+      padding: 6px 11px; display: flex; align-items: center; gap: 8px;
+      font-size: 0.78rem; font-weight: 700;
+    }
+    .hud-bottom {
+      position: absolute; bottom: 10px; left: 10px; right: 10px; z-index: 20;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
+      pointer-events: none;
+    }
+    .hud-bottom > * { pointer-events: auto; }
+
+    @keyframes godBannerIn {
+      0% { opacity: 0; transform: translate(-50%, -10px) scale(0.94); }
+      15% { opacity: 1; transform: translate(-50%, 0) scale(1); }
+      82% { opacity: 1; transform: translate(-50%, 0) scale(1); }
+      100% { opacity: 0; transform: translate(-50%, -6px) scale(0.98); }
+    }
+    .god-callout {
+      position: absolute; top: 58px; left: 50%; transform: translateX(-50%);
+      z-index: 35; pointer-events: none; padding: 9px 16px; border-radius: 12px;
+      background: rgba(7, 12, 10, 0.92); backdrop-filter: blur(10px);
+      display: flex; align-items: center; gap: 10px;
+      animation: godBannerIn 1350ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      white-space: nowrap;
+    }
+
+    .end-overlay {
+      position: absolute; inset: 0; z-index: 40;
+      background: rgba(5, 9, 7, 0.74); backdrop-filter: blur(6px);
+      display: flex; align-items: center; justify-content: center; padding: 16px;
+    }
+
+    .rift-bar {
+      height: 6px; border-radius: 99px; background: #0a120e; overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .rift-fill { height: 100%; transition: width 240ms ease; }
+
+    .modal-backdrop {
+      position: fixed; inset: 0; z-index: 80; background: rgba(3, 6, 5, 0.84);
+      display: flex; align-items: center; justify-content: center; padding: 16px;
+    }
+    .modal {
+      width: min(460px, 100%); background: #0e1612; border: 1px solid var(--gold);
+      border-radius: 14px; padding: 18px; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.9);
+    }
+    .dice-row {
+      display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; margin: 6px 0;
+    }
+    .die-chip {
+      aspect-ratio: 1 / 1; border-radius: 10px;
+      background: linear-gradient(145deg, #1a2720, #0c1410);
+      border: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'JetBrains Mono', monospace; font-weight: 800; font-size: 1.15rem;
+      color: var(--gold-bright);
+    }
+    .die-chip.crit { border-color: var(--cyan); color: var(--cyan); box-shadow: 0 0 14px rgba(103, 232, 249, 0.45); }
+
+    table { width: 100%; border-collapse: collapse; font-size: 0.8rem; }
+    th, td { padding: 8px 10px; text-align: left; border-bottom: 1px solid rgba(214, 184, 108, 0.14); }
+    th { color: var(--gold); font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.08em; }
+
+    .tensor-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px;
+    }
+    .slider-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 0.72rem; color: var(--muted); }
+    .slider-row input[type="range"] { flex: 1; accent-color: var(--gold); }
+
+    .code-box {
+      background: #070c0a; border: 1px solid var(--border); border-radius: 10px;
+      padding: 10px 12px; font-family: 'JetBrains Mono', monospace; font-size: 0.75rem;
+      color: var(--cyan); overflow-x: auto; line-height: 1.55;
+    }
+
+    .toast {
+      position: fixed; bottom: 18px; right: 18px; z-index: 90;
+      background: #0f1914; border: 1px solid var(--gold); color: #fff;
+      padding: 10px 14px; border-radius: 10px; font-size: 0.8rem; font-weight: 600;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.75);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="hdr">
+      <div class="brand">
+        W.O.L.F. CITADEL
+        <span class="badge-3d">3D WEBGL · TERMUX</span>
+      </div>
+      <nav>
+        <button class="nav-btn active" data-tab="arena">3D Arena</button>
+        <button class="nav-btn" data-tab="tensor">4D Tensor &amp; Roster</button>
+        <button class="nav-btn" data-tab="leaderboard">Standings</button>
+        <button class="nav-btn" data-tab="termux">Termux / Sync</button>
+      </nav>
+      <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
+        <div class="seg" aria-label="Animation Speed">
+          <button data-speed="instant">Instant</button>
+          <button data-speed="fast" class="active">Fast</button>
+          <button data-speed="smooth">Smooth</button>
+        </div>
+        <button id="btnSfx" class="btn">SFX: On</button>
+        <button id="btnMusic" class="btn">Deck: Off</button>
+        <button id="btnNew" class="btn btn-primary">New Match</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- 3D ARENA TAB -->
+    <section id="tab-arena" class="arena-grid">
+      <div class="stage-wrap" id="stageWrap">
+        <div id="webglHost"></div>
+
+        <div class="hud-top">
+          <div class="hud-pill">
+            <span id="turnDot" style="width:9px;height:9px;border-radius:50%;background:var(--light)"></span>
+            <span id="turnLabel" style="color:var(--light)">Light Turn</span>
+            <span style="opacity:0.35">|</span>
+            <span id="statusLine" style="color:var(--text);font-weight:600">Tap a piece to command</span>
+          </div>
+          <div class="hud-pill" style="padding:4px 6px;gap:4px">
+            <button id="camTac" class="btn" style="min-height:26px;padding:3px 8px">3D</button>
+            <button id="camLow" class="btn" style="min-height:26px;padding:3px 8px">Epic</button>
+            <button id="camTop" class="btn" style="min-height:26px;padding:3px 8px">Top</button>
+            <button id="btnFlip" class="btn" style="min-height:26px;padding:3px 8px">Flip</button>
+            <button id="btnUndo" class="btn" style="min-height:26px;padding:3px 8px">Undo</button>
+          </div>
+        </div>
+
+        <div id="godCalloutHost"></div>
+
+        <div class="hud-bottom">
+          <div class="hud-pill" id="pieceInspect" style="color:var(--muted);font-weight:600">
+            Drag to orbit · Scroll/pinch to zoom
+          </div>
+          <div class="hud-pill" style="padding:4px 8px">
+            <span class="mono" style="font-size:0.72rem;color:var(--gold-bright)" id="fpsBadge">60 FPS</span>
+            <span style="opacity:0.35">|</span>
+            <span class="mono" style="font-size:0.72rem;color:var(--cyan)" id="coherenceMini">4D: 93.0%</span>
+          </div>
+        </div>
+
+        <div id="endBanner" class="end-overlay hidden">
+          <div class="card" style="width:min(380px,100%);text-align:center;border-color:var(--gold)">
+            <div id="endTitle" class="font-display" style="font-size:1.3rem;font-weight:900;color:var(--gold-bright)"></div>
+            <div id="endSub" style="font-size:0.84rem;margin-top:6px;color:var(--text)"></div>
+            <div id="endElo" class="mono" style="font-size:0.78rem;margin-top:8px;color:var(--cyan)"></div>
+            <button id="btnPlayAgain" class="btn btn-primary" style="margin-top:12px;width:100%">Play Again</button>
+          </div>
+        </div>
+      </div>
+
+      <aside class="stack">
+        <div class="card stack">
+          <h3>God Bend 3D Rift</h3>
+          <div class="stack" style="gap:6px">
+            <div class="row">
+              <span style="font-size:0.76rem;color:var(--muted)">Light Rift</span>
+              <strong id="riftL" class="mono" style="color:var(--cyan);font-size:0.78rem">100%</strong>
+            </div>
+            <div class="rift-bar"><div id="riftBarL" class="rift-fill" style="width:100%;background:linear-gradient(90deg,#0284c7,#67e8f9)"></div></div>
+            <div class="row">
+              <span style="font-size:0.76rem;color:var(--muted)">Dark Rift</span>
+              <strong id="riftD" class="mono" style="color:var(--violet);font-size:0.78rem">100%</strong>
+            </div>
+            <div class="rift-bar"><div id="riftBarD" class="rift-fill" style="width:100%;background:linear-gradient(90deg,#7c3aed,#d8b4fe)"></div></div>
+          </div>
+          <select id="godModeSel" class="btn" style="width:100%">
+            <option value="KNIGHT_STEP">Knight-Step Warp (3D L-Jump)</option>
+            <option value="PHASE_THROUGH">Phase-Through Rift (Pass Ally)</option>
+            <option value="ECHO_STEP">Echo-Step Rewind (Strike &amp; Return)</option>
+          </select>
+          <button id="btnArmGod" class="btn btn-god" style="width:100%">Arm God Bend (50% Rift)</button>
+        </div>
+
+        <div class="card stack">
+          <h3>Match Control</h3>
+          <div class="row">
+            <label style="font-size:0.76rem;color:var(--muted)">Mode</label>
+            <select id="modeSel" class="btn" style="padding:4px 8px">
+              <option value="PVE">Player vs Citadel AI</option>
+              <option value="PVP">Local 2-Player PvP</option>
+            </select>
+          </div>
+          <div class="row">
+            <label for="chkDice" style="font-size:0.76rem;color:var(--muted)">Battle Clash 6-Dice</label>
+            <input id="chkDice" type="checkbox" checked />
+          </div>
+          <div class="row" style="gap:6px">
+            <input id="nameL" class="btn" style="width:48%" value="Dim. Joker" aria-label="Light Player" />
+            <input id="nameD" class="btn" style="width:48%" value="Citadel AI" aria-label="Dark Player" />
+          </div>
+        </div>
+
+        <div class="card stack">
+          <div class="row">
+            <h3 style="margin:0">Battle Telemetry</h3>
+            <span class="mono" style="font-size:0.72rem;color:var(--muted)" id="capCounter">0 - 0</span>
+          </div>
+          <div id="moveLog" class="mono" style="font-size:0.72rem;color:var(--muted);max-height:175px;overflow:auto;line-height:1.55">
+            Ready for opening move.
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <!-- 4D TENSOR & ROSTER TAB -->
+    <section id="tab-tensor" class="hidden stack">
+      <div class="card stack">
+        <div class="row" style="flex-wrap:wrap">
+          <div>
+            <h3 style="margin-bottom:4px">4D Tensor Matrix (Live 3D FX &amp; Physics Modifiers)</h3>
+            <div style="font-size:0.76rem;color:var(--muted)">
+              Tune X/Y/Z/W planes locally in real time, or pull directly from your Google Apps Script Web App.
+            </div>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <button id="btnResetTensor" class="btn">Reset Defaults</button>
+            <button id="btnImportTensor" class="btn btn-gold">Sync From GAS URL</button>
+          </div>
+        </div>
+        <div id="tensorMeta" style="font-size:0.75rem;color:var(--cyan)">Local Termux Tensor Engine Active · Changes apply immediately to 3D FX &amp; Clash physics.</div>
+        <div id="tensorCards" class="tensor-grid"></div>
+      </div>
+
+      <div class="card stack">
+        <h3>Dreams of Chaos 5.0 · Sovereign Roster</h3>
+        <div id="rosterGrid" class="tensor-grid"></div>
+      </div>
+    </section>
+
+    <!-- LEADERBOARD TAB -->
+    <section id="tab-leaderboard" class="hidden stack">
+      <div class="card stack">
+        <div class="row" style="flex-wrap:wrap">
+          <h3 style="margin:0">Elo Standings (Local Instant DB + Optional Sheet Sync)</h3>
+          <div style="display:flex;gap:8px">
+            <button id="btnRefreshStats" class="btn btn-gold">Sync Cloud Stats</button>
+            <button id="btnClearLocal" class="btn">Reset Local DB</button>
+          </div>
+        </div>
+        <div style="overflow-x:auto">
+          <table>
+            <thead>
+              <tr>
+                <th>#</th><th>Player</th><th>Elo</th><th>W-L-D</th><th>Win%</th><th>Captures</th><th>God Rolls</th>
+              </tr>
+            </thead>
+            <tbody id="lbBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TERMUX & SYNC TAB -->
+    <section id="tab-termux" class="hidden stack">
+      <div class="card stack">
+        <h3>Run Locally in Termux (Zero Lag, Full GPU 3D)</h3>
+        <div style="font-size:0.8rem;color:var(--muted);line-height:1.5">
+          Save this single file as <code class="mono" style="color:var(--gold-bright)">wolf_citadel_3d.html</code> inside your Termux directory and serve it at full speed to Chrome/Firefox on your phone:
+        </div>
+        <div class="code-box">
+pkg install python -y<br/>
+python -m http.server 8080<br/>
+# Open in Android Chrome: http://localhost:8080/wolf_citadel_3d.html
+        </div>
+      </div>
+
+      <div class="card stack">
+        <h3>Optional Bridge to Your Existing Code.gs Web App</h3>
+        <div style="font-size:0.78rem;color:var(--muted);line-height:1.5">
+          Everything works 100% offline in Termux by default. If you also want matches and 4D Tensor sheets synced to your existing Google Sheet backend, paste your deployed Apps Script <code class="mono">/exec</code> URL below.
+        </div>
+        <div class="row" style="flex-wrap:wrap">
+          <input id="gasUrlInput" class="btn mono" style="flex:1;min-width:260px" placeholder="https://script.google.com/macros/s/.../exec" />
+          <input id="sheetIdInput" class="btn mono" style="min-width:240px" value="1U0HtEuXbOIqYeiwBuQrsUHih_mCuB5rDwEbeuTx3bBw" />
+          <button id="btnSaveGas" class="btn btn-gold">Save Bridge</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- BATTLE CLASH MODAL -->
+  <div id="battleModal" class="modal-backdrop hidden">
+    <div class="modal stack">
+      <h3 class="font-display" style="margin:0;color:var(--gold-bright)">BATTLE CLASH · 6-DICE RESOLUTION</h3>
+      <div id="battleDesc" style="font-size:0.84rem;line-height:1.45"></div>
+      <div class="dice-row" id="diceRow">
+        <div class="die-chip">?</div><div class="die-chip">?</div><div class="die-chip">?</div>
+        <div class="die-chip">?</div><div class="die-chip">?</div><div class="die-chip">?</div>
+      </div>
+      <div id="battleRollOut" class="mono" style="font-size:0.8rem;color:var(--cyan);min-height:20px"></div>
+      <div class="row" style="justify-content:flex-end">
+        <button id="btnCancelBattle" class="btn">Cancel</button>
+        <button id="btnRollBattle" class="btn btn-gold">Roll 6-Dice Clash</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script>
+  (function () {
+    "use strict";
+
+    /* ================= CONSTANTS & LORE ================= */
+    const FILES = ["a", "b", "c", "d", "e", "f", "g", "h"];
+    const PIECE_NAMES = {
+      light: { K: "Dim. Joker", Q: "Toymaker", R: "Absolute", B: "Enigma", N: "Saberwolf", P: "Glitch" },
+      dark:  { K: "Puppeteer", Q: "Twisted Toy", R: "Tyran", B: "The Siren", N: "Corruptor", P: "Despairling" }
+    };
+    const PIECE_VAL = { P: 100, N: 320, B: 330, R: 500, Q: 900, K: 20000 };
+    const SPEED_PROFILES = {
+      instant: { hopMs: 40, aiDelayMs: 40, fxMul: 1.5 },
+      fast:    { hopMs: 220, aiDelayMs: 90, fxMul: 1.0 },
+      smooth:  { hopMs: 380, aiDelayMs: 170, fxMul: 0.72 }
+    };
+    const GOD_PALETTES = {
+      KNIGHT_STEP: {
+        hex: 0x67e8f9, secHex: 0x38bdf8, accHex: 0xffd470,
+        primary: "#67e8f9", accent: "#ffd470", wash: "rgba(56, 189, 248, 0.28)",
+        title: "KNIGHT-STEP WARP", subtitle: "Dimensional L-Jump Rift", sides: 6
+      },
+      PHASE_THROUGH: {
+        hex: 0xd8b4fe, secHex: 0x818cf8, accHex: 0x67e8f9,
+        primary: "#d8b4fe", accent: "#67e8f9", wash: "rgba(168, 85, 247, 0.28)",
+        title: "PHASE-THROUGH RIFT", subtitle: "Spectral Ally Traversal", sides: 4
+      },
+      ECHO_STEP: {
+        hex: 0xfde047, secHex: 0xf59e0b, accHex: 0x67e8f9,
+        primary: "#fde047", accent: "#67e8f9", wash: "rgba(245, 158, 11, 0.28)",
+        title: "ECHO-STEP REWIND", subtitle: "Temporal Strike & Return", sides: 8
+      }
+    };
+    const ROSTER = [
+      { name: "Dimensional Joker", faction: "Light", role: "King · Sovereign Tactician", atk: 16, def: 15, trait: "Bends 4D polarity & commands Rift surges" },
+      { name: "Toymaker", faction: "Light", role: "Queen · Construct Architect", atk: 17, def: 13, trait: "High-synergy multi-lane strike scaling" },
+      { name: "Absolute", faction: "Light", role: "Rook · Bastion Anchor", atk: 14, def: 14, trait: "Stabilizes X-Plane spatial damping" },
+      { name: "Saberwolf", faction: "Light", role: "Knight · Rift Stalker", atk: 13, def: 10, trait: "Bonus precision on Knight-Step Warps" },
+      { name: "Enigma", faction: "Light", role: "Bishop · Oracle Weaver", atk: 12, def: 11, trait: "Amplifies 6-Dice critical resonance" },
+      { name: "Puppeteer", faction: "Dark", role: "King · Dread Sovereign", atk: 16, def: 15, trait: "Strings shadow counter-pressure" },
+      { name: "Twisted Toy", faction: "Dark", role: "Queen · Chaos Blade", atk: 17, def: 12, trait: "Relentless tactical pressure" },
+      { name: "Tyran", faction: "Dark", role: "Rook · Siege Titan", atk: 14, def: 13, trait: "Heavy flank fortress control" }
+    ];
+    const DEFAULT_TENSORS = [
+      { axis: "X_SPATIAL", label: "X-Plane · Spatial Board Geometry", weight: 0.28, damping: 0.84, synergyGain: 1.15, smoothnessFactor: 0.94, notes: "3D arc height & camera glide smoothness" },
+      { axis: "Y_COMBAT", label: "Y-Plane · Clash & Dice Vector", weight: 0.26, damping: 0.78, synergyGain: 1.25, smoothnessFactor: 0.90, notes: "Battle Clash resonance & 3D shockwave force" },
+      { axis: "Z_TEMPORAL", label: "Z-Plane · Tempo & Speed Flow", weight: 0.24, damping: 0.88, synergyGain: 1.20, smoothnessFactor: 0.96, notes: "Move cadence & Rift charge continuity" },
+      { axis: "W_POLARITY", label: "W-Plane · Dimensional Polarity Warp", weight: 0.22, damping: 0.82, synergyGain: 1.30, smoothnessFactor: 0.92, notes: "3D God Bend portal vortex & glow intensity" }
+    ];
+
+    const LS_STATS = "wolf_citadel_stats_v3";
+    const LS_TENSOR = "wolf_citadel_tensor_v3";
+    const LS_GAS = "wolf_citadel_gas_url_v3";
+
+    let tensorSlices = loadSavedTensors();
+    let state = null;
+    let undoStack = [];
+    let animSpeed = "fast";
+    let sfxEnabled = true;
+    let musicOn = false;
+    let pendingBattle = null;
+    let aiTimer = null;
+    let toastTimer = null;
+    let legalMovesForSelected = [];
+
+    function loadSavedTensors() {
+      try {
+        const raw = localStorage.getItem(LS_TENSOR);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed) && parsed.length === 4) return parsed;
+        }
+      } catch (e) {}
+      return JSON.parse(JSON.stringify(DEFAULT_TENSORS));
+    }
+    function getTensor(axis) {
+      return tensorSlices.find(function (t) { return t.axis === axis; }) || DEFAULT_TENSORS[0];
+    }
+
+    /* ================= ISOLATED WEB AUDIO ================= */
+    let sfxCtx = null, musicCtx = null, musicNodes = null;
+    function playGameSfx(freq, dur, type, vol) {
+      if (!sfxEnabled) return;
+      try {
+        if (!sfxCtx) sfxCtx = new (window.AudioContext || window.webkitAudioContext)();
+        if (sfxCtx.state === "suspended") sfxCtx.resume();
+        const osc = sfxCtx.createOscillator();
+        const gain = sfxCtx.createGain();
+        osc.type = type || "sine";
+        osc.frequency.setValueAtTime(freq, sfxCtx.currentTime);
+        gain.gain.setValueAtTime(vol || 0.08, sfxCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, sfxCtx.currentTime + dur);
+        osc.connect(gain); gain.connect(sfxCtx.destination);
+        osc.start(); osc.stop(sfxCtx.currentTime + dur + 0.02);
+      } catch (e) {}
+    }
+    function toggleAmbientMusic() {
+      musicOn = !musicOn;
+      document.getElementById("btnMusic").textContent = "Deck: " + (musicOn ? "On" : "Off");
+      try {
+        if (musicOn) {
+          if (!musicCtx) musicCtx = new (window.AudioContext || window.webkitAudioContext)();
+          if (musicCtx.state === "suspended") musicCtx.resume();
+          const master = musicCtx.createGain();
+          master.gain.value = 0.045;
+          const filter = musicCtx.createBiquadFilter();
+          filter.type = "lowpass"; filter.frequency.value = 340;
+          filter.connect(master); master.connect(musicCtx.destination);
+          const o1 = musicCtx.createOscillator();
+          const o2 = musicCtx.createOscillator();
+          o1.type = "sawtooth"; o1.frequency.value = 55;
+          o2.type = "triangle"; o2.frequency.value = 82.41;
+          o1.connect(filter); o2.connect(filter);
+          o1.start(); o2.start();
+          musicNodes = { o1: o1, o2: o2 };
+        } else if (musicNodes) {
+          musicNodes.o1.stop(); musicNodes.o2.stop();
+          musicNodes = null;
+        }
+      } catch (e) {}
+    }
+
+    /* ================= THREE.JS 3D ENGINE ================= */
+    let scene, camera, renderer, raycaster;
+    let boardGroup, piecesGroup, markersGroup, fxGroup, starField;
+    let squareMeshes = [];
+    let squareMatLight, squareMatDark;
+    let activePieceMeshes = {}; // key "r,c" -> THREE.Group
+    let activeAnims = [];       // piece flight animations
+    let fxEntities = [];        // 3D particles, shockwaves, sigils, ribbons, flashes
+
+    // Orbit camera spherical coordinates
+    const cam = {
+      theta: 0, targetTheta: 0,
+      phi: 0.78, targetPhi: 0.78,
+      radius: 11.4, targetRadius: 11.4,
+      shake: 0
+    };
+
+    const TILE = 1.05;
+    function rcToWorld(r, c) {
+      return new THREE.Vector3((c - 3.5) * TILE, 0, (r - 3.5) * TILE);
+    }
+
+    function init3D() {
+      const host = document.getElementById("webglHost");
+      scene = new THREE.Scene();
+      scene.fog = new THREE.FogExp2(0x050907, 0.028);
+
+      camera = new THREE.PerspectiveCamera(42, host.clientWidth / Math.max(1, host.clientHeight), 0.1, 120);
+      renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: "high-performance" });
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      renderer.setSize(host.clientWidth, host.clientHeight);
+      renderer.shadowMap.enabled = true;
+      renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+      renderer.toneMapping = THREE.ACESFilmicToneMapping;
+      renderer.toneMappingExposure = 1.15;
+      host.innerHTML = "";
+      host.appendChild(renderer.domElement);
+
+      raycaster = new THREE.Raycaster();
+
+      // Lighting
+      scene.add(new THREE.AmbientLight(0x88a898, 0.58));
+      const keyLight = new THREE.DirectionalLight(0xfff1d0, 1.15);
+      keyLight.position.set(7, 14, 8);
+      keyLight.castShadow = true;
+      keyLight.shadow.mapSize.set(1024, 1024);
+      keyLight.shadow.camera.near = 2;
+      keyLight.shadow.camera.far = 35;
+      const d = 7;
+      keyLight.shadow.camera.left = -d; keyLight.shadow.camera.right = d;
+      keyLight.shadow.camera.top = d; keyLight.shadow.camera.bottom = -d;
+      scene.add(keyLight);
+
+      const rimLight = new THREE.PointLight(0x38bdf8, 0.85, 24);
+      rimLight.position.set(-7, 5, -7);
+      scene.add(rimLight);
+
+      const warmRim = new THREE.PointLight(0xd4a64a, 0.7, 22);
+      warmRim.position.set(7, 4, -6);
+      scene.add(warmRim);
+
+      boardGroup = new THREE.Group();
+      piecesGroup = new THREE.Group();
+      markersGroup = new THREE.Group();
+      fxGroup = new THREE.Group();
+      scene.add(boardGroup, piecesGroup, markersGroup, fxGroup);
+
+      buildCitadelBoard();
+      buildStarfield();
+      wirePointerOrbitAndPick(renderer.domElement);
+
+      window.addEventListener("resize", onResize3D);
+    }
+
+    function onResize3D() {
+      const host = document.getElementById("webglHost");
+      if (!host || !renderer || !camera) return;
+      const w = host.clientWidth, h = Math.max(1, host.clientHeight);
+      camera.aspect = w / h;
+      camera.updateProjectionMatrix();
+      renderer.setSize(w, h);
+    }
+
+    function buildCitadelBoard() {
+      // Obsidian Citadel Pedestal
+      const baseGeo = new THREE.BoxGeometry(TILE * 8 + 0.9, 0.52, TILE * 8 + 0.9);
+      const baseMat = new THREE.MeshStandardMaterial({ color: 0x0c1310, roughness: 0.45, metalness: 0.65 });
+      const base = new THREE.Mesh(baseGeo, baseMat);
+      base.position.y = -0.34;
+      base.receiveShadow = true;
+      boardGroup.add(base);
+
+      // Gold Trim Frame
+      const frameGeo = new THREE.BoxGeometry(TILE * 8 + 0.42, 0.14, TILE * 8 + 0.42);
+      const frameMat = new THREE.MeshStandardMaterial({ color: 0xd4a64a, roughness: 0.3, metalness: 0.85, emissive: 0x3b2a08, emissiveIntensity: 0.35 });
+      const frame = new THREE.Mesh(frameGeo, frameMat);
+      frame.position.y = -0.09;
+      boardGroup.add(frame);
+
+      // Subtle holographic 4D grid beneath the citadel
+      const gridHelper = new THREE.GridHelper(28, 28, 0x2c4a3e, 0x111f19);
+      gridHelper.position.y = -0.62;
+      boardGroup.add(gridHelper);
+
+      squareMatLight = new THREE.MeshStandardMaterial({ color: 0x33453a, roughness: 0.42, metalness: 0.28 });
+      squareMatDark  = new THREE.MeshStandardMaterial({ color: 0x141d18, roughness: 0.38, metalness: 0.38 });
+
+      const sqGeo = new THREE.BoxGeometry(TILE - 0.03, 0.12, TILE - 0.03);
+      squareMeshes = [];
+      for (let r = 0; r < 8; r++) {
+        for (let c = 0; c < 8; c++) {
+          const isL = (r + c) % 2 === 0;
+          const mesh = new THREE.Mesh(sqGeo, isL ? squareMatLight.clone() : squareMatDark.clone());
+          const pos = rcToWorld(r, c);
+          mesh.position.set(pos.x, -0.06, pos.z);
+          mesh.receiveShadow = true;
+          mesh.userData = { r: r, c: c, isLightSq: isL };
+          boardGroup.add(mesh);
+          squareMeshes.push(mesh);
+        }
+      }
+    }
+
+    function buildStarfield() {
+      const count = 260;
+      const pos = new Float32Array(count * 3);
+      for (let i = 0; i < count; i++) {
+        const rad = 14 + Math.random() * 24;
+        const ang = Math.random() * Math.PI * 2;
+        pos[i * 3] = Math.cos(ang) * rad;
+        pos[i * 3 + 1] = -4 + Math.random() * 18;
+        pos[i * 3 + 2] = Math.sin(ang) * rad;
+      }
+      const geo = new THREE.BufferGeometry();
+      geo.setAttribute("position", new THREE.BufferAttribute(pos, 3));
+      const mat = new THREE.PointsMaterial({ color: 0x8de8d8, size: 0.14, transparent: true, opacity: 0.55 });
+      starField = new THREE.Points(geo, mat);
+      scene.add(starField);
+    }
+
+    /* ================= SCULPTED 3D CHESS PIECES ================= */
+    function buildPieceMesh(piece) {
+      const grp = new THREE.Group();
+      const isL = piece.faction === "light";
+      const mainMat = new THREE.MeshStandardMaterial({
+        color: isL ? 0xd8e8c8 : 0x3b2226,
+        emissive: isL ? 0x263d1e : 0x451218,
+        emissiveIntensity: 0.35,
+        roughness: 0.28,
+        metalness: 0.55
+      });
+      const accentMat = new THREE.MeshStandardMaterial({
+        color: isL ? 0xffd470 : 0xf4726a,
+        emissive: isL ? 0xa3741a : 0x991b1b,
+        emissiveIntensity: 0.65,
+        roughness: 0.22,
+        metalness: 0.8
+      });
+
+      // Plinth base
+      const plinth = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.38, 0.16, 18), mainMat);
+      plinth.position.y = 0.08;
+      plinth.castShadow = true;
+      grp.add(plinth);
+
+      const ring = new THREE.Mesh(new THREE.TorusGeometry(0.32, 0.032, 8, 20), accentMat);
+      ring.rotation.x = Math.PI / 2;
+      ring.position.y = 0.16;
+      grp.add(ring);
+
+      if (piece.type === "P") {
+        const body = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.26, 0.48, 14), mainMat);
+        body.position.y = 0.4; body.castShadow = true;
+        const head = new THREE.Mesh(new THREE.OctahedronGeometry(0.18, 1), accentMat);
+        head.position.y = 0.74; head.castShadow = true;
+        grp.add(body, head);
+      } else if (piece.type === "R") {
+        const tower = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.28, 0.68, 8), mainMat);
+        tower.position.y = 0.5; tower.castShadow = true;
+        const cap = new THREE.Mesh(new THREE.CylinderGeometry(0.3, 0.24, 0.16, 8), accentMat);
+        cap.position.y = 0.9; cap.castShadow = true;
+        grp.add(tower, cap);
+      } else if (piece.type === "N") {
+        const torso = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.28, 0.46, 12), mainMat);
+        torso.position.y = 0.39; torso.castShadow = true;
+        const neck = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.42, 0.32), mainMat);
+        neck.position.set(0, 0.72, isL ? -0.04 : 0.04);
+        neck.rotation.x = isL ? -0.25 : 0.25; neck.castShadow = true;
+        const crest = new THREE.Mesh(new THREE.ConeGeometry(0.16, 0.36, 4), accentMat);
+        crest.position.set(0, 0.96, isL ? -0.1 : 0.1);
+        crest.rotation.x = isL ? -0.65 : 0.65;
+        grp.add(torso, neck, crest);
+      } else if (piece.type === "B") {
+        const robe = new THREE.Mesh(new THREE.CylinderGeometry(0.13, 0.27, 0.72, 16), mainMat);
+        robe.position.y = 0.52; robe.castShadow = true;
+        const miter = new THREE.Mesh(new THREE.ConeGeometry(0.2, 0.36, 12), accentMat);
+        miter.position.y = 1.02; miter.castShadow = true;
+        const orb = new THREE.Mesh(new THREE.OctahedronGeometry(0.11, 0), accentMat);
+        orb.position.y = 1.26; orb.userData.spin = true;
+        grp.add(robe, miter, orb);
+      } else if (piece.type === "Q") {
+        const spire = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.3, 0.88, 18), mainMat);
+        spire.position.y = 0.6; spire.castShadow = true;
+        const crown = new THREE.Mesh(new THREE.TorusGeometry(0.22, 0.045, 8, 16), accentMat);
+        crown.rotation.x = Math.PI / 2; crown.position.y = 1.06;
+        const gem = new THREE.Mesh(new THREE.OctahedronGeometry(0.16, 0), accentMat);
+        gem.position.y = 1.28; gem.userData.spin = true;
+        grp.add(spire, crown, gem);
+      } else if (piece.type === "K") {
+        const body = new THREE.Mesh(new THREE.CylinderGeometry(0.19, 0.32, 0.96, 16), mainMat);
+        body.position.y = 0.64; body.castShadow = true;
+        const halo = new THREE.Mesh(new THREE.TorusGeometry(0.28, 0.036, 8, 24), accentMat);
+        halo.position.y = 1.24; halo.userData.spin = true;
+        const vBar = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.34, 0.08), accentMat);
+        vBar.position.y = 1.32;
+        const hBar = new THREE.Mesh(new THREE.BoxGeometry(0.26, 0.08, 0.08), accentMat);
+        hBar.position.y = 1.36;
+        grp.add(body, halo, vBar, hBar);
+      }
+
+      return grp;
+    }
+
+    function syncPieces3D(skipKey) {
+      while (piecesGroup.children.length) piecesGroup.remove(piecesGroup.children[0]);
+      activePieceMeshes = {};
+      for (let r = 0; r < 8; r++) {
+        for (let c = 0; c < 8; c++) {
+          const p = state.board[r][c];
+          if (!p) continue;
+          const key = r + "," + c;
+          const mesh = buildPieceMesh(p);
+          const pos = rcToWorld(r, c);
+          mesh.position.set(pos.x, 0, pos.z);
+          mesh.traverse(function (child) { child.userData.boardRC = { r: r, c: c }; });
+          if (skipKey === key) mesh.visible = false;
+          piecesGroup.add(mesh);
+          activePieceMeshes[key] = mesh;
+        }
+      }
+    }
+
+    function updateBoardHighlights3D() {
+      while (markersGroup.children.length) markersGroup.remove(markersGroup.children[0]);
+
+      const kingSq = findKing(state.board, state.turn);
+      const inCheck = kingSq && isSquareAttacked(state.board, kingSq.r, kingSq.c, enemyOf(state.turn));
+
+      squareMeshes.forEach(function (sq) {
+        const r = sq.userData.r, c = sq.userData.c;
+        const isSel = state.selected && state.selected.r === r && state.selected.c === c;
+        const isLast = state.lastMove && ((state.lastMove.fr === r && state.lastMove.fc === c) || (state.lastMove.tr === r && state.lastMove.tc === c));
+        const isChk = inCheck && kingSq.r === r && kingSq.c === c;
+
+        if (isChk) {
+          sq.material.color.setHex(0x8a1c1c);
+          sq.material.emissive.setHex(0xdc2626);
+          sq.material.emissiveIntensity = 0.55;
+        } else if (isSel) {
+          sq.material.color.setHex(0x8c6d23);
+          sq.material.emissive.setHex(0xd4a64a);
+          sq.material.emissiveIntensity = 0.45;
+        } else if (isLast) {
+          sq.material.color.setHex(sq.userData.isLightSq ? 0x4b5b3e : 0x2c3a27);
+          sq.material.emissive.setHex(0x6b541b);
+          sq.material.emissiveIntensity = 0.25;
+        } else {
+          sq.material.color.setHex(sq.userData.isLightSq ? 0x33453a : 0x141d18);
+          sq.material.emissive.setHex(0x000000);
+          sq.material.emissiveIntensity = 0;
+        }
+      });
+
+      // 3D Move & God Bend Target Markers
+      legalMovesForSelected.forEach(function (m) {
+        const pos = rcToWorld(m.r, m.c);
+        const isCap = Boolean(m.epCap || state.board[m.r][m.c]);
+        const col = m.godBend ? GOD_PALETTES[m.godBend].hex : (isCap ? 0xef4444 : 0xffd470);
+        if (isCap) {
+          const ring = new THREE.Mesh(
+            new THREE.TorusGeometry(0.41, 0.045, 8, 24),
+            new THREE.MeshBasicMaterial({ color: col, transparent: true, opacity: 0.9 })
+          );
+          ring.rotation.x = Math.PI / 2;
+          ring.position.set(pos.x, 0.04, pos.z);
+          ring.userData.pulse = true;
+          markersGroup.add(ring);
+        } else {
+          const orb = new THREE.Mesh(
+            new THREE.CylinderGeometry(0.17, 0.17, 0.06, 18),
+            new THREE.MeshBasicMaterial({ color: col, transparent: true, opacity: 0.88 })
+          );
+          orb.position.set(pos.x, 0.04, pos.z);
+          orb.userData.pulse = true;
+          markersGroup.add(orb);
+        }
+      });
+    }
+
+    /* ================= 3D SUPERNATURAL GOD BEND FX ================= */
+    function spawnStandardBurst3D(r, c, hexColor, power) {
+      const pos = rcToWorld(r, c);
+      const yTensor = getTensor("Y_COMBAT");
+      const mul = SPEED_PROFILES[animSpeed].fxMul;
+      const ring = new THREE.Mesh(
+        new THREE.TorusGeometry(0.25, 0.03, 8, 24),
+        new THREE.MeshBasicMaterial({ color: hexColor, transparent: true, opacity: 0.9, blending: THREE.AdditiveBlending })
+      );
+      ring.rotation.x = Math.PI / 2;
+      ring.position.set(pos.x, 0.08, pos.z);
+      fxGroup.add(ring);
+      fxEntities.push({
+        type: "ring", mesh: ring, life: 1.0, decay: 0.045 * mul,
+        maxScale: 2.2 + power * yTensor.synergyGain
+      });
+
+      const count = 18;
+      const geo = new THREE.BufferGeometry();
+      const arr = new Float32Array(count * 3);
+      const vels = [];
+      for (let i = 0; i < count; i++) {
+        arr[i * 3] = pos.x; arr[i * 3 + 1] = 0.25; arr[i * 3 + 2] = pos.z;
+        const ang = Math.random() * Math.PI * 2;
+        const spd = 0.035 + Math.random() * 0.06 * power;
+        vels.push(new THREE.Vector3(Math.cos(ang) * spd, 0.05 + Math.random() * 0.08, Math.sin(ang) * spd));
+      }
+      geo.setAttribute("position", new THREE.BufferAttribute(arr, 3));
+      const pts = new THREE.Points(geo, new THREE.PointsMaterial({
+        color: hexColor, size: 0.16, transparent: true, opacity: 1, blending: THREE.AdditiveBlending, depthWrite: false
+      }));
+      fxGroup.add(pts);
+      fxEntities.push({ type: "particles", mesh: pts, vels: vels, life: 1.0, decay: 0.036 * mul, swirl: 0, gravity: 0.003 });
+    }
+
+    function spawnGodBendFX3D(move, mover, landR, landC) {
+      const pal = GOD_PALETTES[move.godBend];
+      const wTensor = getTensor("W_POLARITY");
+      const mul = SPEED_PROFILES[animSpeed].fxMul;
+      const from = rcToWorld(move.fr, move.fc);
+      const to = rcToWorld(landR, landC);
+      const via = move.bendVia ? rcToWorld(move.bendVia.r, move.bendVia.c) : null;
+      const strike = move.echoRetreat ? rcToWorld(move.r, move.c) : null;
+
+      // 1. Dynamic 3D PointLight Rift Flash
+      const flash = new THREE.PointLight(pal.hex, 3.6 * wTensor.synergyGain, 12);
+      flash.position.set(to.x, 1.8, to.z);
+      fxGroup.add(flash);
+      fxEntities.push({ type: "light", light: flash, life: 1.0, decay: 0.03 * mul });
+
+      // 2. 3D Elevated Dimensional Energy Ribbon
+      const curvePts = [from.clone().setY(0.45)];
+      if (via) curvePts.push(via.clone().setY(1.65));
+      if (strike) curvePts.push(strike.clone().setY(1.2));
+      if (curvePts.length === 1) {
+        curvePts.push(from.clone().lerp(to, 0.5).setY(1.85));
+      }
+      curvePts.push(to.clone().setY(0.45));
+      const curve = new THREE.CatmullRomCurve3(curvePts);
+      const tubeGeo = new THREE.TubeGeometry(curve, 36, 0.065, 8, false);
+      const tubeMat = new THREE.MeshBasicMaterial({
+        color: pal.hex, transparent: true, opacity: 0.95, blending: THREE.AdditiveBlending
+      });
+      const ribbon = new THREE.Mesh(tubeGeo, tubeMat);
+      fxGroup.add(ribbon);
+      fxEntities.push({ type: "fade", mesh: ribbon, life: 1.0, decay: 0.022 * mul });
+
+      // 3. 3D Rotating Arcane Sigil Portals at Origin, Pivot & Landing
+      const sigilLocs = [from, to];
+      if (via) sigilLocs.push(via);
+      if (strike) sigilLocs.push(strike);
+      sigilLocs.forEach(function (pt, idx) {
+        const portal = new THREE.Group();
+        const outer = new THREE.Mesh(
+          new THREE.RingGeometry(0.42, 0.52, pal.sides),
+          new THREE.MeshBasicMaterial({ color: pal.hex, side: THREE.DoubleSide, transparent: true, opacity: 0.95, blending: THREE.AdditiveBlending })
+        );
+        const inner = new THREE.Mesh(
+          new THREE.RingGeometry(0.24, 0.3, pal.sides),
+          new THREE.MeshBasicMaterial({ color: pal.accHex, side: THREE.DoubleSide, transparent: true, opacity: 0.9, blending: THREE.AdditiveBlending })
+        );
+        outer.rotation.x = -Math.PI / 2;
+        inner.rotation.x = -Math.PI / 2;
+        portal.add(outer, inner);
+        portal.position.set(pt.x, 0.08, pt.z);
+        fxGroup.add(portal);
+        fxEntities.push({
+          type: "sigil", mesh: portal, life: 1.0, decay: 0.02 * mul,
+          spin: (idx % 2 === 0 ? 0.09 : -0.09) * wTensor.synergyGain
+        });
+      });
+
+      // 4. Dual Concentric 3D Shockwave Rings
+      [pal.hex, pal.accHex].forEach(function (col, i) {
+        const wave = new THREE.Mesh(
+          new THREE.TorusGeometry(0.32, 0.04, 10, 32),
+          new THREE.MeshBasicMaterial({ color: col, transparent: true, opacity: 0.95, blending: THREE.AdditiveBlending })
+        );
+        wave.rotation.x = Math.PI / 2;
+        wave.position.set(to.x, 0.1 + i * 0.12, to.z);
+        fxGroup.add(wave);
+        fxEntities.push({ type: "ring", mesh: wave, life: 1.0, decay: (0.026 + i * 0.008) * mul, maxScale: (4.6 - i) * wTensor.synergyGain });
+      });
+
+      // 5. Volumetric Swirling 3D Particle Vortex
+      const count = 85;
+      const geo = new THREE.BufferGeometry();
+      const arr = new Float32Array(count * 3);
+      const vels = [];
+      for (let i = 0; i < count; i++) {
+        const src = i % 3 === 0 ? from : to;
+        const ang = (Math.PI * 2 * i) / count + Math.random() * 0.3;
+        arr[i * 3] = src.x + Math.cos(ang) * 0.25;
+        arr[i * 3 + 1] = 0.2 + Math.random() * 0.5;
+        arr[i * 3 + 2] = src.z + Math.sin(ang) * 0.25;
+        const spd = 0.04 + Math.random() * 0.075;
+        vels.push(new THREE.Vector3(Math.cos(ang) * spd, 0.04 + Math.random() * 0.09, Math.sin(ang) * spd));
+      }
+      geo.setAttribute("position", new THREE.BufferAttribute(arr, 3));
+      const vortex = new THREE.Points(geo, new THREE.PointsMaterial({
+        color: pal.hex, size: 0.22, transparent: true, opacity: 1, blending: THREE.AdditiveBlending, depthWrite: false
+      }));
+      fxGroup.add(vortex);
+      fxEntities.push({
+        type: "particles", mesh: vortex, vels: vels, life: 1.0,
+        decay: 0.018 * mul, swirl: 0.075 * wTensor.synergyGain, gravity: 0.0006
+      });
+
+      if (animSpeed !== "instant") cam.shake = 0.22;
+
+      // Callout Banner
+      const host = document.getElementById("godCalloutHost");
+      host.innerHTML =
+        '<div class="god-callout" style="border:1px solid ' + pal.primary + ';box-shadow:0 12px 30px rgba(0,0,0,0.8),0 0 26px ' + pal.wash + '">' +
+        '<span style="width:10px;height:10px;transform:rotate(45deg);background:' + pal.primary + ';box-shadow:0 0 12px ' + pal.primary + '"></span>' +
+        '<div><div class="font-display" style="font-size:11px;font-weight:900;letter-spacing:0.15em;color:' + pal.primary + '">GOD BEND · ' + pal.title + '</div>' +
+        '<div style="font-size:11px;color:#edf4ee">' + mover.name + ' · <span style="color:' + pal.accent + '">' + pal.subtitle + '</span></div></div></div>';
+      setTimeout(function () { host.innerHTML = ""; }, 1380);
+
+      playGameSfx(587.33, 0.14, "sine", 0.11);
+      setTimeout(function () { playGameSfx(880, 0.2, "triangle", 0.09); }, 60);
+    }
+
+    function launchPieceFlight3D(piece, move, landR, landC) {
+      const dur = SPEED_PROFILES[animSpeed].hopMs;
+      const xTensor = getTensor("X_SPATIAL");
+      const flyMesh = buildPieceMesh(piece);
+      const from = rcToWorld(move.fr, move.fc);
+      const to = rcToWorld(landR, landC);
+      const mid = move.echoRetreat ? rcToWorld(move.r, move.c) : null;
+      flyMesh.position.copy(from);
+      fxGroup.add(flyMesh);
+      activeAnims.push({
+        mesh: flyMesh,
+        from: from,
+        mid: mid,
+        to: to,
+        landKey: landR + "," + landC,
+        start: performance.now(),
+        dur: Math.max(30, dur),
+        arcHeight: (move.godBend ? 2.1 : 1.05) * xTensor.synergyGain
+      });
+    }
+
+    /* ================= TOUCH / POINTER ORBIT & SQUARE PICKING ================= */
+    function wirePointerOrbitAndPick(domEl) {
+      let dragging = false, movedDist = 0, lastX = 0, lastY = 0;
+
+      domEl.addEventListener("pointerdown", function (e) {
+        dragging = true; movedDist = 0;
+        lastX = e.clientX; lastY = e.clientY;
+        domEl.setPointerCapture(e.pointerId);
+      });
+
+      domEl.addEventListener("pointermove", function (e) {
+        if (!dragging) return;
+        const dx = e.clientX - lastX;
+        const dy = e.clientY - lastY;
+        movedDist += Math.hypot(dx, dy);
+        lastX = e.clientX; lastY = e.clientY;
+        if (movedDist > 6) {
+          cam.targetTheta -= dx * 0.0075;
+          cam.targetPhi = Math.max(0.22, Math.min(1.38, cam.targetPhi - dy * 0.0065));
+        }
+      });
+
+      domEl.addEventListener("pointerup", function (e) {
+        if (!dragging) return;
+        dragging = false;
+        if (movedDist <= 9) {
+          handleBoardTap3D(e.clientX, e.clientY);
+        }
+      });
+
+      domEl.addEventListener("wheel", function (e) {
+        e.preventDefault();
+        cam.targetRadius = Math.max(7.2, Math.min(17.5, cam.targetRadius + e.deltaY * 0.008));
+      }, { passive: false });
+    }
+
+    function handleBoardTap3D(clientX, clientY) {
+      if (!state || state.endState) return;
+      if (document.getElementById("modeSel").value === "PVE" && state.turn === "dark") return;
+
+      const rect = renderer.domElement.getBoundingClientRect();
+      const ndc = new THREE.Vector2(
+        ((clientX - rect.left) / rect.width) * 2 - 1,
+        -((clientY - rect.top) / rect.height) * 2 + 1
+      );
+      raycaster.setFromCamera(ndc, camera);
+
+      // Raycast pieces first (so tapping tall 3D pieces selects their square cleanly), then board squares
+      const pieceHits = raycaster.intersectObjects(piecesGroup.children, true);
+      let hitRC = null;
+      if (pieceHits.length && pieceHits[0].object.userData.boardRC) {
+        hitRC = pieceHits[0].object.userData.boardRC;
+      } else {
+        const sqHits = raycaster.intersectObjects(squareMeshes, false);
+        if (sqHits.length) hitRC = { r: sqHits[0].object.userData.r, c: sqHits[0].object.userData.c };
+      }
+      if (!hitRC) return;
+
+      onSquareSelected(hitRC.r, hitRC.c);
+    }
+
+    /* ================= 3D RENDER LOOP ================= */
+    let fpsFrames = 0, fpsLast = performance.now();
+    function animate3D(now) {
+      requestAnimationFrame(animate3D);
+
+      fpsFrames++;
+      if (now - fpsLast >= 600) {
+        const fps = Math.round((fpsFrames * 1000) / (now - fpsLast));
+        const badge = document.getElementById("fpsBadge");
+        if (badge) badge.textContent = fps + " FPS";
+        fpsFrames = 0; fpsLast = now;
+      }
+
+      if (!renderer) return;
+
+      // Smooth Camera Interpolation governed by X-Plane Tensor Smoothness
+      const smooth = 0.06 + (1 - getTensor("X_SPATIAL").smoothnessFactor) * 0.6;
+      cam.theta += (cam.targetTheta - cam.theta) * Math.min(0.25, smooth + 0.06);
+      cam.phi += (cam.targetPhi - cam.phi) * Math.min(0.25, smooth + 0.06);
+      cam.radius += (cam.targetRadius - cam.radius) * 0.12;
+
+      let sx = 0, sy = 0;
+      if (cam.shake > 0.005) {
+        sx = (Math.random() - 0.5) * cam.shake;
+        sy = (Math.random() - 0.5) * cam.shake;
+        cam.shake *= 0.84;
+      } else cam.shake = 0;
+
+      camera.position.set(
+        cam.radius * Math.sin(cam.phi) * Math.sin(cam.theta) + sx,
+        cam.radius * Math.cos(cam.phi) + sy,
+        cam.radius * Math.sin(cam.phi) * Math.cos(cam.theta)
+      );
+      camera.lookAt(0, 0.25, 0);
+
+      if (starField) starField.rotation.y += 0.0005;
+
+      // Subtle piece crown/halo spin & marker pulse
+      piecesGroup.traverse(function (obj) {
+        if (obj.userData && obj.userData.spin) obj.rotation.y += 0.025;
+      });
+      markersGroup.children.forEach(function (m) {
+        if (m.userData.pulse) {
+          const s = 1 + Math.sin(now * 0.006) * 0.09;
+          m.scale.set(s, s, s);
+        }
+      });
+
+      // Piece flight animations
+      for (let i = activeAnims.length - 1; i >= 0; i--) {
+        const a = activeAnims[i];
+        const t = Math.min(1, (now - a.start) / a.dur);
+        const ease = 1 - Math.pow(1 - t, 3);
+        if (a.mid) {
+          if (t < 0.5) {
+            const p = t * 2;
+            a.mesh.position.lerpVectors(a.from, a.mid, p);
+            a.mesh.position.y = Math.sin(p * Math.PI) * a.arcHeight;
+          } else {
+            const p = (t - 0.5) * 2;
+            a.mesh.position.lerpVectors(a.mid, a.to, p);
+            a.mesh.position.y = Math.sin(p * Math.PI) * a.arcHeight;
+          }
+        } else {
+          a.mesh.position.lerpVectors(a.from, a.to, ease);
+          a.mesh.position.y = Math.sin(t * Math.PI) * a.arcHeight;
+        }
+        if (t >= 1) {
+          fxGroup.remove(a.mesh);
+          if (activePieceMeshes[a.landKey]) activePieceMeshes[a.landKey].visible = true;
+          activeAnims.splice(i, 1);
+        }
+      }
+
+      // 3D FX entities update
+      for (let i = fxEntities.length - 1; i >= 0; i--) {
+        const e = fxEntities[i];
+        e.life -= e.decay;
+        if (e.life <= 0) {
+          if (e.mesh) fxGroup.remove(e.mesh);
+          if (e.light) fxGroup.remove(e.light);
+          fxEntities.splice(i, 1);
+          continue;
+        }
+        if (e.type === "ring") {
+          const sc = 1 + (1 - e.life) * e.maxScale;
+          e.mesh.scale.set(sc, sc, 1);
+          e.mesh.material.opacity = e.life;
+        } else if (e.type === "fade") {
+          e.mesh.material.opacity = e.life;
+        } else if (e.type === "light") {
+          e.light.intensity = e.life * 3.8;
+        } else if (e.type === "sigil") {
+          e.mesh.rotation.y += e.spin;
+          e.mesh.position.y += 0.012;
+          const sc = 0.8 + (1 - e.life) * 0.9;
+          e.mesh.scale.set(sc, 1, sc);
+          e.mesh.children.forEach(function (ch) { ch.material.opacity = e.life; });
+        } else if (e.type === "particles") {
+          const posAttr = e.mesh.geometry.attributes.position;
+          const arr = posAttr.array;
+          for (let p = 0; p < e.vels.length; p++) {
+            const v = e.vels[p];
+            if (e.swirl) {
+              const cs = Math.cos(e.swirl), sn = Math.sin(e.swirl);
+              const nx = v.x * cs - v.z * sn;
+              const nz = v.x * sn + v.z * cs;
+              v.x = nx; v.z = nz;
+            }
+            arr[p * 3] += v.x;
+            arr[p * 3 + 1] = Math.max(0.05, arr[p * 3 + 1] + v.y);
+            arr[p * 3 + 2] += v.z;
+            v.y -= e.gravity;
+            v.multiplyScalar(0.975);
+          }
+          posAttr.needsUpdate = true;
+          e.mesh.material.opacity = e.life;
+        }
+      }
+
+      renderer.render(scene, camera);
+    }
+
+    /* ================= CHESS ENGINE + GOD BEND RULES ================= */
+    function makePiece(type, faction) {
+      return { type: type, faction: faction, name: PIECE_NAMES[faction][type], moved: false };
+    }
+    function createInitialBoard() {
+      const b = Array.from({ length: 8 }, function () { return Array(8).fill(null); });
+      const back = ["R", "N", "B", "Q", "K", "B", "N", "R"];
+      for (let c = 0; c < 8; c++) {
+        b[0][c] = makePiece(back[c], "dark");
+        b[1][c] = makePiece("P", "dark");
+        b[6][c] = makePiece("P", "light");
+        b[7][c] = makePiece(back[c], "light");
+      }
+      return b;
+    }
+    function cloneBoard(b) { return b.map(function (row) { return row.map(function (p) { return p ? Object.assign({}, p) : null; }); }); }
+    function inBounds(r, c) { return r >= 0 && r < 8 && c >= 0 && c < 8; }
+    function enemyOf(f) { return f === "light" ? "dark" : "light"; }
+
+    function isSquareAttacked(b, tr, tc, byFac) {
+      const dir = byFac === "light" ? 1 : -1;
+      for (const dc of [-1, 1]) {
+        const pr = tr + dir, pc = tc + dc;
+        if (inBounds(pr, pc) && b[pr][pc] && b[pr][pc].faction === byFac && b[pr][pc].type === "P") return true;
+      }
+      for (const d of [[-2,-1],[-2,1],[-1,-2],[-1,2],[1,-2],[1,2],[2,-1],[2,1]]) {
+        const nr = tr + d[0], nc = tc + d[1];
+        if (inBounds(nr, nc) && b[nr][nc] && b[nr][nc].faction === byFac && b[nr][nc].type === "N") return true;
+      }
+      for (let dr = -1; dr <= 1; dr++) for (let dc = -1; dc <= 1; dc++) {
+        if (!dr && !dc) continue;
+        const nr = tr + dr, nc = tc + dc;
+        if (inBounds(nr, nc) && b[nr][nc] && b[nr][nc].faction === byFac && b[nr][nc].type === "K") return true;
+      }
+      const sliders = [
+        { dirs: [[-1,0],[1,0],[0,-1],[0,1]], types: ["R", "Q"] },
+        { dirs: [[-1,-1],[-1,1],[1,-1],[1,1]], types: ["B", "Q"] }
+      ];
+      for (const s of sliders) {
+        for (const d of s.dirs) {
+          let nr = tr + d[0], nc = tc + d[1];
+          while (inBounds(nr, nc)) {
+            const p = b[nr][nc];
+            if (p) {
+              if (p.faction === byFac && s.types.indexOf(p.type) !== -1) return true;
+              break;
+            }
+            nr += d[0]; nc += d[1];
+          }
+        }
+      }
+      return false;
+    }
+
+    function findKing(b, fac) {
+      for (let r = 0; r < 8; r++) for (let c = 0; c < 8; c++) {
+        if (b[r][c] && b[r][c].faction === fac && b[r][c].type === "K") return { r: r, c: c };
+      }
+      return null;
+    }
+
+    function applyMoveClone(b, m) {
+      const nb = cloneBoard(b);
+      const mover = nb[m.fr][m.fc];
+      if (!mover) return nb;
+      if (m.echoRetreat) {
+        nb[m.r][m.c] = null;
+        mover.moved = true;
+        return nb;
+      }
+      nb[m.fr][m.fc] = null;
+      if (m.epCap) nb[m.epCap.r][m.epCap.c] = null;
+      if (mover.type === "P" && (m.r === 0 || m.r === 7)) {
+        mover.type = "Q"; mover.name = PIECE_NAMES[mover.faction].Q;
+      }
+      mover.moved = true;
+      nb[m.r][m.c] = mover;
+      if (m.castle) {
+        const rook = nb[m.castle.r][m.castle.rf];
+        nb[m.castle.r][m.castle.rf] = null;
+        if (rook) { rook.moved = true; nb[m.castle.r][m.castle.rt] = rook; }
+      }
+      return nb;
+    }
+
+    function generatePseudo(b, r, c, ep, godMode) {
+      const p = b[r][c];
+      if (!p) return [];
+      const out = [];
+      const f = p.faction, e = enemyOf(f);
+      if (p.type === "P") {
+        const dir = f === "light" ? -1 : 1;
+        const start = f === "light" ? 6 : 1;
+        if (inBounds(r + dir, c) && !b[r + dir][c]) {
+          out.push({ fr: r, fc: c, r: r + dir, c: c });
+          if (r === start && !b[r + dir * 2][c]) out.push({ fr: r, fc: c, r: r + dir * 2, c: c });
+        }
+        for (const dc of [-1, 1]) {
+          const nr = r + dir, nc = c + dc;
+          if (!inBounds(nr, nc)) continue;
+          if (b[nr][nc] && b[nr][nc].faction === e) out.push({ fr: r, fc: c, r: nr, c: nc });
+          if (ep && ep.r === nr && ep.c === nc) out.push({ fr: r, fc: c, r: nr, c: nc, epCap: { r: r, c: nc } });
+        }
+      } else if (p.type === "N") {
+        for (const d of [[-2,-1],[-2,1],[-1,-2],[-1,2],[1,-2],[1,2],[2,-1],[2,1]]) {
+          const nr = r + d[0], nc = c + d[1];
+          if (inBounds(nr, nc) && (!b[nr][nc] || b[nr][nc].faction === e)) out.push({ fr: r, fc: c, r: nr, c: nc });
+        }
+      } else if (p.type === "K") {
+        for (let dr = -1; dr <= 1; dr++) for (let dc = -1; dc <= 1; dc++) {
+          if (!dr && !dc) continue;
+          const nr = r + dr, nc = c + dc;
+          if (inBounds(nr, nc) && (!b[nr][nc] || b[nr][nc].faction === e)) out.push({ fr: r, fc: c, r: nr, c: nc });
+        }
+        if (!p.moved && !isSquareAttacked(b, r, c, e)) {
+          if (b[r][7] && b[r][7].type === "R" && !b[r][7].moved && !b[r][5] && !b[r][6] && !isSquareAttacked(b, r, 5, e) && !isSquareAttacked(b, r, 6, e)) {
+            out.push({ fr: r, fc: c, r: r, c: 6, castle: { r: r, rf: 7, rt: 5 } });
+          }
+          if (b[r][0] && b[r][0].type === "R" && !b[r][0].moved && !b[r][1] && !b[r][2] && !b[r][3] && !isSquareAttacked(b, r, 3, e) && !isSquareAttacked(b, r, 2, e)) {
+            out.push({ fr: r, fc: c, r: r, c: 2, castle: { r: r, rf: 0, rt: 3 } });
+          }
+        }
+      } else {
+        const dirs = [];
+        if (p.type === "R" || p.type === "Q") dirs.push([-1,0],[1,0],[0,-1],[0,1]);
+        if (p.type === "B" || p.type === "Q") dirs.push([-1,-1],[-1,1],[1,-1],[1,1]);
+        for (const d of dirs) {
+          let nr = r + d[0], nc = c + d[1];
+          let passedAlly = null;
+          while (inBounds(nr, nc)) {
+            const t = b[nr][nc];
+            if (!t) {
+              if (!passedAlly) out.push({ fr: r, fc: c, r: nr, c: nc });
+              else if (godMode === "PHASE_THROUGH") out.push({ fr: r, fc: c, r: nr, c: nc, godBend: "PHASE_THROUGH", bendVia: passedAlly });
+            } else {
+              if (t.faction === e) {
+                if (!passedAlly) out.push({ fr: r, fc: c, r: nr, c: nc });
+                else if (godMode === "PHASE_THROUGH") out.push({ fr: r, fc: c, r: nr, c: nc, godBend: "PHASE_THROUGH", bendVia: passedAlly });
+                break;
+              } else {
+                if (godMode === "PHASE_THROUGH" && !passedAlly) passedAlly = { r: nr, c: nc };
+                else break;
+              }
+            }
+            nr += d[0]; nc += d[1];
+          }
+        }
+      }
+
+      if (godMode === "KNIGHT_STEP" && p.type !== "N" && p.type !== "K") {
+        for (const d of [[-2,-1],[-2,1],[-1,-2],[-1,2],[1,-2],[1,2],[2,-1],[2,1]]) {
+          const nr = r + d[0], nc = c + d[1];
+          if (inBounds(nr, nc) && (!b[nr][nc] || b[nr][nc].faction === e)) {
+            out.push({ fr: r, fc: c, r: nr, c: nc, godBend: "KNIGHT_STEP", bendVia: { r: r + Math.sign(d[0]), c: c + Math.sign(d[1]) } });
+          }
+        }
+      }
+      if (godMode === "ECHO_STEP") {
+        const baseCaps = out.filter(function (m) { return !m.godBend && b[m.r][m.c] && b[m.r][m.c].faction === e; });
+        baseCaps.forEach(function (cm) {
+          out.push({ fr: cm.fr, fc: cm.fc, r: cm.r, c: cm.c, godBend: "ECHO_STEP", echoRetreat: true });
+        });
+      }
+      return out;
+    }
+
+    function getLegalMoves(b, fac, ep, godMode) {
+      const legal = [];
+      for (let r = 0; r < 8; r++) for (let c = 0; c < 8; c++) {
+        if (!b[r][c] || b[r][c].faction !== fac) continue;
+        const ps = generatePseudo(b, r, c, ep, godMode);
+        for (const m of ps) {
+          const nb = applyMoveClone(b, m);
+          const k = findKing(nb, fac);
+          if (k && !isSquareAttacked(nb, k.r, k.c, enemyOf(fac))) legal.push(m);
+        }
+      }
+      return legal;
+    }
+
+    /* ================= GAME FLOW ================= */
+    function initMatch() {
+      if (aiTimer) { clearTimeout(aiTimer); aiTimer = null; }
+      undoStack = [];
+      activeAnims = [];
+      state = {
+        board: createInitialBoard(),
+        turn: "light",
+        selected: null,
+        lastMove: null,
+        ep: null,
+        godArmed: false,
+        rift: { light: 100, dark: 100 },
+        captures: { light: 0, dark: 0 },
+        godRolls: { light: 0, dark: 0 },
+        movesCount: 0,
+        log: [],
+        flipped: false,
+        endState: null
+      };
+      document.getElementById("endBanner").classList.add("hidden");
+      syncPieces3D();
+      updateHUD();
+    }
+
+    function onSquareSelected(r, c) {
+      const mv = legalMovesForSelected.find(function (m) { return m.r === r && m.c === c && m.godBend; }) ||
+                 legalMovesForSelected.find(function (m) { return m.r === r && m.c === c; });
+      if (mv) {
+        const isCap = Boolean(mv.epCap || state.board[mv.r][mv.c]);
+        if (isCap && document.getElementById("chkDice").checked) openBattleClash(mv);
+        else executeMove(mv, false);
+        return;
+      }
+
+      const p = state.board[r][c];
+      if (p && p.faction === state.turn) {
+        state.selected = { r: r, c: c };
+        playGameSfx(440, 0.05, "sine", 0.05);
+        document.getElementById("pieceInspect").textContent =
+          p.name + " (" + FILES[c] + (8 - r) + ") · Ready";
+      } else {
+        state.selected = null;
+        document.getElementById("pieceInspect").textContent = "Drag to orbit · Scroll/pinch to zoom";
+      }
+      updateHUD();
+    }
+
+    function executeMove(m, diceGodRoll) {
+      const mover = state.board[m.fr][m.fc];
+      if (!mover) return;
+      undoStack.push(JSON.stringify(state));
+      if (undoStack.length > 35) undoStack.shift();
+
+      const cap = m.epCap ? state.board[m.epCap.r][m.epCap.c] : state.board[m.r][m.c];
+      const landR = m.echoRetreat ? m.fr : m.r;
+      const landC = m.echoRetreat ? m.fc : m.c;
+      const nb = applyMoveClone(state.board, m);
+      const nextEp = mover.type === "P" && Math.abs(m.r - m.fr) === 2 ? { r: (m.r + m.fr) / 2, c: m.c } : null;
+
+      const zTensor = getTensor("Z_TEMPORAL");
+      if (m.godBend) {
+        spawnGodBendFX3D(m, mover, landR, landC);
+        state.rift[mover.faction] = Math.max(0, state.rift[mover.faction] - 50);
+      } else {
+        spawnStandardBurst3D(landR, landC, cap ? 0xef4444 : 0xd4a64a, cap ? 1.35 : 0.75);
+        playGameSfx(cap ? 196 : 330, 0.09, cap ? "sawtooth" : "triangle", 0.08);
+        state.rift[mover.faction] = Math.min(100, Math.round(state.rift[mover.faction] + 15 * zTensor.synergyGain));
+      }
+
+      if (cap) state.captures[mover.faction]++;
+      if (diceGodRoll) state.godRolls[mover.faction]++;
+
+      const tag = m.godBend ? " [" + GOD_PALETTES[m.godBend].title + "]" : "";
+      const notation = (state.movesCount + 1) + ". " + mover.name + " " + FILES[m.fc] + (8 - m.fr) + (cap ? "x" : "→") + FILES[m.c] + (8 - m.r) + tag;
+      state.board = nb;
+      state.ep = nextEp;
+      state.lastMove = { fr: m.fr, fc: m.fc, tr: landR, tc: landC };
+      state.turn = enemyOf(mover.faction);
+      state.selected = null;
+      state.godArmed = false;
+      state.movesCount++;
+      state.log.unshift(notation);
+
+      syncPieces3D(landR + "," + landC);
+      launchPieceFlight3D(mover, m, landR, landC);
+
+      const oppMoves = getLegalMoves(state.board, state.turn, state.ep, null);
+      const oppKing = findKing(state.board, state.turn);
+      const inCheck = oppKing && isSquareAttacked(state.board, oppKing.r, oppKing.c, mover.faction);
+      if (oppMoves.length === 0) {
+        const winner = inCheck ? mover.faction.toUpperCase() : "DRAW";
+        const reason = inCheck ? "Checkmate" : "Stalemate";
+        state.endState = { winner: winner, reason: reason };
+        const delta = recordMatchLocalAndCloud(winner, reason);
+        document.getElementById("endTitle").textContent = winner === "DRAW" ? "MATCH DRAWN" : winner + " VICTORY";
+        document.getElementById("endSub").textContent = reason + " in " + state.movesCount + " moves.";
+        document.getElementById("endElo").textContent = "Elo Delta · Light " + (delta.light >= 0 ? "+" : "") + delta.light + " | Dark " + (delta.dark >= 0 ? "+" : "") + delta.dark;
+        document.getElementById("endBanner").classList.remove("hidden");
+      }
+
+      updateHUD();
+      scheduleAI();
+    }
+
+    function openBattleClash(m) {
+      const attacker = state.board[m.fr][m.fc];
+      const cap = m.epCap ? state.board[m.epCap.r][m.epCap.c] : state.board[m.r][m.c];
+      pendingBattle = m;
+      document.getElementById("battleDesc").textContent =
+        attacker.name + " clashes with " + cap.name + (m.godBend ? " via " + GOD_PALETTES[m.godBend].title + "!" : ".");
+      document.getElementById("diceRow").innerHTML =
+        '<div class="die-chip">?</div>'.repeat(6);
+      document.getElementById("battleRollOut").textContent = "Roll 6 dice (God Roll at 28+ sum).";
+      document.getElementById("battleModal").classList.remove("hidden");
+    }
+
+    function resolveBattleClash() {
+      if (!pendingBattle) return;
+      const m = pendingBattle;
+      pendingBattle = null;
+      const rolls = Array.from({ length: 6 }, function () { return 1 + Math.floor(Math.random() * 6); });
+      const sum = rolls.reduce(function (a, b) { return a + b; }, 0);
+      const isGodRoll = sum >= 28;
+      document.getElementById("diceRow").innerHTML = rolls.map(function (v) {
+        return '<div class="die-chip' + (v === 6 ? ' crit' : '') + '">' + v + '</div>';
+      }).join("");
+      document.getElementById("battleRollOut").textContent =
+        "Total: " + sum + (isGodRoll ? " · GOD ROLL RESONANCE!" : " · Strike Confirmed");
+      playGameSfx(isGodRoll ? 740 : 415, 0.14, "triangle", 0.1);
+      setTimeout(function () {
+        document.getElementById("battleModal").classList.add("hidden");
+        showToast("6-Dice Clash [" + rolls.join(", ") + "] = " + sum + (isGodRoll ? " · GOD ROLL!" : ""));
+        executeMove(m, isGodRoll);
+      }, 420);
+    }
+
+    function scheduleAI() {
+      if (aiTimer) { clearTimeout(aiTimer); aiTimer = null; }
+      if (state.endState || document.getElementById("modeSel").value !== "PVE" || state.turn !== "dark") return;
+      aiTimer = setTimeout(function () {
+        const allowGod = state.rift.dark >= 50 ? ["KNIGHT_STEP", "PHASE_THROUGH", "ECHO_STEP"][Math.floor(Math.random() * 3)] : null;
+        const moves = getLegalMoves(state.board, "dark", state.ep, allowGod);
+        if (!moves.length) return;
+        let best = moves[0], bestScore = -1e9;
+        moves.forEach(function (m) {
+          const cap = state.board[m.r][m.c];
+          let sc = (cap ? PIECE_VAL[cap.type] * 2.2 : 0) + (3.5 - Math.abs(3.5 - m.r)) * 7 + (3.5 - Math.abs(3.5 - m.c)) * 7 + Math.random() * 14;
+          if (m.godBend && cap) sc += 220;
+          if (sc > bestScore) { bestScore = sc; best = m; }
+        });
+        executeMove(best, false);
+      }, SPEED_PROFILES[animSpeed].aiDelayMs);
+    }
+
+    /* ================= LOCAL ELO DB + OPTIONAL GAS SYNC ================= */
+    function loadLocalStats() {
+      try {
+        const raw = localStorage.getItem(LS_STATS);
+        if (raw) return JSON.parse(raw);
+      } catch (e) {}
+      return {};
+    }
+    function calcNewElo(rA, rB, scoreA, gamesA) {
+      const k = gamesA < 15 ? 40 : (rA >= 2000 ? 16 : 24);
+      const expA = 1 / (1 + Math.pow(10, (rB - rA) / 400));
+      return Math.max(100, Math.round(rA + k * (scoreA - expA)));
+    }
+    function recordMatchLocalAndCloud(winner, reason) {
+      const db = loadLocalStats();
+      const nameL = (document.getElementById("nameL").value || "Dim. Joker").trim();
+      const nameD = (document.getElementById("nameD").value || "Citadel AI").trim();
+      const kL = nameL.toLowerCase(), kD = nameD.toLowerCase();
+
+      const pL = db[kL] || { name: nameL, elo: 1200, wins: 0, losses: 0, draws: 0, captures: 0, god_rolls: 0 };
+      const pD = db[kD] || { name: nameD, elo: 1200, wins: 0, losses: 0, draws: 0, captures: 0, god_rolls: 0 };
+
+      const oldL = pL.elo, oldD = pD.elo;
+      const gL = pL.wins + pL.losses + pL.draws;
+      const gD = pD.wins + pD.losses + pD.draws;
+      const sL = winner === "LIGHT" ? 1 : (winner === "DARK" ? 0 : 0.5);
+
+      pL.elo = calcNewElo(oldL, oldD, sL, gL);
+      pD.elo = calcNewElo(oldD, oldL, 1 - sL, gD);
+
+      if (winner === "LIGHT") { pL.wins++; pD.losses++; }
+      else if (winner === "DARK") { pD.wins++; pL.losses++; }
+      else { pL.draws++; pD.draws++; }
+
+      pL.captures += state.captures.light; pL.god_rolls += state.godRolls.light;
+      pD.captures += state.captures.dark; pD.god_rolls += state.godRolls.dark;
+
+      db[kL] = pL;
+      if (kD !== kL) db[kD] = pD;
+      localStorage.setItem(LS_STATS, JSON.stringify(db));
+      renderLeaderboardFromLocal();
+
+      // Optional cloud sync if user configured a GAS Web App URL
+      const gasUrl = (localStorage.getItem(LS_GAS) || "").trim();
+      if (gasUrl) {
+        fetch(gasUrl, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "text/plain" },
+          body: JSON.stringify({
+            action: "recordMatch",
+            mode: document.getElementById("modeSel").value,
+            player_light: nameL, player_dark: nameD,
+            winner: winner, end_reason: reason,
+            moves_count: state.movesCount,
+            light_captures: state.captures.light, dark_captures: state.captures.dark,
+            light_god_rolls: state.godRolls.light, dark_god_rolls: state.godRolls.dark,
+            replay_log: state.log.slice(0, 40).reverse().join(" | ")
+          })
+        }).catch(function () {});
+      }
+
+      return { light: pL.elo - oldL, dark: pD.elo - oldD };
+    }
+
+    function renderLeaderboardFromLocal() {
+      const db = loadLocalStats();
+      const rows = Object.keys(db).map(function (k) {
+        const p = db[k];
+        const total = p.wins + p.losses + p.draws;
+        return Object.assign({}, p, { winRate: total ? Math.round((p.wins / total) * 100) : 0 });
+      }).sort(function (a, b) { return b.elo - a.elo; });
+      renderLeaderboardRows(rows);
+    }
+
+    function renderLeaderboardRows(rows) {
+      const body = document.getElementById("lbBody");
+      if (!rows.length) {
+        body.innerHTML = '<tr><td colspan="7" style="color:var(--muted)">Complete a match to populate local Elo standings.</td></tr>';
+        return;
+      }
+      body.innerHTML = rows.map(function (p, i) {
+        return '<tr><td class="mono">' + (i + 1) + '</td><td><strong>' + p.name + '</strong></td>' +
+          '<td class="mono" style="color:var(--gold-bright)">' + p.elo + '</td>' +
+          '<td class="mono">' + p.wins + '-' + p.losses + '-' + p.draws + '</td>' +
+          '<td class="mono">' + p.winRate + '%</td>' +
+          '<td class="mono">' + p.captures + '</td>' +
+          '<td class="mono">' + p.god_rolls + '</td></tr>';
+      }).join("");
+    }
+
+    /* ================= HUD & TENSOR UI ================= */
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg; t.classList.remove("hidden");
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(function () { t.classList.add("hidden"); }, 2600);
+    }
+
+    function updateHUD() {
+      const activeGod = state.godArmed ? document.getElementById("godModeSel").value : null;
+      legalMovesForSelected = state.selected ? getLegalMoves(state.board, state.turn, state.ep, activeGod).filter(function (m) {
+        return m.fr === state.selected.r && m.fc === state.selected.c;
+      }) : [];
+
+      updateBoardHighlights3D();
+
+      const isL = state.turn === "light";
+      document.getElementById("turnLabel").textContent = isL ? "Light Turn" : "Dark Turn";
+      document.getElementById("turnLabel").style.color = isL ? "var(--light)" : "var(--dark)";
+      document.getElementById("turnDot").style.background = isL ? "var(--light)" : "var(--dark)";
+
+      document.getElementById("riftL").textContent = state.rift.light + "%";
+      document.getElementById("riftD").textContent = state.rift.dark + "%";
+      document.getElementById("riftBarL").style.width = state.rift.light + "%";
+      document.getElementById("riftBarD").style.width = state.rift.dark + "%";
+
+      const armBtn = document.getElementById("btnArmGod");
+      armBtn.className = "btn btn-god" + (state.godArmed ? " armed" : "");
+      armBtn.textContent = state.godArmed ? "God Bend ARMED · Select Target" : "Arm God Bend (50% Rift)";
+      armBtn.disabled = state.rift[state.turn] < 50;
+
+      const kingSq = findKing(state.board, state.turn);
+      const inCheck = kingSq && isSquareAttacked(state.board, kingSq.r, kingSq.c, enemyOf(state.turn));
+      document.getElementById("statusLine").textContent = state.endState
+        ? state.endState.reason + " · " + state.endState.winner
+        : (inCheck ? "CHECK! " : "") + (state.godArmed ? "God Bend active — pick a glowing rift square" : "Tap a piece to command");
+
+      document.getElementById("capCounter").textContent = "L " + state.captures.light + " - " + state.captures.dark + " D";
+      document.getElementById("moveLog").innerHTML = state.log.length ? state.log.join("<br/>") : "Ready for opening move.";
+    }
+
+    function renderTensorUI() {
+      const avg = tensorSlices.reduce(function (a, s) { return a + s.smoothnessFactor; }, 0) / tensorSlices.length;
+      document.getElementById("coherenceMini").textContent = "4D: " + (avg * 100).toFixed(1) + "%";
+
+      const host = document.getElementById("tensorCards");
+      host.innerHTML = tensorSlices.map(function (s, idx) {
+        return '<div class="card stack" style="background:var(--panel2);gap:6px">' +
+          '<div class="row"><strong style="color:var(--gold-bright);font-size:0.78rem">' + s.axis + '</strong>' +
+          '<span class="mono" style="color:var(--cyan);font-size:0.76rem">' + Math.round(s.smoothnessFactor * 100) + '%</span></div>' +
+          '<div style="font-size:0.76rem">' + s.label + '</div>' +
+          '<label class="slider-row"><span>Gain</span><input type="range" min="0.6" max="2.2" step="0.05" value="' + s.synergyGain + '" data-tidx="' + idx + '" data-tkey="synergyGain" /><span class="mono">' + s.synergyGain.toFixed(2) + 'x</span></label>' +
+          '<label class="slider-row"><span>Smooth</span><input type="range" min="0.5" max="1.0" step="0.01" value="' + s.smoothnessFactor + '" data-tidx="' + idx + '" data-tkey="smoothnessFactor" /><span class="mono">' + s.smoothnessFactor.toFixed(2) + '</span></label>' +
+          '<div style="font-size:0.72rem;color:var(--muted)">' + s.notes + '</div></div>';
+      }).join("");
+
+      host.querySelectorAll("input[type='range']").forEach(function (inp) {
+        inp.addEventListener("input", function () {
+          const i = Number(this.dataset.tidx);
+          const k = this.dataset.tkey;
+          tensorSlices[i][k] = Number(this.value);
+          localStorage.setItem(LS_TENSOR, JSON.stringify(tensorSlices));
+          renderTensorUI();
+        });
+      });
+
+      document.getElementById("rosterGrid").innerHTML = ROSTER.map(function (c) {
+        const col = c.faction === "Light" ? "var(--light)" : "var(--dark)";
+        return '<div class="card" style="background:var(--panel2)">' +
+          '<div class="row"><strong style="color:' + col + '">' + c.name + '</strong><span class="mono" style="font-size:0.72rem">ATK ' + c.atk + ' / DEF ' + c.def + '</span></div>' +
+          '<div style="font-size:0.72rem;color:var(--gold);margin-top:2px">' + c.role + '</div>' +
+          '<div style="font-size:0.72rem;color:var(--muted);margin-top:6px">' + c.trait + '</div></div>';
+      }).join("");
+    }
+
+    /* ================= WIRE UI EVENTS ================= */
+    document.querySelectorAll(".nav-btn").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        document.querySelectorAll(".nav-btn").forEach(function (b) { b.classList.remove("active"); });
+        btn.classList.add("active");
+        const target = btn.dataset.tab;
+        ["arena", "tensor", "leaderboard", "termux"].forEach(function (id) {
+          document.getElementById("tab-" + id).classList.toggle("hidden", id !== target);
+        });
+        if (target === "arena") setTimeout(onResize3D, 30);
+        if (target === "leaderboard") renderLeaderboardFromLocal();
+      });
+    });
+
+    document.querySelectorAll("[data-speed]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        animSpeed = btn.dataset.speed;
+        document.querySelectorAll("[data-speed]").forEach(function (b) { b.classList.toggle("active", b === btn); });
+      });
+    });
+
+    document.getElementById("camTac").addEventListener("click", function () {
+      cam.targetPhi = 0.78; cam.targetRadius = 11.4;
+    });
+    document.getElementById("camLow").addEventListener("click", function () {
+      cam.targetPhi = 1.15; cam.targetRadius = 9.4;
+    });
+    document.getElementById("camTop").addEventListener("click", function () {
+      cam.targetPhi = 0.24; cam.targetRadius = 12.2;
+    });
+    document.getElementById("btnFlip").addEventListener("click", function () {
+      state.flipped = !state.flipped;
+      cam.targetTheta = state.flipped ? Math.PI : 0;
+    });
+
+    document.getElementById("btnSfx").addEventListener("click", function () {
+      sfxEnabled = !sfxEnabled;
+      this.textContent = "SFX: " + (sfxEnabled ? "On" : "Off");
+    });
+    document.getElementById("btnMusic").addEventListener("click", toggleAmbientMusic);
+    document.getElementById("btnNew").addEventListener("click", initMatch);
+    document.getElementById("btnPlayAgain").addEventListener("click", initMatch);
+
+    document.getElementById("btnArmGod").addEventListener("click", function () {
+      if (state.rift[state.turn] < 50) return;
+      state.godArmed = !state.godArmed;
+      playGameSfx(state.godArmed ? 660 : 300, 0.08, "sine", 0.07);
+      updateHUD();
+    });
+    document.getElementById("godModeSel").addEventListener("change", function () {
+      if (state.godArmed) updateHUD();
+    });
+
+    document.getElementById("btnUndo").addEventListener("click", function () {
+      if (!undoStack.length) return;
+      state = JSON.parse(undoStack.pop());
+      document.getElementById("endBanner").classList.add("hidden");
+      syncPieces3D();
+      updateHUD();
+    });
+
+    document.getElementById("btnCancelBattle").addEventListener("click", function () {
+      pendingBattle = null;
+      document.getElementById("battleModal").classList.add("hidden");
+    });
+    document.getElementById("btnRollBattle").addEventListener("click", resolveBattleClash);
+
+    document.getElementById("btnResetTensor").addEventListener("click", function () {
+      tensorSlices = JSON.parse(JSON.stringify(DEFAULT_TENSORS));
+      localStorage.removeItem(LS_TENSOR);
+      renderTensorUI();
+      showToast("4D Tensor Matrix restored to defaults.");
+    });
+
+    document.getElementById("btnSaveGas").addEventListener("click", function () {
+      const url = document.getElementById("gasUrlInput").value.trim();
+      localStorage.setItem(LS_GAS, url);
+      showToast(url ? "GAS Web App Bridge saved." : "Cloud bridge cleared (Local Only).");
+    });
+
+    document.getElementById("btnImportTensor").addEventListener("click", function () {
+      const url = (localStorage.getItem(LS_GAS) || document.getElementById("gasUrlInput").value || "").trim();
+      const sheetId = document.getElementById("sheetIdInput").value.trim();
+      if (!url) { showToast("Add your GAS /exec URL in the Termux / Sync tab first."); return; }
+      fetch(url + "?action=getTensor4DConfig&sheetId=" + encodeURIComponent(sheetId))
+        .then(function (r) { return r.json(); })
+        .then(function (res) {
+          if (res && res.ok && Array.isArray(res.tensorSlices)) {
+            tensorSlices = res.tensorSlices;
+            localStorage.setItem(LS_TENSOR, JSON.stringify(tensorSlices));
+            renderTensorUI();
+            document.getElementById("tensorMeta").textContent = "Synced from Google Sheet: " + (res.spreadsheetTitle || "Citadel Sheet");
+            showToast("4D Tensor Matrix synced from Sheets!");
+          }
+        }).catch(function () { showToast("Could not reach GAS URL; keeping local tensors."); });
+    });
+
+    document.getElementById("btnRefreshStats").addEventListener("click", function () {
+      const url = (localStorage.getItem(LS_GAS) || "").trim();
+      if (!url) { renderLeaderboardFromLocal(); showToast("Showing instant local Termux Elo DB."); return; }
+      fetch(url + "?action=getPlayerStats")
+        .then(function (r) { return r.json(); })
+        .then(function (res) {
+          if (res && res.ok && Array.isArray(res.leaderboard)) {
+            renderLeaderboardRows(res.leaderboard);
+            showToast("Cloud Elo standings synced.");
+          }
+        }).catch(function () { renderLeaderboardFromLocal(); showToast("Cloud sync unavailable; using local DB."); });
+    });
+
+    document.getElementById("btnClearLocal").addEventListener("click", function () {
+      localStorage.removeItem(LS_STATS);
+      renderLeaderboardFromLocal();
+      showToast("Local Elo database cleared.");
+    });
+
+    /* ================= BOOT ================= */
+    document.getElementById("gasUrlInput").value = localStorage.getItem(LS_GAS) || "";
+    init3D();
+    renderTensorUI();
+    renderLeaderboardFromLocal();
+    initMatch();
+    requestAnimationFrame(animate3D);
+  })();
+  </script>
+</body>
+</html>
