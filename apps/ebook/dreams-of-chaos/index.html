@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Dreams of Chaos — Standalone eBook Archive</title>
+<title>Dreams of Chaos — Standalone eBook & Animated Media Hub</title>
 <style>
   :root {
     --bg: #0c1014;
@@ -12,6 +12,7 @@
     --ink: #eef2f6;
     --muted: #9aa8b6;
     --accent: #3a7d75;
+    --crimson: #a84444;
     --line: rgba(238, 242, 246, 0.14);
   }
   * { box-sizing: border-box; }
@@ -31,7 +32,7 @@
     border-bottom: 1px solid var(--line);
   }
   .topbar a { color: var(--ink); text-decoration: none; font-size: 0.9rem; }
-  .wrap { max-width: 1200px; margin: 0 auto; padding: 20px 16px 64px; }
+  .wrap { max-width: 1240px; margin: 0 auto; padding: 20px 16px 72px; }
   .header-card {
     padding: 20px;
     border-radius: 12px;
@@ -60,10 +61,7 @@
     color: var(--ink);
     font-size: 0.92rem;
   }
-  .filter-input:focus {
-    outline: none;
-    border-color: var(--accent);
-  }
+  .filter-input:focus { outline: none; border-color: var(--accent); }
   .clear-btn {
     padding: 10px 14px;
     border-radius: 8px;
@@ -74,13 +72,8 @@
     font-size: 0.85rem;
     cursor: pointer;
   }
-  .clear-btn:hover {
-    border-color: var(--accent);
-  }
-  .filter-meta {
-    font-size: 0.82rem;
-    color: var(--muted);
-  }
+  .clear-btn:hover { border-color: var(--accent); }
+  .filter-meta { font-size: 0.82rem; color: var(--muted); }
   .tabs {
     display: flex;
     flex-wrap: wrap;
@@ -114,13 +107,54 @@
   }
   .doc-frame {
     width: 100%;
-    height: 75vh;
+    height: 72vh;
     border: 1px solid var(--line);
     border-radius: 12px;
     background: #fff;
   }
+  .anim-panel {
+    margin-top: 18px;
+    padding: 18px;
+    border-radius: 12px;
+    background: var(--panel);
+    border: 1px solid var(--line);
+  }
+  .anim-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 12px;
+    margin-top: 12px;
+  }
+  .anim-card {
+    padding: 12px;
+    border-radius: 10px;
+    background: var(--panel-2);
+    border: 1px solid var(--line);
+    font-size: 0.84rem;
+  }
+  .anim-card img, .anim-card video {
+    width: 100%;
+    max-height: 160px;
+    object-fit: cover;
+    border-radius: 6px;
+    background: #090d10;
+    display: block;
+    margin-bottom: 8px;
+  }
+  .anim-placeholder {
+    height: 110px;
+    border-radius: 6px;
+    border: 1px dashed var(--line);
+    display: grid;
+    place-items: center;
+    text-align: center;
+    padding: 8px;
+    color: var(--muted);
+    font-size: 0.78rem;
+    margin-bottom: 8px;
+  }
   .playlist-box {
-    margin-top: 20px;
+    margin-top: 18px;
     padding: 16px;
     border-radius: 12px;
     background: var(--panel);
@@ -138,14 +172,14 @@
 </head>
 <body>
   <header class="topbar">
-    <strong>DREAMS OF CHAOS // CORNERSTONE EBOOK</strong>
+    <strong>DREAMS OF CHAOS // CORNERSTONE EBOOK &amp; ANIMATED VAULT</strong>
     <a href="../../../">&larr; Back to Zeus</a>
   </header>
   <main class="wrap">
     <section class="header-card">
       <h1>Dreams of Chaos</h1>
       <p style="margin:0;color:var(--muted);">
-        Through the prism of reality &mdash; 27-chapter archive across 9 published Google Docs.
+        Through the prism of reality &mdash; 27-chapter archive, 27 split chapter files, and externalized animated pics so docs stay fast and crash-free.
       </p>
     </section>
 
@@ -164,6 +198,14 @@
     <nav class="tabs" id="doc-tabs" aria-label="Book Sections"></nav>
     <div id="empty-state" class="empty-state">No matching sections or chapters found. Clear the filter or try another keyword.</div>
     <iframe id="doc-frame" class="doc-frame" src="https://docs.google.com/document/d/e/2PACX-1vSGZMvW3FGRuLbrv4pA7jnVwCs3tlXbIDqEJWN64oEzqcxEGsjfTgOFyZHgMwSptg/pub?embedded=true" title="Dreams of Chaos Reader"></iframe>
+
+    <section class="anim-panel" aria-label="Animated Pics Vault">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+        <strong>Animated Pics Vault (<code>./media/</code>)</strong>
+        <span style="font-size:0.8rem;color:var(--muted);">Stored outside docs to prevent iframe/doc crashes</span>
+      </div>
+      <div id="anim-grid" class="anim-grid"></div>
+    </section>
 
     <section class="playlist-box">
       <div style="font-size:0.85rem;color:var(--muted);margin-bottom:10px;">Warrior Radio Companion Stream</div>
@@ -184,6 +226,60 @@
       { title: "9. Hall D", keywords: "hall d archive vault", url: "https://docs.google.com/document/d/e/2PACX-1vR14WAvGOvCFcxIbjHhfRJNHaeSRJFHQW2hGx4yIdFK-LvCz5TSFv8PkA5eaSrqTA/pub?embedded=true" }
     ];
 
+    const ANIMATED_PICS = [
+      { section: "1. Intro", file: "", caption: "Opening / Prism entry animation" },
+      { section: "2. WOL A", file: "", caption: "Warriors of Light A animation" },
+      { section: "3. WOL B", file: "", caption: "Warriors of Light B animation" },
+      { section: "4. WOD", file: "", caption: "Warriors of Darkness animation" },
+      { section: "5. Ch 1-9", file: "", caption: "Chapters 1–9 animation" },
+      { section: "6. Ch 10-18", file: "", caption: "Chapters 10–18 animation" },
+      { section: "7. Ch 19-End", file: "", caption: "Chapters 19–27 / Call to Action animation" },
+      { section: "8. Hall C", file: "", caption: "Hall C animation" },
+      { section: "9. Hall D", file: "", caption: "Hall D animation" }
+    ];
+
+    const animGrid = document.getElementById("anim-grid");
+    ANIMATED_PICS.forEach((item) => {
+      const card = document.createElement("div");
+      card.className = "anim-card";
+      const label = document.createElement("div");
+      label.style.fontWeight = "700";
+      label.style.marginBottom = "4px";
+      label.textContent = item.section;
+
+      const desc = document.createElement("div");
+      desc.style.color = "var(--muted)";
+      desc.style.fontSize = "0.78rem";
+      desc.textContent = item.caption;
+
+      if (item.file) {
+        const src = `./media/${encodeURIComponent(item.file)}`;
+        if (item.file.toLowerCase().endsWith(".mp4")) {
+          const vid = document.createElement("video");
+          vid.src = src;
+          vid.autoplay = true;
+          vid.loop = true;
+          vid.muted = true;
+          vid.playsInline = true;
+          card.appendChild(vid);
+        } else {
+          const img = document.createElement("img");
+          img.src = src;
+          img.alt = item.caption;
+          card.appendChild(img);
+        }
+      } else {
+        const ph = document.createElement("div");
+        ph.className = "anim-placeholder";
+        ph.textContent = "Drop animated file in ./media/ & link in ANIMATED_PICS";
+        card.appendChild(ph);
+      }
+
+      card.appendChild(label);
+      card.appendChild(desc);
+      animGrid.appendChild(card);
+    });
+
     const tabsEl = document.getElementById("doc-tabs");
     const frameEl = document.getElementById("doc-frame");
     const filterInput = document.getElementById("section-filter");
@@ -196,9 +292,7 @@
       btn.type = "button";
       btn.className = "tab-btn";
       btn.textContent = sec.title;
-      btn.addEventListener("click", () => {
-        selectSection(sec, btn);
-      });
+      btn.addEventListener("click", () => selectSection(sec, btn));
       tabsEl.appendChild(btn);
       return { sec, btn };
     });

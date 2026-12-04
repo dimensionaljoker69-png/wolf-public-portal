@@ -1,0 +1,70 @@
+{
+  "description": "Externalized animated pics for Dreams of Chaos so Google Docs stay fast and crash-free.",
+  "media_folder": "apps/ebook/dreams-of-chaos/media",
+  "discovered_files": [],
+  "slots": [
+    {
+      "id": "anim-intro",
+      "section": "1. Intro",
+      "chapter": 0,
+      "file": "",
+      "caption": "Opening / Prism entry animation"
+    },
+    {
+      "id": "anim-wol-a",
+      "section": "2. WOL A",
+      "chapter": 0,
+      "file": "",
+      "caption": "Warriors of Light A animation"
+    },
+    {
+      "id": "anim-wol-b",
+      "section": "3. WOL B",
+      "chapter": 0,
+      "file": "",
+      "caption": "Warriors of Light B animation"
+    },
+    {
+      "id": "anim-wod",
+      "section": "4. WOD",
+      "chapter": 0,
+      "file": "",
+      "caption": "Warriors of Darkness animation"
+    },
+    {
+      "id": "anim-ch-1-9",
+      "section": "5. Ch 1-9",
+      "chapter": 3,
+      "file": "",
+      "caption": "Chapters 1\u20139 (incl. Chapter 3: The Looming Shadows) animation"
+    },
+    {
+      "id": "anim-ch-10-18",
+      "section": "6. Ch 10-18",
+      "chapter": 12,
+      "file": "",
+      "caption": "Chapters 10\u201318 animation"
+    },
+    {
+      "id": "anim-ch-19-end",
+      "section": "7. Ch 19-End",
+      "chapter": 27,
+      "file": "",
+      "caption": "Chapters 19\u201327 / A Call to Action animation"
+    },
+    {
+      "id": "anim-hall-c",
+      "section": "8. Hall C",
+      "chapter": 0,
+      "file": "",
+      "caption": "Hall C archive animation"
+    },
+    {
+      "id": "anim-hall-d",
+      "section": "9. Hall D",
+      "chapter": 0,
+      "file": "",
+      "caption": "Hall D archive animation"
+    }
+  ]
+}
