@@ -1,0 +1,1989 @@
+<!DOCTYPE html>
+<!-- 🌀🧬🙃☯️🫠🧬🌀#I8A🍎 -->
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>W.O.L.F. CITADEL v4.4 // 3D CHESS, BATTLE CLASHES &amp; WARRIOR RADIO</title>
+<style>
+  :root {
+    --bg-deep: #07090b;
+    --bg-panel: #0d1216;
+    --bg-card: #131b21;
+    --border-dim: #1a252c;
+    --light-main: #6c7a52;
+    --light-deep: #435031;
+    --teal-main: #c89b3c;
+    --teal-deep: #8a661c;
+    --dark-main: #8f3434;
+    --dark-deep: #611e1e;
+    --text-main: #d4dfe4;
+    --text-muted: #6b7d85;
+    --cam-rx: 44deg;
+    --cam-rz: 0deg;
+    --bass-glow: 0.24;
+    --tile-size: clamp(38px, 7.1vh, 76px);
+    --platter-size: clamp(205px, 23vw, 275px);
+  }
+  * { box-sizing: border-box; user-select: none; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    margin: 0; padding: 0; width: 100%; min-height: 100dvh;
+    background: radial-gradient(circle at 50% 10%, #0f161b 0%, var(--bg-deep) 70%);
+    color: var(--text-main);
+    font-family: "JetBrains Mono", "Fira Code", monospace;
+    overflow-x: hidden;
+  }
+
+  body.theater-mode { --tile-size: clamp(46px, 8.8vh, 92px); }
+  body.theater-mode .arena-side { display: none !important; }
+  body.theater-mode .arena-grid { grid-template-columns: 1fr !important; }
+
+  .topbar {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: 5px; padding: 6px 10px;
+    background: rgba(13, 18, 22, 0.97);
+    border-bottom: 1px solid var(--border-dim);
+    position: sticky; top: 0; z-index: 60;
+  }
+  .brand { font-weight: 700; letter-spacing: 0.8px; font-size: 0.76rem; color: var(--light-main); display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+  .page-select {
+    background: #17232b; color: #e5c06e; font-weight: 700;
+    border: 1px solid var(--teal-main); border-radius: 4px;
+    padding: 4px 8px; font-size: 0.7rem; cursor: pointer;
+  }
+  .sync-pill {
+    font-size: 0.58rem; padding: 2px 6px; border-radius: 3px;
+    border: 1px solid var(--border-dim); color: var(--text-muted); background: #080c0f;
+  }
+  .sync-pill.synced { border-color: var(--light-deep); color: var(--light-main); }
+  .sync-pill.queued { border-color: var(--teal-deep); color: var(--teal-main); }
+
+  .hud-controls { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; }
+  button, select, input[type="text"], input[type="number"] {
+    background: var(--bg-card); color: var(--text-main);
+    border: 1px solid var(--border-dim); border-radius: 4px;
+    padding: 5px 8px; font-family: inherit; font-size: 0.65rem;
+    transition: border-color 0.15s, background 0.15s, transform 0.08s;
+    touch-action: manipulation;
+  }
+  button, select { cursor: pointer; }
+  button:hover, select:hover { border-color: var(--teal-main); }
+  button:active { transform: scale(0.95); }
+  .btn-light { border-color: var(--light-deep); color: var(--light-main); }
+  .btn-light.active { background: var(--light-deep); color: #eef7f2; }
+  .btn-dark { border-color: var(--dark-deep); color: #d67c7c; }
+  .btn-dark.active { background: var(--dark-deep); color: #fff; }
+  .btn-teal.active { background: var(--teal-deep); color: #eef9fa; border-color: var(--teal-main); }
+  .btn-god { border-color: #c89b3c; color: #e5c06e; }
+  .btn-god.active { background: #8c6419; color: #fff; box-shadow: 0 0 14px rgba(229, 192, 110, 0.65); }
+  button:disabled { opacity: 0.38; cursor: not-allowed; }
+
+  .page-view { display: none; padding: 8px; max-width: 1840px; margin: 0 auto; }
+  .page-view.active-page { display: block; }
+
+  /* NO-SCROLL LANDSCAPE 3-COLUMN ARENA */
+  .arena-grid {
+    display: grid;
+    grid-template-columns: 270px minmax(360px, 1fr) 270px;
+    gap: 8px; align-items: stretch;
+    min-height: calc(100dvh - 64px);
+  }
+  @media (max-width: 1100px) {
+    .arena-grid { grid-template-columns: 1fr; min-height: auto; }
+    :root { --tile-size: clamp(36px, 10.6vw, 56px); }
+  }
+
+  .panel {
+    background: rgba(13, 18, 22, 0.93);
+    border: 1px solid var(--border-dim);
+    border-radius: 6px; padding: 8px;
+    display: flex; flex-direction: column; gap: 7px;
+  }
+  .panel-title {
+    font-size: 0.65rem; text-transform: uppercase; letter-spacing: 1px;
+    color: var(--teal-main); border-bottom: 1px solid var(--border-dim);
+    padding-bottom: 4px; display: flex; justify-content: space-between; align-items: center;
+  }
+
+  /* 3D CENTER BOARD */
+  .arena-wrap {
+    position: relative; display: flex; flex-direction: column; align-items: center;
+    justify-content: space-between; flex: 1; overflow: hidden;
+    background: radial-gradient(ellipse at center, #111920 0%, #050709 76%);
+    border-radius: 6px; border: 1px solid var(--border-dim); padding: 8px 6px;
+    transition: border-color 0.35s ease;
+  }
+  .arena-wrap.turn-pulse-light { border-color: rgba(108, 122, 82, 0.65); }
+  .arena-wrap.turn-pulse-dark { border-color: rgba(143, 52, 52, 0.7); }
+  .arena-wrap.shake { animation: impactShake 0.28s ease; }
+  @keyframes impactShake {
+    0%, 100% { transform: translate(0, 0); }
+    20% { transform: translate(-6px, 4px); }
+    45% { transform: translate(6px, -4px); }
+    70% { transform: translate(-3px, 2px); }
+  }
+  .arena-status {
+    width: 100%; display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 5px; font-size: 0.68rem; padding: 0 6px; z-index: 10;
+  }
+  .turn-pill { padding: 4px 10px; border-radius: 3px; font-weight: 700; letter-spacing: 0.7px; }
+  .turn-light { background: rgba(108,122,82,0.35); border: 1px solid var(--light-main); color: var(--light-main); }
+  .turn-dark { background: rgba(143,52,52,0.35); border: 1px solid var(--dark-main); color: #d67c7c; }
+
+  .board-stage { perspective: 1350px; perspective-origin: 50% 42%; position: relative; padding: 14px 8px 24px; }
+  .board-frame {
+    position: relative;
+    transform: rotateX(var(--cam-rx)) rotateZ(var(--cam-rz));
+    transform-style: preserve-3d;
+    transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    padding: 9px;
+    background: linear-gradient(145deg, #182229, #0a0d11);
+    border: 2px solid #283742; border-radius: 7px;
+    box-shadow: 0 26px 42px rgba(0,0,0,0.88), 0 0 calc(18px + 30px * var(--bass-glow)) rgba(200,155,60, var(--bass-glow));
+  }
+  .board-frame.god-aura { border-color: #c89b3c; box-shadow: 0 26px 42px rgba(0,0,0,0.9), 0 0 38px rgba(229,192,110,0.55); }
+  .board-frame::after {
+    content: ""; position: absolute; left: -2px; right: -2px; bottom: -14px; height: 14px;
+    background: linear-gradient(180deg, #1b2830, #07090b);
+    transform: rotateX(-90deg); transform-origin: top; border-radius: 0 0 5px 5px;
+  }
+  .board-grid {
+    display: grid; grid-template-columns: repeat(8, var(--tile-size));
+    grid-template-rows: repeat(8, var(--tile-size));
+    transform-style: preserve-3d; position: relative;
+  }
+  .sq {
+    width: var(--tile-size); height: var(--tile-size);
+    position: relative; display: flex; align-items: center; justify-content: center;
+    transform-style: preserve-3d; cursor: pointer;
+  }
+  .sq.sq-light { background: linear-gradient(135deg, #1d2b33 0%, #111a20 100%); box-shadow: inset 0 0 0 1px rgba(108,122,82,0.12); }
+  .sq.sq-dark { background: linear-gradient(135deg, #0b1115 0%, #06090c 100%); box-shadow: inset 0 0 0 1px rgba(143,52,52,0.12); }
+  .sq.last-move { box-shadow: inset 0 0 14px rgba(200,155,60,0.5); }
+  .sq.in-check { background: rgba(143,52,52,0.72) !important; animation: checkPulse 0.85s infinite; }
+  @keyframes checkPulse { 0%,100% { box-shadow: inset 0 0 10px #8f3434; } 50% { box-shadow: inset 0 0 26px #e26d7a; } }
+  .sq.cursor { box-shadow: inset 0 0 0 2px var(--teal-main), 0 0 14px rgba(200,155,60,0.55); }
+  .sq.selected { background: rgba(108,122,82,0.58) !important; box-shadow: inset 0 0 16px var(--light-main); }
+  .sq.legal::before {
+    content: ""; width: 32%; height: 32%; border-radius: 50%;
+    background: rgba(108,122,82,0.78); box-shadow: 0 0 12px var(--light-main);
+    position: absolute; transform: translateZ(3px);
+  }
+  .sq.legal.god-move::before { background: rgba(229,192,110,0.9); box-shadow: 0 0 14px #e5c06e; }
+  .sq.legal.has-enemy::before { width: 82%; height: 82%; background: transparent; border: 2.5px solid var(--dark-main); box-shadow: 0 0 14px var(--dark-main); }
+
+  /* CLEAN 3D MINIATURES (LABEL-FREE ON BOARD; NAMEPLATE ON SELECTED) */
+  .piece-3d {
+    position: relative; width: 88%; height: 96%;
+    display: flex; flex-direction: column; align-items: center; justify-content: flex-end;
+    transform: translateZ(18px) rotateZ(calc(var(--cam-rz) * -1)) rotateX(calc(var(--cam-rx) * -0.84));
+    transform-style: preserve-3d; transition: transform 0.22s ease, opacity 0.18s ease;
+    pointer-events: none;
+  }
+  .piece-3d.active-turn { animation: activeBreath 2.6s ease-in-out infinite; }
+  @keyframes activeBreath { 0%,100% { filter: drop-shadow(0 5px 5px rgba(0,0,0,0.85)); } 50% { filter: drop-shadow(0 10px 8px rgba(200,155,60,0.28)); } }
+  .piece-3d.sight-dim { opacity: 0.35; will-change: opacity; }
+  .piece-3d.arrived { animation: landPop 0.38s cubic-bezier(0.22, 1, 0.36, 1); }
+  @keyframes landPop {
+    0% { transform: translateZ(48px) rotateZ(calc(var(--cam-rz) * -1)) rotateX(calc(var(--cam-rx) * -0.84)) scale(1.24); }
+    100% { transform: translateZ(18px) rotateZ(calc(var(--cam-rz) * -1)) rotateX(calc(var(--cam-rx) * -0.84)) scale(1); }
+  }
+  .sq.selected .piece-3d { transform: translateZ(34px) rotateZ(calc(var(--cam-rz) * -1)) rotateX(calc(var(--cam-rx) * -0.84)) scale(1.18); }
+  .mini-base { width: 86%; height: 26%; border-radius: 50%; position: absolute; bottom: 4px; border: 2px solid; box-shadow: 0 8px 14px rgba(0,0,0,0.92); }
+  .faction-light .mini-base { background: radial-gradient(circle, #4f5a3b 0%, #252d19 75%, #0e1208 100%); border-color: var(--light-main); }
+  .faction-dark .mini-base { background: radial-gradient(circle, #612222 0%, #2e0e0e 75%, #120404 100%); border-color: var(--dark-main); }
+  .mini-figure { position: relative; z-index: 2; width: 86%; height: 82%; margin-bottom: 10px; display: flex; align-items: center; justify-content: center; filter: drop-shadow(0 5px 5px rgba(0,0,0,0.88)); }
+  .mini-figure svg, .mini-figure img { width: 100%; height: 100%; object-fit: contain; }
+  .float-nameplate {
+    position: absolute; top: -14px; z-index: 5; display: none;
+    font-size: 0.56rem; font-weight: 700; text-transform: uppercase; white-space: nowrap;
+    background: rgba(5,5,8,0.94); padding: 2px 5px; border-radius: 3px; border: 1px solid var(--teal-main); color: #e5c06e;
+  }
+  .sq.selected .float-nameplate { display: block; }
+
+  /* FLYING PIECE + BATTLE CLASH OVERLAY */
+  .flying-piece { position: absolute; z-index: 30; pointer-events: none; width: var(--tile-size); height: var(--tile-size); display: flex; flex-direction: column; align-items: center; justify-content: flex-end; }
+  .float-callout {
+    position: absolute; z-index: 36; pointer-events: none;
+    font-size: 0.84rem; font-weight: 700; letter-spacing: 1px; text-shadow: 0 2px 10px #000;
+    white-space: nowrap; transform: translate(-50%, -50%);
+    animation: calloutRise 1.1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+  @keyframes calloutRise {
+    0% { opacity: 0; transform: translate(-50%, -20%) scale(0.8); }
+    20% { opacity: 1; transform: translate(-50%, -55%) scale(1.15); }
+    100% { opacity: 0; transform: translate(-50%, -145%) scale(0.95); }
+  }
+
+  .clash-banner {
+    position: absolute; inset: 22% 0; z-index: 34; pointer-events: none;
+    background: linear-gradient(90deg, rgba(67,80,49,0.92) 0%, rgba(7,9,11,0.96) 50%, rgba(97,30,30,0.92) 100%);
+    border-top: 2px solid var(--teal-main); border-bottom: 2px solid var(--teal-main);
+    display: none; align-items: center; justify-content: space-around; padding: 0 24px;
+    box-shadow: 0 0 40px rgba(0,0,0,0.95);
+  }
+  .clash-banner.show { display: flex; animation: clashIn 0.22s ease; }
+  @keyframes clashIn { from { opacity: 0; transform: scaleY(0.2); } to { opacity: 1; transform: scaleY(1); } }
+  .clash-fighter { display: flex; flex-direction: column; align-items: center; gap: 4px; width: 110px; }
+  .clash-fighter svg, .clash-fighter img { width: 76px; height: 76px; filter: drop-shadow(0 0 12px rgba(200,155,60,0.5)); }
+  .clash-vs { text-align: center; }
+  .clash-title { font-size: 0.95rem; font-weight: 700; color: #e5c06e; letter-spacing: 1.5px; }
+  .clash-sub { font-size: 0.68rem; color: var(--text-main); margin-top: 3px; }
+
+  .modal-overlay {
+    position: absolute; inset: 0; background: rgba(5, 5, 8, 0.9);
+    display: none; flex-direction: column; align-items: center; justify-content: center;
+    gap: 10px; z-index: 42; padding: 14px; text-align: center;
+  }
+  .modal-overlay.show { display: flex; }
+  .modal-title { font-size: 0.92rem; font-weight: 700; color: var(--light-main); letter-spacing: 1px; }
+  .promo-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; max-width: 340px; width: 100%; }
+  .promo-btn { padding: 10px; font-size: 0.72rem; display: flex; flex-direction: column; gap: 3px; align-items: center; }
+
+  #vfxCanvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 25; }
+
+  .inspector-bar {
+    width: 100%; display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 5px; padding: 5px 8px; background: rgba(10,14,18,0.92);
+    border: 1px solid var(--border-dim); border-radius: 5px; font-size: 0.67rem; z-index: 10;
+  }
+
+  /* LEFT DOCK: 6-DICE + SKILL EQUALIZER */
+  .dice-grid-2x3 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 5px; }
+  .die-box {
+    background: linear-gradient(145deg, #182229, #0a0d12);
+    border: 1px solid var(--teal-deep); border-radius: 5px; padding: 6px 3px; text-align: center;
+    transition: transform 0.35s ease, border-color 0.2s; cursor: pointer;
+  }
+  .die-box.editing { border-color: #e5c06e; box-shadow: 0 0 12px rgba(229,192,110,0.5); }
+  .die-box.rolling { transform: rotateY(360deg) scale(1.06); border-color: var(--light-main); }
+  .die-box.crit { border-color: var(--light-main); box-shadow: 0 0 12px rgba(108,122,82,0.5); }
+  .die-box.infinity { border-color: #e5c06e; box-shadow: 0 0 14px rgba(229,192,110,0.6); }
+  .die-label { font-size: 0.54rem; color: var(--text-muted); }
+  .die-val { font-size: 0.88rem; font-weight: 700; color: var(--teal-main); margin-top: 2px; }
+
+  .phys-drawer { display: none; flex-direction: column; gap: 5px; padding: 7px; background: #090d11; border: 1px solid var(--teal-deep); border-radius: 5px; }
+  .phys-drawer.show { display: flex; }
+  .chip-row { display: flex; flex-wrap: wrap; gap: 3px; }
+  .chip-btn { padding: 4px 6px; font-size: 0.62rem; min-width: 28px; }
+
+  .meter-bar { width: 100%; height: 10px; background: #050709; border: 1px solid var(--border-dim); border-radius: 4px; overflow: hidden; }
+  .meter-fill { height: 100%; width: 0%; transition: width 0.35s ease; background: linear-gradient(90deg, var(--light-deep), var(--teal-main)); }
+  .skill-card { background: #090d11; border: 1px solid var(--border-dim); border-radius: 5px; padding: 7px; display: flex; flex-direction: column; gap: 5px; font-size: 0.62rem; }
+  .player-row { display: flex; gap: 4px; align-items: center; }
+  .player-row input { flex: 1; min-width: 0; padding: 4px 6px; font-size: 0.64rem; }
+  .elo-tag { font-weight: 700; color: var(--teal-main); min-width: 44px; text-align: right; }
+
+  /* PAGE 2: DJ STUDIO & WARRIOR RADIO */
+  .studio-grid { display: grid; grid-template-columns: repeat(2, minmax(340px, 1fr)); gap: 12px; }
+  @media (max-width: 1000px) { .studio-grid { grid-template-columns: 1fr; } }
+  .radio-banner {
+    grid-column: 1 / -1; background: linear-gradient(135deg, #10191f 0%, #090d10 100%);
+    border: 1px solid var(--teal-deep); border-radius: 6px; padding: 10px;
+    display: flex; flex-direction: column; gap: 8px;
+  }
+  .radio-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; justify-content: space-between; }
+  .yt-wrap { width: 100%; border-radius: 5px; overflow: hidden; border: 1px solid var(--border-dim); background: #050709; }
+  .yt-wrap iframe { width: 100%; height: 190px; border: 0; display: block; }
+  #radioCanvas { width: 100%; height: 48px; background: #050709; border: 1px solid var(--border-dim); border-radius: 4px; }
+
+  .deck-box { background: #090c0f; border: 1px solid var(--border-dim); border-radius: 6px; padding: 10px; display: flex; flex-direction: column; gap: 8px; }
+  .platter-stage { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 12px 4px; background: radial-gradient(circle at center, #11181e 0%, #06080a 72%); border: 1px solid var(--border-dim); border-radius: 6px; touch-action: none; }
+  .vinyl-shell { position: relative; width: var(--platter-size); height: var(--platter-size); display: flex; align-items: center; justify-content: center; touch-action: none; }
+  .vinyl { width: 100%; height: 100%; border-radius: 50%; position: relative; cursor: grab; touch-action: none; background: radial-gradient(circle at center, #050709 0% 4%, #c89b3c 4.5% 5.5%, #1a241c 6% 24%, #6c7a52 24.5% 25.5%, #0c1114 26% 32%, #151e24 32.5% 33%, #0a0e11 33.5% 44%, #172127 44.5% 45%, #0a0e11 45.5% 58%, #172127 58.5% 59%, #0b1014 59.5% 74%, #1d2930 74.5% 78%, #0d1216 78.5% 100%); border: 4px dashed rgba(200, 155, 60, 0.55); box-shadow: 0 12px 28px rgba(0,0,0,0.88), inset 0 0 24px rgba(0,0,0,0.85); }
+  .vinyl.deck-b { background: radial-gradient(circle at center, #050709 0% 4%, #c89b3c 4.5% 5.5%, #2d1010 6% 24%, #8f3434 24.5% 25.5%, #0c1114 26% 32%, #151e24 32.5% 33%, #0a0e11 33.5% 44%, #172127 44.5% 45%, #0a0e11 45.5% 58%, #172127 58.5% 59%, #0b1014 59.5% 74%, #2b181a 74.5% 78%, #0d1216 78.5% 100%); border-color: rgba(143, 52, 52, 0.7); }
+  .vinyl.gripped { box-shadow: 0 0 26px rgba(200, 155, 60, 0.55), inset 0 0 24px rgba(0,0,0,0.9); cursor: grabbing; }
+  .vinyl::before { content: ""; position: absolute; top: 8%; left: 50%; width: 5px; height: 34%; background: linear-gradient(180deg, #e5c06e, var(--light-main)); transform: translateX(-50%); border-radius: 3px; }
+  .vinyl.deck-b::before { background: linear-gradient(180deg, #e5c06e, #d67c7c); }
+  .tonearm { position: absolute; top: 8px; right: 10px; width: 6px; height: 56%; background: linear-gradient(180deg, #52636d, #1a242b); border-radius: 3px; transform-origin: top center; transform: rotate(22deg); pointer-events: none; transition: transform 0.35s ease; }
+  .tonearm.engaged { transform: rotate(34deg); }
+  .tonearm::after { content: ""; position: absolute; bottom: -4px; left: -3px; width: 12px; height: 14px; background: var(--teal-main); border-radius: 2px; }
+  .platter-hud { position: absolute; bottom: 6px; left: 8px; right: 8px; display: flex; justify-content: space-between; font-size: 0.59rem; color: var(--text-muted); pointer-events: none; }
+  .touch-zone-tag { padding: 2px 6px; border-radius: 3px; background: rgba(7,9,11,0.85); border: 1px solid var(--border-dim); color: var(--teal-main); }
+
+  .deck-meta { display: flex; flex-direction: column; gap: 5px; }
+  .track-name { font-size: 0.68rem; color: var(--light-main); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-weight: bold; }
+  .wave-canvas { width: 100%; height: 40px; background: #050709; border: 1px solid var(--border-dim); border-radius: 3px; cursor: pointer; }
+  .slider-row { display: flex; align-items: center; gap: 6px; font-size: 0.61rem; color: var(--text-muted); }
+  .slider-row input[type="range"] { flex: 1; -webkit-appearance: none; background: #050709; border: 1px solid var(--border-dim); border-radius: 4px; height: 16px; }
+  .slider-row input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; height: 22px; width: 16px; background: var(--teal-main); border-radius: 3px; cursor: pointer; }
+  .btn-grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; }
+  .btn-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; }
+  .hook-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+  .hook-slot { background: #0a0e11; border: 1px solid var(--border-dim); border-radius: 4px; padding: 6px; display: flex; flex-direction: column; gap: 4px; font-size: 0.59rem; }
+  .hook-slot.loaded { border-color: var(--teal-deep); }
+  .hook-slot.looping { border-color: var(--light-main); box-shadow: 0 0 10px rgba(108,122,82,0.35); }
+  .hook-head { display: flex; justify-content: space-between; color: var(--teal-main); font-weight: 700; }
+  .hook-label { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--text-muted); font-size: 0.57rem; }
+
+  .pad-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; }
+  .pad { background: linear-gradient(160deg, #182229, #0d1216); border: 1px solid var(--border-dim); border-radius: 4px; padding: 9px 4px; text-align: center; cursor: pointer; font-size: 0.57rem; touch-action: manipulation; }
+  .pad .pkey { display: block; font-size: 0.67rem; font-weight: 700; color: var(--teal-main); }
+  .pad.hit { transform: scale(0.93); border-color: var(--light-main); box-shadow: 0 0 10px rgba(108,122,82,0.5); background: #1e2e21; }
+  .pad.scratch-pad .pkey { color: #d67c7c; }
+  .pad.scratch-pad.hit { border-color: var(--dark-main); box-shadow: 0 0 10px rgba(143,52,52,0.55); background: #2b1414; }
+
+  #specCanvas { width: 100%; height: 52px; background: #050709; border: 1px solid var(--border-dim); border-radius: 4px; cursor: pointer; }
+  .event-log {
+    flex: 1; min-height: 150px; max-height: 360px; overflow-y: auto; background: #050709;
+    border: 1px solid var(--border-dim); border-radius: 4px;
+    padding: 7px; font-size: 0.62rem; color: var(--text-muted);
+    display: flex; flex-direction: column; gap: 3px;
+  }
+  .log-light { color: var(--light-main); }
+  .log-dark { color: #d67c7c; }
+  .log-fx { color: var(--teal-main); }
+  .log-god { color: #e5c06e; font-weight: 700; }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="brand">
+    W.O.L.F. CITADEL v4.4 //
+    <select id="pageSelect" class="page-select">
+      <option value="arena">PAGE 1: 3D CHESS ARENA</option>
+      <option value="studio">PAGE 2: WARRIOR RADIO &amp; DJ STUDIO</option>
+    </select>
+    <span id="syncBadge" class="sync-pill">STATS: READY</span>
+  </div>
+  <div class="hud-controls">
+    <button id="topRadioBtn" class="btn-teal">432Hz SYNTH: OFF</button>
+    <button id="battleFxBtn" class="btn-light active">CLASH FX: FULL</button>
+    <button id="diceModeBtn" class="btn-teal active">DICE: PHYSICAL</button>
+    <button id="aiToggleBtn" class="btn-dark active">VS: DARK AI</button>
+    <button id="fullscreenBtn" class="btn-teal">FULL [F]</button>
+    <button id="cam3dBtn" class="btn-teal active">3D</button>
+    <button id="camIsoBtn">ISO</button>
+    <button id="camTopBtn">TOP</button>
+    <button id="flipBoardBtn">FLIP</button>
+    <button id="resetGameBtn">NEW WAR</button>
+  </div>
+</div>
+
+<!-- =========================================================
+     PAGE 1: NO-SCROLL LANDSCAPE 3D CHESS ARENA
+     ========================================================= -->
+<div id="pageArena" class="page-view active-page">
+  <div class="arena-grid">
+
+    <!-- LEFT DOCK: 6-DICE TRAY + SKILL LEVEL ADJUSTMENT -->
+    <div class="panel arena-side">
+      <div class="panel-title"><span>6-DICE CAUSE &amp; EFFECT</span><span id="polarityLbl">POLARITY: BALANCED</span></div>
+      <div class="dice-grid-2x3">
+        <div class="die-box" id="die0" data-slot="0"><div class="die-label">D20 ACT</div><div class="die-val">--</div></div>
+        <div class="die-box" id="die1" data-slot="1"><div class="die-label">D20 FATE</div><div class="die-val">--</div></div>
+        <div class="die-box" id="die2" data-slot="2"><div class="die-label">8-EYE</div><div class="die-val">--</div></div>
+        <div class="die-box" id="die3" data-slot="3"><div class="die-label">00 INF</div><div class="die-val">--</div></div>
+        <div class="die-box" id="die4" data-slot="4"><div class="die-label">CHAOS 1</div><div class="die-val">--</div></div>
+        <div class="die-box" id="die5" data-slot="5"><div class="die-label">CHAOS 2</div><div class="die-val">--</div></div>
+      </div>
+      <button id="rollDiceBtn" class="btn-teal" style="width:100%;">LOG TABLE ROLL [SPACE]</button>
+
+      <div class="phys-drawer" id="physDrawer">
+        <input id="quickRollInput" type="text" placeholder="18 7 void 00 4 6 (Enter)" />
+        <div style="display:flex;justify-content:space-between;align-items:center;font-size:0.6rem;color:var(--text-muted);">
+          <span>SLOT: <strong id="physSlotLbl" style="color:var(--teal-main);">D20 ACT</strong></span>
+          <button id="lockPhysRollBtn" class="btn-light" style="padding:3px 7px;">LOCK</button>
+        </div>
+        <div class="chip-row" id="physChips"></div>
+      </div>
+
+      <div class="panel-title"><span>SKILL LEVEL &amp; EQUALIZER</span><span id="skillTierLbl">ADAPTIVE</span></div>
+      <div class="skill-card">
+        <label style="color:var(--text-muted);">AI DIFFICULTY / ADAPTATION</label>
+        <select id="aiSkillSelect">
+          <option value="adaptive" selected>ADAPTIVE (Auto-Scales to Wins)</option>
+          <option value="rookie">ROOKIE (1-Ply + Openings)</option>
+          <option value="warrior">WARRIOR (2-Ply Tactical)</option>
+          <option value="master">MASTER (3-Ply + Quiescence)</option>
+        </select>
+        <div class="player-row">
+          <span style="color:var(--light-main);font-weight:700;">L:</span>
+          <input id="pLightName" type="text" value="Anandaji" />
+          <span id="pLightElo" class="elo-tag">1200</span>
+        </div>
+        <div class="player-row">
+          <span style="color:#d67c7c;font-weight:700;">D:</span>
+          <input id="pDarkName" type="text" value="Ian / AI" />
+          <span id="pDarkElo" class="elo-tag">1200</span>
+        </div>
+        <button id="equalizerBtn" class="btn-light active" style="width:100%;">SKILL EQUALIZER: ON</button>
+        <div id="equalizerNote" style="font-size:0.59rem;color:var(--text-muted);">Even match — standard starting Rift &amp; Duel rolls.</div>
+      </div>
+    </div>
+
+    <!-- CENTER: FULL-SCALE 3D CHESSBOARD -->
+    <div class="arena-wrap turn-pulse-light" id="arenaWrap">
+      <canvas id="vfxCanvas"></canvas>
+
+      <!-- ANIMATED BATTLE CLASH BANNER -->
+      <div class="clash-banner" id="clashBanner">
+        <div class="clash-fighter" id="clashLeft"></div>
+        <div class="clash-vs">
+          <div class="clash-title" id="clashTitle">CLASH!</div>
+          <div class="clash-sub" id="clashSub">ACT vs FATE</div>
+        </div>
+        <div class="clash-fighter" id="clashRight"></div>
+      </div>
+
+      <div class="modal-overlay" id="promoModal">
+        <div class="modal-title">PAWN ASCENSION — CHOOSE CHAMPION</div>
+        <div class="promo-grid" id="promoGrid"></div>
+      </div>
+
+      <div class="modal-overlay" id="endModal">
+        <div class="modal-title" id="endTitle">CHECKMATE</div>
+        <div id="endSub" style="font-size:0.74rem;color:var(--text-muted);"></div>
+        <button id="endResetBtn" class="btn-light" style="padding:8px 18px;">START NEW WAR</button>
+      </div>
+
+      <div class="arena-status">
+        <span id="turnBadge" class="turn-pill turn-light">WARRIORS OF LIGHT TURN</span>
+        <div style="display:flex;gap:6px;align-items:center;">
+          <button id="godBendBtn" class="btn-god" disabled>&infin; GOD MODE: LOCKED</button>
+          <span id="ruleBadge" style="color:var(--teal-main);font-size:0.64rem;">STRICT FIDE</span>
+        </div>
+      </div>
+
+      <div class="board-stage">
+        <div class="board-frame" id="boardFrame">
+          <div class="board-grid" id="boardGrid"></div>
+        </div>
+      </div>
+
+      <div class="inspector-bar">
+        <div>
+          <strong id="inspName" style="color:var(--light-main);">DIMENSIONAL JOKER</strong>
+          <span id="inspPower" style="color:var(--text-muted);margin-left:5px;">Reality Bending Architect</span>
+        </div>
+        <button id="theaterPlayBtn" class="btn-light">DECK PLAY / PAUSE</button>
+      </div>
+    </div>
+
+    <!-- RIGHT DOCK: RIFT METER, COMMITMENT, CAPTURED & LOG -->
+    <div class="panel arena-side">
+      <div class="panel-title"><span>MULTIVERSE RIFT &amp; COMMITMENT</span><span id="riftPctLbl">0%</span></div>
+      <div class="meter-bar"><div class="meter-fill" id="riftFill"></div></div>
+      <div style="display:flex;justify-content:space-between;font-size:0.61rem;color:var(--text-muted);">
+        <span id="commitLbl">COMMITMENT: 0</span>
+        <span id="aegisLbl" style="color:var(--teal-main);">AEGIS: READY</span>
+      </div>
+
+      <div class="panel-title"><span>CAPTURED ROSTER</span></div>
+      <div style="font-size:0.61rem;display:flex;flex-direction:column;gap:4px;">
+        <div id="capDark" style="color:var(--light-main);">DARK FALLEN: --</div>
+        <div id="capLight" style="color:#d67c7c;">LIGHT FALLEN: --</div>
+      </div>
+
+      <div class="panel-title"><span>BATTLE TELEMETRY LOG</span></div>
+      <div class="event-log" id="eventLog"></div>
+    </div>
+
+  </div>
+</div>
+
+<!-- =========================================================
+     PAGE 2: WARRIOR RADIO (YOUTUBE + 432Hz) & DJ STUDIO
+     ========================================================= -->
+<div id="pageStudio" class="page-view">
+  <div class="studio-grid">
+
+    <div class="radio-banner">
+      <div class="panel-title">
+        <span>WARRIOR RADIO STATION // YOUTUBE PLAYLIST + 432Hz PROCEDURAL SYNTH</span>
+        <span id="radioFreqLbl" style="color:var(--light-main);">YOUTUBE PLAYLIST READY | 432Hz STANDBY</span>
+      </div>
+      <div class="radio-controls">
+        <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+          <button id="radioPowerBtn" class="btn-light">START 432Hz SYNTH</button>
+          <button id="radioChaosBtn" class="btn-dark">CHAOS FM: OFF</button>
+          <button id="ytToggleBtn" class="btn-teal active">SHOW YOUTUBE STATION</button>
+          <button id="musicModeBtn" class="btn-teal active">DECKS: PHYSICS</button>
+          <button id="diceMusicToggle" class="btn-light active">DICE &rarr; FX: ON</button>
+          <button id="recMixBtn" class="btn-dark">REC MIX</button>
+        </div>
+        <div class="slider-row" style="min-width:210px;">
+          <span>SYNTH VOL</span><input id="radioVol" type="range" min="0" max="1" step="0.02" value="0.35" />
+          <span>PULSE</span><input id="radioTempo" type="range" min="80" max="180" step="2" value="128" />
+        </div>
+      </div>
+      <div class="yt-wrap" id="ytWrap">
+        <iframe
+          src="https://www.youtube.com/embed/videoseries?list=PLDbSUMbdHNlMrNSLZS4-KLIx0xtCAaqzO"
+          title="Warrior Radio YouTube Playlist"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          allowfullscreen>
+        </iframe>
+      </div>
+      <canvas id="radioCanvas" width="900" height="48"></canvas>
+    </div>
+
+    <!-- DECK A -->
+    <div class="panel">
+      <div class="panel-title"><span>DECK A // LIGHT DIRECT-DRIVE</span><span id="deckARpm">0.0 RPM | 120.0 BPM</span></div>
+      <div class="deck-box">
+        <div class="platter-stage">
+          <div class="vinyl-shell"><div id="vinylA" class="vinyl"></div><div id="armA" class="tonearm"></div></div>
+          <div class="platter-hud"><span id="zoneA" class="touch-zone-tag">INNER: POLAR SCRATCH | RIM: BEND</span><span id="posA">00:00</span></div>
+        </div>
+        <div class="deck-meta">
+          <div id="trackNameA" class="track-name">432Hz Citadel Groove</div>
+          <select id="selectDeckA"></select>
+          <div style="display:flex;gap:4px;">
+            <button id="playA" class="btn-light" style="flex:1;">PLAY / PAUSE</button>
+            <button id="nextA">NEXT</button>
+            <button id="lock432A" class="btn-teal">432Hz</button>
+            <label style="cursor:pointer;"><input id="fileA" type="file" accept="audio/*" style="display:none;" /><span style="display:inline-block;padding:5px 9px;background:var(--bg-card);border:1px solid var(--border-dim);border-radius:4px;font-size:0.65rem;">LOAD</span></label>
+          </div>
+        </div>
+        <canvas id="waveA" class="wave-canvas" width="460" height="40"></canvas>
+        <div class="btn-grid-4"><button id="markInA" class="btn-teal">MARK IN</button><button id="markOutA" class="btn-teal">MARK OUT</button><button id="clipHookA" class="btn-light">CLIP&rarr;HK</button><button id="revA">REV</button></div>
+        <div class="btn-grid-3"><button id="cueSetA">SET CUE</button><button id="cueJumpA">JUMP CUE</button><button id="loopA" class="active">LOOP</button></div>
+        <div class="slider-row"><span>SPD</span><input id="speedA" type="range" min="0.5" max="1.6" step="0.01" value="1"><span>BPM</span><input id="baseBpmA" type="number" min="50" max="220" value="120" style="width:52px;padding:3px;"></div>
+        <div class="slider-row"><span>TORQ</span><input id="torqueA" type="range" min="0.04" max="0.28" step="0.01" value="0.14"><span>FLT</span><input id="fltA" type="range" min="0" max="100" step="1" value="100"></div>
+        <div class="slider-row"><span>LOW</span><input id="eqLowA" type="range" min="-24" max="12" step="1" value="0"><span>MID</span><input id="eqMidA" type="range" min="-24" max="12" step="1" value="0"><span>HI</span><input id="eqHighA" type="range" min="-24" max="12" step="1" value="0"></div>
+      </div>
+
+      <div class="panel-title"><span>CROSSFADER &amp; MASTER VISUALIZER</span><span id="vizModeLbl">SCOPE</span></div>
+      <div class="slider-row"><span style="color:var(--light-main);font-weight:700;">A</span><input id="crossfader" type="range" min="0" max="1" step="0.01" value="0.5" /><span style="color:var(--dark-main);font-weight:700;">B</span></div>
+      <canvas id="specCanvas" width="460" height="52"></canvas>
+
+      <div class="panel-title"><span>MECHANICAL SCRATCH MACROS (Z - .)</span></div>
+      <div class="pad-grid" id="scratchGrid"></div>
+    </div>
+
+    <!-- DECK B + HOOKS + SYNTHS -->
+    <div class="panel">
+      <div class="panel-title"><span>DECK B // DARK DIRECT-DRIVE</span><span id="deckBRpm">0.0 RPM | 120.0 BPM</span></div>
+      <div class="deck-box">
+        <div class="platter-stage">
+          <div class="vinyl-shell"><div id="vinylB" class="vinyl deck-b"></div><div id="armB" class="tonearm"></div></div>
+          <div class="platter-hud"><span id="zoneB" class="touch-zone-tag">INNER: POLAR SCRATCH | RIM: BEND</span><span id="posB">00:00</span></div>
+        </div>
+        <div class="deck-meta">
+          <div id="trackNameB" class="track-name" style="color:#d67c7c;">Shadow Pulse Loop</div>
+          <select id="selectDeckB"></select>
+          <div style="display:flex;gap:4px;">
+            <button id="playB" class="btn-dark" style="flex:1;">PLAY / PAUSE</button>
+            <button id="nextB">NEXT</button>
+            <button id="lock432B" class="btn-teal">432Hz</button>
+            <label style="cursor:pointer;"><input id="fileB" type="file" accept="audio/*" style="display:none;" /><span style="display:inline-block;padding:5px 9px;background:var(--bg-card);border:1px solid var(--border-dim);border-radius:4px;font-size:0.65rem;">LOAD</span></label>
+          </div>
+        </div>
+        <canvas id="waveB" class="wave-canvas" width="460" height="40"></canvas>
+        <div class="btn-grid-4"><button id="markInB" class="btn-teal">MARK IN</button><button id="markOutB" class="btn-teal">MARK OUT</button><button id="clipHookB" class="btn-dark">CLIP&rarr;HK</button><button id="revB">REV</button></div>
+        <div class="btn-grid-3"><button id="cueSetB">SET CUE</button><button id="cueJumpB">JUMP CUE</button><button id="loopB" class="active">LOOP</button></div>
+        <div class="slider-row"><span>SPD</span><input id="speedB" type="range" min="0.5" max="1.6" step="0.01" value="1"><span>BPM</span><input id="baseBpmB" type="number" min="50" max="220" value="120" style="width:52px;padding:3px;"></div>
+        <div class="slider-row"><span>TORQ</span><input id="torqueB" type="range" min="0.04" max="0.28" step="0.01" value="0.14"><span>FLT</span><input id="fltB" type="range" min="0" max="100" step="1" value="100"></div>
+        <div class="slider-row"><span>LOW</span><input id="eqLowB" type="range" min="-24" max="12" step="1" value="0"><span>MID</span><input id="eqMidB" type="range" min="-24" max="12" step="1" value="0"><span>HI</span><input id="eqHighB" type="range" min="-24" max="12" step="1" value="0"></div>
+      </div>
+
+      <div class="panel-title"><span>REPEATABLE HOOKS (5 - 0)</span><div style="display:flex;gap:6px;align-items:center;"><span id="clipRangeLbl">CLIP: 0.0s - 2.0s</span><button id="stopHooksBtn" class="btn-dark" style="padding:2px 6px;font-size:0.58rem;">STOP</button></div></div>
+      <div class="hook-grid" id="hookGrid"></div>
+
+      <div class="panel-title"><span>432Hz SYNTH ARRAY (Q-I / A-K)</span><select id="bankSelect" style="padding:2px 4px;font-size:0.6rem;"><option value="synth">SYNTH &amp; BASS</option><option value="drums">DRUMS</option><option value="chaos">CHAOS FX</option></select></div>
+      <div class="pad-grid" id="padGrid"></div>
+
+      <div class="panel-title"><span>LIVE SYNTH FX RACK</span></div>
+      <div class="deck-box">
+        <div class="slider-row"><span>CUTOFF</span><input id="synthCut" type="range" min="0" max="100" step="1" value="78"><span>RES</span><input id="synthRes" type="range" min="0.5" max="16" step="0.5" value="3.5"></div>
+        <div class="slider-row"><span>DRIVE</span><input id="synthDrive" type="range" min="0" max="100" step="1" value="25"><span>DELAY</span><input id="synthDelay" type="range" min="0" max="100" step="1" value="35"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// 🌀🧬🙃☯️🫠🧬🌀#I8A🍎
+(() => {
+  const IS_GAS = (typeof google !== "undefined" && google.script && google.script.run);
+
+  /* =========================================================
+     1. PAGE SWITCHER & UTILITIES
+     ========================================================= */
+  const pageSelect = document.getElementById("pageSelect");
+  pageSelect.onchange = () => {
+    const val = pageSelect.value;
+    document.getElementById("pageArena").classList.toggle("active-page", val === "arena");
+    document.getElementById("pageStudio").classList.toggle("active-page", val === "studio");
+    if (val === "arena") setTimeout(resizeVfx, 60);
+  };
+  document.getElementById("ytToggleBtn").onclick = (e) => {
+    const w = document.getElementById("ytWrap");
+    const vis = w.style.display !== "none";
+    w.style.display = vis ? "none" : "block";
+    e.target.textContent = vis ? "SHOW YOUTUBE STATION" : "HIDE YOUTUBE STATION";
+    e.target.classList.toggle("active", !vis);
+  };
+
+  function cryptoRand(min, max) {
+    const range = max - min + 1, arr = new Uint32Array(1);
+    const maxValid = Math.floor(0xFFFFFFFF / range) * range;
+    let v; do { crypto.getRandomValues(arr); v = arr[0]; } while (v >= maxValid);
+    return min + (v % range);
+  }
+  function makeUUID() { return (crypto.randomUUID ? crypto.randomUUID() : `${Date.now()}-${Math.random().toString(16).slice(2)}`); }
+
+  let customPieceImages = {};
+
+  function buildMiniatureSVG(piece) {
+    const isL = piece.faction === "light";
+    const c1 = isL ? "#6c7a52" : "#8f3434", c2 = isL ? "#212b18" : "#3b0e0e", acc = isL ? "#c89b3c" : "#e26d7a";
+    let body = "";
+    if (piece.id === "dim_joker") {
+      body = `<path d="M12 42 L10 20 L22 28 L32 10 L42 28 L54 20 L52 42 Z" fill="${c2}" stroke="${c1}" stroke-width="2.5"/>
+              <circle cx="10" cy="18" r="3.5" fill="${acc}"/><circle cx="32" cy="8" r="4" fill="${acc}"/><circle cx="54" cy="18" r="3.5" fill="${acc}"/>
+              <polygon points="32,25 40,34 32,43 24,34" fill="${acc}" opacity="0.9"/><path d="M14 48 L50 48 L46 56 L18 56 Z" fill="${c1}"/>`;
+    } else if (piece.id === "puppeteer") {
+      body = `<line x1="12" y1="14" x2="52" y2="14" stroke="${c1}" stroke-width="3.5" stroke-linecap="round"/>
+              <line x1="32" y1="6" x2="32" y2="22" stroke="${c1}" stroke-width="3"/>
+              <line x1="18" y1="14" x2="22" y2="42" stroke="${acc}" stroke-width="1.2" stroke-dasharray="2,2"/>
+              <line x1="46" y1="14" x2="42" y2="42" stroke="${acc}" stroke-width="1.2" stroke-dasharray="2,2"/>
+              <path d="M22 28 Q32 22 42 28 L40 48 Q32 54 24 48 Z" fill="${c2}" stroke="${c1}" stroke-width="2.2"/>
+              <circle cx="28" cy="36" r="2.2" fill="${acc}"/><circle cx="36" cy="36" r="2.2" fill="${acc}"/>`;
+    } else if (piece.type === "Q") {
+      body = isL
+        ? `<circle cx="32" cy="28" r="14" fill="${c2}" stroke="${c1}" stroke-width="2.6"/><circle cx="32" cy="28" r="6" fill="${acc}"/>
+           <path d="M32 8 L35 15 L29 15 Z M52 28 L45 31 L45 25 Z M12 28 L19 25 L19 31 Z" fill="${c1}"/><path d="M18 46 L46 46 L50 56 L14 56 Z" fill="${c1}"/>`
+        : `<path d="M18 18 Q32 8 46 18 L44 46 Q32 56 20 46 Z" fill="${c2}" stroke="${c1}" stroke-width="2.5"/>
+           <path d="M34 14 L29 28 L36 36 L30 50" fill="none" stroke="${acc}" stroke-width="2"/>
+           <circle cx="25" cy="30" r="2.5" fill="${acc}"/><circle cx="39" cy="30" r="2.5" fill="${acc}"/>`;
+    } else if (piece.type === "R") {
+      body = `<path d="M16 14 L24 14 L24 20 L29 20 L29 14 L35 14 L35 20 L40 20 L40 14 L48 14 L46 54 L18 54 Z" fill="${c2}" stroke="${c1}" stroke-width="2.5"/>
+              <path d="M25 30 L39 30 L37 44 L32 48 L27 44 Z" fill="${acc}" opacity="0.85"/>`;
+    } else if (piece.type === "B") {
+      body = `<path d="M32 8 L46 32 L38 54 L26 54 L18 32 Z" fill="${c2}" stroke="${c1}" stroke-width="2.4"/>
+              <ellipse cx="32" cy="30" rx="9" ry="5.5" fill="${acc}" opacity="0.9"/><circle cx="32" cy="30" r="2.8" fill="#050508"/>`;
+    } else if (piece.type === "N") {
+      body = isL
+        ? `<path d="M16 54 L20 26 L14 14 L28 20 L44 12 L50 28 L42 36 L46 54 Z" fill="${c2}" stroke="${c1}" stroke-width="2.4"/><polygon points="30,26 38,28 33,34" fill="${acc}"/>`
+        : `<path d="M18 54 L22 18 Q32 8 42 18 L46 54 Z" fill="${c2}" stroke="${c1}" stroke-width="2.4"/><path d="M24 28 L32 34 L40 28" fill="none" stroke="${acc}" stroke-width="2.6"/>`;
+    } else {
+      body = isL
+        ? `<polygon points="32,12 46,30 39,54 25,54 18,30" fill="${c2}" stroke="${c1}" stroke-width="2.3"/><circle cx="32" cy="29" r="5" fill="${acc}"/>`
+        : `<polygon points="32,14 48,26 42,54 22,54 16,26" fill="${c2}" stroke="${c1}" stroke-width="2.3"/><path d="M24 28 L40 38 M40 28 L24 38" stroke="${acc}" stroke-width="2.2"/>`;
+    }
+    return `<svg viewBox="0 0 64 64">${body}</svg>`;
+  }
+
+  /* =========================================================
+     2. ROSTER, STRICT FIDE ENGINE & SKILL LEVEL ADJUSTMENT
+     ========================================================= */
+  const VALS = { P: 100, N: 320, B: 330, R: 500, Q: 900, K: 20000 };
+  const LIGHT_BACK = [
+    { id: "absolute", type: "R", name: "Absolute", power: "Indestructible Kinetic Shield" },
+    { id: "saberwolf", type: "N", name: "Saberwolf", power: "Lycanthrope Sonic Howl" },
+    { id: "enigma", type: "B", name: "Enigma", power: "Time, Dreams & Arcane Code" },
+    { id: "toymaker", type: "Q", name: "Toymaker", power: "Tech & Illusion Mastery" },
+    { id: "dim_joker", type: "K", name: "Dim. Joker", power: "Reality Bending Architect" },
+    { id: "moonbeam", type: "B", name: "Moonbeam", power: "Lunar Shield & Healing Aura" },
+    { id: "coffee_queen", type: "N", name: "Coffee Queen", power: "Hyper-Speed Energy Blasts" },
+    { id: "techtonic", type: "R", name: "Techtonic", power: "Earthquake & Terrain Control" }
+  ];
+  const LIGHT_PAWNS = [
+    { id: "glitch", type: "P", name: "Glitch", power: "Digital Phase & System Hack" },
+    { id: "hellscream", type: "P", name: "Hellscream", power: "Mountain-Shattering Sonic Roar" },
+    { id: "boomer", type: "P", name: "Boomer", power: "Concussive Explosive Force" },
+    { id: "typhoon", type: "P", name: "Typhoon", power: "Storm & Lightning Conduit" },
+    { id: "dragon_wisp", type: "P", name: "Dragon Wisp", power: "Ancient Dragonfire Constructs" },
+    { id: "smokey", type: "P", name: "Smokey", power: "Smoke Vortex & Barrier" },
+    { id: "lilac", type: "P", name: "Lilac", power: "Matter Morph & Stealth" },
+    { id: "legion", type: "P", name: "Legion", power: "Infinite Tactical Clones" }
+  ];
+  const LIGHT_PROMO = [
+    { id: "turbo_tinker", type: "Q", name: "Turbo Tinker", power: "Atomic Deconstruct (Queen)" },
+    { id: "cringer", type: "R", name: "Cringer", power: "Liquid Courage (Rook)" },
+    { id: "slow_mo", type: "B", name: "Slow-mo", power: "Time Field (Bishop)" },
+    { id: "hendrix", type: "N", name: "Hendrix", power: "Mini Legion Strike (Knight)" }
+  ];
+  const DARK_BACK = [
+    { id: "tyran", type: "R", name: "Tyran", power: "Dark Mirror Telekinetic Force" },
+    { id: "corruptor", type: "N", name: "Corruptor", power: "Teleport & Soul Corruption" },
+    { id: "siren", type: "B", name: "The Siren", power: "Energy Siphon & Allure" },
+    { id: "twisted_toymaker", type: "Q", name: "Twisted Toy", power: "Fractured Guilt & Nightmares" },
+    { id: "puppeteer", type: "K", name: "Puppeteer", power: "Mind Control & Invisible Strings" },
+    { id: "enchantress", type: "B", name: "Enchantress", power: "Devouring Chaos Vortex" },
+    { id: "hollow_man", type: "N", name: "Hollow Man", power: "Invisibility & Building Shockwave" },
+    { id: "brute", type: "R", name: "The Brute", power: "Relentless Superhuman Strength" }
+  ];
+  const DARK_PAWNS = [
+    { id: "despairling", type: "P", name: "Despairling", power: "Vortex of Agony" },
+    { id: "twisted_hunter", type: "P", name: "Twisted Hnt", power: "Unmaking Shadow Predator" },
+    { id: "corpse_fly", type: "P", name: "Corpse Fly", power: "Swarm of Dark Thoughts" },
+    { id: "despair_leech", type: "P", name: "Desp. Leech", power: "Emotional Residue Drain" },
+    { id: "clock_beast", type: "P", name: "Clock Beast", power: "Corrupted Gear Construct" },
+    { id: "dark_ooze", type: "P", name: "Dark Ooze", power: "Home Depot Reality Rot" },
+    { id: "shadow_minion", type: "P", name: "Shdw Minion", power: "Puppeteer Carnival Drone" },
+    { id: "void_echo", type: "P", name: "Void Echo", power: "Anti-Knowledge Distortion" }
+  ];
+  const DARK_PROMO = [
+    { id: "shadow_scourge", type: "Q", name: "Shadow Scourge", power: "Avatar of Despair (Queen)" },
+    { id: "void_warden", type: "R", name: "Void Warden", power: "Dark Bastion (Rook)" },
+    { id: "nightmare", type: "B", name: "Nightmare", power: "Mind Fracture (Bishop)" },
+    { id: "dark_stalker", type: "N", name: "Dark Stalker", power: "Shadow Leap (Knight)" }
+  ];
+
+  let board = [], turn = "light", selected = null, legalMoves = [];
+  let lastMove = null, arrivedSq = null, enPassant = null, pendingPromo = null;
+  let cursor = { r: 6, c: 4 }, gameOver = false, isAnimating = false;
+  let movesCount = 0, godRollsCount = 0, positionHistory = {};
+  let godModeUnlocked = false, godBendArmed = false, turnRollLocked = false;
+  let commitment = 0, riftCharge = 0, activePolarity = "BALANCED", lastDuel = { act: 10, fate: 10 };
+  let capturedLight = [], capturedDark = [];
+  let vsDarkAI = true, diceAffectsMusic = true, physicsMode = true, physicalDiceMode = true;
+  let clashFullMode = true, equalizerOn = true, boardFlipped = false, camIndex = 0;
+  let adaptiveLevel = Number(localStorage.getItem("wolf_citadel_ai_level") || "2"); // 1=Rookie, 2=Warrior, 3=Master
+  let playerStatsMap = JSON.parse(localStorage.getItem("wolf_citadel_players") || "{}");
+  const CAM_PRESETS = [{ rx: 44, rz: 0 }, { rx: 50, rz: -24 }, { rx: 0, rz: 0 }];
+
+  const logEl = document.getElementById("eventLog");
+  function logEvent(msg, cls = "") {
+    const d = document.createElement("div"); if (cls) d.className = cls;
+    d.textContent = `[${new Date().toLocaleTimeString([], { hour12: false })}] ${msg}`;
+    logEl.prepend(d);
+    while (logEl.children.length > 40) logEl.removeChild(logEl.lastChild);
+  }
+
+  function getPlayerElo(name) {
+    const key = (name || "Guest").trim().toLowerCase();
+    return (playerStatsMap[key] && playerStatsMap[key].elo) ? playerStatsMap[key].elo : 1200;
+  }
+
+  function refreshSkillHUD() {
+    const lName = document.getElementById("pLightName").value.trim() || "Light";
+    const dName = document.getElementById("pDarkName").value.trim() || "Dark";
+    const lElo = getPlayerElo(lName), dElo = getPlayerElo(dName);
+    document.getElementById("pLightElo").textContent = lElo;
+    document.getElementById("pDarkElo").textContent = dElo;
+    const mode = document.getElementById("aiSkillSelect").value;
+    const effLvl = mode === "adaptive" ? adaptiveLevel : (mode === "rookie" ? 1 : mode === "warrior" ? 2 : 3);
+    document.getElementById("skillTierLbl").textContent = mode === "adaptive" ? `ADAPT LV.${effLvl}` : mode.toUpperCase();
+
+    const gap = Math.abs(lElo - dElo);
+    const note = document.getElementById("equalizerNote");
+    if (!equalizerOn || gap < 40) {
+      note.textContent = "Even match — standard starting Rift & Duel rolls.";
+    } else {
+      const underdog = lElo < dElo ? lName : dName;
+      const bonus = Math.min(4, Math.floor(gap / 60));
+      note.textContent = `Equalizer: ${underdog} gets +${bonus} d20 Duel Edge & +${Math.min(40, gap / 4 | 0)}% Rift.`;
+    }
+  }
+  document.getElementById("pLightName").onchange = refreshSkillHUD;
+  document.getElementById("pDarkName").onchange = refreshSkillHUD;
+  document.getElementById("aiSkillSelect").onchange = refreshSkillHUD;
+  document.getElementById("equalizerBtn").onclick = (e) => {
+    equalizerOn = !equalizerOn;
+    e.target.textContent = `SKILL EQUALIZER: ${equalizerOn ? "ON" : "OFF"}`;
+    e.target.classList.toggle("active", equalizerOn);
+    refreshSkillHUD();
+  };
+
+  function computeBoardKey(b, fac) {
+    let s = fac[0];
+    for (let r = 0; r < 8; r++) for (let c = 0; c < 8; c++) { const p = b[r][c]; s += p ? (p.faction === "dark" ? p.type : p.type.toLowerCase()) : "."; }
+    return s;
+  }
+
+  function initBoard() {
+    board = Array.from({ length: 8 }, () => Array(8).fill(null));
+    for (let c = 0; c < 8; c++) {
+      board[0][c] = { ...DARK_BACK[c], faction: "dark", hasMoved: false };
+      board[1][c] = { ...DARK_PAWNS[c], faction: "dark", hasMoved: false };
+      board[6][c] = { ...LIGHT_PAWNS[c], faction: "light", hasMoved: false };
+      board[7][c] = { ...LIGHT_BACK[c], faction: "light", hasMoved: false };
+    }
+    turn = "light"; selected = null; legalMoves = []; lastMove = null; arrivedSq = null;
+    enPassant = null; pendingPromo = null; gameOver = false; isAnimating = false;
+    movesCount = 0; godRollsCount = 0; commitment = 0; activePolarity = "BALANCED";
+    const lElo = getPlayerElo(document.getElementById("pLightName").value);
+    const dElo = getPlayerElo(document.getElementById("pDarkName").value);
+    riftCharge = (equalizerOn && Math.abs(lElo - dElo) >= 40) ? Math.min(40, Math.floor(Math.abs(lElo - dElo) / 4)) : 0;
+    godModeUnlocked = false; godBendArmed = false; turnRollLocked = false;
+    capturedLight = []; capturedDark = [];
+    positionHistory = {}; positionHistory[computeBoardKey(board, turn)] = 1;
+    document.getElementById("promoModal").classList.remove("show");
+    document.getElementById("endModal").classList.remove("show");
+    refreshSkillHUD(); updateTurnUI(); renderBoard();
+    logEvent("NEW WAR INITIALIZED — Strict FIDE + Battle Clashes + Skill Equalizer.", "log-light");
+  }
+
+  function inBounds(r, c) { return r >= 0 && r < 8 && c >= 0 && c < 8; }
+  function cloneBoard(b) { return b.map(row => row.map(cell => (cell ? { ...cell } : null))); }
+  function findKing(b, faction) {
+    for (let r = 0; r < 8; r++) for (let c = 0; c < 8; c++)
+      if (b[r][c] && b[r][c].faction === faction && b[r][c].type === "K") return { r, c };
+    return null;
+  }
+
+  function isSquareAttacked(b, tr, tc, byFaction) {
+    const pawnDir = byFaction === "light" ? 1 : -1;
+    for (const dc of [-1, 1]) {
+      const pr = tr + pawnDir, pc = tc + dc;
+      if (inBounds(pr, pc) && b[pr][pc] && b[pr][pc].faction === byFaction && b[pr][pc].type === "P") return true;
+    }
+    for (const [dr, dc] of [[-2,-1],[-2,1],[-1,-2],[-1,2],[1,-2],[1,2],[2,-1],[2,1]]) {
+      const nr = tr + dr, nc = tc + dc;
+      if (inBounds(nr, nc) && b[nr][nc] && b[nr][nc].faction === byFaction && b[nr][nc].type === "N") return true;
+    }
+    for (let dr = -1; dr <= 1; dr++) for (let dc = -1; dc <= 1; dc++) {
+      if (!dr && !dc) continue;
+      const nr = tr + dr, nc = tc + dc;
+      if (inBounds(nr, nc) && b[nr][nc] && b[nr][nc].faction === byFaction && b[nr][nc].type === "K") return true;
+    }
+    for (const [dr, dc] of [[-1,-1],[-1,1],[1,-1],[1,1]]) {
+      let nr = tr + dr, nc = tc + dc;
+      while (inBounds(nr, nc)) {
+        if (b[nr][nc]) { if (b[nr][nc].faction === byFaction && (b[nr][nc].type === "B" || b[nr][nc].type === "Q")) return true; break; }
+        nr += dr; nc += dc;
+      }
+    }
+    for (const [dr, dc] of [[-1,0],[1,0],[0,-1],[0,1]]) {
+      let nr = tr + dr, nc = tc + dc;
+      while (inBounds(nr, nc)) {
+        if (b[nr][nc]) { if (b[nr][nc].faction === byFaction && (b[nr][nc].type === "R" || b[nr][nc].type === "Q")) return true; break; }
+        nr += dr; nc += dc;
+      }
+    }
+    return false;
+  }
+
+  function isInCheck(b, faction) { const k = findKing(b, faction); return k ? isSquareAttacked(b, k.r, k.c, faction === "light" ? "dark" : "light") : false; }
+
+  function applyMoveOnClone(b, fr, fc, move) {
+    const nb = cloneBoard(b); const mover = nb[fr][fc];
+    nb[move.r][move.c] = mover; nb[fr][fc] = null;
+    if (move.epCapture) nb[move.epCapture.r][move.epCapture.c] = null;
+    if (move.castle) { nb[move.castle.toR][move.castle.toC] = nb[move.castle.fromR][move.castle.fromC]; nb[move.castle.fromR][move.castle.fromC] = null; }
+    if (mover && mover.type === "P" && (move.r === 0 || move.r === 7)) mover.type = "Q";
+    return nb;
+  }
+
+  function getStrictLegalMoves(r, c, b = board, ep = enPassant, allowGod = true) {
+    const p = b[r][c]; if (!p) return [];
+    const enemy = p.faction === "light" ? "dark" : "light";
+
+    if (allowGod && godModeUnlocked && godBendArmed && p.faction === turn) {
+      const godMoves = [];
+      for (let nr = 0; nr < 8; nr++) for (let nc = 0; nc < 8; nc++) {
+        if (nr === r && nc === c) continue;
+        if (!b[nr][nc] || b[nr][nc].faction === enemy) godMoves.push({ fr: r, fc: c, r: nr, c: nc, godBend: true });
+      }
+      return godMoves;
+    }
+
+    const pseudo = [];
+    const slide = (dirs) => {
+      for (const [dr, dc] of dirs) {
+        let nr = r + dr, nc = c + dc;
+        while (inBounds(nr, nc)) {
+          if (!b[nr][nc]) pseudo.push({ fr: r, fc: c, r: nr, c: nc });
+          else { if (b[nr][nc].faction === enemy) pseudo.push({ fr: r, fc: c, r: nr, c: nc, cap: b[nr][nc].type }); break; }
+          nr += dr; nc += dc;
+        }
+      }
+    };
+
+    if (p.type === "P") {
+      const dir = p.faction === "light" ? -1 : 1, startRow = p.faction === "light" ? 6 : 1;
+      if (inBounds(r + dir, c) && !b[r + dir][c]) {
+        pseudo.push({ fr: r, fc: c, r: r + dir, c });
+        if (r === startRow && !b[r + dir * 2][c]) pseudo.push({ fr: r, fc: c, r: r + dir * 2, c, doubleStep: true });
+      }
+      for (const dc of [-1, 1]) {
+        const nr = r + dir, nc = c + dc;
+        if (!inBounds(nr, nc)) continue;
+        if (b[nr][nc] && b[nr][nc].faction === enemy) pseudo.push({ fr: r, fc: c, r: nr, c: nc, cap: b[nr][nc].type });
+        else if (ep && ep.r === nr && ep.c === nc) pseudo.push({ fr: r, fc: c, r: nr, c: nc, cap: "P", epCapture: { r, c: nc } });
+      }
+    } else if (p.type === "N") {
+      [[-2,-1],[-2,1],[-1,-2],[-1,2],[1,-2],[1,2],[2,-1],[2,1]].forEach(([dr, dc]) => {
+        const nr = r + dr, nc = c + dc;
+        if (inBounds(nr, nc) && (!b[nr][nc] || b[nr][nc].faction === enemy)) pseudo.push({ fr: r, fc: c, r: nr, c: nc, cap: b[nr][nc] ? b[nr][nc].type : null });
+      });
+    } else if (p.type === "B") slide([[-1,-1],[-1,1],[1,-1],[1,1]]);
+    else if (p.type === "R") slide([[-1,0],[1,0],[0,-1],[0,1]]);
+    else if (p.type === "Q") slide([[-1,-1],[-1,1],[1,-1],[1,1],[-1,0],[1,0],[0,-1],[0,1]]);
+    else if (p.type === "K") {
+      for (let dr = -1; dr <= 1; dr++) for (let dc = -1; dc <= 1; dc++) {
+        if (!dr && !dc) continue;
+        const nr = r + dr, nc = c + dc;
+        if (inBounds(nr, nc) && (!b[nr][nc] || b[nr][nc].faction === enemy)) pseudo.push({ fr: r, fc: c, r: nr, c: nc, cap: b[nr][nc] ? b[nr][nc].type : null });
+      }
+      if (!p.hasMoved && !isInCheck(b, p.faction)) {
+        const row = p.faction === "light" ? 7 : 0;
+        if (b[row][7] && b[row][7].type === "R" && !b[row][7].hasMoved && !b[row][5] && !b[row][6]) {
+          if (!isSquareAttacked(b, row, 5, enemy) && !isSquareAttacked(b, row, 6, enemy))
+            pseudo.push({ fr: r, fc: c, r: row, c: 6, castle: { fromR: row, fromC: 7, toR: row, toC: 5 } });
+        }
+        if (b[row][0] && b[row][0].type === "R" && !b[row][0].hasMoved && !b[row][1] && !b[row][2] && !b[row][3]) {
+          if (!isSquareAttacked(b, row, 3, enemy) && !isSquareAttacked(b, row, 2, enemy))
+            pseudo.push({ fr: r, fc: c, r: row, c: 2, castle: { fromR: row, fromC: 0, toR: row, toC: 3 } });
+        }
+      }
+    }
+    return pseudo.filter(m => !isInCheck(applyMoveOnClone(b, r, c, m), p.faction));
+  }
+
+  function genAllMoves(b, fac, ep) {
+    const all = [];
+    for (let r = 0; r < 8; r++) for (let c = 0; c < 8; c++) {
+      if (b[r][c] && b[r][c].faction === fac) {
+        for (const m of getStrictLegalMoves(r, c, b, ep, false)) {
+          m.order = m.cap ? (VALS[m.cap] * 10 - VALS[b[r][c].type]) : 0;
+          all.push(m);
+        }
+      }
+    }
+    all.sort((a, b) => b.order - a.order);
+    return all;
+  }
+
+  function hasAnyLegalMoves(faction, b = board) {
+    for (let r = 0; r < 8; r++) for (let c = 0; c < 8; c++)
+      if (b[r][c] && b[r][c].faction === faction && getStrictLegalMoves(r, c, b, null, false).length > 0) return true;
+    return false;
+  }
+
+  /* =========================================================
+     3. SKILL-SCALED ALPHA-BETA AI (WORKS IN BOTH GAS & TERMUX)
+     ========================================================= */
+  function evaluateBoard(b) {
+    let sc = 0;
+    for (let r = 0; r < 8; r++) for (let c = 0; c < 8; c++) {
+      const p = b[r][c]; if (!p) continue;
+      let v = VALS[p.type];
+      if (r >= 2 && r <= 5 && c >= 2 && c <= 5) v += 14;
+      if (p.type === "P") v += (p.faction === "dark" ? r : 7 - r) * 8;
+      sc += p.faction === "dark" ? v : -v;
+    }
+    return sc;
+  }
+
+  function alphabeta(b, depth, alpha, beta, isMax, deadline) {
+    if (depth === 0 || performance.now() > deadline) return evaluateBoard(b);
+    const fac = isMax ? "dark" : "light", moves = genAllMoves(b, fac, null);
+    if (!moves.length) return isInCheck(b, fac) ? (isMax ? -90000 - depth : 90000 + depth) : 0;
+    if (isMax) {
+      let val = -999999;
+      for (const m of moves) {
+        const nb = applyMoveOnClone(b, m.fr, m.fc, m);
+        const k = computeBoardKey(nb, "light");
+        const sc = (positionHistory[k] || 0) >= 2 ? 0 : alphabeta(nb, depth - 1, alpha, beta, false, deadline);
+        if (sc > val) val = sc; if (val > alpha) alpha = val; if (alpha >= beta) break;
+      }
+      return val;
+    } else {
+      let val = 999999;
+      for (const m of moves) {
+        const nb = applyMoveOnClone(b, m.fr, m.fc, m);
+        const k = computeBoardKey(nb, "dark");
+        const sc = (positionHistory[k] || 0) >= 2 ? 0 : alphabeta(nb, depth - 1, alpha, beta, true, deadline);
+        if (sc < val) val = sc; if (val < beta) beta = val; if (alpha >= beta) break;
+      }
+      return val;
+    }
+  }
+
+  function runSkillScaledAI() {
+    if (turn !== "dark" || gameOver) return;
+    const mode = document.getElementById("aiSkillSelect").value;
+    const lvl = mode === "adaptive" ? adaptiveLevel : (mode === "rookie" ? 1 : mode === "warrior" ? 2 : 3);
+    const moves = genAllMoves(board, "dark", enPassant);
+    if (!moves.length) return;
+
+    const deadline = performance.now() + (lvl === 3 ? 160 : 95);
+    const scored = moves.map(m => {
+      const nb = applyMoveOnClone(board, m.fr, m.fc, m);
+      const k = computeBoardKey(nb, "light");
+      let sc = (positionHistory[k] || 0) >= 2 ? -60 : alphabeta(nb, lvl - 1, -999999, 999999, false, deadline);
+      if (lvl === 1) sc += cryptoRand(-65, 65); // Rookie occasional tactical slips
+      else if (lvl === 2) sc += cryptoRand(-12, 12);
+      return { m, sc };
+    });
+    scored.sort((a, b) => b.sc - a.sc);
+    const pick = scored[0].m;
+    executeMove(pick.fr, pick.fc, pick);
+  }
+
+  function updateTurnUI() {
+    const b = document.getElementById("turnBadge"), chk = isInCheck(board, turn);
+    const lName = document.getElementById("pLightName").value.trim() || "LIGHT";
+    const dName = document.getElementById("pDarkName").value.trim() || "DARK";
+    b.textContent = turn === "light"
+      ? (chk ? `${lName.toUpperCase()} IN CHECK!` : `${lName.toUpperCase()} (LIGHT) TURN`)
+      : (vsDarkAI ? (chk ? "DARK AI IN CHECK!" : "THE PUPPETEER (AI) THINKING...") : (chk ? `${dName.toUpperCase()} IN CHECK!` : `${dName.toUpperCase()} (DARK) TURN`));
+    b.className = `turn-pill ${turn === "light" ? "turn-light" : "turn-dark"}`;
+    const arena = document.getElementById("arenaWrap");
+    arena.classList.toggle("turn-pulse-light", turn === "light");
+    arena.classList.toggle("turn-pulse-dark", turn === "dark");
+
+    const gb = document.getElementById("godBendBtn");
+    gb.disabled = !godModeUnlocked;
+    gb.classList.toggle("active", godModeUnlocked && godBendArmed);
+    gb.innerHTML = !godModeUnlocked ? "&infin; GOD MODE: LOCKED" : (godBendArmed ? "&infin; BENDING RULES!" : "&infin; ARM GOD MODE");
+    document.getElementById("boardFrame").classList.toggle("god-aura", godModeUnlocked && godBendArmed);
+    document.getElementById("ruleBadge").textContent = (godModeUnlocked && godBendArmed) ? "RULES SUSPENDED" : "STRICT FIDE";
+    document.getElementById("capDark").textContent = `DARK FALLEN: ${capturedDark.length ? capturedDark.join(", ") : "--"}`;
+    document.getElementById("capLight").textContent = `LIGHT FALLEN: ${capturedLight.length ? capturedLight.join(", ") : "--"}`;
+    document.getElementById("riftPctLbl").textContent = `${Math.min(100, riftCharge)}%`;
+    document.getElementById("riftFill").style.width = `${Math.min(100, riftCharge)}%`;
+    document.getElementById("commitLbl").textContent = `COMMITMENT: ${commitment}`;
+    document.getElementById("polarityLbl").textContent = `POLARITY: ${activePolarity}`;
+  }
+
+  function inspectPiece(p) {
+    if (!p) return;
+    const n = document.getElementById("inspName");
+    n.textContent = `${p.name.toUpperCase()} (${p.faction.toUpperCase()})`;
+    n.style.color = p.faction === "light" ? "var(--light-main)" : "#d67c7c";
+    document.getElementById("inspPower").textContent = p.power;
+  }
+
+  function renderBoard(hiddenSq = null) {
+    const grid = document.getElementById("boardGrid"); grid.innerHTML = "";
+    const lightCheck = isInCheck(board, "light") ? findKing(board, "light") : null;
+    const darkCheck = isInCheck(board, "dark") ? findKing(board, "dark") : null;
+
+    for (let r = 0; r < 8; r++) for (let c = 0; c < 8; c++) {
+      const sq = document.createElement("div");
+      sq.className = `sq ${(r + c) % 2 === 0 ? "sq-light" : "sq-dark"}`;
+      sq.dataset.r = r; sq.dataset.c = c;
+      if (lastMove && ((lastMove.fr === r && lastMove.fc === c) || (lastMove.tr === r && lastMove.tc === c))) sq.classList.add("last-move");
+      if ((lightCheck && lightCheck.r === r && lightCheck.c === c) || (darkCheck && darkCheck.r === r && darkCheck.c === c)) sq.classList.add("in-check");
+      if (cursor.r === r && cursor.c === c) sq.classList.add("cursor");
+      if (selected && selected.r === r && selected.c === c) sq.classList.add("selected");
+      const lm = legalMoves.find(m => m.r === r && m.c === c);
+      if (lm) {
+        sq.classList.add("legal");
+        if (lm.godBend) sq.classList.add("god-move");
+        if (board[r][c] || lm.epCapture) sq.classList.add("has-enemy");
+      }
+      const piece = board[r][c];
+      if (piece && !(hiddenSq && hiddenSq.r === r && hiddenSq.c === c)) {
+        const wrap = document.createElement("div");
+        wrap.className = `piece-3d faction-${piece.faction}`;
+        if (piece.faction === turn && !gameOver) wrap.classList.add("active-turn");
+        if (arrivedSq && arrivedSq.r === r && arrivedSq.c === c) wrap.classList.add("arrived");
+        if (selected && !(selected.r === r && selected.c === c) && legalMoves.length) {
+          const blocks = legalMoves.some(m => Math.abs(m.c - c) <= 1 && (boardFlipped ? r < m.r : r > m.r) && Math.abs(r - m.r) <= 2);
+          if (blocks) wrap.classList.add("sight-dim");
+        }
+        const imgUrl = customPieceImages[piece.id];
+        const artHtml = imgUrl ? `<img src="${imgUrl}" alt="${piece.name}"/>` : buildMiniatureSVG(piece);
+        wrap.innerHTML = `<div class="float-nameplate">${piece.name}</div><div class="mini-base"></div><div class="mini-figure">${artHtml}</div>`;
+        sq.appendChild(wrap);
+      }
+      sq.onclick = () => handleSquareClick(r, c);
+      grid.appendChild(sq);
+    }
+  }
+
+  function getSquareCenter(r, c) {
+    const ar = document.getElementById("arenaWrap").getBoundingClientRect();
+    const sqEl = document.querySelector(`.sq[data-r="${r}"][data-c="${c}"]`);
+    if (!sqEl) return { x: ar.width * ((c + 0.5) / 8), y: ar.height * ((r + 0.5) / 8) };
+    const sr = sqEl.getBoundingClientRect();
+    return { x: (sr.left + sr.width / 2) - ar.left, y: (sr.top + sr.height / 2) - ar.top };
+  }
+
+  function spawnCallout(x, y, text, color) {
+    const el = document.createElement("div"); el.className = "float-callout";
+    el.style.left = `${x}px`; el.style.top = `${y}px`; el.style.color = color; el.textContent = text;
+    document.getElementById("arenaWrap").appendChild(el);
+    setTimeout(() => el.remove(), 1100);
+  }
+
+  /* =========================================================
+     4. ANIMATED BATTLE CLASHES (LORE VFX + DICE DUEL)
+     ========================================================= */
+  function fireLoreVFX(piece, vx, vy, isGod) {
+    const col = isGod ? "#e5c06e" : (piece.faction === "light" ? "#6c7a52" : "#d67c7c");
+    if (piece.id === "hellscream" || piece.id === "saberwolf") {
+      // Triple Sonic Shock Rings
+      for (let i = 0; i < 3; i++) setTimeout(() => rings.push({ x: vx, y: vy, r: 10 + i * 14, alpha: 1, color: col }), i * 75);
+    } else if (piece.id === "dragon_wisp" || piece.id === "boomer") {
+      spawnShockwave(vx, vy, "#e5c06e", 42);
+    } else if (piece.id === "glitch" || piece.id === "toymaker") {
+      for (let i = 0; i < 24; i++) particles.push({ x: vx, y: vy, vx: (Math.random() - 0.5) * 9, vy: (Math.random() - 0.5) * 9, life: 1, decay: 0.03, size: 5, color: "#c89b3c" });
+    } else {
+      spawnShockwave(vx, vy, col, 32);
+    }
+  }
+
+  function playClashSequence(attacker, defender, vx, vy, isGod, done) {
+    if (!clashFullMode || !document.getElementById("pageArena").classList.contains("active-page")) {
+      fireLoreVFX(attacker, vx, vy, isGod); done(); return;
+    }
+    const banner = document.getElementById("clashBanner");
+    const artA = customPieceImages[attacker.id] ? `<img src="${customPieceImages[attacker.id]}"/>` : buildMiniatureSVG(attacker);
+    const artD = customPieceImages[defender.id] ? `<img src="${customPieceImages[defender.id]}"/>` : buildMiniatureSVG(defender);
+    document.getElementById("clashLeft").innerHTML = `${artA}<span style="font-size:0.64rem;color:var(--light-main);font-weight:700;">${attacker.name.toUpperCase()}</span>`;
+    document.getElementById("clashRight").innerHTML = `${artD}<span style="font-size:0.64rem;color:#d67c7c;font-weight:700;">${defender.name.toUpperCase()}</span>`;
+    document.getElementById("clashTitle").textContent = isGod ? "∞ GOD MODE ANNIHILATION" : `${attacker.name.toUpperCase()} STRIKES!`;
+    document.getElementById("clashSub").textContent = `DUEL D20: ACT ${lastDuel.act} vs FATE ${lastDuel.fate} | ${activePolarity}`;
+
+    banner.classList.add("show");
+    fireLoreVFX(attacker, vx, vy, isGod);
+    playSynth("drums", 6);
+    setTimeout(() => {
+      banner.classList.remove("show");
+      done();
+    }, 950);
+  }
+
+  function animatePieceFlight(fr, fc, tr, tc, piece, isCapture, isGod, onComplete) {
+    const arena = document.getElementById("arenaWrap");
+    const fromPt = getSquareCenter(fr, fc), toPt = getSquareCenter(tr, tc);
+    if (!document.getElementById("pageArena").classList.contains("active-page")) { onComplete(toPt.x, toPt.y); return; }
+
+    isAnimating = true;
+    renderBoard({ r: fr, c: fc });
+    const flyer = document.createElement("div");
+    flyer.className = `flying-piece faction-${piece.faction}`;
+    const imgUrl = customPieceImages[piece.id];
+    flyer.innerHTML = `<div class="mini-base"></div><div class="mini-figure">${imgUrl ? `<img src="${imgUrl}"/>` : buildMiniatureSVG(piece)}</div>`;
+    arena.appendChild(flyer);
+
+    const dur = (piece.type === "N" || isGod) ? 320 : 230;
+    const arcHeight = isGod ? 72 : (piece.type === "N" ? 56 : 22);
+    const startTime = performance.now();
+    if (isCapture || isGod) beams.push({ x1: fromPt.x, y1: fromPt.y, x2: toPt.x, y2: toPt.y, alpha: 0.95, color: isGod ? "#e5c06e" : (piece.faction === "light" ? "#6c7a52" : "#d67c7c") });
+
+    function step(now) {
+      const t = Math.min(1, (now - startTime) / dur);
+      const ease = t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+      const cx = fromPt.x + (toPt.x - fromPt.x) * ease;
+      const cy = fromPt.y + (toPt.y - fromPt.y) * ease - Math.sin(Math.PI * t) * arcHeight;
+      flyer.style.left = `${cx - flyer.offsetWidth / 2}px`;
+      flyer.style.top = `${cy - flyer.offsetHeight / 2}px`;
+      flyer.style.transform = `scale(${(1 + Math.sin(Math.PI * t) * 0.24).toFixed(3)})`;
+      if (isGod || isCapture) particles.push({ x: cx, y: cy, vx: (Math.random() - 0.5) * 1.5, vy: (Math.random() - 0.5) * 1.5, life: 0.8, decay: 0.05, size: isGod ? 3.2 : 2.2, color: isGod ? "#e5c06e" : (piece.faction === "light" ? "#6c7a52" : "#d67c7c") });
+      if (t < 1) requestAnimationFrame(step);
+      else { flyer.remove(); isAnimating = false; onComplete(toPt.x, toPt.y); }
+    }
+    requestAnimationFrame(step);
+  }
+
+  /* =========================================================
+     5. STATS, ELO & ADAPTIVE SKILL PERSISTENCE (GAS + TERMUX)
+     ========================================================= */
+  function recordMatchStats(winner, reason) {
+    const pLight = document.getElementById("pLightName").value.trim() || "Light";
+    const pDark = document.getElementById("pDarkName").value.trim() || "Dark";
+
+    // Adaptive AI Skill Adjustment
+    if (vsDarkAI) {
+      if (winner === "LIGHT" && adaptiveLevel < 3) adaptiveLevel++;
+      else if (winner === "DARK" && adaptiveLevel > 1) adaptiveLevel--;
+      localStorage.setItem("wolf_citadel_ai_level", String(adaptiveLevel));
+    }
+
+    // Local Elo update (K = 32)
+    const lk = pLight.toLowerCase(), dk = pDark.toLowerCase();
+    const rL = getPlayerElo(pLight), rD = getPlayerElo(pDark);
+    const eL = 1 / (1 + Math.pow(10, (rD - rL) / 400));
+    const sL = winner === "LIGHT" ? 1 : (winner === "DRAW" ? 0.5 : 0);
+    const newL = Math.round(rL + 32 * (sL - eL));
+    const newD = Math.round(rD + 32 * ((1 - sL) - (1 - eL)));
+    playerStatsMap[lk] = { elo: newL }; playerStatsMap[dk] = { elo: newD };
+    localStorage.setItem("wolf_citadel_players", JSON.stringify(playerStatsMap));
+    refreshSkillHUD();
+
+    const payload = {
+      match_uuid: makeUUID(), winner, reason,
+      player_light: pLight, player_dark: pDark,
+      elo_light: newL, elo_dark: newD,
+      moves_count: movesCount, light_captures: capturedDark.length,
+      dark_captures: capturedLight.length, god_rolls: godRollsCount
+    };
+
+    const badge = document.getElementById("syncBadge");
+    if (IS_GAS) {
+      badge.textContent = "STATS: SYNCING..."; badge.className = "sync-pill queued";
+      google.script.run
+        .withSuccessHandler((res) => {
+          if (res && res.players) { playerStatsMap = res.players; localStorage.setItem("wolf_citadel_players", JSON.stringify(playerStatsMap)); refreshSkillHUD(); }
+          badge.textContent = "STATS: SHEET SYNCED"; badge.className = "sync-pill synced";
+        })
+        .withFailureHandler(() => { badge.textContent = "STATS: LOCAL SAVED"; badge.className = "sync-pill queued"; })
+        .recordMatchAndElo(payload);
+    } else {
+      fetch("/api/match_result", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) })
+        .then(r => r.ok ? r.json() : null)
+        .then(j => { if (j && j.status) { badge.textContent = `STATS: WAL (${j.status.total})`; badge.className = "sync-pill synced"; } })
+        .catch(() => {});
+    }
+  }
+
+  function showEndModal(title, sub, winner, reason) {
+    document.getElementById("endTitle").textContent = title;
+    document.getElementById("endSub").textContent = sub;
+    document.getElementById("endModal").classList.add("show");
+    logEvent(`${title} — ${sub}`, "log-god");
+    recordMatchStats(winner, reason);
+  }
+
+  function finishTurnAfterMove(mover, usedGodBend) {
+    if (usedGodBend) { godModeUnlocked = false; godBendArmed = false; logEvent("∞ GOD MODE spent — Strict FIDE restored!", "log-god"); }
+    turnRollLocked = false;
+
+    const enemy = mover.faction === "light" ? "dark" : "light";
+    if (!findKing(board, enemy)) {
+      gameOver = true;
+      showEndModal("ASCENDED ANNIHILATION!", `${mover.name} erased the opposing Sovereign!`, mover.faction.toUpperCase(), "GOD_MODE");
+      updateTurnUI(); renderBoard(); return;
+    }
+
+    turn = enemy;
+    const bKey = computeBoardKey(board, turn);
+    positionHistory[bKey] = (positionHistory[bKey] || 0) + 1;
+    if (positionHistory[bKey] >= 3) {
+      gameOver = true;
+      showEndModal("THREEFOLD REPETITION", "Same board state occurred 3 times — Draw.", "DRAW", "REPETITION");
+      updateTurnUI(); renderBoard(); return;
+    }
+
+    const inChk = isInCheck(board, turn);
+    if (inChk) {
+      const kPos = findKing(board, turn);
+      if (kPos) { const pt = getSquareCenter(kPos.r, kPos.c); spawnCallout(pt.x, pt.y - 16, "CHECK!", "#e26d7a"); }
+    }
+    if (!hasAnyLegalMoves(turn)) {
+      gameOver = true;
+      if (inChk) showEndModal("CHECKMATE!", `${mover.faction.toUpperCase()} claims the Nexus!`, mover.faction.toUpperCase(), "CHECKMATE");
+      else showEndModal("STALEMATE", "Zero legal moves remain — Draw.", "DRAW", "STALEMATE");
+    }
+    updateTurnUI(); renderBoard();
+
+    if (!gameOver && turn === "dark" && vsDarkAI) {
+      setTimeout(runSkillScaledAI, 320);
+    }
+  }
+
+  function openPromoModal(r, c, faction, usedGodBend, vx, vy) {
+    pendingPromo = { r, c, faction, usedGodBend };
+    const pool = faction === "light" ? LIGHT_PROMO : DARK_PROMO;
+    const grid = document.getElementById("promoGrid"); grid.innerHTML = "";
+    pool.forEach(champ => {
+      const btn = document.createElement("button");
+      btn.className = `promo-btn ${faction === "light" ? "btn-light" : "btn-dark"}`;
+      btn.innerHTML = `<strong>${champ.name}</strong><span style="font-size:0.6rem;color:var(--text-muted);">${champ.power}</span>`;
+      btn.onclick = () => {
+        board[r][c] = { ...champ, faction, hasMoved: true };
+        document.getElementById("promoModal").classList.remove("show");
+        playSynth("chaos", 5);
+        spawnCallout(vx, vy - 14, `ASCENSION: ${champ.name.toUpperCase()}!`, "#e5c06e");
+        const p = pendingPromo; pendingPromo = null;
+        finishTurnAfterMove(board[r][c], p.usedGodBend);
+      };
+      grid.appendChild(btn);
+    });
+    document.getElementById("promoModal").classList.add("show");
+  }
+
+  function executeMove(fr, fc, move) {
+    const mover = board[fr][fc];
+    const targetPiece = move.epCapture ? board[move.epCapture.r][move.epCapture.c] : board[move.r][move.c];
+    selected = null; legalMoves = [];
+
+    animatePieceFlight(fr, fc, move.r, move.c, mover, !!targetPiece, !!move.godBend, (vx, vy) => {
+      const finalize = () => {
+        if (move.epCapture) board[move.epCapture.r][move.epCapture.c] = null;
+        board[move.r][move.c] = mover; board[fr][fc] = null; mover.hasMoved = true; movesCount++;
+        if (move.castle) {
+          const rook = board[move.castle.fromR][move.castle.fromC];
+          board[move.castle.toR][move.castle.toC] = rook; board[move.castle.fromR][move.castle.fromC] = null; rook.hasMoved = true;
+          spawnCallout(vx, vy - 14, "CASTLED!", "#c89b3c");
+        }
+        enPassant = move.doubleStep ? { r: (fr + move.r) / 2, c: fc } : null;
+        lastMove = { fr, fc, tr: move.r, tc: move.c }; arrivedSq = { r: move.r, c: move.c };
+
+        if (targetPiece) {
+          if (targetPiece.faction === "dark") capturedDark.push(targetPiece.name);
+          else capturedLight.push(targetPiece.name);
+          commitment += (activePolarity === "LIGHT" ? 4 : 2);
+          const arena = document.getElementById("arenaWrap");
+          arena.classList.remove("shake"); void arena.offsetWidth; arena.classList.add("shake");
+          spawnCallout(vx, vy - 12, move.godBend ? "∞ GOD SHATTER!" : (move.epCapture ? "EN PASSANT!" : "SHATTERED!"), move.godBend ? "#e5c06e" : (mover.faction === "light" ? "#a6bd7c" : "#e26d7a"));
+          logEvent(`${mover.name} shattered ${targetPiece.name}!`, mover.faction === "light" ? "log-light" : "log-dark");
+        } else {
+          commitment += 1;
+          spawnShockwave(vx, vy, move.godBend ? "#e5c06e" : "#c89b3c", 14);
+          playSynth("synth", 0);
+        }
+
+        const enemy = mover.faction === "light" ? "dark" : "light";
+        if (!findKing(board, enemy)) { finishTurnAfterMove(mover, !!move.godBend); return; }
+
+        if (mover.type === "P" && (move.r === 0 || move.r === 7)) {
+          if (mover.faction === "dark" && vsDarkAI) {
+            board[move.r][move.c] = { ...DARK_PROMO[0], faction: "dark", hasMoved: true };
+            finishTurnAfterMove(board[move.r][move.c], !!move.godBend);
+          } else { renderBoard(); openPromoModal(move.r, move.c, mover.faction, !!move.godBend, vx, vy); }
+          return;
+        }
+        finishTurnAfterMove(mover, !!move.godBend);
+      };
+
+      if (targetPiece) playClashSequence(mover, targetPiece, vx, vy, !!move.godBend, finalize);
+      else finalize();
+    });
+  }
+
+  function handleSquareClick(r, c) {
+    if (gameOver || pendingPromo || isAnimating) return;
+    cursor = { r, c };
+    const clicked = board[r][c]; if (clicked) inspectPiece(clicked);
+    if (turn === "dark" && vsDarkAI) return;
+    const chosenMove = selected ? legalMoves.find(m => m.r === r && m.c === c) : null;
+    if (chosenMove) { executeMove(selected.r, selected.c, chosenMove); return; }
+    if (clicked && clicked.faction === turn) { selected = { r, c }; legalMoves = getStrictLegalMoves(r, c); }
+    else { selected = null; legalMoves = []; }
+    renderBoard();
+  }
+
+  document.getElementById("godBendBtn").onclick = () => {
+    if (!godModeUnlocked) return;
+    godBendArmed = !godBendArmed;
+    if (selected) legalMoves = getStrictLegalMoves(selected.r, selected.c);
+    updateTurnUI(); renderBoard();
+  };
+  document.getElementById("endResetBtn").onclick = initBoard;
+
+  /* =========================================================
+     6. FULLSCREEN, CAMERA & VFX CANVAS
+     ========================================================= */
+  function toggleFullscreen() {
+    document.body.classList.toggle("theater-mode");
+    const isT = document.body.classList.contains("theater-mode");
+    document.getElementById("fullscreenBtn").textContent = isT ? "EXIT [F]" : "FULL [F]";
+    if (isT && !document.fullscreenElement && document.documentElement.requestFullscreen) document.documentElement.requestFullscreen().catch(() => {});
+    else if (!isT && document.fullscreenElement && document.exitFullscreen) document.exitFullscreen().catch(() => {});
+    setTimeout(resizeVfx, 120);
+  }
+  document.getElementById("fullscreenBtn").onclick = toggleFullscreen;
+  function applyCamera() {
+    const p = CAM_PRESETS[camIndex];
+    document.documentElement.style.setProperty("--cam-rx", `${p.rx}deg`);
+    document.documentElement.style.setProperty("--cam-rz", `${p.rz + (boardFlipped ? 180 : 0)}deg`);
+    ["cam3dBtn", "camIsoBtn", "camTopBtn"].forEach((id, i) => document.getElementById(id).classList.toggle("active", i === camIndex));
+  }
+  document.getElementById("cam3dBtn").onclick = () => { camIndex = 0; applyCamera(); };
+  document.getElementById("camIsoBtn").onclick = () => { camIndex = 1; applyCamera(); };
+  document.getElementById("camTopBtn").onclick = () => { camIndex = 2; applyCamera(); };
+  document.getElementById("flipBoardBtn").onclick = () => { boardFlipped = !boardFlipped; applyCamera(); };
+
+  const vfxCanvas = document.getElementById("vfxCanvas"), vfxCtx = vfxCanvas.getContext("2d");
+  let particles = [], rings = [], beams = [];
+  function resizeVfx() { const r = document.getElementById("arenaWrap").getBoundingClientRect(); if (r.width > 0) { vfxCanvas.width = r.width; vfxCanvas.height = r.height; } }
+  window.addEventListener("resize", resizeVfx); resizeVfx();
+  function spawnShockwave(x, y, color, count = 20) {
+    rings.push({ x, y, r: 8, alpha: 1, color });
+    for (let i = 0; i < count; i++) {
+      const a = (Math.PI * 2 * i) / count + Math.random() * 0.4, s = 1.8 + Math.random() * 4.8;
+      particles.push({ x, y, vx: Math.cos(a) * s, vy: Math.sin(a) * s, life: 1, decay: 0.022, size: 2.8, color });
+    }
+  }
+  function animateVfx() {
+    vfxCtx.clearRect(0, 0, vfxCanvas.width, vfxCanvas.height);
+    beams = beams.filter(bm => { bm.alpha -= 0.045; if (bm.alpha <= 0) return false; vfxCtx.beginPath(); vfxCtx.moveTo(bm.x1, bm.y1); vfxCtx.lineTo(bm.x2, bm.y2); vfxCtx.strokeStyle = bm.color; vfxCtx.globalAlpha = bm.alpha; vfxCtx.lineWidth = 4 * bm.alpha; vfxCtx.stroke(); return true; });
+    rings = rings.filter(rg => { rg.r += 4.2; rg.alpha -= 0.032; if (rg.alpha <= 0) return false; vfxCtx.beginPath(); vfxCtx.arc(rg.x, rg.y, rg.r, 0, Math.PI * 2); vfxCtx.strokeStyle = rg.color; vfxCtx.globalAlpha = rg.alpha; vfxCtx.lineWidth = 2.6; vfxCtx.stroke(); return true; });
+    particles = particles.filter(pt => { pt.x += pt.vx; pt.y += pt.vy; pt.vx *= 0.96; pt.vy *= 0.96; pt.life -= pt.decay; if (pt.life <= 0) return false; vfxCtx.fillStyle = pt.color; vfxCtx.globalAlpha = pt.life; vfxCtx.fillRect(pt.x, pt.y, pt.size, pt.size); return true; });
+    vfxCtx.globalAlpha = 1; requestAnimationFrame(animateVfx);
+  }
+  animateVfx();
+
+  /* =========================================================
+     7. WEB AUDIO ENGINE, WARRIOR RADIO & POLAR TURNTABLES
+     ========================================================= */
+  const AudioCtx = window.AudioContext || window.webkitAudioContext;
+  let ctx = null, masterGain, compressor, analyser, recDest, mediaRecorder = null, recChunks = [];
+  let synthBus, synthFilter, synthShaper, synthDelay, synthDelayFb, synthDelayWet, cachedNoise = null;
+  let radioGain, radioAnalyser, radioFilter, radioOn = false, radioChaos = false, radioNodes = null, radioTimer = null, radioStep = 0;
+  let vizMode = "scope", libraryTracks = [];
+  const LOCK_432_RATIO = 432 / 440, BASE_OMEGA = (33.333 / 60) * Math.PI * 2;
+
+  function makeDistortionCurve(pct) {
+    const k = pct * 2.4, n = 256, curve = new Float32Array(n);
+    for (let i = 0; i < n; i++) { const x = (i * 2) / n - 1; curve[i] = k <= 0 ? x : ((3 + k) * x * 20 * (Math.PI / 180)) / (Math.PI + k * Math.abs(x)); }
+    return curve;
+  }
+
+  function ensureAudio() {
+    if (ctx) { if (ctx.state === "suspended") ctx.resume(); return; }
+    ctx = new AudioCtx();
+    masterGain = ctx.createGain(); masterGain.gain.value = 0.85;
+    compressor = ctx.createDynamicsCompressor();
+    analyser = ctx.createAnalyser(); analyser.fftSize = 256;
+    recDest = ctx.createMediaStreamDestination();
+    masterGain.connect(compressor); compressor.connect(analyser); analyser.connect(ctx.destination); compressor.connect(recDest);
+
+    radioGain = ctx.createGain(); radioGain.gain.value = parseFloat(document.getElementById("radioVol").value);
+    radioFilter = ctx.createBiquadFilter(); radioFilter.type = "lowpass"; radioFilter.frequency.value = 1400; radioFilter.Q.value = 2.5;
+    radioAnalyser = ctx.createAnalyser(); radioAnalyser.fftSize = 128;
+    radioFilter.connect(radioGain); radioGain.connect(radioAnalyser); radioAnalyser.connect(masterGain);
+
+    cachedNoise = ctx.createBuffer(1, ctx.sampleRate, ctx.sampleRate);
+    const nd = cachedNoise.getChannelData(0); for (let i = 0; i < nd.length; i++) nd[i] = Math.random() * 2 - 1;
+
+    synthBus = ctx.createGain(); synthBus.gain.value = 0.78;
+    synthShaper = ctx.createWaveShaper(); synthShaper.oversample = "2x";
+    synthFilter = ctx.createBiquadFilter(); synthFilter.type = "lowpass";
+    synthDelay = ctx.createDelay(1.0); synthDelay.delayTime.value = 0.28;
+    synthDelayFb = ctx.createGain(); synthDelayFb.gain.value = 0.32;
+    synthDelayWet = ctx.createGain();
+    synthBus.connect(synthShaper); synthShaper.connect(synthFilter); synthFilter.connect(masterGain);
+    synthFilter.connect(synthDelay); synthDelay.connect(synthDelayFb); synthDelayFb.connect(synthDelay);
+    synthDelay.connect(synthDelayWet); synthDelayWet.connect(masterGain);
+
+    updateSynthFX(); decks.A.initNodes(); decks.B.initNodes();
+    createDefaultGrooveBuffer("A"); createDefaultGrooveBuffer("B");
+    drawVisualizers();
+  }
+  document.body.addEventListener("pointerdown", () => { if (ctx && ctx.state === "suspended") ctx.resume(); });
+
+  function syncRadioUI() {
+    document.getElementById("topRadioBtn").textContent = radioOn ? "432Hz SYNTH: ON" : "432Hz SYNTH: OFF";
+    document.getElementById("topRadioBtn").classList.toggle("active", radioOn);
+    document.getElementById("radioPowerBtn").textContent = radioOn ? "STOP 432Hz SYNTH" : "START 432Hz SYNTH";
+    document.getElementById("radioPowerBtn").classList.toggle("active", radioOn);
+    document.getElementById("radioChaosBtn").textContent = `CHAOS FM: ${radioChaos ? "ENGAGED" : "OFF"}`;
+    document.getElementById("radioChaosBtn").classList.toggle("active", radioChaos);
+    document.getElementById("radioFreqLbl").textContent = radioOn ? `YOUTUBE READY | 432Hz ${radioChaos ? "CHAOS FM" : "LOCKED"}` : "YOUTUBE PLAYLIST READY | 432Hz STANDBY";
+  }
+
+  function startWarriorRadio() {
+    ensureAudio(); if (radioOn) return;
+    const now = ctx.currentTime;
+    const carrier = ctx.createOscillator(), sub = ctx.createOscillator(), fifth = ctx.createOscillator();
+    const mod = ctx.createOscillator(), modGain = ctx.createGain();
+    const cGain = ctx.createGain(), sGain = ctx.createGain(), fGain = ctx.createGain();
+    carrier.type = "triangle"; carrier.frequency.setValueAtTime(432, now);
+    sub.type = "sine"; sub.frequency.setValueAtTime(54, now);
+    fifth.type = "sine"; fifth.frequency.setValueAtTime(108, now);
+    mod.type = "sawtooth"; mod.frequency.setValueAtTime(radioChaos ? 86.4 : 4.5, now);
+    modGain.gain.setValueAtTime(radioChaos ? 190 : 3.5, now);
+    cGain.gain.value = 0.14; sGain.gain.value = 0.42; fGain.gain.value = 0.18;
+    mod.connect(modGain).connect(carrier.frequency);
+    carrier.connect(cGain).connect(radioFilter); sub.connect(sGain).connect(radioFilter); fifth.connect(fGain).connect(radioFilter);
+    carrier.start(now); sub.start(now); fifth.start(now); mod.start(now);
+    radioNodes = { carrier, sub, fifth, mod, modGain, cGain, sGain, fGain };
+    radioOn = true;
+    const pulseTick = () => {
+      if (!radioOn) return;
+      const stepMs = Math.round((60000 / (parseFloat(document.getElementById("radioTempo").value) || 128)) / 2);
+      const t = ctx.currentTime, notes = radioChaos ? [108,121.5,162,96,144,108,81,162] : [108,108,162,108,216,162,144,108];
+      const o = ctx.createOscillator(), g = ctx.createGain();
+      o.type = radioChaos ? "sawtooth" : "sine"; o.frequency.setValueAtTime(notes[radioStep % notes.length], t);
+      g.gain.setValueAtTime(radioStep % 4 === 0 ? 0.28 : 0.14, t); g.gain.exponentialRampToValueAtTime(0.001, t + (stepMs / 1000) * 0.85);
+      o.connect(g).connect(radioFilter); o.start(t); o.stop(t + (stepMs / 1000));
+      radioFilter.frequency.setTargetAtTime(radioChaos ? 420 + ((radioStep * 310) % 2400) : 1150, t, 0.08);
+      radioStep++; radioTimer = setTimeout(pulseTick, stepMs);
+    };
+    pulseTick(); syncRadioUI();
+  }
+  function stopWarriorRadio() {
+    radioOn = false; clearTimeout(radioTimer); radioTimer = null;
+    if (radioNodes) { Object.values(radioNodes).forEach(n => { try { if (n.stop) n.stop(); n.disconnect(); } catch (_) {} }); radioNodes = null; }
+    syncRadioUI();
+  }
+  document.getElementById("topRadioBtn").onclick = () => radioOn ? stopWarriorRadio() : startWarriorRadio();
+  document.getElementById("radioPowerBtn").onclick = () => radioOn ? stopWarriorRadio() : startWarriorRadio();
+  document.getElementById("radioChaosBtn").onclick = () => {
+    radioChaos = !radioChaos;
+    if (radioOn && radioNodes && ctx) {
+      radioNodes.mod.frequency.setTargetAtTime(radioChaos ? 86.4 : 4.5, ctx.currentTime, 0.08);
+      radioNodes.modGain.gain.setTargetAtTime(radioChaos ? 190 : 3.5, ctx.currentTime, 0.08);
+    }
+    syncRadioUI();
+  };
+  document.getElementById("radioVol").oninput = (e) => { ensureAudio(); radioGain.gain.setTargetAtTime(parseFloat(e.target.value), ctx.currentTime, 0.02); };
+
+  function updateSynthFX() {
+    if (!ctx) return;
+    synthFilter.frequency.setTargetAtTime(80 * Math.pow(200, parseFloat(document.getElementById("synthCut").value) / 100), ctx.currentTime, 0.02);
+    synthFilter.Q.setTargetAtTime(parseFloat(document.getElementById("synthRes").value), ctx.currentTime, 0.02);
+    synthShaper.curve = makeDistortionCurve(parseFloat(document.getElementById("synthDrive").value));
+    synthDelayWet.gain.setTargetAtTime((parseFloat(document.getElementById("synthDelay").value) / 100) * 0.6, ctx.currentTime, 0.02);
+  }
+  ["synthCut", "synthRes", "synthDrive", "synthDelay"].forEach(id => document.getElementById(id).oninput = () => { ensureAudio(); updateSynthFX(); });
+
+  function makeReversedBuffer(buf) {
+    const rev = ctx.createBuffer(buf.numberOfChannels, buf.length, buf.sampleRate);
+    for (let ch = 0; ch < buf.numberOfChannels; ch++) { const s = buf.getChannelData(ch), d = rev.getChannelData(ch); for (let i = 0, j = s.length - 1; i < s.length; i++, j--) d[i] = s[j]; }
+    return rev;
+  }
+  function fmtTime(sec) { const s = Math.max(0, Math.floor(sec)); return `${String(Math.floor(s / 60)).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}`; }
+
+  class PolarDirectDriveDeck {
+    constructor(id) {
+      this.id = id;
+      this.vinyl = document.getElementById(`vinyl${id}`); this.armEl = document.getElementById(`arm${id}`);
+      this.zoneEl = document.getElementById(`zone${id}`); this.posEl = document.getElementById(`pos${id}`);
+      this.rpmEl = document.getElementById(`deck${id}Rpm`); this.playBtn = document.getElementById(`play${id}`);
+      this.selectEl = document.getElementById(`selectDeck${id}`); this.lock432Btn = document.getElementById(`lock432${id}`);
+      this.baseBpmEl = document.getElementById(`baseBpm${id}`); this.waveCanvas = document.getElementById(`wave${id}`);
+      this.waveCache = document.createElement("canvas"); this.waveCache.width = this.waveCanvas.width; this.waveCache.height = this.waveCanvas.height;
+      this.speedEl = document.getElementById(`speed${id}`); this.torqueEl = document.getElementById(`torque${id}`);
+      this.eqLowEl = document.getElementById(`eqLow${id}`); this.eqMidEl = document.getElementById(`eqMid${id}`);
+      this.eqHighEl = document.getElementById(`eqHigh${id}`); this.fltEl = document.getElementById(`flt${id}`);
+      this.nameEl = document.getElementById(`trackName${id}`);
+      this.buffer = null; this.revBuffer = null; this.source = null; this.sourceGain = null;
+      this.motorOn = false; this.reversed = false; this.looping = true; this.lock432 = false;
+      this.cueSec = 0; this.playhead = 0; this.angle = 0; this.velocity = 0; this.rimBend = 0;
+      this.activePointerId = null; this.touchMode = null; this.lastAngle = 0; this.lastTouchTime = 0; this.velHist = [];
+      this.markIn = 0; this.markOut = 2.0; this.trackIdx = -1; this.loadToken = 0;
+      this.bindPolarTouch();
+    }
+    initNodes() {
+      this.low = ctx.createBiquadFilter(); this.low.type = "lowshelf"; this.low.frequency.value = 240;
+      this.mid = ctx.createBiquadFilter(); this.mid.type = "peaking"; this.mid.frequency.value = 1100;
+      this.high = ctx.createBiquadFilter(); this.high.type = "highshelf"; this.high.frequency.value = 3400;
+      this.filter = ctx.createBiquadFilter(); this.filter.type = "lowpass"; this.filter.frequency.value = 16000;
+      this.gain = ctx.createGain(); this.gain.gain.value = 0.7;
+      this.low.connect(this.mid); this.mid.connect(this.high); this.high.connect(this.filter);
+      this.filter.connect(this.gain); this.gain.connect(masterGain);
+    }
+    setBuffer(buf, label) {
+      this.fadeOutCurrent(0.004); this.buffer = buf; this.revBuffer = makeReversedBuffer(buf);
+      this.playhead = 0; this.cueSec = 0; this.markIn = 0; this.markOut = Math.min(2.5, buf.duration);
+      this.nameEl.textContent = label; this.rebuildWaveCache(); this.renderWaveWithPlayhead();
+      if (this.motorOn) this.crossfadeToStream(this.velocity < 0);
+    }
+    fadeOutCurrent(fadeSec = 0.005) {
+      if (!this.source) return;
+      const oldSrc = this.source, oldGain = this.sourceGain;
+      this.source = null; this.sourceGain = null; oldSrc.onended = null;
+      const now = ctx.currentTime;
+      try {
+        oldGain.gain.cancelScheduledValues(now); oldGain.gain.setValueAtTime(oldGain.gain.value, now);
+        oldGain.gain.linearRampToValueAtTime(0.0001, now + fadeSec); oldSrc.stop(now + fadeSec + 0.002);
+        oldSrc.onended = () => { try { oldSrc.disconnect(); oldGain.disconnect(); } catch (_) {} };
+      } catch (_) { try { oldSrc.disconnect(); oldGain.disconnect(); } catch (__) {} }
+    }
+    crossfadeToStream(isRev) {
+      if (!this.buffer || !ctx) return;
+      const now = ctx.currentTime; this.fadeOutCurrent(0.005);
+      const src = ctx.createBufferSource(), sg = ctx.createGain();
+      src.buffer = isRev ? this.revBuffer : this.buffer; src.loop = this.looping;
+      const dur = this.buffer.duration, startOff = isRev ? Math.max(0, dur - (this.playhead % dur)) : (this.playhead % dur);
+      src.playbackRate.setValueAtTime(Math.max(0.05, Math.min(3.5, Math.abs(this.velocity) || 0.05)), now);
+      sg.gain.setValueAtTime(0.0001, now); sg.gain.linearRampToValueAtTime(1.0, now + 0.005);
+      src.connect(sg); sg.connect(this.low);
+      src.onended = () => { try { src.disconnect(); sg.disconnect(); } catch (_) {} if (this.source === src) { this.source = null; this.sourceGain = null; if (!this.looping && this.motorOn && Math.abs(this.velocity) > 0.04) this.loadNextTrack(); } };
+      src.start(now, startOff % dur); this.source = src; this.sourceGain = sg; this.streamRev = isRev;
+    }
+    toggle() {
+      ensureAudio(); this.motorOn = !this.motorOn;
+      this.playBtn.classList.toggle("active", this.motorOn); this.armEl.classList.toggle("engaged", this.motorOn);
+      if (this.motorOn && Math.abs(this.velocity) < 0.08) { this.velocity = this.reversed ? -0.2 : 0.2; this.crossfadeToStream(this.reversed); }
+      applyCrossfader();
+    }
+    jumpTo(sec) { ensureAudio(); if (!this.buffer) return; this.playhead = ((sec % this.buffer.duration) + this.buffer.duration) % this.buffer.duration; this.renderWaveWithPlayhead(); if (this.motorOn || Math.abs(this.velocity) > 0.05) this.crossfadeToStream(this.velocity < 0); }
+    stepPhysics(dt) {
+      if (!this.buffer) return;
+      const baseSpeed = parseFloat(this.speedEl.value) * (this.lock432 ? LOCK_432_RATIO : 1.0);
+      const targetSpeed = (baseSpeed + this.rimBend) * (this.reversed ? -1 : 1);
+      if (!physicsMode) this.velocity = this.motorOn ? targetSpeed : 0;
+      else if (this.touchMode === "scratch") { if (performance.now() - this.lastTouchTime > 38) this.velocity *= 0.65; }
+      else if (this.motorOn) this.velocity += (targetSpeed - this.velocity) * parseFloat(this.torqueEl.value);
+      else { this.velocity *= 0.935; if (Math.abs(this.velocity) < 0.02) this.velocity = 0; }
+      if (this.touchMode !== "rim") this.rimBend *= 0.82;
+      this.rpmEl.textContent = `${(this.velocity * 33.33).toFixed(1)} RPM | ${((parseFloat(this.baseBpmEl.value) || 120) * baseSpeed).toFixed(1)} BPM`;
+      if (Math.abs(this.velocity) > 0.04) {
+        const wantRev = this.velocity < 0;
+        if (!this.source || this.streamRev !== wantRev) this.crossfadeToStream(wantRev);
+        if (this.source) this.source.playbackRate.setTargetAtTime(Math.min(3.5, Math.abs(this.velocity)), ctx.currentTime, 0.014);
+        this.playhead = (this.playhead + this.velocity * dt + this.buffer.duration) % this.buffer.duration;
+        this.angle = (this.angle + (this.velocity * BASE_OMEGA * (180 / Math.PI)) * dt) % 360;
+        this.vinyl.style.transform = `rotate(${this.angle}deg)`; this.posEl.textContent = fmtTime(this.playhead); this.renderWaveWithPlayhead();
+      } else this.fadeOutCurrent(0.005);
+    }
+    fling(impulse) { ensureAudio(); if (!physicsMode) return; this.velocity = impulse; if (!this.source && this.buffer) this.crossfadeToStream(impulse < 0); }
+    async loadTrackUrl(url, label) { const token = ++this.loadToken; ensureAudio(); try { const res = await fetch(url); if (!res.ok) return; const dec = await ctx.decodeAudioData(await res.arrayBuffer()); if (token === this.loadToken) this.setBuffer(dec, label); } catch (_) {} }
+    async loadNextTrack() { if (!libraryTracks.length) return; this.trackIdx = (this.trackIdx + 1) % libraryTracks.length; const t = libraryTracks[this.trackIdx]; this.selectEl.value = t.url; await this.loadTrackUrl(t.url, t.name); this.motorOn = true; this.playBtn.classList.add("active"); this.armEl.classList.add("engaged"); }
+    rebuildWaveCache() {
+      if (!this.buffer) return;
+      const c = this.waveCache, wctx = c.getContext("2d"), data = this.buffer.getChannelData(0), step = Math.ceil(data.length / c.width);
+      wctx.fillStyle = "#050709"; wctx.fillRect(0, 0, c.width, c.height);
+      const inX = (this.markIn / this.buffer.duration) * c.width, outX = (this.markOut / this.buffer.duration) * c.width;
+      wctx.fillStyle = "rgba(200,155,60,0.22)"; wctx.fillRect(Math.min(inX, outX), 0, Math.abs(outX - inX), c.height);
+      wctx.strokeStyle = this.id === "A" ? "#6c7a52" : "#8f3434"; wctx.beginPath();
+      for (let i = 0; i < c.width; i++) { let max = 0; for (let j = 0; j < step; j++) { const v = Math.abs(data[i * step + j] || 0); if (v > max) max = v; } const y = (1 - max) * (c.height / 2); wctx.moveTo(i, y); wctx.lineTo(i, c.height - y); }
+      wctx.stroke();
+    }
+    renderWaveWithPlayhead() { if (!this.buffer) return; const c = this.waveCanvas, wctx = c.getContext("2d"); wctx.drawImage(this.waveCache, 0, 0); wctx.fillStyle = "#e5c06e"; wctx.fillRect((this.playhead / this.buffer.duration) * c.width - 1, 0, 2, c.height); }
+    bindPolarTouch() {
+      const getPolar = (e) => { const r = this.vinyl.getBoundingClientRect(), dx = e.clientX - (r.left + r.width / 2), dy = e.clientY - (r.top + r.height / 2); return { ang: Math.atan2(dy, dx), dist: Math.hypot(dx, dy), radius: r.width / 2 }; };
+      this.vinyl.addEventListener("pointerdown", (e) => {
+        if (!physicsMode || this.activePointerId !== null) return; e.preventDefault(); ensureAudio();
+        this.activePointerId = e.pointerId; this.vinyl.setPointerCapture(e.pointerId);
+        const { ang, dist, radius } = getPolar(e); this.lastAngle = ang; this.lastTouchTime = performance.now(); this.velHist = [];
+        if (dist > radius * 0.80) { this.touchMode = "rim"; this.zoneEl.textContent = "RIM: PITCH BEND"; }
+        else { this.touchMode = "scratch"; this.velocity = 0; this.zoneEl.textContent = "SLIPMAT: POLAR SCRATCH"; }
+        this.vinyl.classList.add("gripped");
+      });
+      this.vinyl.addEventListener("pointermove", (e) => {
+        if (e.pointerId !== this.activePointerId) return; e.preventDefault();
+        const now = performance.now(), dt = Math.max(0.004, (now - this.lastTouchTime) / 1000), { ang } = getPolar(e);
+        let dAng = ang - this.lastAngle; if (dAng > Math.PI) dAng -= Math.PI * 2; if (dAng < -Math.PI) dAng += Math.PI * 2;
+        this.lastAngle = ang; this.lastTouchTime = now;
+        if (this.touchMode === "rim") this.rimBend = Math.max(-0.25, Math.min(0.25, dAng * 4.5));
+        else if (this.touchMode === "scratch") { const iv = Math.max(-3.5, Math.min(3.5, (dAng / dt) / BASE_OMEGA)); this.velocity = this.velocity * 0.35 + iv * 0.65; this.velHist.push(this.velocity); if (this.velHist.length > 4) this.velHist.shift(); }
+      });
+      const release = (e) => {
+        if (e.pointerId !== this.activePointerId) return;
+        if (this.touchMode === "scratch" && this.velHist.length && (performance.now() - this.lastTouchTime < 75)) this.velocity = this.velHist.reduce((a, b) => a + b, 0) / this.velHist.length;
+        this.activePointerId = null; this.touchMode = null; this.vinyl.classList.remove("gripped"); this.zoneEl.textContent = "INNER: POLAR SCRATCH | RIM: BEND";
+      };
+      this.vinyl.addEventListener("pointerup", release); this.vinyl.addEventListener("pointercancel", release);
+      this.waveCanvas.onclick = (e) => { if (!this.buffer) return; const r = this.waveCanvas.getBoundingClientRect(); this.jumpTo(((e.clientX - r.left) / r.width) * this.buffer.duration); };
+    }
+  }
+
+  const decks = { A: new PolarDirectDriveDeck("A"), B: new PolarDirectDriveDeck("B") };
+  let lastFrame = performance.now();
+  function physicsLoop(now) { const dt = Math.min(0.05, (now - lastFrame) / 1000); lastFrame = now; decks.A.stepPhysics(dt); decks.B.stepPhysics(dt); requestAnimationFrame(physicsLoop); }
+  requestAnimationFrame(physicsLoop);
+
+  function createDefaultGrooveBuffer(id) {
+    const sr = ctx.sampleRate, len = sr * 4, buf = ctx.createBuffer(2, len, sr), L = buf.getChannelData(0), R = buf.getChannelData(1), f0 = id === "A" ? 54 : 46;
+    for (let i = 0; i < len; i++) { const t = i / sr, b = (t * 2) % 1; L[i] = R[i] = (Math.sin(2 * Math.PI * (f0 + 95 * Math.exp(-b * 26)) * b) * Math.exp(-b * 7) * 0.6 + Math.sin(2 * Math.PI * f0 * t) * 0.25 + (((t * 4) % 1) < 0.04 ? (Math.random() * 2 - 1) * 0.14 : 0)) * 0.72; }
+    decks[id].setBuffer(buf, id === "A" ? "432Hz Citadel Groove" : "Shadow Pulse Loop");
+  }
+  function applyCrossfader() { if (!ctx) return; const x = parseFloat(document.getElementById("crossfader").value); decks.A.gain.gain.setTargetAtTime(Math.cos(x * 0.5 * Math.PI), ctx.currentTime, 0.02); decks.B.gain.gain.setTargetAtTime(Math.cos((1 - x) * 0.5 * Math.PI), ctx.currentTime, 0.02); }
+  document.getElementById("crossfader").oninput = applyCrossfader;
+
+  const HOOK_KEYS = ["5", "6", "7", "8", "9", "0"];
+  const hooks = HOOK_KEYS.map(k => ({ key: k, buffer: null, label: "Empty", looping: false, src: null, oneshots: new Set() }));
+  let nextHookIdx = 0;
+  function renderHooks() {
+    const hg = document.getElementById("hookGrid"); hg.innerHTML = "";
+    hooks.forEach((hk, i) => {
+      const el = document.createElement("div"); el.className = `hook-slot ${hk.buffer ? "loaded" : ""} ${hk.looping ? "looping" : ""}`;
+      el.innerHTML = `<div class="hook-head"><span>HK ${i + 1} [${hk.key}]</span><span>${hk.looping ? "LOOP" : "1-SHOT"}</span></div><div class="hook-label">${hk.label}</div><div style="display:flex;gap:4px;"><button style="flex:1;padding:3px;" data-a="p">PLAY</button><button style="flex:1;padding:3px;" class="${hk.looping ? "btn-light active" : ""}" data-a="l">LOOP</button></div>`;
+      el.querySelector('[data-a="p"]').onclick = () => triggerHook(i, false);
+      el.querySelector('[data-a="l"]').onclick = () => triggerHook(i, true);
+      hg.appendChild(el);
+    });
+  }
+  function triggerHook(idx, toggleLoop) {
+    ensureAudio(); const hk = hooks[idx]; if (!hk.buffer) return;
+    if (toggleLoop) {
+      if (hk.looping) { if (hk.src) { try { hk.src.stop(); } catch (_) {} hk.src = null; } hk.looping = false; }
+      else { const s = ctx.createBufferSource(); s.buffer = hk.buffer; s.loop = true; s.connect(masterGain); s.start(); hk.src = s; hk.looping = true; }
+      renderHooks(); return;
+    }
+    const s = ctx.createBufferSource(); s.buffer = hk.buffer; s.connect(masterGain); hk.oneshots.add(s); s.onended = () => { hk.oneshots.delete(s); try { s.disconnect(); } catch (_) {} }; s.start();
+  }
+  document.getElementById("stopHooksBtn").onclick = () => { hooks.forEach(hk => { if (hk.src) { try { hk.src.stop(); } catch (_) {} hk.src = null; } hk.oneshots.forEach(s => { try { s.stop(); } catch (_) {} }); hk.oneshots.clear(); hk.looping = false; }); renderHooks(); };
+  function clipDeckToHook(deck) {
+    ensureAudio(); if (!deck.buffer) return;
+    const start = Math.min(deck.markIn, deck.markOut), dur = Math.max(0.25, Math.abs(deck.markOut - deck.markIn));
+    const sr = deck.buffer.sampleRate, sIdx = Math.floor(start * sr), len = Math.min(Math.floor(dur * sr), deck.buffer.length - sIdx);
+    const clip = ctx.createBuffer(deck.buffer.numberOfChannels, len, sr);
+    for (let ch = 0; ch < deck.buffer.numberOfChannels; ch++) clip.getChannelData(ch).set(deck.buffer.getChannelData(ch).subarray(sIdx, sIdx + len));
+    const slot = hooks[nextHookIdx]; if (slot.src) { try { slot.src.stop(); } catch (_) {} slot.src = null; slot.looping = false; }
+    slot.buffer = clip; slot.label = `${deck.id}: ${start.toFixed(1)}s (${dur.toFixed(1)}s)`;
+    nextHookIdx = (nextHookIdx + 1) % hooks.length; renderHooks();
+  }
+
+  ["A", "B"].forEach(id => {
+    const d = decks[id];
+    document.getElementById(`play${id}`).onclick = () => d.toggle();
+    document.getElementById(`next${id}`).onclick = () => d.loadNextTrack();
+    d.lock432Btn.onclick = () => { d.lock432 = !d.lock432; d.lock432Btn.classList.toggle("active", d.lock432); };
+    document.getElementById(`cueSet${id}`).onclick = () => { d.cueSec = d.playhead; };
+    document.getElementById(`cueJump${id}`).onclick = () => d.jumpTo(d.cueSec);
+    document.getElementById(`loop${id}`).onclick = (e) => { d.looping = !d.looping; if (d.source) d.source.loop = d.looping; e.target.classList.toggle("active", d.looping); };
+    document.getElementById(`rev${id}`).onclick = (e) => { d.reversed = !d.reversed; e.target.classList.toggle("active", d.reversed); };
+    document.getElementById(`markIn${id}`).onclick = () => { d.markIn = d.playhead; d.rebuildWaveCache(); d.renderWaveWithPlayhead(); document.getElementById("clipRangeLbl").textContent = `CLIP ${id}: ${d.markIn.toFixed(1)}s - ${d.markOut.toFixed(1)}s`; };
+    document.getElementById(`markOut${id}`).onclick = () => { d.markOut = d.playhead; d.rebuildWaveCache(); d.renderWaveWithPlayhead(); document.getElementById("clipRangeLbl").textContent = `CLIP ${id}: ${d.markIn.toFixed(1)}s - ${d.markOut.toFixed(1)}s`; };
+    document.getElementById(`clipHook${id}`).onclick = () => clipDeckToHook(d);
+    d.eqLowEl.oninput = () => { ensureAudio(); d.low.gain.setTargetAtTime(parseFloat(d.eqLowEl.value), ctx.currentTime, 0.02); };
+    d.eqMidEl.oninput = () => { ensureAudio(); d.mid.gain.setTargetAtTime(parseFloat(d.eqMidEl.value), ctx.currentTime, 0.02); };
+    d.eqHighEl.oninput = () => { ensureAudio(); d.high.gain.setTargetAtTime(parseFloat(d.eqHighEl.value), ctx.currentTime, 0.02); };
+    d.fltEl.oninput = () => { ensureAudio(); d.filter.frequency.setTargetAtTime(80 * Math.pow(200, parseFloat(d.fltEl.value) / 100), ctx.currentTime, 0.02); };
+    document.getElementById(`file${id}`).onchange = async (e) => { const f = e.target.files[0]; if (!f) return; ensureAudio(); d.setBuffer(await ctx.decodeAudioData(await f.arrayBuffer()), f.name); };
+    document.getElementById(`selectDeck${id}`).onchange = async (e) => { if (!e.target.value) return; d.trackIdx = e.target.selectedIndex - 1; await d.loadTrackUrl(e.target.value, e.target.options[e.target.selectedIndex].text); };
+  });
+  document.getElementById("theaterPlayBtn").onclick = () => activeDeck().toggle();
+
+  document.getElementById("specCanvas").onclick = () => { vizMode = vizMode === "scope" ? "bars" : "scope"; document.getElementById("vizModeLbl").textContent = vizMode === "scope" ? "SCOPE" : "SPECTRUM"; };
+  function drawVisualizers() {
+    const sc = document.getElementById("specCanvas"), sctx = sc.getContext("2d");
+    const rc = document.getElementById("radioCanvas"), rctx = rc.getContext("2d");
+    const freqData = new Uint8Array(analyser.frequencyBinCount), timeData = new Uint8Array(analyser.frequencyBinCount), rData = new Uint8Array(radioAnalyser.frequencyBinCount);
+    const loop = () => {
+      analyser.getByteFrequencyData(freqData);
+      document.documentElement.style.setProperty("--bass-glow", (0.20 + ((freqData[0] + freqData[1] + freqData[2] + freqData[3]) / (4 * 255)) * 0.6).toFixed(2));
+      if (document.getElementById("pageStudio").classList.contains("active-page")) {
+        sctx.fillStyle = "#050709"; sctx.fillRect(0, 0, sc.width, sc.height);
+        if (vizMode === "scope") {
+          analyser.getByteTimeDomainData(timeData); sctx.lineWidth = 1.8; sctx.strokeStyle = "#c89b3c"; sctx.beginPath();
+          const sw = sc.width / timeData.length;
+          for (let i = 0; i < timeData.length; i++) { const y = (timeData[i] / 128) * (sc.height / 2); if (i === 0) sctx.moveTo(0, y); else sctx.lineTo(i * sw, y); }
+          sctx.stroke();
+        } else {
+          const bw = sc.width / freqData.length;
+          for (let i = 0; i < freqData.length; i++) { const h = (freqData[i] / 255) * sc.height; sctx.fillStyle = i < freqData.length * 0.5 ? "#6c7a52" : "#8f3434"; sctx.fillRect(i * bw, sc.height - h, bw - 1, h); }
+        }
+        radioAnalyser.getByteFrequencyData(rData); rctx.fillStyle = "#050709"; rctx.fillRect(0, 0, rc.width, rc.height);
+        const rbw = rc.width / rData.length;
+        for (let i = 0; i < rData.length; i++) { const h = (rData[i] / 255) * rc.height; rctx.fillStyle = radioChaos ? "#8f3434" : "#c89b3c"; rctx.fillRect(i * rbw, rc.height - h, rbw - 2, h); }
+      }
+      requestAnimationFrame(loop);
+    };
+    loop();
+  }
+
+  const PAD_KEYS = ["q","w","e","r","t","y","u","i","a","s","d","f","g","h","j","k"];
+  const BANKS = {
+    synth: ["808 SUB","REESE BASS","ACID 303","FM GROWL","432 DRONE","SUPERSAW","IND CHORD","DARK ORGAN","SUB DROP","PLUCK","HOOVER","WOBBLE","CHIME 864","CHOIR PAD","METALLIC","VOID HUM"],
+    drums: ["KICK SLAM","TRAP SNARE","CL HAT","OP HAT","CLAP","RIMSHOT","SUB DROP","GLITCH HIT","TOM LOW","TOM HI","SHAKER","COWBELL","808 KICK","CRACK SNR","CRASH","PERC ZAP"],
+    chaos: ["LASER ZAP","RISER UP","TAPE STOP","SIREN","SONIC HOWL","RIFT DROP","VINYL HIT","BITCRUSH","WARP DOWN","ALARM","STATIC","GHOST","GOD PULSE","SCRATCH FX","PORTAL","IMPLOSION"]
+  };
+  function playNoiseHit(hpFreq, dur, vol, offset = 0, band = false) {
+    const now = ctx.currentTime + offset, src = ctx.createBufferSource(); src.buffer = cachedNoise;
+    const f = ctx.createBiquadFilter(); f.type = band ? "bandpass" : "highpass"; f.frequency.value = hpFreq;
+    const g = ctx.createGain(); g.gain.setValueAtTime(vol, now); g.gain.exponentialRampToValueAtTime(0.001, now + dur);
+    src.connect(f).connect(g).connect(masterGain); src.start(now); src.stop(now + dur + 0.02);
+  }
+  function playSynth(bank, idx) {
+    ensureAudio(); const now = ctx.currentTime;
+    if (bank === "synth" && idx === 0) { const o = ctx.createOscillator(), g = ctx.createGain(); o.frequency.setValueAtTime(110, now); o.frequency.exponentialRampToValueAtTime(43.2, now + 0.12); g.gain.setValueAtTime(0.85, now); g.gain.exponentialRampToValueAtTime(0.001, now + 0.78); o.connect(g).connect(synthBus); o.start(now); o.stop(now + 0.8); return; }
+    if (bank === "drums" && idx === 6) { const o = ctx.createOscillator(), g = ctx.createGain(); o.frequency.setValueAtTime(120, now); o.frequency.exponentialRampToValueAtTime(28, now + 0.9); g.gain.setValueAtTime(0.8, now); g.gain.exponentialRampToValueAtTime(0.001, now + 0.95); o.connect(g).connect(masterGain); o.start(now); o.stop(now + 1.0); return; }
+    if (bank === "drums" && (idx === 1 || idx === 2 || idx === 3 || idx === 4)) { playNoiseHit(idx === 2 ? 7200 : 1200, idx === 3 ? 0.3 : 0.14, 0.42, 0, idx === 4); return; }
+    const o = ctx.createOscillator(), g = ctx.createGain(), fr = [54, 81, 108, 162, 216, 324, 432, 648][idx % 8] * (bank === "chaos" ? 1.5 : 1);
+    o.type = bank === "chaos" ? "sawtooth" : "triangle"; o.frequency.setValueAtTime(fr, now);
+    o.frequency.exponentialRampToValueAtTime(bank === "chaos" && idx % 2 === 0 ? fr * 2.4 : Math.max(30, fr * 0.4), now + 0.28);
+    g.gain.setValueAtTime(0.32, now); g.gain.exponentialRampToValueAtTime(0.001, now + 0.34);
+    o.connect(g).connect(synthBus); o.start(now); o.stop(now + 0.36);
+  }
+
+  const padEls = {};
+  function renderPads() {
+    const bank = document.getElementById("bankSelect").value, grid = document.getElementById("padGrid"); grid.innerHTML = "";
+    PAD_KEYS.forEach((k, i) => {
+      const el = document.createElement("div"); el.className = "pad"; el.innerHTML = `<span class="pkey">${k.toUpperCase()}</span>${BANKS[bank][i]}`;
+      el.addEventListener("pointerdown", e => { e.preventDefault(); el.classList.add("hit"); playSynth(bank, i); setTimeout(() => el.classList.remove("hit"), 110); });
+      grid.appendChild(el); padEls[k] = el;
+    });
+  }
+  document.getElementById("bankSelect").onchange = renderPads; renderPads();
+
+  function activeDeck() { return parseFloat(document.getElementById("crossfader").value) <= 0.5 ? decks.A : decks.B; }
+  const SCRATCH_MAP = [
+    { key: "z", label: "BABY SCR", fn: () => { const d = activeDeck(); d.fling(1.9); setTimeout(() => d.fling(-1.1), 110); setTimeout(() => d.fling(1.6), 220); } },
+    { key: "x", label: "SPINBACK", fn: () => activeDeck().fling(-3.0) },
+    { key: "c", label: "CHIRP", fn: () => { const d = activeDeck(); d.fling(2.2); setTimeout(() => d.fling(-1.4), 95); } },
+    { key: "v", label: "STUTTER", fn: () => { const d = activeDeck(); d.jumpTo(d.playhead - 0.18); } },
+    { key: "b", label: "BRAKE", fn: () => { const d = activeDeck(); d.motorOn = false; d.playBtn.classList.remove("active"); d.armEl.classList.remove("engaged"); } },
+    { key: "m", label: "CUE JUMP", fn: () => activeDeck().jumpTo(activeDeck().cueSec) },
+    { key: ",", label: "NUDGE -", fn: () => activeDeck().fling(0.65) },
+    { key: ".", label: "NUDGE +", fn: () => activeDeck().fling(1.45) }
+  ];
+  const scratchEls = {};
+  SCRATCH_MAP.forEach(item => {
+    const el = document.createElement("div"); el.className = "pad scratch-pad"; el.innerHTML = `<span class="pkey">${item.key.toUpperCase()}</span>${item.label}`;
+    el.addEventListener("pointerdown", e => { e.preventDefault(); el.classList.add("hit"); item.fn(); setTimeout(() => el.classList.remove("hit"), 130); });
+    document.getElementById("scratchGrid").appendChild(el); scratchEls[item.key] = el;
+  });
+
+  /* =========================================================
+     8. 6-DICE CAUSE & EFFECT + PHYSICAL / LAN SSE ENGINE
+     ========================================================= */
+  const EYES = ["LIGHT", "VOID", "CHAOS", "TRUTH", "MIRROR", "OMEGA"];
+  const SLOT_NAMES = ["D20 ACT", "D20 FATE", "8-EYE", "00 INF", "CHAOS 1", "CHAOS 2"];
+  let physVals = [null, null, null, null, null, null], activePhysSlot = 0, lastAppliedRollUuid = null;
+
+  function applyRollPayload(roll, fromRemote = false) {
+    if (roll.roll_uuid && roll.roll_uuid === lastAppliedRollUuid) return;
+    lastAppliedRollUuid = roll.roll_uuid || makeUUID();
+
+    // Apply Skill Equalizer Duel Edge if enabled
+    let actVal = Number(roll.d1);
+    const lElo = getPlayerElo(document.getElementById("pLightName").value);
+    const dElo = getPlayerElo(document.getElementById("pDarkName").value);
+    if (equalizerOn && Math.abs(lElo - dElo) >= 40) {
+      const underdogTurn = (lElo < dElo && turn === "light") || (dElo < lElo && turn === "dark");
+      if (underdogTurn) actVal = Math.min(20, actVal + Math.min(4, Math.floor(Math.abs(lElo - dElo) / 60)));
+    }
+
+    lastDuel = { act: actVal, fate: Number(roll.d2) };
+    activePolarity = roll.eye;
+    riftCharge = Math.min(100, riftCharge + Number(roll.c1) + Number(roll.c2));
+    if (actVal >= Number(roll.d2)) commitment += (actVal === 20 ? 5 : 2);
+
+    const vals = [actVal, roll.d2, roll.eye, roll.tens === 0 ? "00 ∞" : String(roll.tens), roll.c1, roll.c2];
+    vals.forEach((v, i) => {
+      const box = document.getElementById(`die${i}`);
+      box.classList.remove("rolling", "infinity", "crit", "editing"); void box.offsetWidth;
+      box.classList.add("rolling");
+      if ((i === 0 || i === 1) && Number(v) === 20) box.classList.add("crit");
+      if (i === 3 && roll.tens === 0) box.classList.add("infinity");
+      box.querySelector(".die-val").textContent = v;
+    });
+    turnRollLocked = true;
+
+    const ar = document.getElementById("arenaWrap").getBoundingClientRect();
+    if (roll.tens === 0) {
+      godModeUnlocked = true; godRollsCount++;
+      spawnCallout(ar.width / 2, ar.height * 0.35, "∞ GOD MODE UNLOCKED!", "#e5c06e");
+      logEvent("00 INFINITY! Click [∞ ARM GOD MODE] to bend/ignore rules!", "log-god");
+    } else if (riftCharge >= 100) {
+      riftCharge = 0; godModeUnlocked = true;
+      spawnCallout(ar.width / 2, ar.height * 0.35, "RIFT 100% — GOD MODE SURGE!", "#e5c06e");
+      logEvent("RIFT METER 100%! Dimensional Surge unlocked God Mode!", "log-god");
+    } else {
+      spawnCallout(ar.width / 2, ar.height * 0.28, `${roll.eye} POLARITY | ACT ${actVal} vs FATE ${roll.d2}`, "#c89b3c");
+      logEvent(`DICE: ACT ${actVal} / FATE ${roll.d2} | Eye:${roll.eye} | Rift +${Number(roll.c1) + Number(roll.c2)}%`, "log-fx");
+    }
+    updateTurnUI();
+
+    if (diceAffectsMusic && physicsMode) {
+      ensureAudio(); const t = activeDeck();
+      if (roll.tens === 0) { t.fling(-2.8); playSynth("chaos", 12); }
+      else if (roll.eye === "CHAOS" || roll.eye === "VOID") { t.fltEl.value = 45; t.fltEl.oninput(); t.fling(0.5); }
+      else if (roll.eye === "LIGHT" || roll.eye === "TRUTH") { t.fltEl.value = 100; t.fltEl.oninput(); playSynth("synth", 4); }
+      else if (actVal >= 18) t.fling(2.1);
+    }
+  }
+
+  async function publishRoll(roll) {
+    roll.roll_uuid = makeUUID(); applyRollPayload(roll, false);
+    if (!IS_GAS) { try { await fetch("/api/dice", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(roll) }); } catch (_) {} }
+  }
+
+  function renderPhysChips() {
+    document.getElementById("physSlotLbl").textContent = SLOT_NAMES[activePhysSlot];
+    for (let i = 0; i < 6; i++) document.getElementById(`die${i}`).classList.toggle("editing", physicalDiceMode && i === activePhysSlot);
+    const wrap = document.getElementById("physChips"); wrap.innerHTML = "";
+    let opts = [];
+    if (activePhysSlot === 0 || activePhysSlot === 1) opts = Array.from({ length: 20 }, (_, i) => i + 1);
+    else if (activePhysSlot === 2) opts = EYES;
+    else if (activePhysSlot === 3) opts = ["00", "10", "20", "30", "40", "50", "60", "70", "80", "90"];
+    else opts = [1, 2, 3, 4, 5, 6];
+    opts.forEach(val => {
+      const btn = document.createElement("button"); btn.className = "chip-btn"; btn.textContent = val === "00" ? "00 ∞" : String(val);
+      btn.onclick = () => {
+        physVals[activePhysSlot] = val === "00" ? 0 : (activePhysSlot === 2 ? val : Number(val));
+        document.getElementById(`die${activePhysSlot}`).querySelector(".die-val").textContent = val === "00" ? "00 ∞" : String(val);
+        const nextEmpty = physVals.findIndex(v => v === null);
+        activePhysSlot = nextEmpty !== -1 ? nextEmpty : (activePhysSlot + 1) % 6;
+        renderPhysChips();
+      };
+      wrap.appendChild(btn);
+    });
+  }
+  for (let i = 0; i < 6; i++) document.getElementById(`die${i}`).onclick = () => { if (!physicalDiceMode) return; document.getElementById("physDrawer").classList.add("show"); activePhysSlot = i; renderPhysChips(); };
+
+  function commitPhysicalRoll() {
+    if (turnRollLocked) { logEvent("One locked roll per turn — make your chess move first.", "log-dark"); return; }
+    const raw = document.getElementById("quickRollInput").value.trim();
+    if (raw) {
+      const p = raw.split(/[\s,]+/);
+      if (p.length >= 6) {
+        const d1 = Math.max(1, Math.min(20, parseInt(p[0], 10) || 1)), d2 = Math.max(1, Math.min(20, parseInt(p[1], 10) || 1));
+        const eye = EYES.find(e => e.startsWith(p[2].toUpperCase())) || "LIGHT";
+        const tens = p[3] === "00" ? 0 : (Math.floor((parseInt(p[3], 10) || 0) / 10) * 10);
+        const c1 = Math.max(1, Math.min(6, parseInt(p[4], 10) || 1)), c2 = Math.max(1, Math.min(6, parseInt(p[5], 10) || 1));
+        document.getElementById("quickRollInput").value = ""; physVals = [null, null, null, null, null, null];
+        document.getElementById("physDrawer").classList.remove("show");
+        publishRoll({ d1, d2, eye, tens, c1, c2 }); return;
+      }
+    }
+    if (physVals.some(v => v === null)) { logEvent("Fill all 6 dice (or type: 18 7 void 00 4 6).", "log-dark"); return; }
+    const [d1, d2, eye, tens, c1, c2] = physVals; physVals = [null, null, null, null, null, null];
+    document.getElementById("physDrawer").classList.remove("show");
+    publishRoll({ d1, d2, eye, tens, c1, c2 });
+  }
+  document.getElementById("lockPhysRollBtn").onclick = commitPhysicalRoll;
+  document.getElementById("quickRollInput").addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); commitPhysicalRoll(); } });
+
+  function triggerDiceAction() {
+    if (turnRollLocked) { logEvent("Roll already locked for this turn — play your move.", "log-dark"); return; }
+    if (physicalDiceMode) {
+      const dr = document.getElementById("physDrawer"); dr.classList.toggle("show");
+      if (dr.classList.contains("show")) { activePhysSlot = 0; renderPhysChips(); document.getElementById("quickRollInput").focus(); }
+      return;
+    }
+    publishRoll({ d1: cryptoRand(1, 20), d2: cryptoRand(1, 20), eye: EYES[cryptoRand(0, EYES.length - 1)], tens: cryptoRand(0, 9) * 10, c1: cryptoRand(1, 6), c2: cryptoRand(1, 6) });
+  }
+  document.getElementById("rollDiceBtn").onclick = triggerDiceAction;
+  document.getElementById("battleFxBtn").onclick = (e) => { clashFullMode = !clashFullMode; e.target.textContent = clashFullMode ? "CLASH FX: FULL" : "CLASH FX: FAST"; e.target.classList.toggle("active", clashFullMode); };
+  document.getElementById("diceModeBtn").onclick = (e) => {
+    physicalDiceMode = !physicalDiceMode;
+    e.target.textContent = physicalDiceMode ? "DICE: PHYSICAL" : "DICE: DIGITAL";
+    document.getElementById("rollDiceBtn").textContent = physicalDiceMode ? "LOG TABLE ROLL [SPACE]" : "ROLL 6 DICE [SPACE]";
+    if (!physicalDiceMode) document.getElementById("physDrawer").classList.remove("show");
+  };
+  document.getElementById("musicModeBtn").onclick = (e) => { physicsMode = !physicsMode; e.target.textContent = physicsMode ? "DECKS: PHYSICS" : "DECKS: LISTEN"; e.target.classList.toggle("active", physicsMode); };
+  document.getElementById("diceMusicToggle").onclick = (e) => { diceAffectsMusic = !diceAffectsMusic; e.target.textContent = `DICE → FX: ${diceAffectsMusic ? "ON" : "OFF"}`; e.target.classList.toggle("active", diceAffectsMusic); };
+  document.getElementById("aiToggleBtn").onclick = (e) => { vsDarkAI = !vsDarkAI; e.target.textContent = vsDarkAI ? "VS: DARK AI" : "VS: 2-PLAYER"; e.target.classList.toggle("active", vsDarkAI); updateTurnUI(); };
+  document.getElementById("resetGameBtn").onclick = initBoard;
+
+  document.getElementById("recMixBtn").onclick = (e) => {
+    ensureAudio();
+    if (!mediaRecorder || mediaRecorder.state === "inactive") {
+      recChunks = []; const opts = MediaRecorder.isTypeSupported("audio/webm;codecs=opus") ? { mimeType: "audio/webm;codecs=opus" } : {};
+      mediaRecorder = new MediaRecorder(recDest.stream, opts);
+      mediaRecorder.ondataavailable = ev => { if (ev.data.size) recChunks.push(ev.data); };
+      mediaRecorder.onstop = () => { const u = URL.createObjectURL(new Blob(recChunks, { type: mediaRecorder.mimeType || "audio/webm" })); const a = document.createElement("a"); a.href = u; a.download = `wolf_citadel_mix_${Date.now()}.webm`; a.click(); setTimeout(() => URL.revokeObjectURL(u), 5000); };
+      mediaRecorder.start(); e.target.classList.add("active"); e.target.textContent = "STOP REC";
+    } else { mediaRecorder.stop(); e.target.classList.remove("active"); e.target.textContent = "REC MIX"; }
+  };
+
+  document.addEventListener("keydown", (e) => {
+    if (e.target.tagName === "INPUT" || e.target.tagName === "SELECT" || e.repeat) return;
+    const k = e.key.toLowerCase();
+    if (e.key === "Escape") { selected = null; legalMoves = []; document.getElementById("physDrawer").classList.remove("show"); renderBoard(); return; }
+    if (k === "f") { e.preventDefault(); toggleFullscreen(); return; }
+    if (padEls[k]) { e.preventDefault(); padEls[k].dispatchEvent(new Event("pointerdown")); return; }
+    if (scratchEls[k] && physicsMode) { e.preventDefault(); scratchEls[k].dispatchEvent(new Event("pointerdown")); return; }
+    const hkIdx = HOOK_KEYS.indexOf(k); if (hkIdx !== -1) { e.preventDefault(); triggerHook(hkIdx, e.shiftKey); return; }
+    if (e.code === "Space") { e.preventDefault(); triggerDiceAction(); return; }
+    if (k === "[") { camIndex = (camIndex + 2) % 3; applyCamera(); return; }
+    if (k === "]") { camIndex = (camIndex + 1) % 3; applyCamera(); return; }
+    if (k === "-") { const cf = document.getElementById("crossfader"); cf.value = Math.max(0, parseFloat(cf.value) - 0.1).toFixed(2); applyCrossfader(); return; }
+    if (k === "=") { const cf = document.getElementById("crossfader"); cf.value = Math.min(1, parseFloat(cf.value) + 0.1).toFixed(2); applyCrossfader(); return; }
+    if (e.key === "ArrowUp") { e.preventDefault(); cursor.r = (cursor.r + 7) % 8; renderBoard(); return; }
+    if (e.key === "ArrowDown") { e.preventDefault(); cursor.r = (cursor.r + 1) % 8; renderBoard(); return; }
+    if (e.key === "ArrowLeft") { e.preventDefault(); cursor.c = (cursor.c + 7) % 8; renderBoard(); return; }
+    if (e.key === "ArrowRight") { e.preventDefault(); cursor.c = (cursor.c + 1) % 8; renderBoard(); return; }
+    if (e.key === "Enter") { e.preventDefault(); handleSquareClick(cursor.r, cursor.c); }
+  });
+
+  async function bootAssets() {
+    if (IS_GAS) {
+      document.getElementById("syncBadge").textContent = "STATS: GAS LIVE";
+      document.getElementById("syncBadge").className = "sync-pill synced";
+      google.script.run.withSuccessHandler((res) => {
+        if (res && res.players) { playerStatsMap = res.players; localStorage.setItem("wolf_citadel_players", JSON.stringify(playerStatsMap)); refreshSkillHUD(); }
+      }).getPlayerStats();
+      return;
+    }
+    try { const es = new EventSource("/api/dice/stream"); es.addEventListener("dice", ev => { try { applyRollPayload(JSON.parse(ev.data), true); } catch (_) {} }); } catch (_) {}
+    try { const pRes = await fetch("/api/pieces"); if (pRes.ok) { customPieceImages = await pRes.json(); renderBoard(); } } catch (_) {}
+    try {
+      const lRes = await fetch("/api/library");
+      if (lRes.ok) {
+        const lib = await lRes.json(); libraryTracks = lib.tracks || [];
+        ["A", "B"].forEach(id => {
+          const sel = document.getElementById(`selectDeck${id}`);
+          sel.innerHTML = `<option value="">-- Local Tracks (${libraryTracks.length}) --</option>`;
+          libraryTracks.forEach(t => { const o = document.createElement("option"); o.value = t.url; o.textContent = t.name; sel.appendChild(o); });
+        });
+      }
+    } catch (_) {}
+  }
+
+  applyCamera(); initBoard(); renderHooks(); bootAssets();
+})();
+// 🌀🧬🙃☯️🫠🧬🌀#I8A🍎
+</script>
+</body>
+</html>
+<!-- 🌀🧬🙃☯️🫠🧬🌀#I8A🍎 -->

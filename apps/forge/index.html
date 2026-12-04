@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+  <title>W.O.L.F. Citadel 3D // Rapier3D Action Chess</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    body {
+      background: #0b1016;
+      color: #d6dee6;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      overflow: hidden;
+      touch-action: none;
+    }
+    #stage { position: fixed; inset: 0; }
+    #top-hud {
+      position: fixed;
+      top: 10px;
+      left: 10px;
+      right: 10px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      pointer-events: none;
+      z-index: 20;
+    }
+    .panel {
+      pointer-events: auto;
+      background: rgba(12, 18, 24, 0.90);
+      border: 1px solid #2a3948;
+      border-left: 3px solid #8b1e24;
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-size: 12px;
+      line-height: 1.45;
+      backdrop-filter: blur(6px);
+    }
+    .accent-green { color: #8da668; font-weight: 700; }
+    .accent-red { color: #e07a7a; font-weight: 700; }
+    .accent-gold { color: #ebc570; font-weight: 700; }
+    #dice-strip {
+      position: fixed;
+      top: 86px;
+      left: 10px;
+      display: grid;
+      grid-template-columns: repeat(3, 68px);
+      gap: 6px;
+      z-index: 20;
+    }
+    .die-chip {
+      background: rgba(12, 18, 24, 0.90);
+      border: 1px solid #2a3948;
+      border-radius: 6px;
+      padding: 6px 4px;
+      text-align: center;
+      font-size: 11px;
+    }
+    .die-chip.crit { border-color: #ebc570; box-shadow: 0 0 10px rgba(235, 197, 112, 0.35); }
+    .die-val { font-size: 13px; font-weight: 800; color: #ebc570; display: block; }
+    .die-lbl { font-size: 9px; color: #8ea4b8; }
+    #bottom-bar {
+      position: fixed;
+      left: 50%;
+      bottom: 10px;
+      transform: translateX(-50%);
+      max-width: 96vw;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 10px;
+      background: rgba(12, 18, 24, 0.94);
+      border: 1px solid #2a3948;
+      border-radius: 10px;
+      z-index: 30;
+    }
+    button, select {
+      background: #17212b;
+      color: #d6dee6;
+      border: 1px solid #304457;
+      border-radius: 6px;
+      min-height: 40px;
+      padding: 6px 12px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    button:active:not(:disabled) { transform: scale(0.97); }
+    button:disabled { opacity: 0.35; cursor: not-allowed; }
+    .btn-gold { background: #2c2414; border-color: #c9a654; color: #ebc570; }
+    .btn-crimson { background: #2c1518; border-color: #9e2a2b; color: #e6a1a1; }
+    .btn-green { background: #1c2c22; border-color: #4f7755; color: #b9d49d; }
+    #clash-overlay {
+      position: fixed;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 50;
+      background: rgba(11, 16, 22, 0.96);
+      border: 2px solid #c9a654;
+      border-radius: 12px;
+      padding: 16px 20px;
+      min-width: 280px;
+      text-align: center;
+      cursor: pointer;
+    }
+    #clash-overlay.hidden { display: none; }
+    .clash-track {
+      position: relative;
+      height: 28px;
+      background: #17212b;
+      border: 1px solid #304457;
+      border-radius: 6px;
+      margin: 10px 0;
+      overflow: hidden;
+    }
+    .clash-solid { position: absolute; left: 28%; width: 44%; top: 0; bottom: 0; background: rgba(61, 122, 128, 0.5); }
+    .clash-sweet { position: absolute; left: 42%; width: 16%; top: 0; bottom: 0; background: #ebc570; }
+    .clash-cursor { position: absolute; top: 0; bottom: 0; width: 6px; background: #ffffff; transform: translateX(-50%); }
+    #toast {
+      position: fixed;
+      top: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 60;
+      background: rgba(12, 18, 24, 0.96);
+      border: 1px solid #4f7755;
+      color: #d6dee6;
+      padding: 8px 16px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.18s ease;
+    }
+    #toast.show { opacity: 1; }
+  </style>
+  <script type="module" crossorigin src="./assets/index-DJxTt0tC.js"></script>
+</head>
+<body>
+  <div id="stage"></div>
+
+  <div id="top-hud">
+    <div class="panel">
+      <div>W.O.L.F. CITADEL 3D // <span id="turn-lbl" class="accent-green">LIGHT TO MOVE</span> · <span id="status-lbl" class="accent-gold">ACTIVE</span></div>
+      <div id="rift-lbl">Rift L: 0% | D: 0% | God L:0 D:0 | Sparks: 2 | Polarity: BALANCED</div>
+      <div id="telemetry-lbl">Physics Bodies: 2 | Fixed Tick: 60Hz | Elo: 1200</div>
+    </div>
+    <div class="panel" style="display:flex;gap:6px;align-items:center;">
+      <select id="persona-sel" aria-label="AI Persona">
+        <option value="JOKER">AI: Dim. Joker</option>
+        <option value="SENTINEL">AI: Sentinel</option>
+        <option value="RAVAGER">AI: Ravager</option>
+      </select>
+      <button id="cam-btn">Cam: 3D</button>
+      <button id="flip-btn">Flip</button>
+      <button id="new-btn" class="btn-crimson">New</button>
+    </div>
+  </div>
+
+  <div id="dice-strip"></div>
+
+  <div id="bottom-bar">
+    <button id="roll-btn" class="btn-gold">THROW 6 DICE</button>
+    <button id="god-btn" class="btn-crimson" disabled>GOD WARP (0)</button>
+    <button id="wingman-btn" class="btn-green">WINGMAN [V]</button>
+    <button id="bend-btn" class="btn-crimson">SPARK BEND [B]</button>
+    <button id="audio-btn">Audio: 432Hz</button>
+  </div>
+
+  <div id="clash-overlay" class="hidden">
+    <div id="clash-title" class="accent-gold">KINETIC CLASH</div>
+    <div class="clash-track">
+      <div class="clash-solid"></div>
+      <div class="clash-sweet"></div>
+      <div id="clash-cursor" class="clash-cursor" style="left:5%"></div>
+    </div>
+    <div class="accent-green" style="font-size:11px;">TAP HERE OR PRESS SPACE ON GOLD FOR 2.2x LAUNCH</div>
+  </div>
+
+  <div id="toast"></div>
+</body>
+</html>
