@@ -461,6 +461,286 @@
   </style>
 </head>
 <body>
+<!-- WOLF_COMMERCIAL_ADMIN_GATE_START -->
+<style id="wolf-commercial-admin-styles">
+  .wolf-admin-locked #view-tactical,
+  .wolf-admin-locked [data-admin-only="true"] {
+    display: none !important;
+  }
+  .wolf-admin-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-size: 0.78rem;
+    letter-spacing: 0.04em;
+    border: 1px solid rgba(212, 175, 55, 0.45);
+    background: rgba(15, 23, 20, 0.92);
+    color: #e6d28a;
+    cursor: pointer;
+  }
+  .wolf-admin-badge.unlocked {
+    border-color: rgba(74, 222, 128, 0.55);
+    color: #86efac;
+  }
+  #wolf-commercial-hub {
+    max-width: 1120px;
+    margin: 18px auto 24px auto;
+    padding: 18px;
+    border-radius: 10px;
+    border: 1px solid rgba(110, 145, 122, 0.32);
+    background: linear-gradient(180deg, rgba(16, 24, 21, 0.96) 0%, rgba(11, 16, 15, 0.98) 100%);
+    color: #e5ece8;
+    font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  }
+  .wolf-ch-top {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    border-bottom: 1px solid rgba(110, 145, 122, 0.22);
+    padding-bottom: 12px;
+    margin-bottom: 14px;
+  }
+  .wolf-ch-title {
+    margin: 0;
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: #f3f6f4;
+  }
+  .wolf-ch-sub {
+    margin: 4px 0 0 0;
+    font-size: 0.86rem;
+    color: #a8b8af;
+  }
+  .wolf-ch-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+  }
+  .wolf-btn-call {
+    display: inline-block;
+    padding: 8px 14px;
+    border-radius: 6px;
+    background: #c89b2b;
+    color: #0b0f0d;
+    font-weight: 700;
+    font-size: 0.86rem;
+    text-decoration: none;
+  }
+  .wolf-btn-alt {
+    display: inline-block;
+    padding: 8px 12px;
+    border-radius: 6px;
+    border: 1px solid rgba(148, 163, 184, 0.35);
+    background: rgba(25, 35, 31, 0.85);
+    color: #dce6e0;
+    font-size: 0.84rem;
+    text-decoration: none;
+    cursor: pointer;
+  }
+  .wolf-ch-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+  .wolf-ch-card {
+    padding: 12px 14px;
+    border-radius: 8px;
+    border: 1px solid rgba(110, 145, 122, 0.22);
+    background: rgba(19, 28, 25, 0.85);
+  }
+  .wolf-ch-card h3 {
+    margin: 0 0 6px 0;
+    font-size: 0.95rem;
+    color: #f0d78c;
+  }
+  .wolf-ch-card p {
+    margin: 0 0 8px 0;
+    font-size: 0.83rem;
+    line-height: 1.4;
+    color: #c4d0c9;
+  }
+  .wolf-ch-card a {
+    font-size: 0.82rem;
+    color: #7dd3fc;
+    text-decoration: none;
+    font-weight: 600;
+  }
+  .wolf-quote-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    padding-top: 10px;
+    border-top: 1px solid rgba(110, 145, 122, 0.2);
+  }
+  .wolf-quote-bar input,
+  .wolf-quote-bar select {
+    padding: 8px 10px;
+    border-radius: 6px;
+    border: 1px solid rgba(148, 163, 184, 0.3);
+    background: #0c1210;
+    color: #f1f5f9;
+    font-size: 0.84rem;
+  }
+  #wolf-quote-status {
+    font-size: 0.82rem;
+    color: #a7f3d0;
+    margin-left: 4px;
+  }
+</style>
+
+<section id="wolf-commercial-hub" aria-label="Steel Daddies Commercial & Fleet Dispatch">
+  <div class="wolf-ch-top">
+    <div>
+      <h2 class="wolf-ch-title">STEEL DADDIES COMMERCIAL &amp; FLEET DISPATCH</h2>
+      <p class="wolf-ch-sub">West Georgia Operations (Acworth &bull; Villa Rica &bull; Douglasville) &mdash; Direct Line: <strong>678-748-0033</strong></p>
+    </div>
+    <div class="wolf-ch-actions">
+      <a class="wolf-btn-call" href="tel:678-748-0033">Call 678-748-0033</a>
+      <a class="wolf-btn-alt" href="./apps/citadel/">Citadel 3D</a>
+      <a class="wolf-btn-alt" href="./apps/forge/">Forge Engine</a>
+      <a class="wolf-btn-alt" href="./apps/dj/">DJ Studio</a>
+      <a class="wolf-btn-alt" href="./apps/spin/">Spin Board</a>
+      <button id="wolf-admin-toggle" class="wolf-admin-badge" type="button" onclick="wolfToggleAdminGate()">ADMIN OVERWATCH: LOCKED</button>
+    </div>
+  </div>
+
+  <div class="wolf-ch-grid">
+    <div class="wolf-ch-card">
+      <h3>Logistics, Fleet &amp; Ambulance Support</h3>
+      <p>Commercial haulage, non-emergency medical/ambulance fleet logistics &amp; transport coordination, route telemetry, and rapid dispatch.</p>
+      <a href="tel:678-748-0033">Request Fleet / Ambulance Dispatch &rarr;</a>
+    </div>
+    <div class="wolf-ch-card">
+      <h3>Ian-Credible Tree Service &amp; Rigging</h3>
+      <p>Controlled tree removal, ground rope rigging, hazard clearance, and storm debris recovery with experienced crew coordination.</p>
+      <a href="tel:678-748-0033">Book Tree &amp; Rigging Quote &rarr;</a>
+    </div>
+    <div class="wolf-ch-card">
+      <h3>C&amp;J Cleaning &amp; Handy Services</h3>
+      <p>Commercial and residential turnover cleaning, site cleanup, structural repairs, carpentry, and general field maintenance.</p>
+      <a href="tel:678-748-0033">Schedule Cleaning / Handy Work &rarr;</a>
+    </div>
+    <div class="wolf-ch-card">
+      <h3>Shoring, Scaffolding &amp; Marketplace</h3>
+      <p>Heavy shoring &amp; scaffolding support, jobsite staging, and regional workforce &amp; contractor dispatch through Steel Daddies.</p>
+      <a href="tel:678-748-0033">Dispatch &amp; Marketplace Line &rarr;</a>
+    </div>
+  </div>
+
+  <form id="wolf-quick-dispatch-form" class="wolf-quote-bar" onsubmit="return wolfSubmitDispatch(event);">
+    <select id="wolf-svc-division" aria-label="Service Division">
+      <option value="Logistics / Fleet / Ambulance Support">Logistics / Fleet / Ambulance Support</option>
+      <option value="Ian-Credible Tree Service & Rigging">Ian-Credible Tree Service &amp; Rigging</option>
+      <option value="C&J Cleaning & Handy Services">C&amp;J Cleaning &amp; Handy Services</option>
+      <option value="Shoring, Scaffolding & Marketplace">Shoring, Scaffolding &amp; Marketplace</option>
+    </select>
+    <input id="wolf-svc-location" type="text" placeholder="City / ZIP (e.g. Acworth, Villa Rica, Douglasville)" required />
+    <input id="wolf-svc-contact" type="text" placeholder="Your Name &amp; Callback Number" required />
+    <button class="wolf-btn-call" type="submit">Log Dispatch Request</button>
+    <span id="wolf-quote-status">Ready &bull; Dispatch: 678-748-0033</span>
+  </form>
+</section>
+
+<script id="wolf-commercial-admin-script">
+(function() {
+  const ADMIN_STORAGE_KEY = "wolf_admin_overwatch_unlocked";
+
+  function isAdminRequested() {
+    try {
+      const q = new URLSearchParams(window.location.search);
+      if (q.get("admin") === "1" || q.get("overwatch") === "1") return true;
+      if (window.location.hash && window.location.hash.toLowerCase().includes("admin")) return true;
+      return sessionStorage.getItem(ADMIN_STORAGE_KEY) === "1";
+    } catch (_) {
+      return false;
+    }
+  }
+
+  function applyAdminGate(unlocked) {
+    try { sessionStorage.setItem(ADMIN_STORAGE_KEY, unlocked ? "1" : "0"); } catch (_) {}
+    document.documentElement.classList.toggle("wolf-admin-locked", !unlocked);
+    const btn = document.getElementById("wolf-admin-toggle");
+    if (btn) {
+      btn.textContent = unlocked ? "ADMIN OVERWATCH: UNLOCKED" : "ADMIN OVERWATCH: LOCKED";
+      btn.classList.toggle("unlocked", unlocked);
+    }
+    const tacTab = Array.from(document.querySelectorAll("button, a")).find(
+      el => /tactical\s*map|overwatch/i.test(el.textContent || "")
+    );
+    if (tacTab) {
+      tacTab.setAttribute("data-admin-only", "true");
+      tacTab.style.display = unlocked ? "" : "none";
+    }
+    const tacView = document.getElementById("view-tactical");
+    if (tacView && !unlocked && tacView.classList.contains("active-view")) {
+      tacView.classList.remove("active-view");
+      const firstView = document.querySelector(".view-section");
+      if (firstView) firstView.classList.add("active-view");
+    }
+  }
+
+  const origSos = window.initiateSOS;
+  window.initiateSOS = function() {
+    if (!isAdminRequested()) {
+      alert("Admin Overwatch is locked on the public portal. Call 678-748-0033 or use emergency services directly.");
+      return false;
+    }
+    if (typeof origSos === "function") return origSos.apply(this, arguments);
+  };
+
+  window.wolfToggleAdminGate = function() {
+    const currentlyUnlocked = isAdminRequested();
+    if (currentlyUnlocked) {
+      applyAdminGate(false);
+      return;
+    }
+    const code = window.prompt("Enter Admin Overwatch Access Code:");
+    if (code && code.trim().length > 0) {
+      applyAdminGate(true);
+    }
+  };
+
+  window.wolfSubmitDispatch = function(ev) {
+    ev.preventDefault();
+    const divEl = document.getElementById("wolf-svc-division");
+    const locEl = document.getElementById("wolf-svc-location");
+    const conEl = document.getElementById("wolf-svc-contact");
+    const stEl = document.getElementById("wolf-quote-status");
+    const payload = {
+      ts: new Date().toISOString(),
+      division: divEl ? divEl.value : "",
+      location: locEl ? locEl.value.trim() : "",
+      contact: conEl ? conEl.value.trim() : ""
+    };
+    try {
+      const queue = JSON.parse(localStorage.getItem("wolf_dispatch_queue") || "[]");
+      queue.push(payload);
+      localStorage.setItem("wolf_dispatch_queue", JSON.stringify(queue));
+    } catch (_) {}
+    if (stEl) {
+      stEl.textContent = "Queued locally for " + payload.division + " — Call 678-748-0033 for immediate dispatch.";
+    }
+    if (locEl) locEl.value = "";
+    if (conEl) conEl.value = "";
+    return false;
+  };
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", () => applyAdminGate(isAdminRequested()));
+  } else {
+    applyAdminGate(isAdminRequested());
+  }
+})();
+</script>
+<!-- WOLF_COMMERCIAL_ADMIN_GATE_END -->
+
   <div class="scanlines"></div>
   
   <div class="command-ribbon">
