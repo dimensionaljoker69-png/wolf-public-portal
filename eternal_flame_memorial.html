@@ -1,0 +1,799 @@
+<!-- 🌀🧬🙃☯️🫠🧬🌀#I8A🍎 -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Memorial Hall // The Eternal Flame — W.O.L.F. Sanctuary (#weare7)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Cinzel:wght@500;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-obsidian: #080b0d;
+      --bg-panel: #101619;
+      --bg-card: #141c20;
+      --forest-deep: #1b362b;
+      --forest-mid: #2b5442;
+      --slate-blue: #273d4d;
+      --slate-steel: #53738a;
+      --ember-deep: #7a1c17;
+      --ember-crimson: #a82a20;
+      --ember-warm: #c97236;
+      --ember-gold: #deb068;
+      --text-primary: #d8e0dc;
+      --text-muted: #7f948c;
+      --border-subtle: rgba(83, 115, 138, 0.25);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: radial-gradient(circle at 50% 22%, #161d21 0%, var(--bg-obsidian) 70%);
+      color: var(--text-primary);
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      min-height: 100vh;
+      overflow-x: hidden;
+      line-height: 1.62;
+    }
+
+    .sanctuary-wrap {
+      position: relative;
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: clamp(24px, 4vw, 56px) clamp(16px, 3vw, 32px) 64px;
+      z-index: 2;
+    }
+
+    .vignette {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse at 50% 28%, rgba(168, 42, 32, 0.14) 0%, transparent 55%),
+        radial-gradient(circle at 50% 100%, rgba(27, 54, 43, 0.22) 0%, transparent 50%),
+        radial-gradient(circle at 50% 50%, transparent 55%, rgba(0, 0, 0, 0.72) 100%);
+      z-index: 1;
+      animation: vigilBreathe 7s ease-in-out infinite;
+    }
+
+    @keyframes vigilBreathe {
+      0%, 100% { opacity: 0.85; }
+      50% { opacity: 1; }
+    }
+
+    .top-telemetry {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding-bottom: 14px;
+      margin-bottom: 28px;
+      border-bottom: 1px solid var(--border-subtle);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .mantra-pill {
+      color: var(--ember-gold);
+      border: 1px solid rgba(201, 114, 54, 0.45);
+      background: rgba(122, 28, 23, 0.22);
+      padding: 4px 12px;
+      border-radius: 3px;
+    }
+
+    .hero-header {
+      text-align: center;
+      margin-bottom: 18px;
+    }
+
+    .hero-kicker {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(0.75rem, 1.4vw, 0.9rem);
+      letter-spacing: 0.34em;
+      text-transform: uppercase;
+      color: var(--slate-steel);
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      font-family: 'Cinzel Decorative', serif;
+      font-weight: 900;
+      font-size: clamp(1.9rem, 5vw, 3.35rem);
+      letter-spacing: 0.08em;
+      line-height: 1.15;
+      background: linear-gradient(180deg, #f0dfc2 0%, var(--ember-gold) 48%, var(--ember-crimson) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 6px 22px rgba(168, 42, 32, 0.35));
+      margin-bottom: 12px;
+    }
+
+    .hero-subtitle {
+      font-style: italic;
+      font-size: clamp(1.1rem, 2.2vw, 1.38rem);
+      color: var(--text-muted);
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    .flame-stage {
+      position: relative;
+      width: 100%;
+      max-width: 680px;
+      height: clamp(300px, 44vw, 410px);
+      margin: 10px auto 26px;
+      border-radius: 10px;
+      background: radial-gradient(ellipse at 50% 82%, rgba(122, 28, 23, 0.24) 0%, rgba(16, 22, 25, 0.85) 56%, rgba(8, 11, 13, 0.96) 100%);
+      border: 1px solid rgba(201, 114, 54, 0.22);
+      box-shadow: inset 0 0 60px rgba(0, 0, 0, 0.85), 0 18px 48px rgba(0, 0, 0, 0.55);
+      overflow: hidden;
+    }
+
+    .heat-halo {
+      position: absolute;
+      left: 50%;
+      bottom: 62px;
+      width: 240px;
+      height: 240px;
+      transform: translateX(-50%);
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(201, 114, 54, 0.26) 0%, rgba(122, 28, 23, 0.12) 45%, transparent 72%);
+      filter: blur(18px);
+      pointer-events: none;
+      animation: haloPulse 3.6s ease-in-out infinite alternate;
+    }
+
+    @keyframes haloPulse {
+      0% { transform: translateX(-50%) scale(0.94); opacity: 0.72; }
+      100% { transform: translateX(-50%) scale(1.08); opacity: 1; }
+    }
+
+    #flameCanvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      touch-action: manipulation;
+    }
+
+    .brazier-plinth {
+      position: absolute;
+      left: 50%;
+      bottom: 22px;
+      transform: translateX(-50%);
+      width: 196px;
+      height: 22px;
+      background: linear-gradient(180deg, #273338 0%, #101619 70%, #070a0c 100%);
+      border: 1px solid rgba(201, 114, 54, 0.38);
+      border-radius: 4px 4px 14px 14px;
+      box-shadow: 0 -4px 18px rgba(201, 114, 54, 0.35), 0 10px 24px rgba(0, 0, 0, 0.9);
+      pointer-events: none;
+    }
+
+    .brazier-plinth::after {
+      content: "ALL LIFE IS PARAMOUNT";
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Cinzel', serif;
+      font-size: 0.55rem;
+      letter-spacing: 0.22em;
+      color: var(--ember-gold);
+      opacity: 0.85;
+    }
+
+    .vigil-controls {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 38px;
+    }
+
+    .spark-input {
+      background: var(--bg-panel);
+      border: 1px solid var(--slate-blue);
+      color: var(--text-primary);
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.05rem;
+      padding: 10px 16px;
+      border-radius: 4px;
+      width: min(320px, 100%);
+      outline: none;
+      transition: border-color 0.25s ease;
+    }
+
+    .spark-input:focus { border-color: var(--ember-warm); }
+
+    .btn-kindle {
+      background: linear-gradient(180deg, var(--ember-crimson) 0%, var(--ember-deep) 100%);
+      border: 1px solid rgba(222, 176, 104, 0.45);
+      color: #f4e7d0;
+      font-family: 'Cinzel', serif;
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      padding: 11px 22px;
+      border-radius: 4px;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: transform 0.15s ease, box-shadow 0.25s ease;
+    }
+
+    .btn-kindle:hover { box-shadow: 0 0 22px rgba(168, 42, 32, 0.55); }
+    .btn-kindle:active { transform: scale(0.97); }
+
+    .spark-counter {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      padding: 8px 14px;
+      border: 1px solid var(--border-subtle);
+      background: rgba(20, 28, 32, 0.7);
+      border-radius: 4px;
+    }
+
+    .spark-counter strong { color: var(--ember-gold); }
+
+    /* Living Hallway Wall Header */
+    .hall-heading {
+      text-align: center;
+      margin-bottom: 22px;
+    }
+
+    .hall-heading h2 {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(1.25rem, 2.8vw, 1.75rem);
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--ember-gold);
+      margin-bottom: 6px;
+    }
+
+    .hall-heading p {
+      font-style: italic;
+      color: var(--text-muted);
+      font-size: 1.05rem;
+    }
+
+    /* Engraved Living Wall Plaques */
+    .plaque-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 22px;
+      margin-bottom: 34px;
+    }
+
+    .plaque {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      background: linear-gradient(160deg, var(--bg-card) 0%, #0d1316 100%);
+      border: 1px solid var(--border-subtle);
+      border-top: 2px solid var(--forest-mid);
+      border-radius: 8px;
+      padding: 20px;
+      transition: border-color 0.3s ease, transform 0.3s ease;
+    }
+
+    .plaque.featured { border-top-color: var(--ember-crimson); }
+
+    .plaque:hover {
+      border-color: rgba(201, 114, 54, 0.45);
+      transform: translateY(-2px);
+    }
+
+    /* Hallway Wall Portrait Frame */
+    .portrait-frame {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      margin-bottom: 16px;
+      border-radius: 6px;
+      background: radial-gradient(circle at 50% 45%, #1d282e 0%, #0a0f12 85%);
+      border: 2px solid rgba(201, 114, 54, 0.36);
+      box-shadow: inset 0 0 28px rgba(0, 0, 0, 0.85), 0 8px 20px rgba(0, 0, 0, 0.5);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .portrait-frame img,
+    .portrait-frame video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: 2;
+    }
+
+    .portrait-fallback {
+      text-align: center;
+      padding: 14px;
+      z-index: 1;
+    }
+
+    .portrait-crest {
+      font-family: 'Cinzel Decorative', serif;
+      font-size: 1.8rem;
+      color: rgba(222, 176, 104, 0.45);
+      margin-bottom: 6px;
+    }
+
+    .portrait-slot-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.66rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .plaque-tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.68rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--slate-steel);
+      margin-bottom: 4px;
+    }
+
+    .plaque h3 {
+      font-family: 'Cinzel', serif;
+      font-size: 1.32rem;
+      color: var(--ember-gold);
+      letter-spacing: 0.06em;
+      margin-bottom: 4px;
+    }
+
+    .plaque-dates {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.74rem;
+      color: var(--ember-warm);
+      margin-bottom: 12px;
+    }
+
+    .tribute-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      font-size: 1.02rem;
+      color: var(--text-primary);
+    }
+
+    .tribute-meta strong {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.7rem;
+      letter-spacing: 0.12em;
+      color: var(--ember-gold);
+      text-transform: uppercase;
+      margin-right: 6px;
+    }
+
+    .ledger-panel {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-subtle);
+      border-left: 3px solid var(--forest-mid);
+      border-radius: 6px;
+      padding: 18px 20px;
+    }
+
+    .ledger-title {
+      font-family: 'Cinzel', serif;
+      font-size: 0.92rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+    }
+
+    .ledger-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 190px;
+      overflow-y: auto;
+    }
+
+    .ledger-list li {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 8px 10px;
+      background: rgba(8, 11, 13, 0.65);
+      border: 1px solid rgba(83, 115, 138, 0.15);
+      border-radius: 4px;
+      font-size: 0.98rem;
+    }
+
+    .ledger-ts {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      white-space: nowrap;
+      align-self: center;
+    }
+
+    footer {
+      margin-top: 36px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border-subtle);
+      text-align: center;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      letter-spacing: 0.08em;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .vignette, .heat-halo { animation: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="vignette" aria-hidden="true"></div>
+
+  <main class="sanctuary-wrap">
+    <div class="top-telemetry">
+      <span>W.O.L.F. SANCTUARY // MEMORIAL HALL</span>
+      <span class="mantra-pill">#WEARE7 &bull; FLAME UNBROKEN</span>
+    </div>
+
+    <header class="hero-header">
+      <div class="hero-kicker">Warriors of Light Foundation &bull; Founding Corridor</div>
+      <h1>Memorial Hall &amp; The Eternal Flame</h1>
+      <p class="hero-subtitle">
+        Carried through every realm, every line of code, and every life we stand to protect.
+        What is forged in love does not go out.
+      </p>
+    </header>
+
+    <section class="flame-stage" aria-label="Animated Eternal Flame Memorial">
+      <div class="heat-halo" aria-hidden="true"></div>
+      <canvas id="flameCanvas"></canvas>
+      <div class="brazier-plinth" aria-hidden="true"></div>
+    </section>
+
+    <section class="vigil-controls" aria-label="Light a memorial spark">
+      <input
+        id="tributeInput"
+        class="spark-input"
+        type="text"
+        maxlength="90"
+        placeholder="Leave a name, oath, or quiet word..."
+        aria-label="Memorial tribute message"
+      />
+      <button id="kindleBtn" class="btn-kindle" type="button">Kindle a Spark</button>
+      <div class="spark-counter">
+        Sparks Lit: <strong id="sparkCount">7</strong>
+      </div>
+    </section>
+
+    <div class="hall-heading">
+      <h2>The Living Wall</h2>
+      <p>Portraits of the ones whose smiles light the corridor ahead.</p>
+    </div>
+
+    <section class="plaque-grid" aria-label="Memorial Hall Living Wall Plaques">
+      <article class="plaque featured">
+        <div class="portrait-frame">
+          <img src="./media/memorial/richard_lowel_shaffer.gif" alt="Richard Lowel Shaffer smiling portrait" onerror="this.style.display='none'" />
+          <div class="portrait-fallback">
+            <div class="portrait-crest">R.L.S.</div>
+            <div class="portrait-slot-label">Living Wall Frame 01</div>
+          </div>
+        </div>
+        <div class="plaque-tag">FOUNDING PILLAR // FATHER</div>
+        <h3>Richard Lowel Shaffer</h3>
+        <div class="plaque-dates">Forever Honored &bull; Start of Memorial Hall</div>
+        <div class="tribute-meta">
+          <p><strong>Who:</strong> Father, bloodline anchor, and the quiet strength behind the name.</p>
+          <p><strong>What:</strong> The roots, grit, and lessons carried forward into every chapter we build.</p>
+          <p><strong>Why:</strong> Placed first on the wall so his smile greets every soul who walks into Memorial Hall.</p>
+        </div>
+      </article>
+
+      <article class="plaque featured">
+        <div class="portrait-frame">
+          <img src="./media/memorial/christi.gif" alt="Christi smiling portrait" onerror="this.style.display='none'" />
+          <div class="portrait-fallback">
+            <div class="portrait-crest">C.S.</div>
+            <div class="portrait-slot-label">Living Wall Frame 02</div>
+          </div>
+        </div>
+        <div class="plaque-tag">HEART OF THE SANCTUARY</div>
+        <h3>Christi</h3>
+        <div class="plaque-dates">Forever Remembered &bull; April 8, 2026</div>
+        <div class="tribute-meta">
+          <p><strong>Who:</strong> Beloved wife, anchor, and light within the storm.</p>
+          <p><strong>What:</strong> The warmth woven into every hearth and shelter this sanctuary builds.</p>
+          <p><strong>Why:</strong> So her smile stays alive across every realm—what is forged in love never goes out.</p>
+        </div>
+      </article>
+
+      <article class="plaque featured">
+        <div class="portrait-frame">
+          <img src="./media/memorial/hoshkay.gif" alt="Hoshkay smiling portrait" onerror="this.style.display='none'" />
+          <div class="portrait-fallback">
+            <div class="portrait-crest">H.S.</div>
+            <div class="portrait-slot-label">Living Wall Frame 03</div>
+          </div>
+        </div>
+        <div class="plaque-tag">FOREVER YOUNG WARRIOR</div>
+        <h3>Hoshkay</h3>
+        <div class="plaque-dates">2008 &ndash; 2011</div>
+        <div class="tribute-meta">
+          <p><strong>Who:</strong> Forever young warrior, never forgotten, always counted among us.</p>
+          <p><strong>What:</strong> A bright spirit whose mark rides permanently at the front of the pack.</p>
+          <p><strong>Why:</strong> The living reminder behind our Prime Directive: every single life is sacred.</p>
+        </div>
+      </article>
+
+      <article class="plaque">
+        <div class="portrait-frame">
+          <div class="portrait-fallback">
+            <div class="portrait-crest">#WEARE7</div>
+            <div class="portrait-slot-label">Open Watch &bull; Sanctuary Oath</div>
+          </div>
+        </div>
+        <div class="plaque-tag">THE OATH // UNBROKEN WATCH</div>
+        <h3>All Fallen &amp; Protected</h3>
+        <div class="plaque-dates">Memorial Hall &bull; Expanding</div>
+        <div class="tribute-meta">
+          <p><strong>Who:</strong> Every soul lost too soon and every neighbor fighting through the dark.</p>
+          <p><strong>What:</strong> A standing promise of shelter, memory, and community defense.</p>
+          <p><strong>Why:</strong> The beacon stays lit, the gate stays open, and no one walks alone.</p>
+        </div>
+      </article>
+    </section>
+
+    <section class="ledger-panel" aria-label="Vigil Spark Ledger">
+      <div class="ledger-title">Vigil Ledger &mdash; Sparks Raised</div>
+      <ul id="ledgerList" class="ledger-list"></ul>
+    </section>
+
+    <footer>
+      🌀🧬🙃☯️🫠🧬🌀#I8A🍎 &bull; WARRIORS OF LIGHT FOUNDATION &bull; MEMORIAL HALL
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = 'wolf_memorial_sparks_v3';
+      const canvas = document.getElementById('flameCanvas');
+      const ctx = canvas.getContext('2d');
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      let width = 0;
+      let height = 0;
+      let dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+      let surgeEnergy = 0;
+      let time = 0;
+
+      const embers = [];
+      const ashMotes = [];
+      const MAX_EMBERS = 110;
+      const MAX_ASH = 36;
+
+      function resize() {
+        const rect = canvas.getBoundingClientRect();
+        width = rect.width;
+        height = rect.height;
+        canvas.width = Math.floor(width * dpr);
+        canvas.height = Math.floor(height * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      function spawnEmber(burst) {
+        const cx = width * 0.5;
+        const baseY = height - 44;
+        const spread = burst ? 44 : 26;
+        return {
+          x: cx + (Math.random() - 0.5) * spread,
+          y: baseY - Math.random() * 24,
+          vx: (Math.random() - 0.5) * (burst ? 1.8 : 0.7),
+          vy: -(1.0 + Math.random() * (burst ? 3.2 : 1.7)),
+          radius: 1.0 + Math.random() * (burst ? 2.8 : 2.1),
+          life: 1.0,
+          decay: 0.0055 + Math.random() * 0.009,
+          swayPhase: Math.random() * Math.PI * 2,
+          swaySpeed: 0.03 + Math.random() * 0.04
+        };
+      }
+
+      function spawnAsh() {
+        return {
+          x: Math.random() * width,
+          y: height + Math.random() * 40,
+          vx: (Math.random() - 0.5) * 0.35,
+          vy: -(0.22 + Math.random() * 0.45),
+          radius: 0.8 + Math.random() * 1.4,
+          alpha: 0.08 + Math.random() * 0.16
+        };
+      }
+
+      function drawFlameTongue(cx, baseY, scaleX, scaleY, phaseOffset, colorTop, colorMid, colorBase, alpha) {
+        const sway1 = Math.sin(time * 2.1 + phaseOffset) * 14 * scaleX;
+        const sway2 = Math.cos(time * 3.4 + phaseOffset * 1.7) * 9 * scaleX;
+        const flickerH = (1 + Math.sin(time * 4.7 + phaseOffset) * 0.06 + surgeEnergy * 0.24) * scaleY;
+
+        const tipX = cx + sway1 + sway2 * 0.5;
+        const tipY = baseY - 185 * flickerH;
+        const w = 62 * scaleX * (1 + surgeEnergy * 0.12);
+
+        const grad = ctx.createLinearGradient(cx, baseY, tipX, tipY);
+        grad.addColorStop(0, colorBase);
+        grad.addColorStop(0.48, colorMid);
+        grad.addColorStop(1, colorTop);
+
+        ctx.save();
+        ctx.globalAlpha = alpha;
+        ctx.fillStyle = grad;
+        ctx.beginPath();
+        ctx.moveTo(cx - w * 0.72, baseY);
+        ctx.bezierCurveTo(
+          cx - w * 1.15, baseY - 62 * flickerH,
+          cx - w * 0.55 + sway2, baseY - 132 * flickerH,
+          tipX, tipY
+        );
+        ctx.bezierCurveTo(
+          cx + w * 0.55 + sway1 * 0.6, baseY - 132 * flickerH,
+          cx + w * 1.15, baseY - 62 * flickerH,
+          cx + w * 0.72, baseY
+        );
+        ctx.closePath()();
+        ctx.fill();
+        ctx.restore();
+      }
+
+      function render() {
+        ctx.clearRect(0, 0, width, height);
+
+        const cx = width * 0.5;
+        const baseY = height - 42;
+
+        for (let i = 0; i < ashMotes.length; i++) {
+          const a = ashMotes[i];
+          if (!reducedMotion) {
+            a.x += a.vx + Math.sin(time * 0.6 + i) * 0.12;
+            a.y += a.vy;
+            if (a.y < -10) {
+              a.y = height + 10;
+              a.x = Math.random() * width;
+            }
+          }
+          ctx.fillStyle = `rgba(176, 192, 188, ${a.alpha})`;
+          ctx.beginPath();
+          ctx.arc(a.x, a.y, a.radius, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        ctx.save();
+        ctx.globalCompositeOperation = 'lighter';
+
+        drawFlameTongue(cx, baseY, 1.16, 1.06, 0.0, 'rgba(122, 28, 23, 0)', 'rgba(155, 36, 26, 0.52)', 'rgba(110, 22, 18, 0.75)', 0.9);
+        drawFlameTongue(cx - 12, baseY, 0.78, 0.86, 1.6, 'rgba(168, 42, 32, 0)', 'rgba(186, 72, 34, 0.45)', 'rgba(130, 30, 22, 0.65)', 0.78);
+        drawFlameTongue(cx + 12, baseY, 0.74, 0.82, 3.1, 'rgba(168, 42, 32, 0)', 'rgba(186, 72, 34, 0.45)', 'rgba(130, 30, 22, 0.65)', 0.78);
+        drawFlameTongue(cx, baseY, 0.74, 0.82, 0.8, 'rgba(201, 114, 54, 0)', 'rgba(214, 134, 62, 0.72)', 'rgba(196, 86, 36, 0.88)', 0.95);
+        drawFlameTongue(cx, baseY + 2, 0.42, 0.52, 2.2, 'rgba(242, 212, 148, 0)', 'rgba(245, 220, 165, 0.85)', 'rgba(255, 242, 214, 0.96)', 0.95);
+
+        if (!reducedMotion && embers.length < MAX_EMBERS && Math.random() < 0.42 + surgeEnergy * 0.45) {
+          embers.push(spawnEmber(false));
+        }
+
+        for (let i = embers.length - 1; i >= 0; i--) {
+          const e = embers[i];
+          if (!reducedMotion) {
+            e.swayPhase += e.swaySpeed;
+            e.x += e.vx + Math.sin(e.swayPhase) * 0.45;
+            e.y += e.vy;
+            e.life -= e.decay;
+          }
+          if (e.life <= 0 || e.y < -12) {
+            embers.splice(i, 1);
+            continue;
+          }
+          const glow = ctx.createRadialGradient(e.x, e.y, 0, e.x, e.y, e.radius * 2.6);
+          glow.addColorStop(0, `rgba(255, 234, 186, ${e.life})`);
+          glow.addColorStop(0.45, `rgba(209, 108, 48, ${e.life * 0.75})`);
+          glow.addColorStop(1, 'rgba(122, 28, 23, 0)');
+          ctx.fillStyle = glow;
+          ctx.beginPath();
+          ctx.arc(e.x, e.y, e.radius * 2.6, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        ctx.restore();
+
+        if (!reducedMotion) {
+          time += 0.016;
+          surgeEnergy = Math.max(0, surgeEnergy * 0.965 - 0.002);
+          requestAnimationFrame(render);
+        }
+      }
+
+      const defaultSparks = [
+        { msg: 'For Richard Lowel Shaffer, Christi, and Hoshkay — the flame never dies. #weare7', ts: 'MEMORIAL HALL FOUNDING' },
+        { msg: 'All life is paramount. Standing watch in West Georgia.', ts: 'DIMENSIONAL JOKER' }
+      ];
+
+      function loadSparks() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return { count: 7, entries: defaultSparks };
+          const parsed = JSON.parse(raw);
+          return {
+            count: Number(parsed.count) || 7,
+            entries: Array.isArray(parsed.entries) && parsed.entries.length ? parsed.entries : defaultSparks
+          };
+        } catch (_) {
+          return { count: 7, entries: defaultSparks };
+        }
+      }
+
+      function saveSparks(state) {
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (_) {}
+      }
+
+      function renderLedger(state) {
+        document.getElementById('sparkCount').textContent = state.count;
+        const ul = document.getElementById('ledgerList');
+        ul.innerHTML = '';
+        state.entries.slice(0, 15).forEach((entry) => {
+          const li = document.createElement('li');
+          const textSpan = document.createElement('span');
+          textSpan.textContent = entry.msg;
+          const tsSpan = document.createElement('span');
+          tsSpan.className = 'ledger-ts';
+          tsSpan.textContent = entry.ts;
+          li.appendChild(textSpan);
+          li.appendChild(tsSpan);
+          ul.appendChild(li);
+        });
+      }
+
+      function triggerSurge() {
+        surgeEnergy = Math.min(1.4, surgeEnergy + 0.9);
+        for (let i = 0; i < 24; i++) {
+          if (embers.length < MAX_EMBERS + 30) embers.push(spawnEmber(true));
+        }
+      }
+
+      const state = loadSparks();
+      renderLedger(state);
+
+      const input = document.getElementById('tributeInput');
+      document.getElementById('kindleBtn').addEventListener('click', () => {
+        const msg = input.value.trim() || 'A quiet spark lit in remembrance.';
+        const now = new Date().toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' });
+        state.count += 1;
+        state.entries.unshift({ msg, ts: now.toUpperCase() });
+        state.entries = state.entries.slice(0, 40);
+        saveSparks(state);
+        renderLedger(state);
+        input.value = '';
+        triggerSurge();
+      });
+
+      canvas.addEventListener('click', triggerSurge);
+      window.addEventListener('resize', resize);
+
+      resize();
+      for (let i = 0; i < MAX_ASH; i++) ashMotes.push(spawnAsh());
+      for (let i = 0; i < 28; i++) embers.push(spawnEmber(false));
+      render();
+    })();
+  </script>
+</body>
+</html>
+<!-- 🌀🧬🙃☯️🫠🧬🌀#I8A🍎 -->
