@@ -1,0 +1,1374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rae's Flavor House | Good Food • Big Flavor • Always Fresh</title>
+  <style>
+    :root {
+      --bg: #090706;
+      --bg-elev: #120e0b;
+      --panel: #17120e;
+      --panel-2: #211913;
+      --gold: #f5b942;
+      --gold-hot: #ffd573;
+      --ember: #e85d2a;
+      --cream: #fcf6ed;
+      --muted: #bfb19e;
+      --line: rgba(245, 185, 66, 0.22);
+      --line-strong: rgba(245, 185, 66, 0.48);
+      --green: #4ade80;
+      --shadow: 0 22px 50px rgba(0, 0, 0, 0.62);
+      --radius: 16px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background:
+        radial-gradient(ellipse 65% 40% at 12% 0%, rgba(232, 93, 42, 0.2), transparent 60%),
+        radial-gradient(ellipse 55% 40% at 88% 4%, rgba(245, 185, 66, 0.16), transparent 60%),
+        radial-gradient(circle at 50% 100%, rgba(184, 59, 20, 0.12), transparent 55%),
+        var(--bg);
+      color: var(--cream);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; }
+    button, input, select { font-family: inherit; }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 18px;
+      background: rgba(9, 7, 6, 0.88);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .brand-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.74rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 800;
+    }
+
+    .brand-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--ember);
+      box-shadow: 0 0 10px var(--ember);
+      flex-shrink: 0;
+    }
+
+    .back-link {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--cream);
+      text-decoration: none;
+      padding: 7px 12px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.03);
+      transition: border-color 0.2s, background 0.2s;
+      white-space: nowrap;
+    }
+    .back-link:hover {
+      border-color: var(--gold);
+      background: rgba(245, 185, 66, 0.1);
+    }
+
+    .wrap {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 22px 16px 120px 16px;
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      padding: 32px 26px;
+      border-radius: 20px;
+      border: 1px solid var(--line-strong);
+      background:
+        linear-gradient(155deg, rgba(33, 25, 19, 0.96) 0%, rgba(16, 12, 9, 0.98) 65%, rgba(28, 16, 10, 0.96) 100%);
+      box-shadow: var(--shadow);
+      margin-bottom: 22px;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 92% 18%, rgba(245, 185, 66, 0.14), transparent 42%);
+      pointer-events: none;
+    }
+
+    .hero-grid {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 24px;
+      align-items: center;
+    }
+
+    .crest-badge {
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      border: 1px solid var(--line-strong);
+      background: radial-gradient(circle at 35% 30%, rgba(245, 185, 66, 0.22), rgba(14, 10, 8, 0.95));
+      display: grid;
+      place-items: center;
+      box-shadow: 0 0 32px rgba(232, 93, 42, 0.22), inset 0 0 18px rgba(245, 185, 66, 0.14);
+      flex-shrink: 0;
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .pill {
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      background: rgba(245, 185, 66, 0.12);
+      border: 1px solid rgba(245, 185, 66, 0.34);
+      color: var(--gold-hot);
+    }
+
+    .pill.hot {
+      background: rgba(232, 93, 42, 0.18);
+      border-color: rgba(232, 93, 42, 0.5);
+      color: #ffab8a;
+    }
+
+    h1 {
+      margin: 0 0 8px 0;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      line-height: 1.04;
+      letter-spacing: -0.015em;
+      background: linear-gradient(180deg, #fffaf2 0%, #f7d58b 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .tagline {
+      margin: 0 0 12px 0;
+      font-size: 0.92rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    .hero-desc {
+      margin: 0 0 20px 0;
+      max-width: 640px;
+      color: var(--muted);
+      font-size: 1rem;
+    }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .btn-primary,
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 20px;
+      border-radius: 10px;
+      font-weight: 800;
+      font-size: 0.92rem;
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .btn-primary {
+      border: none;
+      background: linear-gradient(135deg, var(--gold-hot) 0%, var(--gold) 45%, var(--ember) 100%);
+      color: #140d08;
+      box-shadow: 0 8px 24px rgba(232, 93, 42, 0.3);
+    }
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 12px 28px rgba(232, 93, 42, 0.42);
+    }
+    .btn-primary:active { transform: scale(0.98); }
+
+    .btn-secondary {
+      border: 1px solid var(--line-strong);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--cream);
+    }
+    .btn-secondary:hover {
+      border-color: var(--gold-hot);
+      background: rgba(245, 185, 66, 0.12);
+    }
+    .btn-secondary:active { transform: scale(0.98); }
+
+    .hero-stats {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 22px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(245, 185, 66, 0.16);
+    }
+
+    .stat-box {
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: rgba(0, 0, 0, 0.28);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+    }
+    .stat-box strong {
+      display: block;
+      font-size: 0.86rem;
+      color: var(--gold-hot);
+      margin-bottom: 2px;
+    }
+    .stat-box span {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .notice-bar {
+      position: relative;
+      z-index: 1;
+      margin-top: 16px;
+      padding: 12px 15px;
+      border-radius: 10px;
+      background: rgba(232, 93, 42, 0.13);
+      border: 1px solid rgba(232, 93, 42, 0.35);
+      border-left: 4px solid var(--ember);
+      font-size: 0.88rem;
+      color: #ffe1d4;
+    }
+
+    .special-banner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      padding: 20px 22px;
+      border-radius: var(--radius);
+      border: 1px solid var(--line-strong);
+      background:
+        linear-gradient(100deg, rgba(245, 185, 66, 0.18) 0%, rgba(232, 93, 42, 0.16) 60%, rgba(23, 18, 14, 0.96) 100%);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.38);
+      margin-bottom: 24px;
+    }
+
+    .special-kicker {
+      display: inline-block;
+      margin-bottom: 6px;
+      padding: 3px 9px;
+      border-radius: 6px;
+      background: var(--gold);
+      color: #140d08;
+      font-size: 0.7rem;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .special-banner h2 {
+      margin: 0 0 4px 0;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.38rem;
+      color: #fff6e6;
+    }
+
+    .special-banner h2 .strike {
+      font-family: system-ui, sans-serif;
+      font-size: 0.92rem;
+      color: var(--muted);
+      text-decoration: line-through;
+      margin-left: 8px;
+      font-weight: 600;
+    }
+
+    .special-banner p {
+      margin: 0;
+      font-size: 0.9rem;
+      color: #f3e8d8;
+      max-width: 660px;
+    }
+
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+
+    .filter-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tab-btn {
+      padding: 9px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: var(--panel);
+      color: var(--muted);
+      font-weight: 700;
+      font-size: 0.84rem;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .tab-btn:hover {
+      border-color: var(--gold);
+      color: var(--cream);
+    }
+
+    .tab-btn.active {
+      background: var(--gold);
+      color: #140d08;
+      border-color: var(--gold);
+      box-shadow: 0 4px 16px rgba(245, 185, 66, 0.28);
+    }
+
+    .section-head {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 26px 0 14px 0;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.25rem;
+      color: var(--gold-hot);
+      letter-spacing: 0.02em;
+    }
+
+    .section-head::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, var(--line-strong), transparent);
+    }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 16px;
+      align-items: stretch;
+    }
+
+    .card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 18px;
+      border-radius: var(--radius);
+      border: 1px solid var(--line);
+      background: linear-gradient(180deg, var(--panel) 0%, var(--bg-elev) 100%);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.34);
+      transition: transform 0.18s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-2px);
+      border-color: var(--line-strong);
+      box-shadow: 0 16px 34px rgba(0, 0, 0, 0.48);
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+
+    .card h3 {
+      margin: 0;
+      font-size: 1.06rem;
+      line-height: 1.25;
+      color: #fff8ee;
+    }
+
+    .price {
+      padding: 3px 9px;
+      border-radius: 8px;
+      background: rgba(245, 185, 66, 0.14);
+      border: 1px solid rgba(245, 185, 66, 0.34);
+      font-weight: 800;
+      font-size: 0.96rem;
+      color: var(--gold-hot);
+      white-space: nowrap;
+    }
+
+    .card p {
+      margin: 0 0 12px 0;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .side-note {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.77rem;
+      color: var(--green);
+      margin-bottom: 14px;
+      font-weight: 700;
+    }
+
+    .side-note::before {
+      content: "✓";
+      display: inline-grid;
+      place-items: center;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: rgba(74, 222, 128, 0.16);
+      font-size: 0.7rem;
+    }
+
+    .add-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: 1px solid rgba(245, 185, 66, 0.44);
+      background: var(--panel-2);
+      color: var(--gold-hot);
+      font-weight: 800;
+      font-size: 0.86rem;
+      cursor: pointer;
+      transition: background 0.16s, color 0.16s, border-color 0.16s, transform 0.12s;
+    }
+
+    .add-btn:hover {
+      background: var(--gold);
+      color: #140d08;
+      border-color: var(--gold);
+    }
+    .add-btn:active { transform: scale(0.98); }
+
+    .card-stepper {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 5px 8px;
+      border-radius: 10px;
+      border: 1px solid var(--green);
+      background: rgba(74, 222, 128, 0.1);
+    }
+
+    .card-stepper span {
+      font-size: 0.84rem;
+      font-weight: 800;
+      color: var(--green);
+    }
+
+    .flavor-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 4px;
+    }
+
+    .flavor-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      background: rgba(0, 0, 0, 0.3);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .flavor-info {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+      min-width: 0;
+    }
+
+    .flavor-name {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--cream);
+    }
+
+    .flavor-price {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--gold-hot);
+    }
+
+    .flavor-add {
+      padding: 7px 12px;
+      border-radius: 8px;
+      border: 1px solid rgba(245, 185, 66, 0.45);
+      background: var(--panel-2);
+      color: var(--gold-hot);
+      font-weight: 800;
+      font-size: 0.78rem;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.16s, color 0.16s;
+    }
+
+    .flavor-add:hover {
+      background: var(--gold);
+      color: #140d08;
+    }
+
+    .flavor-add.in-cart {
+      border-color: var(--green);
+      background: rgba(74, 222, 128, 0.15);
+      color: var(--green);
+    }
+
+    .order-box {
+      scroll-margin-top: 76px;
+      margin-top: 32px;
+      padding: 24px;
+      border-radius: 20px;
+      border: 1px solid var(--line-strong);
+      background: linear-gradient(165deg, var(--panel-2) 0%, #130e0b 100%);
+      box-shadow: var(--shadow);
+    }
+
+    .order-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .order-box h2 {
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.4rem;
+      color: var(--gold-hot);
+    }
+
+    .order-sub {
+      margin: 0;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .order-list {
+      margin: 14px 0 18px 0;
+      padding: 14px;
+      border-radius: 12px;
+      background: #0b0807;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .empty-cart {
+      margin: 0;
+      text-align: center;
+      padding: 14px 6px;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .cart-row {
+      display: grid;
+      grid-template-columns: 1fr auto auto;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+    }
+    .cart-row:last-of-type { border-bottom: none; }
+
+    .cart-item-title {
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: var(--cream);
+    }
+
+    .cart-item-unit {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .qty-stepper {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 3px;
+    }
+
+    .qty-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 6px;
+      border: none;
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--cream);
+      font-weight: 800;
+      font-size: 0.95rem;
+      cursor: pointer;
+    }
+    .qty-btn:hover {
+      background: var(--gold);
+      color: #140d08;
+    }
+
+    .qty-val {
+      min-width: 22px;
+      text-align: center;
+      font-weight: 800;
+      font-size: 0.88rem;
+    }
+
+    .cart-line-total {
+      min-width: 52px;
+      text-align: right;
+      font-weight: 800;
+      color: var(--gold-hot);
+      font-size: 0.95rem;
+    }
+
+    .cart-total-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--line);
+      font-size: 1.05rem;
+      font-weight: 800;
+    }
+
+    .cart-total-bar span:last-child {
+      font-size: 1.25rem;
+      color: var(--gold-hot);
+    }
+
+    .order-controls {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .field-group label {
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--gold);
+    }
+
+    .order-controls input,
+    .order-controls select {
+      width: 100%;
+      padding: 11px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: #0b0807;
+      color: var(--cream);
+      font-size: 0.9rem;
+      color-scheme: dark;
+    }
+
+    .order-controls input:focus,
+    .order-controls select:focus {
+      outline: none;
+      border-color: var(--gold-hot);
+      box-shadow: 0 0 0 3px rgba(245, 185, 66, 0.16);
+    }
+
+    .sms-preview {
+      margin: 0 0 16px 0;
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: rgba(245, 185, 66, 0.06);
+      border: 1px dashed var(--line);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.8rem;
+      color: #e6dac8;
+      white-space: pre-wrap;
+      display: none;
+    }
+
+    .sticky-cart {
+      position: fixed;
+      left: 50%;
+      bottom: 16px;
+      transform: translate(-50%, 140%);
+      width: calc(100% - 28px);
+      max-width: 720px;
+      z-index: 60;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 16px;
+      border-radius: 14px;
+      border: 1px solid var(--gold);
+      background: rgba(18, 13, 10, 0.96);
+      backdrop-filter: blur(12px);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.72);
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .sticky-cart.visible {
+      transform: translate(-50%, 0);
+    }
+
+    .sticky-cart-meta {
+      display: flex;
+      flex-direction: column;
+    }
+    .sticky-cart-meta strong {
+      font-size: 0.96rem;
+      color: var(--gold-hot);
+    }
+    .sticky-cart-meta span {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .toast {
+      position: fixed;
+      top: 66px;
+      right: 16px;
+      z-index: 70;
+      padding: 10px 15px;
+      border-radius: 10px;
+      border: 1px solid var(--green);
+      background: rgba(11, 22, 14, 0.95);
+      color: #d7ffe4;
+      font-size: 0.84rem;
+      font-weight: 700;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.55);
+      opacity: 0;
+      transform: translateY(-10px);
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .footer-note {
+      margin-top: 28px;
+      text-align: center;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    @media (max-width: 720px) {
+      .hero { padding: 24px 18px; }
+      .hero-grid { grid-template-columns: 1fr; }
+      .crest-badge { display: none; }
+      .hero-stats { grid-template-columns: 1fr; }
+      .order-box { padding: 18px 16px; }
+      .cart-row { grid-template-columns: 1fr auto; }
+      .cart-line-total { grid-column: 2; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <span class="brand-tag"><span class="brand-dot" aria-hidden="true"></span>Steel Daddies Marketplace // Partner Spotlight</span>
+    <a class="back-link" href="../../../">&larr; Back to Portal</a>
+  </header>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <main class="wrap">
+    <section class="hero">
+      <div class="hero-grid">
+        <div>
+          <div class="pill-row">
+            <span class="pill">Homemade Fresh</span>
+            <span class="pill">Real Ingredients</span>
+            <span class="pill hot">24-Hr Advance Prep</span>
+          </div>
+          <h1>RAE'S FLAVOR HOUSE</h1>
+          <p class="tagline">Good Food &bull; Big Flavor &bull; Always Fresh</p>
+          <p class="hero-desc">Made-to-order comfort classics, loaded baked bowls, crispy golden sides, and rich homemade no-bake cheesecakes crafted from scratch.</p>
+          <div class="cta-row">
+            <a class="btn-primary" href="sms:6789887028">Text Order: 678-988-7028</a>
+            <a class="btn-secondary" href="tel:6789887028">Call 678-988-7028</a>
+            <a class="btn-secondary" href="#order-builder">Build Quick Order &darr;</a>
+          </div>
+        </div>
+        <div class="crest-badge" aria-hidden="true">
+          <svg width="54" height="54" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M32 6C35 16 44 20 44 33C44 41.5 38.5 47 32 47C25.5 47 20 41.5 20 33C20 26 24 22 26 18C27 23 29 25 31 24C29 18 30 12 32 6Z" fill="url(#flameGrad)"/>
+            <path d="M16 52H48" stroke="#f5b942" stroke-width="3" stroke-linecap="round"/>
+            <path d="M22 57H42" stroke="#e85d2a" stroke-width="2.5" stroke-linecap="round"/>
+            <defs>
+              <linearGradient id="flameGrad" x1="32" y1="6" x2="32" y2="47" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#ffd573"/>
+                <stop offset="0.55" stop-color="#f5b942"/>
+                <stop offset="1" stop-color="#e85d2a"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+      </div>
+
+      <div class="hero-stats">
+        <div class="stat-box">
+          <strong>Sides Included</strong>
+          <span>Every Main &amp; Bowl comes with Fries or Onion Rings</span>
+        </div>
+        <div class="stat-box">
+          <strong>Scratch Kitchen</strong>
+          <span>Homemade sauces, batters &amp; no-bake cheesecakes</span>
+        </div>
+        <div class="stat-box">
+          <strong>Direct Text Ordering</strong>
+          <span>Build your ticket below &amp; text straight to Rae's</span>
+        </div>
+      </div>
+
+      <div class="notice-bar">
+        <strong>Pickup Notice:</strong> Please allow at least <strong>1 day in advance</strong> when placing your order so every dish is prepared fresh to order.
+      </div>
+    </section>
+
+    <section class="special-banner" aria-label="House Combo Special">
+      <div>
+        <span class="special-kicker">House Favorite &bull; Save $3</span>
+        <h2>COMBO SPECIAL &mdash; $15 <span class="strike">$18 value</span></h2>
+        <p>Loaded Baked Mac &amp; Cheese Bowl + Loaded Baked Mashed Potatoes Bowl together &mdash; includes your choice of Fries or Onion Rings.</p>
+      </div>
+      <div data-card-slot="combo_special" style="min-width:190px;">
+        <button class="btn-primary" type="button" onclick="addItem('combo_special')">+ Add $15 Special</button>
+      </div>
+    </section>
+
+    <div class="filter-bar">
+      <div class="filter-tabs" role="tablist" aria-label="Menu Categories">
+        <button class="tab-btn active" type="button" role="tab" aria-selected="true" onclick="filterMenu('all', this)">All Menu</button>
+        <button class="tab-btn" type="button" role="tab" aria-selected="false" onclick="filterMenu('mains', this)">Mains &amp; Bowls</button>
+        <button class="tab-btn" type="button" role="tab" aria-selected="false" onclick="filterMenu('sides', this)">Crispy Sides</button>
+        <button class="tab-btn" type="button" role="tab" aria-selected="false" onclick="filterMenu('desserts', this)">Desserts &amp; Slices</button>
+      </div>
+    </div>
+
+    <h2 class="section-head" data-group="mains">Permanent Menu &mdash; Mains &amp; Bowls</h2>
+    <section class="menu-grid" data-group="mains">
+      <article class="card">
+        <div>
+          <div class="card-top">
+            <h3>Big Mac Sliders</h3>
+            <span class="price">$10</span>
+          </div>
+          <p>Juicy seasoned beef, melted American cheese, crisp lettuce, and Rae's homemade Big Mac sauce served on soft King's Hawaiian rolls.</p>
+          <div class="side-note">Includes choice of Fries or Onion Rings</div>
+        </div>
+        <div data-card-slot="big_mac_sliders"></div>
+      </article>
+
+      <article class="card">
+        <div>
+          <div class="card-top">
+            <h3>Chicken Quesadilla</h3>
+            <span class="price">$10</span>
+          </div>
+          <p>Seasoned grilled chicken, gooey nacho cheese, and melted cheese folded into a golden, crispy tortilla and grilled to perfection.</p>
+          <div class="side-note">Includes choice of Fries or Onion Rings</div>
+        </div>
+        <div data-card-slot="chicken_quesadilla"></div>
+      </article>
+
+      <article class="card">
+        <div>
+          <div class="card-top">
+            <h3>Spicy Jalape&ntilde;o Chicken Quesadilla</h3>
+            <span class="price">$10</span>
+          </div>
+          <p>Seasoned grilled chicken, melted cheese, creamy nacho cheese, and spicy jalape&ntilde;os folded into a crispy, golden tortilla for the perfect kick.</p>
+          <div class="side-note">Includes choice of Fries or Onion Rings</div>
+        </div>
+        <div data-card-slot="spicy_quesadilla"></div>
+      </article>
+
+      <article class="card">
+        <div>
+          <div class="card-top">
+            <h3>Loaded Baked Mac &amp; Cheese Bowl</h3>
+            <span class="price">$10</span>
+          </div>
+          <p>Creamy, cheesy baked macaroni and cheese with a golden, bubbly top &mdash; rich, comforting, and made with love.</p>
+          <div class="side-note">Includes choice of Fries or Onion Rings</div>
+        </div>
+        <div data-card-slot="mac_bowl"></div>
+      </article>
+
+      <article class="card">
+        <div>
+          <div class="card-top">
+            <h3>Loaded Baked Mashed Potatoes Bowl</h3>
+            <span class="price">$8</span>
+          </div>
+          <p>Creamy mashed potatoes topped with crispy bacon, shredded cheese, green onions, and butter, then baked to perfection.</p>
+          <div class="side-note">Includes choice of Fries or Onion Rings</div>
+        </div>
+        <div data-card-slot="mashed_bowl"></div>
+      </article>
+    </section>
+
+    <h2 class="section-head" data-group="sides">Crispy Sides</h2>
+    <section class="menu-grid" data-group="sides">
+      <article class="card">
+        <div>
+          <div class="card-top">
+            <h3>Crispy Fried Pickles</h3>
+            <span class="price">$6</span>
+          </div>
+          <p>Crispy, golden fried pickle slices coated in Rae's seasoned buttermilk batter. Served hot with dipping sauce.</p>
+        </div>
+        <div data-card-slot="fried_pickles"></div>
+      </article>
+    </section>
+
+    <h2 class="section-head" data-group="desserts">Dessert Menu &mdash; Sweet Treats</h2>
+    <section class="menu-grid" data-group="desserts">
+      <article class="card">
+        <div>
+          <div class="card-top">
+            <h3>Crispy Fried Oreos</h3>
+            <span class="price">$6</span>
+          </div>
+          <p>Crispy, golden fried Oreos with a sweet, crunchy coating, dusted with powdered sugar and choice of chocolate or vanilla dipping sauce.</p>
+        </div>
+        <div data-card-slot="fried_oreos"></div>
+      </article>
+
+      <article class="card">
+        <div>
+          <div class="card-top">
+            <h3>No-Bake Cheesecake (Whole)</h3>
+            <span class="price">$20 &ndash; $25</span>
+          </div>
+          <p>Sweet, creamy, and homemade fresh. Pick your favorite whole cheesecake flavor below:</p>
+        </div>
+        <div class="flavor-list">
+          <div class="flavor-row">
+            <div class="flavor-info">
+              <span class="flavor-name">Strawberry</span>
+              <span class="flavor-price">$20</span>
+            </div>
+            <button class="flavor-add" type="button" data-flavor-key="whole_strawberry" onclick="addItem('whole_strawberry')">+ Add</button>
+          </div>
+          <div class="flavor-row">
+            <div class="flavor-info">
+              <span class="flavor-name">Caramel Reese's Chocolate</span>
+              <span class="flavor-price">$20</span>
+            </div>
+            <button class="flavor-add" type="button" data-flavor-key="whole_reeses" onclick="addItem('whole_reeses')">+ Add</button>
+          </div>
+          <div class="flavor-row">
+            <div class="flavor-info">
+              <span class="flavor-name">Banana Pudding</span>
+              <span class="flavor-price">$25</span>
+            </div>
+            <button class="flavor-add" type="button" data-flavor-key="whole_banana" onclick="addItem('whole_banana')">+ Add</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div>
+          <div class="card-top">
+            <h3>Mega Cheesecake Slices</h3>
+            <span class="price">$5 &ndash; $6</span>
+          </div>
+          <p>Generous single slices packed with flavor. Choose your slice below:</p>
+        </div>
+        <div class="flavor-list">
+          <div class="flavor-row">
+            <div class="flavor-info">
+              <span class="flavor-name">Strawberry Slice</span>
+              <span class="flavor-price">$5</span>
+            </div>
+            <button class="flavor-add" type="button" data-flavor-key="slice_strawberry" onclick="addItem('slice_strawberry')">+ Add</button>
+          </div>
+          <div class="flavor-row">
+            <div class="flavor-info">
+              <span class="flavor-name">Chocolate Reese's Slice</span>
+              <span class="flavor-price">$5</span>
+            </div>
+            <button class="flavor-add" type="button" data-flavor-key="slice_reeses" onclick="addItem('slice_reeses')">+ Add</button>
+          </div>
+          <div class="flavor-row">
+            <div class="flavor-info">
+              <span class="flavor-name">Banana Pudding Slice</span>
+              <span class="flavor-price">$6</span>
+            </div>
+            <button class="flavor-add" type="button" data-flavor-key="slice_banana" onclick="addItem('slice_banana')">+ Add</button>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <section id="order-builder" class="order-box">
+      <div class="order-header">
+        <h2>Quick Text Order Builder</h2>
+        <span style="font-size:0.82rem;color:var(--gold);font-weight:700;">Direct Line: 678-988-7028</span>
+      </div>
+      <p class="order-sub">Tap dishes above to build your ticket, fine-tune quantities, and send a pre-filled text straight to Rae's Flavor House.</p>
+
+      <div id="order-summary" class="order-list">
+        <p class="empty-cart">No items selected yet &mdash; tap "+ Add to Order" on any dish above.</p>
+      </div>
+
+      <div class="order-controls">
+        <div class="field-group">
+          <label for="cust-name">Your Name</label>
+          <input id="cust-name" type="text" placeholder="Enter your name" oninput="updatePreview()" />
+        </div>
+        <div class="field-group">
+          <label for="side-choice">Side Choice (Mains/Bowls)</label>
+          <select id="side-choice" onchange="updatePreview()">
+            <option value="Fries">Fries</option>
+            <option value="Onion Rings">Onion Rings</option>
+            <option value="Mixed (See Notes)">Mixed (See Notes)</option>
+          </select>
+        </div>
+        <div class="field-group">
+          <label for="pickup-date">Pickup Date (1+ Day Ahead)</label>
+          <input id="pickup-date" type="date" onchange="enforceMinDate(); updatePreview();" />
+        </div>
+        <div class="field-group">
+          <label for="pickup-time">Preferred Window</label>
+          <select id="pickup-time" onchange="updatePreview()">
+            <option value="Lunch (12pm - 2pm)">Lunch (12pm - 2pm)</option>
+            <option value="Afternoon (2pm - 5pm)">Afternoon (2pm - 5pm)</option>
+            <option value="Dinner (5pm - 8pm)">Dinner (5pm - 8pm)</option>
+            <option value="Flexible / Text Me">Flexible / Text Me</option>
+          </select>
+        </div>
+        <div class="field-group" style="grid-column: 1 / -1;">
+          <label for="order-notes">Notes / Dipping Sauce Preference</label>
+          <input id="order-notes" type="text" placeholder="e.g. Chocolate dip for Oreos, extra sauce, mixed sides..." oninput="updatePreview()" />
+        </div>
+      </div>
+
+      <pre id="sms-preview" class="sms-preview" aria-label="Order Text Preview"></pre>
+
+      <div class="cta-row">
+        <button class="btn-primary" type="button" onclick="sendSmsOrder()">Send Order via Text (678-988-7028)</button>
+        <button class="btn-secondary" type="button" id="copy-btn" onclick="copyOrderText()">Copy Order Text</button>
+        <button class="btn-secondary" type="button" onclick="clearOrder()">Clear Order</button>
+      </div>
+    </section>
+
+    <p class="footer-note">Rae's Flavor House &bull; Text or Call 678-988-7028 &bull; Hosted Free via Steel Daddies Marketplace</p>
+  </main>
+
+  <aside id="sticky-cart" class="sticky-cart" aria-live="polite">
+    <div class="sticky-cart-meta">
+      <strong id="sticky-cart-title">0 items &bull; $0</strong>
+      <span>Ready to review &amp; text to Rae's</span>
+    </div>
+    <a class="btn-primary" style="padding:10px 16px;font-size:0.86rem;" href="#order-builder">Review Order &rarr;</a>
+  </aside>
+
+  <script>
+    const MENU = {
+      combo_special:      { name: "Combo Special (Mac & Cheese + Mashed Potatoes Bowl)", price: 15, addText: "+ Add $15 Special", primary: true },
+      big_mac_sliders:    { name: "Big Mac Sliders", price: 10, addText: "+ Add to Order ($10)" },
+      chicken_quesadilla: { name: "Chicken Quesadilla", price: 10, addText: "+ Add to Order ($10)" },
+      spicy_quesadilla:   { name: "Spicy Jalapeno Chicken Quesadilla", price: 10, addText: "+ Add to Order ($10)" },
+      mac_bowl:           { name: "Loaded Baked Mac & Cheese Bowl", price: 10, addText: "+ Add to Order ($10)" },
+      mashed_bowl:        { name: "Loaded Baked Mashed Potatoes Bowl", price: 8, addText: "+ Add to Order ($8)" },
+      fried_pickles:      { name: "Crispy Fried Pickles", price: 6, addText: "+ Add to Order ($6)" },
+      fried_oreos:        { name: "Crispy Fried Oreos", price: 6, addText: "+ Add to Order ($6)" },
+      whole_strawberry:   { name: "Whole Cheesecake - Strawberry", price: 20, addText: "+ Add", flavor: true },
+      whole_reeses:       { name: "Whole Cheesecake - Caramel Reese's Chocolate", price: 20, addText: "+ Add", flavor: true },
+      whole_banana:       { name: "Whole Cheesecake - Banana Pudding", price: 25, addText: "+ Add", flavor: true },
+      slice_strawberry:   { name: "Mega Slice - Strawberry", price: 5, addText: "+ Add", flavor: true },
+      slice_reeses:       { name: "Mega Slice - Chocolate Reese's", price: 5, addText: "+ Add", flavor: true },
+      slice_banana:       { name: "Mega Slice - Banana Pudding", price: 6, addText: "+ Add", flavor: true }
+    };
+
+    const cart = {};
+    let toastTimer = null;
+
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, ch => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+      }[ch]));
+    }
+
+    function getTomorrowIso() {
+      const d = new Date();
+      d.setDate(d.getDate() + 1);
+      return d.toISOString().split("T")[0];
+    }
+
+    function enforceMinDate() {
+      const minIso = getTomorrowIso();
+      const input = document.getElementById("pickup-date");
+      if (!input) return;
+      input.min = minIso;
+      if (!input.value || input.value < minIso) {
+        input.value = minIso;
+      }
+    }
+
+    (function initPickupDate() {
+      enforceMinDate();
+    })();
+
+    function showToast(text) {
+      const el = document.getElementById("toast");
+      el.textContent = text;
+      el.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove("show"), 2000);
+    }
+
+    function addItem(key) {
+      const item = MENU[key];
+      if (!item) return;
+      cart[key] = (cart[key] || 0) + 1;
+      showToast(`Added ${item.name} ($${item.price})`);
+      renderCart();
+    }
+
+    function updateQty(key, delta) {
+      if (!cart[key]) return;
+      cart[key] += delta;
+      if (cart[key] <= 0) delete cart[key];
+      renderCart();
+    }
+
+    function clearOrder() {
+      Object.keys(cart).forEach(k => delete cart[k]);
+      renderCart();
+    }
+
+    function getCartEntries() {
+      return Object.entries(cart)
+        .filter(([key, qty]) => MENU[key] && qty > 0)
+        .map(([key, qty]) => ({
+          key,
+          qty,
+          ...MENU[key],
+          subtotal: MENU[key].price * qty
+        }));
+    }
+
+    function buildSmsMessage() {
+      const entries = getCartEntries();
+      if (!entries.length) return "";
+      const cust = (document.getElementById("cust-name").value || "Customer").trim();
+      const side = document.getElementById("side-choice").value;
+      const pickupDate = document.getElementById("pickup-date").value || getTomorrowIso();
+      const pickupTime = document.getElementById("pickup-time").value;
+      const notes = document.getElementById("order-notes").value.trim();
+      const total = entries.reduce((sum, i) => sum + i.subtotal, 0);
+
+      const itemsText = entries.map(i => `- ${i.qty}x ${i.name} ($${i.subtotal})`).join("\n");
+      let msg =
+        `Hi Rae's Flavor House! Order from ${cust}:\n` +
+        `${itemsText}\n` +
+        `Side Choice: ${side}\n` +
+        `Pickup: ${pickupDate} (${pickupTime})`;
+      if (notes) msg += `\nNotes: ${notes}`;
+      msg += `\nEst. Total: $${total}`;
+      return msg;
+    }
+
+    function updatePreview() {
+      const preview = document.getElementById("sms-preview");
+      const msg = buildSmsMessage();
+      if (!msg) {
+        preview.style.display = "none";
+        preview.textContent = "";
+      } else {
+        preview.style.display = "block";
+        preview.textContent = msg;
+      }
+    }
+
+    function syncCardSlots() {
+      document.querySelectorAll("[data-card-slot]").forEach(slot => {
+        const key = slot.getAttribute("data-card-slot");
+        const item = MENU[key];
+        if (!item) return;
+        const qty = cart[key] || 0;
+        if (qty > 0) {
+          slot.innerHTML = `
+            <div class="card-stepper" aria-label="Quantity for ${escapeHtml(item.name)}">
+              <button class="qty-btn" type="button" onclick="updateQty('${key}', -1)" aria-label="Remove one">&minus;</button>
+              <span>In Order: ${qty} ($${item.price * qty})</span>
+              <button class="qty-btn" type="button" onclick="updateQty('${key}', 1)" aria-label="Add one">+</button>
+            </div>
+          `;
+        } else {
+          const cls = item.primary ? "btn-primary" : "add-btn";
+          const style = item.primary ? "width:100%;" : "";
+          slot.innerHTML = `<button class="${cls}" style="${style}" type="button" onclick="addItem('${key}')">${escapeHtml(item.addText)}</button>`;
+        }
+      });
+
+      document.querySelectorAll("[data-flavor-key]").forEach(btn => {
+        const key = btn.getAttribute("data-flavor-key");
+        const item = MENU[key];
+        if (!item) return;
+        const qty = cart[key] || 0;
+        if (qty > 0) {
+          btn.classList.add("in-cart");
+          btn.textContent = `In Order (${qty}) +`;
+        } else {
+          btn.classList.remove("in-cart");
+          btn.textContent = item.addText;
+        }
+      });
+    }
+
+    function renderCart() {
+      const entries = getCartEntries();
+      const box = document.getElementById("order-summary");
+      const sticky = document.getElementById("sticky-cart");
+      const stickyTitle = document.getElementById("sticky-cart-title");
+
+      const totalQty = entries.reduce((sum, i) => sum + i.qty, 0);
+      const totalAmt = entries.reduce((sum, i) => sum + i.subtotal, 0);
+
+      if (!entries.length) {
+        box.innerHTML = `<p class="empty-cart">No items selected yet &mdash; tap "+ Add to Order" on any dish above.</p>`;
+        sticky.classList.remove("visible");
+      } else {
+        const rows = entries.map(i => `
+          <div class="cart-row">
+            <div>
+              <div class="cart-item-title">${escapeHtml(i.name)}</div>
+              <div class="cart-item-unit">$${i.price} each</div>
+            </div>
+            <div class="qty-stepper" aria-label="Quantity for ${escapeHtml(i.name)}">
+              <button class="qty-btn" type="button" onclick="updateQty('${i.key}', -1)" aria-label="Decrease quantity">&minus;</button>
+              <span class="qty-val">${i.qty}</span>
+              <button class="qty-btn" type="button" onclick="updateQty('${i.key}', 1)" aria-label="Increase quantity">+</button>
+            </div>
+            <div class="cart-line-total">$${i.subtotal}</div>
+          </div>
+        `).join("");
+
+        box.innerHTML = rows + `
+          <div class="cart-total-bar">
+            <span>Estimated Total (${totalQty} ${totalQty === 1 ? "item" : "items"})</span>
+            <span>$${totalAmt}</span>
+          </div>
+        `;
+        stickyTitle.textContent = `${totalQty} ${totalQty === 1 ? "item" : "items"} • $${totalAmt}`;
+        sticky.classList.add("visible");
+      }
+
+      syncCardSlots();
+      updatePreview();
+    }
+
+    function sendSmsOrder() {
+      const msg = buildSmsMessage();
+      if (!msg) {
+        showToast("Add at least one menu item first!");
+        return;
+      }
+      window.location.href = "sms:6789887028?body=" + encodeURIComponent(msg);
+      showToast("Opening text message to 678-988-7028...");
+    }
+
+    async function copyOrderText() {
+      const msg = buildSmsMessage();
+      if (!msg) {
+        showToast("Add at least one menu item first!");
+        return;
+      }
+      const btn = document.getElementById("copy-btn");
+      try {
+        await navigator.clipboard.writeText(msg);
+        btn.textContent = "Copied Order!";
+        showToast("Order text copied to clipboard");
+        setTimeout(() => { btn.textContent = "Copy Order Text"; }, 2000);
+      } catch {
+        showToast("Select & copy from the preview box above");
+      }
+    }
+
+    function filterMenu(group, btn) {
+      document.querySelectorAll(".tab-btn").forEach(b => {
+        b.classList.remove("active");
+        b.setAttribute("aria-selected", "false");
+      });
+      btn.classList.add("active");
+      btn.setAttribute("aria-selected", "true");
+      document.querySelectorAll("[data-group]").forEach(el => {
+        el.style.display = (group === "all" || el.getAttribute("data-group") === group) ? "" : "none";
+      });
+    }
+
+    renderCart();
+  </script>
+</body>
+</html>
