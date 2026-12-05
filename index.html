@@ -607,7 +607,6 @@
       <a class="wolf-btn-alt" href="./apps/forge/">Forge Engine</a>
       <a class="wolf-btn-alt" href="./apps/dj/">DJ Studio</a>
       <a class="wolf-btn-alt" href="./apps/spin/">Spin Board</a>
-      <button id="wolf-admin-toggle" class="wolf-admin-badge" type="button" onclick="wolfToggleAdminGate()">ADMIN OVERWATCH: LOCKED</button>
     </div>
   </div>
 
@@ -648,65 +647,8 @@
   </form>
 </section>
 
-<script id="wolf-commercial-admin-script">
+<script id="wolf-commercial-dispatch-script">
 (function() {
-  const ADMIN_STORAGE_KEY = "wolf_admin_overwatch_unlocked";
-
-  function isAdminRequested() {
-    try {
-      const q = new URLSearchParams(window.location.search);
-      if (q.get("admin") === "1" || q.get("overwatch") === "1") return true;
-      if (window.location.hash && window.location.hash.toLowerCase().includes("admin")) return true;
-      return sessionStorage.getItem(ADMIN_STORAGE_KEY) === "1";
-    } catch (_) {
-      return false;
-    }
-  }
-
-  function applyAdminGate(unlocked) {
-    try { sessionStorage.setItem(ADMIN_STORAGE_KEY, unlocked ? "1" : "0"); } catch (_) {}
-    document.documentElement.classList.toggle("wolf-admin-locked", !unlocked);
-    const btn = document.getElementById("wolf-admin-toggle");
-    if (btn) {
-      btn.textContent = unlocked ? "ADMIN OVERWATCH: UNLOCKED" : "ADMIN OVERWATCH: LOCKED";
-      btn.classList.toggle("unlocked", unlocked);
-    }
-    const tacTab = Array.from(document.querySelectorAll("button, a")).find(
-      el => /tactical\s*map|overwatch/i.test(el.textContent || "")
-    );
-    if (tacTab) {
-      tacTab.setAttribute("data-admin-only", "true");
-      tacTab.style.display = unlocked ? "" : "none";
-    }
-    const tacView = document.getElementById("view-tactical");
-    if (tacView && !unlocked && tacView.classList.contains("active-view")) {
-      tacView.classList.remove("active-view");
-      const firstView = document.querySelector(".view-section");
-      if (firstView) firstView.classList.add("active-view");
-    }
-  }
-
-  const origSos = window.initiateSOS;
-  window.initiateSOS = function() {
-    if (!isAdminRequested()) {
-      alert("Admin Overwatch is locked on the public portal. Call 678-748-0033 or use emergency services directly.");
-      return false;
-    }
-    if (typeof origSos === "function") return origSos.apply(this, arguments);
-  };
-
-  window.wolfToggleAdminGate = function() {
-    const currentlyUnlocked = isAdminRequested();
-    if (currentlyUnlocked) {
-      applyAdminGate(false);
-      return;
-    }
-    const code = window.prompt("Enter Admin Overwatch Access Code:");
-    if (code && code.trim().length > 0) {
-      applyAdminGate(true);
-    }
-  };
-
   window.wolfSubmitDispatch = function(ev) {
     ev.preventDefault();
     const divEl = document.getElementById("wolf-svc-division");
@@ -731,12 +673,6 @@
     if (conEl) conEl.value = "";
     return false;
   };
-
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", () => applyAdminGate(isAdminRequested()));
-  } else {
-    applyAdminGate(isAdminRequested());
-  }
 })();
 </script>
 <!-- WOLF_COMMERCIAL_ADMIN_GATE_END -->
@@ -744,8 +680,7 @@
   <div class="scanlines"></div>
   
   <div class="command-ribbon">
-    <button class="cmd-tab active" onclick="switchView('tactical')">TACTICAL MAP</button>
-    <button class="cmd-tab" onclick="switchView('safety')">SAFETY HUB</button>
+    <button class="cmd-tab active" onclick="switchView('safety')">SAFETY HUB</button>
     <button class="cmd-tab" onclick="switchView('radio')">WARRIOR RADIO</button>
     <button class="cmd-tab" onclick="switchView('chaos')">CHAOS DJ</button>
     <button class="cmd-tab" onclick="switchView('survival')">SURVIVAL</button>
@@ -755,26 +690,7 @@
   <div class="disclaimer">UNAUTHORIZED ACCESS RESTRICTED // SECURE TACTICAL UPLINK v3.0</div>
   <div id="status-msg">SYSTEM STANDBY - INITIALIZING SECURE MESH...</div>
 
-  <div id="view-tactical" class="view-section active-view">
-    <div class="map-wrapper">
-      <div id="sitrep-panel">
-        STATUS: MESH SECURE<br>
-        GPS: <span id="gps-coords">ACQUIRING...</span>
-      </div>
-      
-      <div class="sos-gateway-container" onclick="initiateSOS()">
-        <svg class="rotating-svg" viewBox="0 0 100 100">
-          <path id="textPath" d="M 50, 50 m -36, 0 a 36,36 0 1,1 72,0 a 36,36 0 1,1 -72,0" fill="transparent" />
-          <text><textPath href="#textPath" startOffset="0%">• SECURE GATEWAY • EMERGENCY SOS</textPath></text>
-        </svg>
-        <div class="sos-core">SOS</div>
-      </div>
-      
-      <div id="map"></div>
-    </div>
-  </div>
-
-  <div id="view-safety" class="view-section">
+  <div id="view-safety" class="view-section active-view">
     <div class="form-container">
       <form id="telemetryForm" onsubmit="event.preventDefault(); transmitData('TELEMETRY');">
         <div class="form-grid">
