@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<!-- 🌀🧬🙃☯️🫠🧬🌀#I8A🍎 -->
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>W.O.L.F. Safety &amp; Resource Hub — Yes, Find Help Here</title>
+  <style>
+    :root {
+      --bg: #0c1114;
+      --surface: #131b20;
+      --surface-soft: #182329;
+      --border: #25363f;
+      --text: #e3ecee;
+      --muted: #93a8b0;
+      --forest: #2e6b52;
+      --forest-bright: #3e8e6d;
+      --teal: #3f8a96;
+      --crimson: #a8323e;
+      --crimson-bg: #261317;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    header.topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.85rem 1.25rem;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .brand {
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      font-size: 0.95rem;
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .quick-exit {
+      background: var(--surface-soft);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 0.4rem 0.75rem;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+    .quick-exit:hover { color: var(--text); border-color: var(--teal); }
+
+    main {
+      max-width: 880px;
+      margin: 0 auto;
+      padding: 1.5rem 1.1rem 4rem;
+    }
+
+    .sanctuary-hero {
+      background: linear-gradient(155deg, #13221d 0%, var(--surface) 75%);
+      border: 1px solid var(--forest);
+      border-radius: 12px;
+      padding: 1.6rem 1.4rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #a6e3c7;
+      background: rgba(46, 107, 82, 0.28);
+      border: 1px solid var(--forest);
+      padding: 0.2rem 0.6rem;
+      border-radius: 999px;
+      margin-bottom: 0.75rem;
+    }
+
+    h1 {
+      margin: 0 0 0.5rem;
+      font-size: clamp(1.55rem, 4vw, 2.1rem);
+      line-height: 1.2;
+    }
+
+    .sanctuary-hero p {
+      margin: 0;
+      color: var(--muted);
+      max-width: 65ch;
+    }
+
+    .status-strip {
+      margin-top: 1rem;
+      font-size: 0.82rem;
+      color: #9ad1c2;
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    h2 {
+      font-size: 1.15rem;
+      margin: 2rem 0 0.85rem;
+      letter-spacing: 0.03em;
+      border-left: 3px solid var(--teal);
+      padding-left: 0.65rem;
+    }
+
+    h2.safety-heading { border-left-color: var(--crimson); }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 0.9rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.05rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .card.urgent {
+      background: var(--crimson-bg);
+      border-color: var(--crimson);
+    }
+
+    .card h3 {
+      margin: 0 0 0.25rem;
+      font-size: 1rem;
+    }
+
+    .card .meta {
+      font-size: 0.82rem;
+      color: var(--teal);
+      margin-bottom: 0.25rem;
+    }
+
+    .card p {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .actions {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.55rem 0.9rem;
+      border-radius: 7px;
+      font-weight: 600;
+      font-size: 0.88rem;
+      text-decoration: none;
+      border: 1px solid transparent;
+      cursor: pointer;
+    }
+
+    .btn-urgent { background: var(--crimson); color: #fff; }
+    .btn-primary { background: var(--forest); color: #fff; }
+    .btn-primary:hover { background: var(--forest-bright); }
+    .btn-ghost {
+      background: var(--surface-soft);
+      color: var(--text);
+      border-color: var(--border);
+    }
+
+    .search-bar {
+      width: 100%;
+      padding: 0.7rem 0.9rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.95rem;
+      margin-bottom: 1rem;
+    }
+
+    form.aid-form {
+      background: var(--surface);
+      border: 1px solid var(--forest);
+      border-radius: 12px;
+      padding: 1.25rem;
+      display: grid;
+      gap: 0.9rem;
+    }
+
+    label {
+      display: grid;
+      gap: 0.35rem;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 0.65rem 0.8rem;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font: inherit;
+    }
+
+    textarea { min-height: 92px; resize: vertical; }
+
+    .form-notice {
+      font-size: 0.85rem;
+      color: #a6e3c7;
+      min-height: 1.2rem;
+    }
+
+    footer.mission-footer {
+      margin-top: 2.5rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
+    footer.mission-footer a {
+      color: var(--teal);
+      text-decoration: none;
+      margin-left: 1rem;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/">W.O.L.F. // SAFETY &amp; RESOURCE HUB</a>
+    <button class="quick-exit" id="quickExitBtn" type="button" title="Leave this page immediately">
+      Quick Exit ✕
+    </button>
+  </header>
+
+  <main>
+    <section class="sanctuary-hero">
+      <span class="badge">All Life Is Paramount</span>
+      <h1>Yes — You Can Find Help Here.</h1>
+      <p>
+        No judgment. No paywall. No corporate runaround. Whether you need an emergency lifeline right now,
+        local food or shelter in Georgia, or a real human crew to help carry a heavy load, start here.
+      </p>
+      <div class="status-strip">
+        <span id="cacheStatus">● Loading offline directory...</span>
+        <span id="queueStatus"></span>
+      </div>
+    </section>
+
+    <h2 class="safety-heading">Immediate Safety &amp; 24/7 Lifelines</h2>
+    <div class="grid" id="safetyGrid"></div>
+
+    <h2>Local &amp; Direct Resource Directory</h2>
+    <input
+      class="search-bar"
+      id="resourceSearch"
+      type="search"
+      placeholder="Filter resources (e.g., food, shelter, Georgia, crisis, storm)..."
+      autocomplete="off"
+    />
+    <div id="directoryContainer"></div>
+
+    <h2 id="direct-aid-form">Ask W.O.L.F. Directly (Zero-Shame Request)</h2>
+    <form class="aid-form" id="aidForm">
+      <label>
+        What kind of help do you need?
+        <select name="category" required>
+          <option value="essentials">Food, Supplies, or Immediate Essentials</option>
+          <option value="hazard">Urgent Tree / Storm / Safety Hazard</option>
+          <option value="logistics">Ride, Moving, or Local Logistics</option>
+          <option value="checkin">Just Need a Human to Talk / Navigate Resources</option>
+        </select>
+      </label>
+      <label>
+        First name or callsign (anonymous is okay)
+        <input name="name" type="text" placeholder="How should we address you?" required />
+      </label>
+      <label>
+        Best way to reach you (phone, text, or safe email)
+        <input name="contact" type="text" placeholder="Phone number or email" required />
+      </label>
+      <label>
+        City / Area &amp; what's going on
+        <textarea name="details" placeholder="Share only what you feel safe sharing." required></textarea>
+      </label>
+      <div class="actions">
+        <button class="btn btn-primary" type="submit">Send Help Request</button>
+      </div>
+      <div class="form-notice" id="formNotice" role="status" aria-live="polite"></div>
+    </form>
+
+    <footer class="mission-footer">
+      <span>Warriors of Light Foundation — Built to serve people first.</span>
+      <nav>
+        <a href="/services">Fund the Mission (Hire Steel Daddies)</a>
+        <a href="/arcade">The Citadel</a>
+        <a href="/codex">Dreams of Chaos</a>
+      </nav>
+    </footer>
+  </main>
+
+  <script>
+    const MANIFEST_URL = '/manifests/resources_manifest.json';
+    const CACHE_NAME = 'wolf-safety-hub-v1';
+    const QUEUE_KEY = 'wolf_aid_offline_queue';
+    const INTAKE_ENDPOINT = '/api/aid-request';
+
+    const FALLBACK_MANIFEST = {
+      immediateSafety: [
+        { title: '988 Suicide & Crisis Lifeline', detail: 'Free, confidential 24/7 call or text.', actionLabel: 'Call 988', href: 'tel:988', secondaryLabel: 'Text 988', secondaryHref: 'sms:988', priority: 'urgent' },
+        { title: 'Immediate Physical Danger', detail: 'Police, fire, or medical emergency.', actionLabel: 'Call 911', href: 'tel:911', priority: 'urgent' },
+        { title: 'Georgia 211 — Local Aid', detail: 'Food, shelter, and utility assistance.', actionLabel: 'Call 211', href: 'tel:211', priority: 'high' }
+      ],
+      categories: []
+    };
+
+    let activeManifest = FALLBACK_MANIFEST;
+
+    document.getElementById('quickExitBtn').addEventListener('click', () => {
+      window.location.replace('https://www.weather.gov');
+    });
+
+    function escapeHtml(str) {
+      return String(str || '').replace(/[&<>"']/g, (c) => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[c]));
+    }
+
+    function renderSafety(items) {
+      const grid = document.getElementById('safetyGrid');
+      grid.innerHTML = items.map((item) => `
+        <article class="card ${item.priority === 'urgent' ? 'urgent' : ''}">
+          <div>
+            <h3>${escapeHtml(item.title)}</h3>
+            <p>${escapeHtml(item.detail)}</p>
+          </div>
+          <div class="actions">
+            <a class="btn ${item.priority === 'urgent' ? 'btn-urgent' : 'btn-primary'}" href="${escapeHtml(item.href)}">${escapeHtml(item.actionLabel)}</a>
+            ${item.secondaryHref ? `<a class="btn btn-ghost" href="${escapeHtml(item.secondaryHref)}">${escapeHtml(item.secondaryLabel)}</a>` : ''}
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function renderDirectory(categories, filterText = '') {
+      const q = filterText.trim().toLowerCase();
+      const container = document.getElementById('directoryContainer');
+      const blocks = categories.map((cat) => {
+        const matched = cat.items.filter((it) =>
+          !q ||
+          it.name.toLowerCase().includes(q) ||
+          it.area.toLowerCase().includes(q) ||
+          it.note.toLowerCase().includes(q) ||
+          cat.label.toLowerCase().includes(q)
+        );
+        if (!matched.length) return '';
+        return `
+          <h3 style="margin:1.25rem 0 0.6rem; color:var(--muted); font-size:0.95rem;">${escapeHtml(cat.label)}</h3>
+          <div class="grid">
+            ${matched.map((it) => `
+              <article class="card">
+                <div>
+                  <h3>${escapeHtml(it.name)}</h3>
+                  <div class="meta">${escapeHtml(it.area)}</div>
+                  <p>${escapeHtml(it.note)}</p>
+                </div>
+                <div class="actions">
+                  <a class="btn btn-ghost" href="${escapeHtml(it.href)}" ${it.href.startsWith('http') ? 'target="_blank" rel="noopener noreferrer"' : ''}>
+                    ${escapeHtml(it.phone)}
+                  </a>
+                </div>
+              </article>
+            `).join('')}
+          </div>
+        `;
+      }).filter(Boolean);
+
+      container.innerHTML = blocks.length
+        ? blocks.join('')
+        : '<p style="color:var(--muted);">No matching local resources found. Use the direct request form below—we will look with you.</p>';
+    }
+
+    async function loadManifestOfflineFirst() {
+      const statusEl = document.getElementById('cacheStatus');
+      try {
+        const res = await fetch(MANIFEST_URL, { cache: 'no-cache' });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const clone = res.clone();
+        activeManifest = await res.json();
+        if ('caches' in window) {
+          const cache = await caches.open(CACHE_NAME);
+          await cache.put(MANIFEST_URL, clone);
+        }
+        statusEl.textContent = '● Live directory synced & cached for offline use';
+      } catch {
+        if ('caches' in window) {
+          const cache = await caches.open(CACHE_NAME);
+          const cached = await cache.match(MANIFEST_URL);
+          if (cached) {
+            activeManifest = await cached.json();
+            statusEl.textContent = '● Offline mode — serving cached local directory';
+          } else {
+            statusEl.textContent = '● Offline mode — essential lifelines active';
+          }
+        }
+      }
+      renderSafety(activeManifest.immediateSafety || []);
+      renderDirectory(activeManifest.categories || []);
+    }
+
+    function getQueue() {
+      try { return JSON.parse(localStorage.getItem(QUEUE_KEY) || '[]'); }
+      catch { return []; }
+    }
+
+    function saveQueue(q) {
+      localStorage.setItem(QUEUE_KEY, JSON.stringify(q));
+      const el = document.getElementById('queueStatus');
+      el.textContent = q.length ? `● ${q.length} request(s) queued to sync when signal returns` : '';
+    }
+
+    async function flushQueue() {
+      const queue = getQueue();
+      if (!queue.length || !navigator.onLine) return;
+      const remaining = [];
+      for (const payload of queue) {
+        try {
+          const res = await fetch(INTAKE_ENDPOINT, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+          });
+          if (!res.ok) remaining.push(payload);
+        } catch {
+          remaining.push(payload);
+        }
+      }
+      saveQueue(remaining);
+    }
+
+    document.getElementById('resourceSearch').addEventListener('input', (e) => {
+      renderDirectory(activeManifest.categories || [], e.target.value);
+    });
+
+    document.getElementById('aidForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const notice = document.getElementById('formNotice');
+      const data = Object.fromEntries(new FormData(e.target).entries());
+      data.submittedAt = new Date().toISOString();
+      data.id = 'aid_' + Date.now();
+
+      try {
+        const res = await fetch(INTAKE_ENDPOINT, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(data)
+        });
+        if (!res.ok) throw new Error('Offline or endpoint unavailable');
+        notice.textContent = 'Received. A real person on the W.O.L.F. crew has your message.';
+        e.target.reset();
+      } catch {
+        const q = getQueue();
+        q.push(data);
+        saveQueue(q);
+        notice.textContent = 'Saved safely on your device. It will send automatically the moment your connection returns.';
+        e.target.reset();
+      }
+    });
+
+    window.addEventListener('online', flushQueue);
+    saveQueue(getQueue());
+    loadManifestOfflineFirst();
+    flushQueue();
+  </script>
+</body>
+</html>
+<!-- 🌀🧬🙃☯️🫠🧬🌀#I8A🍎 -->

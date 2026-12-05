@@ -1,0 +1,85 @@
+{
+  "schemaVersion": "1.0.0",
+  "updatedAt": "2026-12-04",
+  "region": "West & North Georgia / Nationwide",
+  "immediateSafety": [
+    {
+      "id": "crisis_988",
+      "title": "988 Suicide & Crisis Lifeline",
+      "detail": "Free, confidential 24/7 support by call or text.",
+      "actionLabel": "Call 988",
+      "href": "tel:988",
+      "secondaryLabel": "Text 988",
+      "secondaryHref": "sms:988",
+      "priority": "urgent"
+    },
+    {
+      "id": "emergency_911",
+      "title": "Immediate Physical Danger",
+      "detail": "Police, fire, or emergency medical response.",
+      "actionLabel": "Call 911",
+      "href": "tel:911",
+      "priority": "urgent"
+    },
+    {
+      "id": "dv_hotline",
+      "title": "National Domestic Violence Hotline",
+      "detail": "24/7 confidential safety planning & shelter access.",
+      "actionLabel": "Call 1-800-799-7233",
+      "href": "tel:18007997233",
+      "secondaryLabel": "Text START to 88788",
+      "secondaryHref": "sms:88788?&body=START",
+      "priority": "urgent"
+    },
+    {
+      "id": "ga_211",
+      "title": "Georgia 211 — Local Food, Shelter & Utility Aid",
+      "detail": "Connects directly to Carroll, Douglas, Cobb, Cherokee & Bartow county aid.",
+      "actionLabel": "Call 211",
+      "href": "tel:211",
+      "priority": "high"
+    }
+  ],
+  "categories": [
+    {
+      "id": "shelter_food",
+      "label": "Food, Shelter & Essentials",
+      "items": [
+        {
+          "name": "Georgia Crisis & Access Line (GCAL)",
+          "area": "Statewide Georgia (24/7)",
+          "note": "Mental health, substance recovery, and mobile crisis dispatch.",
+          "phone": "1-800-715-4225",
+          "href": "tel:18007154225"
+        },
+        {
+          "name": "FindHelp Local Directory",
+          "area": "Enter ZIP Code (30101, 30180, 30117, etc.)",
+          "note": "Free/reduced-cost food pantries, housing, medical, and transit.",
+          "phone": "Online Lookup",
+          "href": "https://www.findhelp.org"
+        }
+      ]
+    },
+    {
+      "id": "wolf_direct",
+      "label": "W.O.L.F. Direct Community Aid",
+      "items": [
+        {
+          "name": "Emergency Hazard & Storm Clearing",
+          "area": "West & North Georgia Corridor",
+          "note": "Downed trees blocking access or urgent safety hazards for folks who can't afford a crew.",
+          "phone": "Use Direct Request Below",
+          "href": "#direct-aid-form"
+        },
+        {
+          "name": "Peer Check-In & Resource Navigation",
+          "area": "Anywhere — Real Humans",
+          "note": "Stuck, overwhelmed, or don't know which number to call? Reach out and we'll walk through it with you.",
+          "phone": "Use Direct Request Below",
+          "href": "#direct-aid-form"
+        }
+      ]
+    }
+  ]
+}
