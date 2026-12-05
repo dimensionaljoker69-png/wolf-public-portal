@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<!-- 🌀🧬🙃☯️🫠🧬🌀#I8A🍎 -->
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Steel Daddies // Field Services &amp; Logistics — Funding the W.O.L.F. Mission</title>
+  <style>
+    :root {
+      --bg: #0c1114;
+      --surface: #131b20;
+      --surface-soft: #182329;
+      --border: #25363f;
+      --text: #e3ecee;
+      --muted: #93a8b0;
+      --forest: #2e6b52;
+      --forest-bright: #3e8e6d;
+      --teal: #3f8a96;
+      --crimson: #a8323e;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    header.topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.85rem 1.25rem;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      font-size: 0.95rem;
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 0.65rem;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.85rem;
+      padding: 0.35rem 0.65rem;
+      border-radius: 6px;
+      border: 1px solid transparent;
+    }
+
+    .nav-links a:hover { color: var(--text); border-color: var(--border); }
+    .nav-links a.aid-pill {
+      color: #a6e3c7;
+      border-color: var(--forest);
+      background: rgba(46, 107, 82, 0.22);
+      font-weight: 600;
+    }
+
+    main {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 1.5rem 1.1rem 4rem;
+    }
+
+    .hero {
+      background: linear-gradient(155deg, #162228 0%, var(--surface) 75%);
+      border: 1px solid var(--teal);
+      border-radius: 12px;
+      padding: 1.65rem 1.4rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #9ad8e2;
+      background: rgba(63, 138, 150, 0.2);
+      border: 1px solid var(--teal);
+      padding: 0.2rem 0.6rem;
+      border-radius: 999px;
+      margin-bottom: 0.75rem;
+    }
+
+    h1 {
+      margin: 0 0 0.5rem;
+      font-size: clamp(1.55rem, 4vw, 2.15rem);
+      line-height: 1.2;
+    }
+
+    .hero p {
+      margin: 0;
+      color: var(--muted);
+      max-width: 66ch;
+    }
+
+    .hero-actions {
+      margin-top: 1.15rem;
+      display: flex;
+      gap: 0.7rem;
+      flex-wrap: wrap;
+    }
+
+    h2 {
+      font-size: 1.15rem;
+      margin: 2rem 0 0.85rem;
+      letter-spacing: 0.03em;
+      border-left: 3px solid var(--teal);
+      padding-left: 0.65rem;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 0.95rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.15rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.8rem;
+    }
+
+    .card h3 { margin: 0 0 0.25rem; font-size: 1.02rem; }
+    .card .tag { font-size: 0.78rem; color: var(--teal); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 0.35rem; }
+    .card p { margin: 0; font-size: 0.9rem; color: var(--muted); }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.6rem 1rem;
+      border-radius: 7px;
+      font-weight: 600;
+      font-size: 0.88rem;
+      text-decoration: none;
+      border: 1px solid transparent;
+      cursor: pointer;
+    }
+
+    .btn-primary { background: var(--forest); color: #fff; }
+    .btn-primary:hover { background: var(--forest-bright); }
+    .btn-teal { background: var(--teal); color: #081214; }
+    .btn-ghost { background: var(--surface-soft); color: var(--text); border-color: var(--border); }
+
+    form.quote-form {
+      background: var(--surface);
+      border: 1px solid var(--teal);
+      border-radius: 12px;
+      padding: 1.3rem;
+      display: grid;
+      gap: 0.9rem;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 0.9rem;
+    }
+
+    label {
+      display: grid;
+      gap: 0.35rem;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 0.65rem 0.8rem;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font: inherit;
+    }
+
+    textarea { min-height: 90px; resize: vertical; }
+
+    .form-notice {
+      font-size: 0.86rem;
+      color: #a6e3c7;
+      min-height: 1.25rem;
+    }
+
+    footer.mission-footer {
+      margin-top: 2.5rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
+    footer.mission-footer a {
+      color: var(--teal);
+      text-decoration: none;
+      margin-left: 1rem;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/">STEEL DADDIES // FIELD OPERATIONS</a>
+    <nav class="nav-links">
+      <a class="aid-pill" href="/help.html">Need Help? W.O.L.F. Hub</a>
+      <a href="/index.html">Portal Home</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <span class="badge">West &amp; North Georgia • I-20 / I-75 Corridor</span>
+      <h1>Heavy Work Done Right — Fueling the W.O.L.F. Mission.</h1>
+      <p>
+        Arborist tree removal, commercial shoring, C&amp;J cleaning, and fleet logistics.
+        Every commercial job booked through Steel Daddies directly funds free emergency hazard clearing
+        and community aid through the Warriors of Light Foundation.
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#quote-form">Request a Fast Quote</a>
+        <a class="btn btn-ghost" href="/help.html">Can't Afford Help? Go to W.O.L.F. Aid</a>
+      </div>
+    </section>
+
+    <h2>Active Divisions</h2>
+    <div class="grid">
+      <article class="card">
+        <div>
+          <div class="tag">Division 01</div>
+          <h3>Arborist &amp; Tree Removal</h3>
+          <p>Technical climbing, hazardous removals, storm damage clearing, and limb takedowns across Villa Rica, Carrollton, Acworth, Canton, and Cartersville.</p>
+        </div>
+        <button class="btn btn-ghost select-svc" type="button" data-service="arborist">Book Tree Crew</button>
+      </article>
+
+      <article class="card">
+        <div>
+          <div class="tag">Division 02</div>
+          <h3>Shoring &amp; Field Logistics</h3>
+          <p>Commercial shoring support, site prep, heavy material staging, and reliable crew dispatch along the Atlanta I-20 and North Georgia corridors.</p>
+        </div>
+        <button class="btn btn-ghost select-svc" type="button" data-service="shoring">Request Shoring / Dispatch</button>
+      </article>
+
+      <article class="card">
+        <div>
+          <div class="tag">Division 03</div>
+          <h3>C&amp;J Cleaning Services</h3>
+          <p>Post-construction turnover, commercial cleanouts, residential deep cleans, and property reset crews.</p>
+        </div>
+        <button class="btn btn-ghost select-svc" type="button" data-service="cleaning">Schedule Cleaning</button>
+      </article>
+
+      <article class="card">
+        <div>
+          <div class="tag">Division 04</div>
+          <h3>Fleet Transport &amp; Hauling</h3>
+          <p>Equipment runs, debris haul-away, and point-to-point regional freight coordination.</p>
+        </div>
+        <button class="btn btn-ghost select-svc" type="button" data-service="fleet">Book Transport</button>
+      </article>
+    </div>
+
+    <h2 id="quote-form">Fast Job Intake (30-Second Quote)</h2>
+    <form class="quote-form" id="quoteForm">
+      <div class="form-row">
+        <label>
+          Service Needed
+          <select name="service" id="serviceSelect" required>
+            <option value="arborist">Arborist &amp; Tree Removal</option>
+            <option value="shoring">Shoring &amp; Field Logistics</option>
+            <option value="cleaning">C&amp;J Cleaning</option>
+            <option value="fleet">Fleet Transport &amp; Hauling</option>
+          </select>
+        </label>
+        <label>
+          City / Job Site Location
+          <input name="location" type="text" placeholder="e.g., Acworth, Villa Rica, Cartersville" required />
+        </label>
+      </div>
+      <div class="form-row">
+        <label>
+          Your Name
+          <input name="name" type="text" placeholder="Name or company" required />
+        </label>
+        <label>
+          Phone Number (Call or Text)
+          <input name="phone" type="tel" placeholder="(xxx) xxx-xxxx" required />
+        </label>
+      </div>
+      <label>
+        Quick Job Scope &amp; Timeline
+        <textarea name="details" placeholder="Tell us what needs to be done and when you need the crew." required></textarea>
+      </label>
+      <div>
+        <button class="btn btn-primary" type="submit">Send Quote Request</button>
+      </div>
+      <div class="form-notice" id="quoteNotice" role="status" aria-live="polite"></div>
+    </form>
+
+    <footer class="mission-footer">
+      <span>Steel Daddies Operations — Profit Engine for Warriors of Light Foundation.</span>
+      <nav>
+        <a href="/help.html">Safety &amp; Resource Hub</a>
+        <a href="/index.html">Portal &amp; Citadel</a>
+      </nav>
+    </footer>
+  </main>
+
+  <script>
+    const QUOTE_QUEUE_KEY = 'wolf_quote_offline_queue';
+    const QUOTE_ENDPOINT = '/api/quote-request';
+
+    document.querySelectorAll('.select-svc').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.getElementById('serviceSelect').value = btn.dataset.service;
+        document.getElementById('quote-form').scrollIntoView({ behavior: 'smooth' });
+      });
+    });
+
+    function getQueue() {
+      try { return JSON.parse(localStorage.getItem(QUOTE_QUEUE_KEY) || '[]'); }
+      catch { return []; }
+    }
+
+    function saveQueue(q) {
+      localStorage.setItem(QUOTE_QUEUE_KEY, JSON.stringify(q));
+    }
+
+    async function flushQuotes() {
+      const queue = getQueue();
+      if (!queue.length || !navigator.onLine) return;
+      const remaining = [];
+      for (const item of queue) {
+        try {
+          const res = await fetch(QUOTE_ENDPOINT, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(item)
+          });
+          if (!res.ok) remaining.push(item);
+        } catch {
+          remaining.push(item);
+        }
+      }
+      saveQueue(remaining);
+    }
+
+    document.getElementById('quoteForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const notice = document.getElementById('quoteNotice');
+      const data = Object.fromEntries(new FormData(e.target).entries());
+      data.submittedAt = new Date().toISOString();
+      data.id = 'lead_' + Date.now();
+
+      try {
+        const res = await fetch(QUOTE_ENDPOINT, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(data)
+        });
+        if (!res.ok) throw new Error('Offline');
+        notice.textContent = 'Quote logged. Dispatch will reach out shortly.';
+        e.target.reset();
+      } catch {
+        const q = getQueue();
+        q.push(data);
+        saveQueue(q);
+        notice.textContent = 'Saved on your device — will sync to dispatch automatically when signal returns.';
+        e.target.reset();
+      }
+    });
+
+    window.addEventListener('online', flushQuotes);
+    flushQuotes();
+  </script>
+</body>
+</html>
+<!-- 🌀🧬🙃☯️🫠🧬🌀#I8A🍎 -->
