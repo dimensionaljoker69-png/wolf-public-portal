@@ -2778,6 +2778,7 @@ function evaluateEndgameState(board, activeColor, hasLegalMoves, kingCapturedCol
   wireEvents();
   renderAll();
   renderDJUI();
+  window.citadelHUD = citadelHUD;
   citadelHUD.init();
   requestAnimationFrame(animLoop);
 })();
