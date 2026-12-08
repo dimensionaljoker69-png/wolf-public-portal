@@ -1,0 +1,2267 @@
+<!-- 🌀🧬🙃☯️🫠🧬🌀#I8A🍎 -->
+<!--
+  MODULE: Steel Daddies Marketplace | W.O.L.F. Citadel Commercial Exchange
+  AUTHOR: Anandaji Shaffer (Dimensional Joker)
+  SYSTEM: W.O.L.F. OS // Sovereign Commercial & Open Dispatch Hub
+  BUILD : v2.0.0-CITADEL (Zero-Dependency Single-File Deployment)
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="author" content="Anandaji Shaffer / Dimensional Joker">
+    <title>Steel Daddies Marketplace | W.O.L.F. Citadel</title>
+    <style>
+        :root {
+            --bg-void: #080b0e;
+            --bg-chassis: #0f1419;
+            --metal-dark: #141a20;
+            --metal-mid: #1d252d;
+            --metal-light: #2d3844;
+            --border-steel: #27323d;
+
+            /* Desaturated Industrial Tactical Palette */
+            --forest-core: #2f6f52;
+            --forest-bright: #479c74;
+            --forest-glow: rgba(71, 156, 116, 0.35);
+
+            --steel-blue: #4a6f8a;
+            --steel-blue-bright: #6b96b5;
+            --steel-blue-glow: rgba(107, 150, 181, 0.32);
+
+            --crimson-deep: #8c1d24;
+            --crimson-bright: #bd2b34;
+            --crimson-glow: rgba(189, 43, 52, 0.4);
+
+            --ochre-hazard: #b59038;
+            --ochre-dim: #7d6324;
+
+            --text-primary: #d8e1e8;
+            --text-muted: #8394a3;
+            --text-dim: #556473;
+
+            --hazard-stripes: repeating-linear-gradient(
+                -45deg,
+                var(--ochre-hazard),
+                var(--ochre-hazard) 11px,
+                #12161a 11px,
+                #12161a 22px
+            );
+
+            --hazard-crimson: repeating-linear-gradient(
+                -45deg,
+                var(--crimson-deep),
+                var(--crimson-deep) 11px,
+                #12161a 11px,
+                #12161a 22px
+            );
+
+            --door-texture: repeating-linear-gradient(
+                90deg,
+                #181f26 0px,
+                #1e262e 18px,
+                #11161b 20px,
+                #192027 38px,
+                #0d1115 40px
+            );
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Courier New', Courier, monospace;
+        }
+
+        body {
+            background-color: var(--bg-void);
+            color: var(--text-primary);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        body.overlay-open {
+            overflow: hidden;
+        }
+
+        :focus-visible {
+            outline: 2px solid var(--steel-blue-bright);
+            outline-offset: 2px;
+        }
+
+        /* Background Tactical Grid & Ember Canvas */
+        #citadel-canvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+            opacity: 0.65;
+        }
+
+        .page-layer {
+            position: relative;
+            z-index: 1;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        /* Top Hazard Strip */
+        .top-hazard-bar {
+            width: 100%;
+            height: 10px;
+            background: var(--hazard-stripes);
+            border-bottom: 2px solid #000;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.9);
+        }
+
+        /* Telemetry Command Bar */
+        .telemetry-bar {
+            width: 100%;
+            background: rgba(10, 14, 18, 0.96);
+            border-bottom: 1px solid var(--border-steel);
+            padding: 8px 22px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            letter-spacing: 1px;
+            backdrop-filter: blur(6px);
+            position: sticky;
+            top: 0;
+            z-index: 40;
+        }
+
+        .telemetry-group {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 14px;
+        }
+
+        .status-dot {
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--forest-bright);
+            box-shadow: 0 0 8px var(--forest-glow);
+            margin-right: 6px;
+            animation: pulse 2.4s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.35; }
+        }
+
+        .hud-btn {
+            background: var(--metal-dark);
+            color: var(--steel-blue-bright);
+            border: 1px solid var(--steel-blue);
+            padding: 4px 10px;
+            font-size: 0.74rem;
+            font-weight: bold;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: background 0.18s, color 0.18s, border-color 0.18s;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .hud-btn:hover,
+        .hud-btn.active {
+            background: var(--forest-core);
+            border-color: var(--forest-bright);
+            color: #fff;
+        }
+
+        .hud-btn-crimson {
+            border-color: var(--crimson-deep);
+            color: #e07a80;
+        }
+
+        .hud-btn-crimson:hover,
+        .hud-btn-crimson.active {
+            background: var(--crimson-deep);
+            border-color: var(--crimson-bright);
+            color: #fff;
+        }
+
+        .queue-pill {
+            background: var(--crimson-deep);
+            color: #fff;
+            padding: 1px 6px;
+            font-size: 0.7rem;
+            border-radius: 2px;
+        }
+
+        /* Header */
+        header {
+            width: 100%;
+            text-align: center;
+            padding: 34px 20px 28px;
+            background: linear-gradient(180deg, rgba(16, 22, 28, 0.94) 0%, rgba(10, 14, 18, 0.98) 100%);
+            border-bottom: 3px solid var(--forest-core);
+            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.85), inset 0 -1px 0 var(--steel-blue);
+            position: relative;
+        }
+
+        .citadel-badge {
+            display: inline-block;
+            background: var(--metal-dark);
+            border: 1px solid var(--steel-blue);
+            color: var(--steel-blue-bright);
+            font-size: 0.72rem;
+            padding: 4px 14px;
+            margin-bottom: 12px;
+            letter-spacing: 3px;
+            font-weight: bold;
+        }
+
+        h1 {
+            font-size: clamp(1.8rem, 4.4vw, 3.1rem);
+            color: var(--text-primary);
+            text-transform: uppercase;
+            font-weight: 900;
+            letter-spacing: 4px;
+            text-shadow: 2px 3px 0px #000, 0 0 22px var(--forest-glow);
+        }
+
+        h1 span {
+            color: var(--forest-bright);
+        }
+
+        .subtitle {
+            color: var(--text-muted);
+            font-size: clamp(0.8rem, 1.4vw, 1rem);
+            margin-top: 8px;
+            letter-spacing: 2px;
+            font-weight: bold;
+        }
+
+        .hotkey-strip {
+            margin-top: 14px;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            font-size: 0.7rem;
+            color: var(--text-dim);
+            letter-spacing: 1px;
+        }
+
+        .hotkey-strip kbd {
+            background: var(--metal-mid);
+            border: 1px solid var(--border-steel);
+            color: var(--ochre-hazard);
+            padding: 1px 5px;
+            font-size: 0.68rem;
+        }
+
+        /* Control / Filter Deck */
+        .control-deck {
+            width: 95%;
+            max-width: 1420px;
+            margin-top: 26px;
+            padding: 14px 18px;
+            background: rgba(18, 24, 30, 0.94);
+            border: 1px solid var(--border-steel);
+            border-left: 5px solid var(--forest-core);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 14px;
+            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.7);
+        }
+
+        .search-box {
+            display: flex;
+            align-items: center;
+            background: var(--bg-void);
+            border: 1px solid var(--border-steel);
+            padding: 7px 12px;
+            flex: 1;
+            min-width: 230px;
+            max-width: 440px;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        .search-box:focus-within {
+            border-color: var(--forest-bright);
+            box-shadow: 0 0 12px var(--forest-glow);
+        }
+
+        .search-box span {
+            color: var(--forest-bright);
+            font-weight: bold;
+            margin-right: 8px;
+            user-select: none;
+        }
+
+        .search-box input {
+            background: transparent;
+            border: none;
+            color: var(--text-primary);
+            width: 100%;
+            font-size: 0.9rem;
+            outline: none;
+        }
+
+        .search-box input::placeholder {
+            color: var(--text-dim);
+        }
+
+        .search-clear {
+            background: transparent;
+            border: none;
+            color: var(--text-muted);
+            font-weight: 900;
+            font-size: 0.9rem;
+            cursor: pointer;
+            padding: 0 4px;
+            display: none;
+        }
+
+        .search-clear.visible {
+            display: inline-block;
+        }
+
+        .search-clear:hover {
+            color: var(--crimson-bright);
+        }
+
+        .filter-tags {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .filter-btn {
+            background: var(--metal-mid);
+            color: var(--text-muted);
+            border: 1px solid var(--border-steel);
+            padding: 6px 12px;
+            font-size: 0.78rem;
+            font-weight: bold;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            transition: all 0.18s;
+        }
+
+        .filter-btn:hover,
+        .filter-btn.active {
+            background: var(--steel-blue);
+            color: #fff;
+            border-color: var(--steel-blue-bright);
+        }
+
+        .door-master-btn {
+            background: var(--bg-void);
+            color: var(--ochre-hazard);
+            border: 1px solid var(--ochre-dim);
+            padding: 6px 12px;
+            font-size: 0.78rem;
+            font-weight: bold;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            transition: all 0.18s;
+        }
+
+        .door-master-btn:hover,
+        .door-master-btn.active {
+            background: var(--ochre-hazard);
+            color: #0b0f13;
+            border-color: var(--ochre-hazard);
+        }
+
+        /* Mall Corridor Grid */
+        .mall-corridor {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 1fr));
+            gap: 34px;
+            width: 95%;
+            max-width: 1420px;
+            padding: 34px 4px 64px;
+        }
+
+        .empty-state {
+            display: none;
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 50px 24px;
+            background: rgba(18, 24, 30, 0.92);
+            border: 2px dashed var(--border-steel);
+            color: var(--text-muted);
+        }
+
+        .empty-state.visible {
+            display: block;
+        }
+
+        .empty-state h2 {
+            color: var(--ochre-hazard);
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+            letter-spacing: 2px;
+        }
+
+        /* Hazard Frame around Each Bay */
+        .hazard-frame {
+            background: var(--hazard-stripes);
+            padding: 7px;
+            border-radius: 2px;
+            box-shadow: 0 18px 42px rgba(0, 0, 0, 0.85);
+            transition: transform 0.28s ease, box-shadow 0.28s ease;
+            position: relative;
+            cursor: pointer;
+        }
+
+        .hazard-frame.frame-breakroom {
+            background: var(--hazard-crimson);
+        }
+
+        .hazard-frame.hidden {
+            display: none;
+        }
+
+        .hazard-frame:hover,
+        .hazard-frame:focus-within,
+        .hazard-frame.is-open {
+            transform: translateY(-5px);
+            box-shadow: 0 22px 50px rgba(0, 0, 0, 0.95), 0 0 26px var(--forest-glow);
+        }
+
+        .hazard-frame.frame-breakroom:hover,
+        .hazard-frame.frame-breakroom:focus-within,
+        .hazard-frame.frame-breakroom.is-open {
+            box-shadow: 0 22px 50px rgba(0, 0, 0, 0.95), 0 0 26px var(--crimson-glow);
+        }
+
+        /* Storefront Housing */
+        .storefront {
+            background: var(--metal-dark);
+            height: 450px;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            border: 3px solid #090c0f;
+            overflow: hidden;
+        }
+
+        /* Overhead Industrial Bay Sign */
+        .sector-sign {
+            text-align: center;
+            padding: 13px 28px 12px;
+            font-size: 1.2rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            background: linear-gradient(180deg, #1f2a33 0%, #141c22 100%);
+            color: var(--text-primary);
+            border-bottom: 3px solid var(--forest-core);
+            z-index: 10;
+            letter-spacing: 1.5px;
+            position: relative;
+            box-shadow: 0 5px 14px rgba(0, 0, 0, 0.75);
+            user-select: none;
+        }
+
+        .sector-bay-tag {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.68rem;
+            letter-spacing: 2px;
+            color: var(--steel-blue-bright);
+            margin-bottom: 4px;
+        }
+
+        .bay-led {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: var(--crimson-bright);
+            box-shadow: 0 0 6px var(--crimson-glow);
+            transition: background 0.25s, box-shadow 0.25s;
+        }
+
+        .sign-breakroom {
+            background: linear-gradient(180deg, #2b1417 0%, #1a0c0e 100%);
+            color: #f0d7d9;
+            border-bottom: 3px solid var(--crimson-bright);
+        }
+
+        .sign-breakroom .sector-bay-tag {
+            color: #d98288;
+        }
+
+        /* Rivets */
+        .sector-sign::before,
+        .sector-sign::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 8px;
+            height: 8px;
+            background: #0c1014;
+            border: 1px solid #394856;
+            border-radius: 50%;
+        }
+        .sector-sign::before { left: 12px; }
+        .sector-sign::after { right: 12px; }
+
+        /* Recessed Interior Bay */
+        .doorway {
+            flex-grow: 1;
+            position: relative;
+            background:
+                radial-gradient(ellipse at 50% 0%, rgba(71, 156, 116, 0.22) 0%, transparent 62%),
+                radial-gradient(circle at center, #11191f 0%, #06080a 88%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            text-align: center;
+            box-shadow: inset 0 0 55px #000;
+        }
+
+        .doorway-breakroom {
+            background:
+                radial-gradient(ellipse at 50% 0%, rgba(189, 43, 52, 0.25) 0%, transparent 62%),
+                radial-gradient(circle at center, #1d0e11 0%, #06080a 88%);
+        }
+
+        /* Interior Revealed Content */
+        .inner-content {
+            opacity: 0;
+            transform: scale(0.94);
+            transition: opacity 0.28s ease 0.08s, transform 0.34s ease 0.08s;
+            z-index: 2;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            max-width: 92%;
+            pointer-events: none;
+        }
+
+        .inner-store-title {
+            color: var(--forest-bright);
+            font-size: 1.25rem;
+            font-weight: 900;
+            letter-spacing: 2px;
+            text-shadow: 0 0 14px var(--forest-glow);
+        }
+
+        .glow-breakroom {
+            color: #f3c2c6;
+            text-shadow: 0 0 16px var(--crimson-glow);
+        }
+
+        .inner-meta {
+            font-size: 0.72rem;
+            color: var(--steel-blue-bright);
+            letter-spacing: 1.5px;
+            border: 1px solid rgba(107, 150, 181, 0.3);
+            padding: 2px 8px;
+            background: rgba(15, 22, 28, 0.85);
+        }
+
+        .inner-desc {
+            font-size: 0.83rem;
+            color: var(--text-muted);
+            line-height: 1.45;
+        }
+
+        .inner-actions {
+            display: flex;
+            gap: 8px;
+            margin-top: 6px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .btn-enter {
+            background: var(--forest-core);
+            color: #fff;
+            text-decoration: none;
+            font-weight: 900;
+            font-size: 0.78rem;
+            padding: 8px 13px;
+            border: 1px solid var(--forest-bright);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: background 0.18s, box-shadow 0.18s;
+        }
+
+        .btn-enter:hover {
+            background: var(--forest-bright);
+            color: #06090c;
+            box-shadow: 0 0 14px var(--forest-glow);
+        }
+
+        .btn-enter-breakroom {
+            background: var(--crimson-deep);
+            border-color: var(--crimson-bright);
+            color: #fff;
+        }
+
+        .btn-enter-breakroom:hover {
+            background: var(--crimson-bright);
+            color: #fff;
+            box-shadow: 0 0 14px var(--crimson-glow);
+        }
+
+        .btn-brief {
+            background: var(--metal-mid);
+            color: var(--text-primary);
+            border: 1px solid var(--steel-blue);
+            font-weight: bold;
+            font-size: 0.76rem;
+            padding: 8px 11px;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            transition: background 0.18s, border-color 0.18s;
+        }
+
+        .btn-brief:hover {
+            background: var(--steel-blue);
+            color: #fff;
+            border-color: var(--steel-blue-bright);
+        }
+
+        .btn-dispatch-mini {
+            background: transparent;
+            color: var(--ochre-hazard);
+            border: 1px solid var(--ochre-dim);
+            font-weight: bold;
+            font-size: 0.76rem;
+            padding: 8px 11px;
+            cursor: pointer;
+            text-transform: uppercase;
+            transition: all 0.18s;
+        }
+
+        .btn-dispatch-mini:hover {
+            background: var(--ochre-hazard);
+            color: #0b0f13;
+        }
+
+        /* Heavy Sliding Steel Blast Doors */
+        .door-panel {
+            position: absolute;
+            top: 0;
+            width: 50%;
+            height: 100%;
+            background: var(--door-texture);
+            border-top: 2px solid #2b3640;
+            border-bottom: 2px solid #070a0d;
+            transition: transform 0.54s cubic-bezier(0.76, 0, 0.22, 1);
+            will-change: transform;
+            z-index: 5;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            box-shadow: inset 0 0 28px rgba(0, 0, 0, 0.9);
+            pointer-events: none;
+        }
+
+        .door-panel::before {
+            content: '';
+            position: absolute;
+            inset: 14px 10px;
+            border: 1px solid rgba(107, 150, 181, 0.12);
+            pointer-events: none;
+        }
+
+        .door-left {
+            left: 0;
+            border-right: 3px solid var(--steel-blue);
+        }
+
+        .door-right {
+            right: 0;
+            border-left: 3px solid var(--steel-blue);
+        }
+
+        .door-breakroom .door-left {
+            border-right-color: var(--crimson-deep);
+        }
+
+        .door-breakroom .door-right {
+            border-left-color: var(--crimson-deep);
+        }
+
+        .door-stencil {
+            font-size: 0.74rem;
+            font-weight: 900;
+            color: rgba(216, 225, 232, 0.28);
+            letter-spacing: 2px;
+            border: 1px solid rgba(107, 150, 181, 0.22);
+            padding: 5px 9px;
+            text-transform: uppercase;
+            user-select: none;
+            background: rgba(8, 11, 14, 0.45);
+        }
+
+        .door-lock-bar {
+            width: 22px;
+            height: 10px;
+            background: var(--ochre-hazard);
+            border: 1px solid #000;
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            transition: background 0.22s ease, box-shadow 0.22s ease;
+        }
+
+        .door-left .door-lock-bar { right: -4px; }
+        .door-right .door-lock-bar { left: -4px; }
+
+        /* Breakroom Compliance Poster */
+        .osha-poster {
+            position: absolute;
+            width: 76%;
+            max-width: 118px;
+            background: #d9dde0;
+            border: 2px solid #7d8994;
+            top: 22%;
+            padding: 6px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            box-shadow: 3px 5px 14px rgba(0, 0, 0, 0.85);
+            transform: rotate(-2deg);
+            transition: opacity 0.2s;
+        }
+
+        .poster-header {
+            background: var(--crimson-deep);
+            color: #fff;
+            width: 100%;
+            text-align: center;
+            font-size: 0.56rem;
+            font-weight: 900;
+            padding: 3px 2px;
+            margin-bottom: 5px;
+            letter-spacing: 0.5px;
+        }
+
+        .poster-lines {
+            width: 85%;
+            height: 2px;
+            background: #6f7a85;
+            margin: 2.5px 0;
+        }
+
+        /* Open States */
+        @media (hover: hover) {
+            .hazard-frame:hover .bay-led {
+                background: var(--forest-bright);
+                box-shadow: 0 0 8px var(--forest-glow);
+            }
+            .hazard-frame:hover .door-lock-bar {
+                background: var(--forest-bright);
+                box-shadow: 0 0 8px var(--forest-glow);
+            }
+            .hazard-frame:hover .door-left { transform: translate3d(-96%, 0, 0); }
+            .hazard-frame:hover .door-right { transform: translate3d(96%, 0, 0); }
+            .hazard-frame:hover .inner-content {
+                opacity: 1;
+                transform: scale(1);
+                pointer-events: auto;
+            }
+            .hazard-frame:hover .osha-poster { opacity: 0; }
+        }
+
+        .hazard-frame:focus-within .bay-led,
+        .hazard-frame.is-open .bay-led {
+            background: var(--forest-bright);
+            box-shadow: 0 0 8px var(--forest-glow);
+        }
+
+        .hazard-frame:focus-within .door-lock-bar,
+        .hazard-frame.is-open .door-lock-bar {
+            background: var(--forest-bright);
+            box-shadow: 0 0 8px var(--forest-glow);
+        }
+
+        .hazard-frame:focus-within .door-left,
+        .hazard-frame.is-open .door-left {
+            transform: translate3d(-96%, 0, 0);
+        }
+
+        .hazard-frame:focus-within .door-right,
+        .hazard-frame.is-open .door-right {
+            transform: translate3d(96%, 0, 0);
+        }
+
+        .hazard-frame:focus-within .inner-content,
+        .hazard-frame.is-open .inner-content {
+            opacity: 1;
+            transform: scale(1);
+            pointer-events: auto;
+        }
+
+        .hazard-frame:focus-within .osha-poster,
+        .hazard-frame.is-open .osha-poster {
+            opacity: 0;
+        }
+
+        /* Sector Footer Strip */
+        .sector-footer {
+            background: #0c1014;
+            border-top: 2px solid var(--border-steel);
+            padding: 8px 14px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.73rem;
+            color: var(--text-muted);
+            z-index: 10;
+            user-select: none;
+        }
+
+        .status-badge {
+            color: var(--forest-bright);
+            font-weight: bold;
+        }
+
+        .status-badge-247 {
+            color: var(--ochre-hazard);
+        }
+
+        /* Modal Backdrop & Box */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(4, 7, 10, 0.86);
+            backdrop-filter: blur(5px);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 100;
+            padding: 18px;
+        }
+
+        .modal-backdrop.open {
+            display: flex;
+        }
+
+        .modal-box {
+            background: var(--bg-chassis);
+            border: 2px solid var(--forest-core);
+            max-width: 580px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: 0 0 42px rgba(0, 0, 0, 0.9), 0 0 24px var(--forest-glow);
+        }
+
+        .modal-box.theme-breakroom {
+            border-color: var(--crimson-deep);
+            box-shadow: 0 0 42px rgba(0, 0, 0, 0.9), 0 0 24px var(--crimson-glow);
+        }
+
+        .modal-header {
+            background: var(--metal-mid);
+            border-bottom: 2px solid var(--forest-core);
+            color: var(--text-primary);
+            padding: 13px 18px;
+            font-weight: 900;
+            font-size: 0.98rem;
+            letter-spacing: 1.5px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .modal-box.theme-breakroom .modal-header {
+            border-bottom-color: var(--crimson-bright);
+            background: #241013;
+        }
+
+        .modal-close {
+            background: var(--bg-void);
+            color: var(--text-primary);
+            border: 1px solid var(--border-steel);
+            font-weight: 900;
+            padding: 4px 10px;
+            cursor: pointer;
+        }
+
+        .modal-close:hover {
+            background: var(--crimson-deep);
+            border-color: var(--crimson-bright);
+        }
+
+        .modal-body {
+            padding: 20px;
+            line-height: 1.55;
+            font-size: 0.88rem;
+        }
+
+        .modal-list {
+            margin: 14px 0 12px 18px;
+            color: var(--text-muted);
+        }
+
+        .modal-list li {
+            margin-bottom: 7px;
+        }
+
+        .modal-footer {
+            padding: 14px 20px;
+            background: #0b0f13;
+            border-top: 1px solid var(--border-steel);
+            display: flex;
+            justify-content: flex-end;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        /* Dispatch Form inside Modal */
+        .dispatch-form {
+            display: grid;
+            gap: 12px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        @media (max-width: 520px) {
+            .form-row { grid-template-columns: 1fr; }
+        }
+
+        .field-group {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .field-group label {
+            font-size: 0.72rem;
+            color: var(--steel-blue-bright);
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            font-weight: bold;
+        }
+
+        .field-group input,
+        .field-group select,
+        .field-group textarea {
+            background: var(--bg-void);
+            border: 1px solid var(--border-steel);
+            color: var(--text-primary);
+            padding: 8px 10px;
+            font-size: 0.85rem;
+            outline: none;
+        }
+
+        .field-group input:focus,
+        .field-group select:focus,
+        .field-group textarea:focus {
+            border-color: var(--forest-bright);
+        }
+
+        /* Slide-Out Dispatch Queue Drawer */
+        .drawer-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(4, 7, 10, 0.75);
+            backdrop-filter: blur(3px);
+            display: none;
+            justify-content: flex-end;
+            z-index: 110;
+        }
+
+        .drawer-backdrop.open {
+            display: flex;
+        }
+
+        .drawer-panel {
+            width: min(100%, 460px);
+            height: 100%;
+            background: var(--bg-chassis);
+            border-left: 3px solid var(--steel-blue);
+            display: flex;
+            flex-direction: column;
+            box-shadow: -12px 0 40px rgba(0, 0, 0, 0.9);
+        }
+
+        .drawer-header {
+            padding: 15px 18px;
+            background: var(--metal-mid);
+            border-bottom: 2px solid var(--border-steel);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .drawer-header h2 {
+            font-size: 0.96rem;
+            letter-spacing: 2px;
+            color: var(--steel-blue-bright);
+        }
+
+        .drawer-body {
+            flex: 1;
+            overflow-y: auto;
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .ticket-card {
+            background: var(--metal-dark);
+            border: 1px solid var(--border-steel);
+            border-left: 4px solid var(--forest-core);
+            padding: 12px;
+            font-size: 0.8rem;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .ticket-card.prio-urgent {
+            border-left-color: var(--crimson-bright);
+        }
+
+        .ticket-card.prio-high {
+            border-left-color: var(--ochre-hazard);
+        }
+
+        .ticket-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            font-weight: bold;
+            color: var(--text-primary);
+        }
+
+        .ticket-status {
+            font-size: 0.68rem;
+            padding: 2px 6px;
+            border: 1px solid var(--steel-blue);
+            color: var(--steel-blue-bright);
+            cursor: pointer;
+            background: var(--bg-void);
+            text-transform: uppercase;
+        }
+
+        .ticket-status[data-status="DISPATCHED"] {
+            border-color: var(--ochre-hazard);
+            color: var(--ochre-hazard);
+        }
+
+        .ticket-status[data-status="COMPLETE"] {
+            border-color: var(--forest-bright);
+            color: var(--forest-bright);
+        }
+
+        .ticket-meta {
+            color: var(--text-muted);
+            font-size: 0.74rem;
+        }
+
+        .ticket-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 8px;
+            margin-top: 4px;
+        }
+
+        .ticket-del {
+            background: transparent;
+            border: 1px solid var(--crimson-deep);
+            color: #d9777d;
+            font-size: 0.68rem;
+            padding: 2px 7px;
+            cursor: pointer;
+        }
+
+        .ticket-del:hover {
+            background: var(--crimson-deep);
+            color: #fff;
+        }
+
+        .drawer-footer {
+            padding: 12px 16px;
+            background: #0a0e12;
+            border-top: 1px solid var(--border-steel);
+            display: flex;
+            justify-content: space-between;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        /* Toast Notification */
+        .toast {
+            position: fixed;
+            bottom: 22px;
+            right: 22px;
+            background: var(--metal-mid);
+            border: 1px solid var(--forest-bright);
+            border-left: 5px solid var(--forest-bright);
+            color: var(--text-primary);
+            padding: 11px 16px;
+            font-size: 0.8rem;
+            letter-spacing: 1px;
+            z-index: 150;
+            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.85);
+            opacity: 0;
+            transform: translateY(12px);
+            pointer-events: none;
+            transition: opacity 0.22s, transform 0.22s;
+        }
+
+        .toast.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Site Footer */
+        footer.citadel-footer {
+            width: 100%;
+            background: rgba(8, 11, 14, 0.96);
+            border-top: 2px solid var(--border-steel);
+            padding: 18px 20px;
+            text-align: center;
+            font-size: 0.76rem;
+            color: var(--text-dim);
+            letter-spacing: 1.5px;
+            margin-top: auto;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <canvas id="citadel-canvas" aria-hidden="true"></canvas>
+
+    <div class="page-layer">
+        <div class="top-hazard-bar"></div>
+
+        <div class="telemetry-bar">
+            <div class="telemetry-group">
+                <span><span class="status-dot"></span>CITADEL GRID: SOVEREIGN ONLINE</span>
+                <span id="sector-counter">VISIBLE BAYS: 06/06</span>
+            </div>
+            <div class="telemetry-group">
+                <span id="citadel-clock">SYNCING TIME...</span>
+                <button id="audio-toggle" class="hud-btn" type="button" aria-pressed="false" title="Toggle Pneumatic & Foley Audio">SFX: OFF</button>
+                <button id="drone-toggle" class="hud-btn" type="button" aria-pressed="false" title="Toggle Citadel Low-Freq Hum">HUM: OFF</button>
+                <button id="queue-open-btn" class="hud-btn hud-btn-crimson" type="button" title="Open Active Dispatch Queue (D)">
+                    DISPATCH QUEUE <span class="queue-pill" id="queue-count">0</span>
+                </button>
+            </div>
+        </div>
+
+        <header>
+            <div class="citadel-badge">W.O.L.F. FEDERATION // NATIONWIDE OPEN EXCHANGE</div>
+            <h1>Steel Daddies <span>Marketplace</span></h1>
+            <div class="subtitle">W.O.L.F. Citadel Commercial Sector // Sovereign Dispatch &amp; Heavy Ops</div>
+            <div class="hotkey-strip" aria-hidden="true">
+                <span><kbd>/</kbd> SEARCH</span>
+                <span><kbd>1</kbd>-<kbd>6</kbd> TOGGLE BAY</span>
+                <span><kbd>O</kbd> MASTER SEAL</span>
+                <span><kbd>D</kbd> DISPATCH QUEUE</span>
+            </div>
+        </header>
+
+        <div class="control-deck">
+            <div class="search-box">
+                <span>&gt;</span>
+                <input type="text" id="sector-search" placeholder="FILTER SECTORS, TRADES, OR KEYWORDS..." aria-label="Filter sectors">
+                <button type="button" id="search-clear" class="search-clear" aria-label="Clear search">✕</button>
+            </div>
+            <div class="filter-tags" role="group" aria-label="Sector categories">
+                <button type="button" class="filter-btn active" data-filter="all">All Bays (6)</button>
+                <button type="button" class="filter-btn" data-filter="field">Field &amp; Heavy</button>
+                <button type="button" class="filter-btn" data-filter="ops">Logistics &amp; Ops</button>
+                <button type="button" class="filter-btn" data-filter="crew">Crew &amp; Rights</button>
+                <button type="button" id="master-door-toggle" class="door-master-btn" aria-pressed="false">Open All Bays</button>
+            </div>
+        </div>
+
+        <main class="mall-corridor" id="corridor">
+
+            <!-- BAY-01: Ian-Credible Tree Service -->
+            <article class="hazard-frame" tabindex="0" data-bay="tree" data-index="1" data-category="field" data-keywords="tree arborist removal trimming storm land clearing crane rigging timber">
+                <div class="storefront">
+                    <div class="sector-sign">
+                        <span class="sector-bay-tag"><span class="bay-led"></span>BAY-01 // ARBOR OPS</span>
+                        Ian-Credible Tree
+                    </div>
+                    <div class="doorway">
+                        <div class="inner-content">
+                            <div class="inner-store-title">ARBOR &amp; RIGGING</div>
+                            <div class="inner-meta">SLA: 24/7 STORM READY</div>
+                            <div class="inner-desc">Hazardous removals, technical canopy climbing, storm extraction, and heavy crane rigging.</div>
+                            <div class="inner-actions">
+                                <a href="tree.html" class="btn-enter">Enter Sector</a>
+                                <button type="button" class="btn-brief" data-brief="tree">Specs</button>
+                                <button type="button" class="btn-dispatch-mini" data-dispatch="tree">Dispatch</button>
+                            </div>
+                        </div>
+                        <div class="door-panel door-left">
+                            <span class="door-stencil">BAY-01</span>
+                            <div class="door-lock-bar"></div>
+                        </div>
+                        <div class="door-panel door-right">
+                            <span class="door-stencil">HEAVY-ARB</span>
+                            <div class="door-lock-bar"></div>
+                        </div>
+                    </div>
+                    <div class="sector-footer">
+                        <span>DISPATCH: READY</span>
+                        <span class="status-badge">● OPEN</span>
+                    </div>
+                </div>
+            </article>
+
+            <!-- BAY-02: Shoring & Scaffolding -->
+            <article class="hazard-frame" tabindex="0" data-bay="shoring" data-index="2" data-category="field" data-keywords="shoring scaffolding structural trench framing steel bracing decking">
+                <div class="storefront">
+                    <div class="sector-sign">
+                        <span class="sector-bay-tag"><span class="bay-led"></span>BAY-02 // STRUCTURAL</span>
+                        Shoring &amp; Scaffold
+                    </div>
+                    <div class="doorway">
+                        <div class="inner-content">
+                            <div class="inner-store-title">LOAD &amp; ACCESS</div>
+                            <div class="inner-meta">LOAD RATING: CERTIFIED</div>
+                            <div class="inner-desc">Engineered trench shoring, high-load steel scaffolding, and temporary structural bracing.</div>
+                            <div class="inner-actions">
+                                <a href="shoring.html" class="btn-enter">Enter Sector</a>
+                                <button type="button" class="btn-brief" data-brief="shoring">Specs</button>
+                                <button type="button" class="btn-dispatch-mini" data-dispatch="shoring">Dispatch</button>
+                            </div>
+                        </div>
+                        <div class="door-panel door-left">
+                            <span class="door-stencil">BAY-02</span>
+                            <div class="door-lock-bar"></div>
+                        </div>
+                        <div class="door-panel door-right">
+                            <span class="door-stencil">LOAD-MAX</span>
+                            <div class="door-lock-bar"></div>
+                        </div>
+                    </div>
+                    <div class="sector-footer">
+                        <span>STRUCTURAL: VERIFIED</span>
+                        <span class="status-badge">● OPEN</span>
+                    </div>
+                </div>
+            </article>
+
+            <!-- BAY-03: C&J Cleaning & Handy -->
+            <article class="hazard-frame" tabindex="0" data-bay="cleaning" data-index="3" data-category="ops" data-keywords="cleaning handy maintenance janitorial turnover repair sanitation punchlist">
+                <div class="storefront">
+                    <div class="sector-sign">
+                        <span class="sector-bay-tag"><span class="bay-led"></span>BAY-03 // FACILITY OPS</span>
+                        C&amp;J Cleaning
+                    </div>
+                    <div class="doorway">
+                        <div class="inner-content">
+                            <div class="inner-store-title">CLEAN &amp; HANDY</div>
+                            <div class="inner-meta">CREW: RAPID TURNOVER</div>
+                            <div class="inner-desc">Post-construction cleanup, commercial sanitation, and multi-trade facility handyman repairs.</div>
+                            <div class="inner-actions">
+                                <a href="cleaning.html" class="btn-enter">Enter Sector</a>
+                                <button type="button" class="btn-brief" data-brief="cleaning">Specs</button>
+                                <button type="button" class="btn-dispatch-mini" data-dispatch="cleaning">Dispatch</button>
+                            </div>
+                        </div>
+                        <div class="door-panel door-left">
+                            <span class="door-stencil">BAY-03</span>
+                            <div class="door-lock-bar"></div>
+                        </div>
+                        <div class="door-panel door-right">
+                            <span class="door-stencil">SAN-OPS</span>
+                            <div class="door-lock-bar"></div>
+                        </div>
+                    </div>
+                    <div class="sector-footer">
+                        <span>CREW STATUS: ON CALL</span>
+                        <span class="status-badge">● OPEN</span>
+                    </div>
+                </div>
+            </article>
+
+            <!-- BAY-04: W.O.L.F. Temp Employment (Nationwide Open Exchange) -->
+            <article class="hazard-frame" tabindex="0" data-bay="employment" data-index="4" data-category="crew" data-keywords="temp employment labor staffing hiring jobs workforce trades nationwide open exchange">
+                <div class="storefront">
+                    <div class="sector-sign">
+                        <span class="sector-bay-tag"><span class="bay-led"></span>BAY-04 // OPEN EXCHANGE</span>
+                        Temp Employment
+                    </div>
+                    <div class="doorway">
+                        <div class="inner-content">
+                            <div class="inner-store-title">W.O.L.F. LABOR</div>
+                            <div class="inner-meta">SCOPE: NATIONWIDE OPEN</div>
+                            <div class="inner-desc">Open public trade dispatch—workers choose any job nationwide. Vetted crews and rapid deployment.</div>
+                            <div class="inner-actions">
+                                <a href="employment.html" class="btn-enter">Enter Sector</a>
+                                <button type="button" class="btn-brief" data-brief="employment">Specs</button>
+                                <button type="button" class="btn-dispatch-mini" data-dispatch="employment">Post Job</button>
+                            </div>
+                        </div>
+                        <div class="door-panel door-left">
+                            <span class="door-stencil">BAY-04</span>
+                            <div class="door-lock-bar"></div>
+                        </div>
+                        <div class="door-panel door-right">
+                            <span class="door-stencil">OPEN-GRID</span>
+                            <div class="door-lock-bar"></div>
+                        </div>
+                    </div>
+                    <div class="sector-footer">
+                        <span>EXCHANGE: NATIONWIDE</span>
+                        <span class="status-badge">● OPEN</span>
+                    </div>
+                </div>
+            </article>
+
+            <!-- BAY-05: Road Warrior Logistics -->
+            <article class="hazard-frame" tabindex="0" data-bay="logistics" data-index="5" data-category="ops" data-keywords="road warrior logistics freight hauling transport hotshot flatbed gooseneck">
+                <div class="storefront">
+                    <div class="sector-sign">
+                        <span class="sector-bay-tag"><span class="bay-led"></span>BAY-05 // FREIGHT</span>
+                        Road Warrior Log.
+                    </div>
+                    <div class="doorway">
+                        <div class="inner-content">
+                            <div class="inner-store-title">FREIGHT &amp; HAUL</div>
+                            <div class="inner-meta">FLEET: HOTSHOT ACTIVE</div>
+                            <div class="inner-desc">Time-critical hotshot runs, heavy equipment transport, and sovereign supply chain routing.</div>
+                            <div class="inner-actions">
+                                <a href="logistics.html" class="btn-enter">Enter Sector</a>
+                                <button type="button" class="btn-brief" data-brief="logistics">Specs</button>
+                                <button type="button" class="btn-dispatch-mini" data-dispatch="logistics">Dispatch</button>
+                            </div>
+                        </div>
+                        <div class="door-panel door-left">
+                            <span class="door-stencil">BAY-05</span>
+                            <div class="door-lock-bar"></div>
+                        </div>
+                        <div class="door-panel door-right">
+                            <span class="door-stencil">CONVOY</span>
+                            <div class="door-lock-bar"></div>
+                        </div>
+                    </div>
+                    <div class="sector-footer">
+                        <span>FLEET: ROLLING</span>
+                        <span class="status-badge">● OPEN</span>
+                    </div>
+                </div>
+            </article>
+
+            <!-- BAY-06: Break Room & Worker Rights -->
+            <article class="hazard-frame frame-breakroom" tabindex="0" data-bay="breakroom" data-index="6" data-category="crew" data-keywords="break room osha worker rights safety union compliance wage hazard">
+                <div class="storefront">
+                    <div class="sector-sign sign-breakroom">
+                        <span class="sector-bay-tag"><span class="bay-led"></span>BAY-06 // COMPLIANCE</span>
+                        Break Room
+                    </div>
+                    <div class="doorway doorway-breakroom door-breakroom">
+                        <div class="inner-content">
+                            <div class="inner-store-title glow-breakroom">KNOW YOUR RIGHTS</div>
+                            <div class="inner-meta">ACCESS: 24/7 PROTECTED</div>
+                            <div class="inner-desc">OSHA protections, fair wage standards, anonymous hazard reporting, and crew welfare resources.</div>
+                            <div class="inner-actions">
+                                <a href="breakroom.html" class="btn-enter btn-enter-breakroom">Enter Room</a>
+                                <button type="button" class="btn-brief" data-brief="breakroom">Notice</button>
+                                <button type="button" class="btn-dispatch-mini" data-dispatch="breakroom">Report</button>
+                            </div>
+                        </div>
+                        <div class="door-panel door-left">
+                            <div class="osha-poster">
+                                <div class="poster-header">WORKER RIGHTS</div>
+                                <div class="poster-lines"></div>
+                                <div class="poster-lines"></div>
+                                <div class="poster-lines"></div>
+                                <div class="poster-lines"></div>
+                            </div>
+                            <div class="door-lock-bar"></div>
+                        </div>
+                        <div class="door-panel door-right">
+                            <span class="door-stencil">OSHA-STD</span>
+                            <div class="door-lock-bar"></div>
+                        </div>
+                    </div>
+                    <div class="sector-footer">
+                        <span>MANDATORY POSTING</span>
+                        <span class="status-badge status-badge-247">● 24/7 ACCESS</span>
+                    </div>
+                </div>
+            </article>
+
+            <div class="empty-state" id="empty-state" role="status" aria-live="polite">
+                <h2>NO MATCHING BAYS FOUND</h2>
+                <p>Zero commercial sectors match your current filter parameters.</p>
+                <button type="button" id="reset-filters-btn" class="btn-enter">Reset All Filters</button>
+            </div>
+
+        </main>
+
+        <footer class="citadel-footer">
+            STEEL DADDIES MARKETPLACE // WARRIORS OF LIGHT FEDERATION CITADEL // ARCHITECT: ANANDAJI SHAFFER (DIMENSIONAL JOKER)
+        </footer>
+    </div>
+
+    <!-- Sector Quick-Brief Modal -->
+    <div class="modal-backdrop" id="brief-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <div class="modal-box" id="modal-box">
+            <div class="modal-header">
+                <span id="modal-title">SECTOR BRIEF</span>
+                <button type="button" class="modal-close" id="modal-close-x" aria-label="Close modal">X</button>
+            </div>
+            <div class="modal-body">
+                <p id="modal-summary"></p>
+                <ul class="modal-list" id="modal-capabilities"></ul>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn-brief" id="modal-close-btn">Close</button>
+                <button type="button" class="btn-dispatch-mini" id="modal-to-dispatch">Log Work Order</button>
+                <a href="#" id="modal-link" class="btn-enter">Launch Sector &gt;&gt;</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Live Dispatch / Work Order Modal -->
+    <div class="modal-backdrop" id="dispatch-modal" role="dialog" aria-modal="true" aria-labelledby="dispatch-modal-title">
+        <div class="modal-box" id="dispatch-modal-box">
+            <div class="modal-header">
+                <span id="dispatch-modal-title">LOG DISPATCH TICKET</span>
+                <button type="button" class="modal-close" id="dispatch-close-x" aria-label="Close dispatch modal">X</button>
+            </div>
+            <form id="dispatch-form">
+                <div class="modal-body dispatch-form">
+                    <div class="form-row">
+                        <div class="field-group">
+                            <label for="d-bay">Target Sector</label>
+                            <select id="d-bay" required>
+                                <option value="tree">BAY-01 // Ian-Credible Tree</option>
+                                <option value="shoring">BAY-02 // Shoring &amp; Scaffold</option>
+                                <option value="cleaning">BAY-03 // C&amp;J Cleaning &amp; Handy</option>
+                                <option value="employment">BAY-04 // W.O.L.F. Open Labor Exchange</option>
+                                <option value="logistics">BAY-05 // Road Warrior Logistics</option>
+                                <option value="breakroom">BAY-06 // Safety / Rights Report</option>
+                            </select>
+                        </div>
+                        <div class="field-group">
+                            <label for="d-priority">Priority Tier</label>
+                            <select id="d-priority" required>
+                                <option value="STANDARD">STANDARD (24-48H)</option>
+                                <option value="HIGH">HIGH (SAME-DAY)</option>
+                                <option value="URGENT">URGENT / EMERGENCY</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="field-group">
+                            <label for="d-location">Site Location / ZIP</label>
+                            <input type="text" id="d-location" placeholder="e.g. Acworth, GA 30101" required>
+                        </div>
+                        <div class="field-group">
+                            <label for="d-contact">Contact / Callsign</label>
+                            <input type="text" id="d-contact" placeholder="Name, Phone, or Handle" required>
+                        </div>
+                    </div>
+                    <div class="field-group">
+                        <label for="d-scope">Job Scope / Hazard Details</label>
+                        <textarea id="d-scope" rows="3" placeholder="Describe work order, equipment required, or safety notice..." required></textarea>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn-brief" id="dispatch-cancel-btn">Cancel</button>
+                    <button type="submit" class="btn-enter">Transmit Ticket &gt;&gt;</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Slide-Out Dispatch Queue Drawer -->
+    <div class="drawer-backdrop" id="queue-drawer" role="dialog" aria-modal="true" aria-label="Active Dispatch Queue">
+        <div class="drawer-panel">
+            <div class="drawer-header">
+                <h2>ACTIVE DISPATCH QUEUE</h2>
+                <button type="button" class="modal-close" id="queue-close-btn" aria-label="Close queue">X</button>
+            </div>
+            <div class="drawer-body" id="queue-list"></div>
+            <div class="drawer-footer">
+                <button type="button" class="btn-brief" id="queue-new-btn">+ New Ticket</button>
+                <button type="button" class="btn-dispatch-mini" id="queue-export-btn">Copy JSON</button>
+                <button type="button" class="ticket-del" id="queue-clear-btn">Purge All</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script>
+        (() => {
+            // =========================================================================
+            // 1. TACTICAL BLUEPRINT & EMBER BACKGROUND CANVAS
+            // =========================================================================
+            const canvas = document.getElementById('citadel-canvas');
+            const ctx = canvas.getContext('2d');
+            const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            let width = 0, height = 0;
+            const particles = [];
+
+            function resizeCanvas() {
+                width = canvas.width = window.innerWidth;
+                height = canvas.height = window.innerHeight;
+            }
+
+            function initParticles() {
+                particles.length = 0;
+                const count = Math.min(42, Math.floor((width * height) / 36000));
+                for (let i = 0; i < count; i++) {
+                    particles.push({
+                        x: Math.random() * width,
+                        y: Math.random() * height,
+                        vx: (Math.random() - 0.5) * 0.25,
+                        vy: -0.15 - Math.random() * 0.35,
+                        r: 1 + Math.random() * 1.6,
+                        alpha: 0.15 + Math.random() * 0.35,
+                        tint: Math.random() > 0.35 ? '71, 156, 116' : '107, 150, 181'
+                    });
+                }
+            }
+
+            function drawBackground() {
+                ctx.clearRect(0, 0, width, height);
+
+                // Subtle blueprint grid
+                ctx.strokeStyle = 'rgba(74, 111, 138, 0.08)';
+                ctx.lineWidth = 1;
+                const step = 48;
+                ctx.beginPath();
+                for (let x = 0; x < width; x += step) {
+                    ctx.moveTo(x, 0);
+                    ctx.lineTo(x, height);
+                }
+                for (let y = 0; y < height; y += step) {
+                    ctx.moveTo(0, y);
+                    ctx.lineTo(width, y);
+                }
+                ctx.stroke();
+
+                // Drifting atmospheric particles
+                for (const p of particles) {
+                    if (!reduceMotion) {
+                        p.x += p.vx;
+                        p.y += p.vy;
+                        if (p.y < -10) { p.y = height + 10; p.x = Math.random() * width; }
+                        if (p.x < -10) p.x = width + 10;
+                        if (p.x > width + 10) p.x = -10;
+                    }
+                    ctx.fillStyle = `rgba(${p.tint}, ${p.alpha})`;
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+
+                if (!reduceMotion) {
+                    requestAnimationFrame(drawBackground);
+                }
+            }
+
+            resizeCanvas();
+            initParticles();
+            drawBackground();
+            window.addEventListener('resize', () => {
+                resizeCanvas();
+                initParticles();
+                if (reduceMotion) drawBackground();
+            });
+
+            // =========================================================================
+            // 2. LIVE CITADEL CLOCK & TOAST NOTIFICATIONS
+            // =========================================================================
+            const clockEl = document.getElementById('citadel-clock');
+            function updateClock() {
+                const now = new Date();
+                clockEl.textContent = now.toISOString().replace('T', ' ').substring(0, 19) + ' UTC';
+            }
+            updateClock();
+            setInterval(updateClock, 1000);
+
+            const toastEl = document.getElementById('toast');
+            let toastTimer = null;
+            function showToast(msg) {
+                toastEl.textContent = msg;
+                toastEl.classList.add('show');
+                clearTimeout(toastTimer);
+                toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2600);
+            }
+
+            // =========================================================================
+            // 3. PROCEDURAL WEB AUDIO FOLEY ENGINE (DOORS + CLICKS + CHIME + DRONE)
+            // =========================================================================
+            let audioCtx = null;
+            let cachedNoiseBuffer = null;
+            let sfxEnabled = false;
+            let droneEnabled = false;
+            let droneNodes = null;
+            const lastBaySound = new WeakMap();
+
+            const audioBtn = document.getElementById('audio-toggle');
+            const droneBtn = document.getElementById('drone-toggle');
+
+            function ensureAudio() {
+                if (!audioCtx) {
+                    const Ctx = window.AudioContext || window.webkitAudioContext;
+                    audioCtx = new Ctx();
+                    const bufferSize = Math.floor(audioCtx.sampleRate * 0.4);
+                    cachedNoiseBuffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+                    const output = cachedNoiseBuffer.getChannelData(0);
+                    for (let i = 0; i < bufferSize; i++) {
+                        output[i] = Math.random() * 2 - 1;
+                    }
+                }
+                if (audioCtx.state === 'suspended') {
+                    audioCtx.resume();
+                }
+            }
+
+            function playClick() {
+                if (!sfxEnabled) return;
+                ensureAudio();
+                const now = audioCtx.currentTime;
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = 'triangle';
+                osc.frequency.setValueAtTime(520, now);
+                osc.frequency.exponentialRampToValueAtTime(140, now + 0.045);
+                gain.gain.setValueAtTime(0.05, now);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + 0.05);
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start(now);
+                osc.stop(now + 0.055);
+            }
+
+            function playDispatchChime() {
+                if (!sfxEnabled) return;
+                ensureAudio();
+                const now = audioCtx.currentTime;
+                [220, 330].forEach((freq, idx) => {
+                    const osc = audioCtx.createOscillator();
+                    const gain = audioCtx.createGain();
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(freq, now + idx * 0.09);
+                    gain.gain.setValueAtTime(0.06, now + idx * 0.09);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.09 + 0.28);
+                    osc.connect(gain);
+                    gain.connect(audioCtx.destination);
+                    osc.start(now + idx * 0.09);
+                    osc.stop(now + idx * 0.09 + 0.3);
+                });
+            }
+
+            function playPneumaticSound(opening = true, sourceEl = null) {
+                if (!sfxEnabled) return;
+                if (sourceEl) {
+                    const nowMs = performance.now();
+                    const prev = lastBaySound.get(sourceEl) || 0;
+                    if (nowMs - prev < 180) return;
+                    lastBaySound.set(sourceEl, nowMs);
+                }
+                ensureAudio();
+                const now = audioCtx.currentTime;
+
+                // Heavy hydraulic actuator thud
+                const osc = audioCtx.createOscillator();
+                const oscGain = audioCtx.createGain();
+                osc.type = 'sawtooth';
+                osc.frequency.setValueAtTime(opening ? 58 : 88, now);
+                osc.frequency.exponentialRampToValueAtTime(opening ? 102 : 40, now + 0.34);
+                oscGain.gain.setValueAtTime(0.075, now);
+                oscGain.gain.exponentialRampToValueAtTime(0.001, now + 0.36);
+                osc.connect(oscGain);
+                oscGain.connect(audioCtx.destination);
+                osc.start(now);
+                osc.stop(now + 0.38);
+
+                // Pneumatic air release
+                const noise = audioCtx.createBufferSource();
+                noise.buffer = cachedNoiseBuffer;
+                const filter = audioCtx.createBiquadFilter();
+                filter.type = 'bandpass';
+                filter.frequency.setValueAtTime(opening ? 1250 : 820, now);
+                filter.Q.value = 1.6;
+                const nGain = audioCtx.createGain();
+                nGain.gain.setValueAtTime(0.045, now);
+                nGain.gain.exponentialRampToValueAtTime(0.001, now + 0.35);
+                noise.connect(filter);
+                filter.connect(nGain);
+                nGain.connect(audioCtx.destination);
+                noise.start(now);
+            }
+
+            function toggleDrone() {
+                droneEnabled = !droneEnabled;
+                droneBtn.textContent = droneEnabled ? 'HUM: ON' : 'HUM: OFF';
+                droneBtn.classList.toggle('active', droneEnabled);
+                droneBtn.setAttribute('aria-pressed', String(droneEnabled));
+
+                if (droneEnabled) {
+                    ensureAudio();
+                    const osc1 = audioCtx.createOscillator();
+                    const osc2 = audioCtx.createOscillator();
+                    const filter = audioCtx.createBiquadFilter();
+                    const gain = audioCtx.createGain();
+
+                    osc1.type = 'sine';
+                    osc2.type = 'triangle';
+                    osc1.frequency.value = 54;
+                    osc2.frequency.value = 81;
+                    filter.type = 'lowpass';
+                    filter.frequency.value = 120;
+                    gain.gain.setValueAtTime(0.001, audioCtx.currentTime);
+                    gain.gain.linearRampToValueAtTime(0.032, audioCtx.currentTime + 0.6);
+
+                    osc1.connect(filter);
+                    osc2.connect(filter);
+                    filter.connect(gain);
+                    gain.connect(audioCtx.destination);
+                    osc1.start();
+                    osc2.start();
+                    droneNodes = { osc1, osc2, gain };
+                } else if (droneNodes && audioCtx) {
+                    const now = audioCtx.currentTime;
+                    droneNodes.gain.gain.linearRampToValueAtTime(0.0001, now + 0.3);
+                    const nodes = droneNodes;
+                    setTimeout(() => {
+                        try { nodes.osc1.stop(); nodes.osc2.stop(); } catch (_) {}
+                    }, 350);
+                    droneNodes = null;
+                }
+            }
+
+            audioBtn.addEventListener('click', () => {
+                sfxEnabled = !sfxEnabled;
+                audioBtn.textContent = sfxEnabled ? 'SFX: ON' : 'SFX: OFF';
+                audioBtn.classList.toggle('active', sfxEnabled);
+                audioBtn.setAttribute('aria-pressed', String(sfxEnabled));
+                if (sfxEnabled) playPneumaticSound(true);
+            });
+
+            droneBtn.addEventListener('click', toggleDrone);
+
+            // =========================================================================
+            // 4. DOOR INTERACTIONS & MASTER SEAL CONTROL
+            // =========================================================================
+            const frames = Array.from(document.querySelectorAll('.hazard-frame'));
+            const masterDoorBtn = document.getElementById('master-door-toggle');
+            let allDoorsOpen = false;
+            const supportsHover = window.matchMedia('(hover: hover)').matches;
+
+            function toggleSingleBay(frame) {
+                const willOpen = !frame.classList.contains('is-open');
+                if (!allDoorsOpen) {
+                    frames.forEach(f => {
+                        if (f !== frame) f.classList.remove('is-open');
+                    });
+                }
+                frame.classList.toggle('is-open', willOpen);
+                playPneumaticSound(willOpen, frame);
+            }
+
+            function toggleAllBays() {
+                allDoorsOpen = !allDoorsOpen;
+                frames.forEach(f => f.classList.toggle('is-open', allDoorsOpen));
+                masterDoorBtn.textContent = allDoorsOpen ? 'Seal All Bays' : 'Open All Bays';
+                masterDoorBtn.classList.toggle('active', allDoorsOpen);
+                masterDoorBtn.setAttribute('aria-pressed', String(allDoorsOpen));
+                playPneumaticSound(allDoorsOpen);
+            }
+
+            frames.forEach(frame => {
+                if (supportsHover) {
+                    frame.addEventListener('mouseenter', () => {
+                        if (!frame.classList.contains('is-open')) playPneumaticSound(true, frame);
+                    });
+                    frame.addEventListener('mouseleave', () => {
+                        if (!frame.classList.contains('is-open')) playPneumaticSound(false, frame);
+                    });
+                }
+
+                frame.addEventListener('click', (e) => {
+                    if (e.target.closest('a, button')) return;
+                    toggleSingleBay(frame);
+                });
+
+                frame.addEventListener('keydown', (e) => {
+                    if (e.target !== frame) return;
+                    if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        toggleSingleBay(frame);
+                    }
+                });
+            });
+
+            masterDoorBtn.addEventListener('click', toggleAllBays);
+
+            // =========================================================================
+            // 5. SEARCH & CATEGORY FILTERING
+            // =========================================================================
+            const searchInput = document.getElementById('sector-search');
+            const searchClear = document.getElementById('search-clear');
+            const filterBtns = document.querySelectorAll('.filter-btn');
+            const counterEl = document.getElementById('sector-counter');
+            const emptyState = document.getElementById('empty-state');
+            const resetFiltersBtn = document.getElementById('reset-filters-btn');
+            const totalBays = frames.length;
+            let activeCategory = 'all';
+
+            function applyFilters() {
+                const query = searchInput.value.toLowerCase().trim();
+                searchClear.classList.toggle('visible', query.length > 0);
+                let visibleCount = 0;
+
+                frames.forEach(frame => {
+                    const cat = frame.dataset.category;
+                    const keywords = (frame.dataset.keywords + ' ' + frame.textContent).toLowerCase();
+                    const matchesCat = activeCategory === 'all' || cat === activeCategory;
+                    const matchesQuery = !query || keywords.includes(query);
+                    const show = matchesCat && matchesQuery;
+                    frame.classList.toggle('hidden', !show);
+                    if (show) visibleCount++;
+                });
+
+                const pad = n => String(n).padStart(2, '0');
+                counterEl.textContent = `VISIBLE BAYS: ${pad(visibleCount)}/${pad(totalBays)}`;
+                emptyState.classList.toggle('visible', visibleCount === 0);
+            }
+
+            function resetFilters() {
+                playClick();
+                searchInput.value = '';
+                activeCategory = 'all';
+                filterBtns.forEach(b => b.classList.toggle('active', b.dataset.filter === 'all'));
+                applyFilters();
+                searchInput.focus();
+            }
+
+            searchInput.addEventListener('input', applyFilters);
+            searchClear.addEventListener('click', () => {
+                playClick();
+                searchInput.value = '';
+                applyFilters();
+                searchInput.focus();
+            });
+            resetFiltersBtn.addEventListener('click', resetFilters);
+
+            filterBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    playClick();
+                    filterBtns.forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    activeCategory = btn.dataset.filter;
+                    applyFilters();
+                });
+            });
+
+            // =========================================================================
+            // 6. SECTOR BRIEF DATA & MODAL
+            // =========================================================================
+            const sectorData = {
+                tree: {
+                    label: 'BAY-01 // IAN-CREDIBLE TREE SERVICE',
+                    summary: 'Full-scale arboricultural operations, hazardous timber takedowns, and emergency storm clearance.',
+                    caps: [
+                        'Technical climbing & crane-assisted removals',
+                        '24/7 emergency storm damage & limb extraction',
+                        'Lot clearing, brush chipping & stump grinding'
+                    ],
+                    link: 'tree.html',
+                    theme: 'default'
+                },
+                shoring: {
+                    label: 'BAY-02 // SHORING & SCAFFOLDING',
+                    summary: 'Heavy-duty structural stabilization and modular access systems built to strict load tolerances.',
+                    caps: [
+                        'Excavation & trench shoring systems',
+                        'Multi-tier frame & system scaffolding erection',
+                        'Temporary structural bracing & safety decking'
+                    ],
+                    link: 'shoring.html',
+                    theme: 'default'
+                },
+                cleaning: {
+                    label: 'BAY-03 // C&J CLEANING & HANDY',
+                    summary: 'Detail-oriented commercial sanitation, post-build turnover, and multi-trade maintenance.',
+                    caps: [
+                        'Rough & final post-construction cleanup',
+                        'Commercial facility janitorial & deep sanitization',
+                        'Punch-list carpentry, drywall, fixture & hardware repair'
+                    ],
+                    link: 'cleaning.html',
+                    theme: 'default'
+                },
+                employment: {
+                    label: 'BAY-04 // W.O.L.F. OPEN LABOR EXCHANGE',
+                    summary: 'Nationwide open public work dispatch—workers choose any job on the board with zero contractor lock-in.',
+                    caps: [
+                        'Open nationwide trade & general labor postings',
+                        'Same-day and scheduled crew deployment',
+                        'OSHA-verified operators & flexible temp-to-hire scaling'
+                    ],
+                    link: 'employment.html',
+                    theme: 'default'
+                },
+                logistics: {
+                    label: 'BAY-05 // ROAD WARRIOR LOGISTICS',
+                    summary: 'Dedicated freight transport, hotshot equipment delivery, and sovereign supply chain coordination.',
+                    caps: [
+                        'Time-critical hotshot flatbed & gooseneck hauling',
+                        'Jobsite material staging & multi-stop routing',
+                        'Heavy machinery & palletized freight movement'
+                    ],
+                    link: 'logistics.html',
+                    theme: 'default'
+                },
+                breakroom: {
+                    label: 'BAY-06 // BREAK ROOM & WORKER RIGHTS',
+                    summary: 'Mandatory safety postings, labor protections, and crew welfare notices for all personnel.',
+                    caps: [
+                        'Federal & state OSHA jobsite safety rights',
+                        'Fair wage, overtime & misclassification protections',
+                        'Anonymous hazard reporting & safety protocols'
+                    ],
+                    link: 'breakroom.html',
+                    theme: 'breakroom'
+                }
+            };
+
+            const briefModal = document.getElementById('brief-modal');
+            const modalBox = document.getElementById('modal-box');
+            const modalTitle = document.getElementById('modal-title');
+            const modalSummary = document.getElementById('modal-summary');
+            const modalList = document.getElementById('modal-capabilities');
+            const modalLink = document.getElementById('modal-link');
+            const modalToDispatch = document.getElementById('modal-to-dispatch');
+            let currentBriefKey = 'tree';
+            let lastFocusedEl = null;
+
+            function syncBodyLock() {
+                const anyOpen = briefModal.classList.contains('open')
+                    || dispatchModal.classList.contains('open')
+                    || queueDrawer.classList.contains('open');
+                document.body.classList.toggle('overlay-open', anyOpen);
+            }
+
+            function openBrief(key) {
+                const data = sectorData[key];
+                if (!data) return;
+                playClick();
+                currentBriefKey = key;
+                lastFocusedEl = document.activeElement;
+
+                modalTitle.textContent = data.label;
+                modalSummary.textContent = data.summary;
+                modalLink.href = data.link;
+
+                const isBreakroom = data.theme === 'breakroom';
+                modalBox.classList.toggle('theme-breakroom', isBreakroom);
+                modalLink.classList.toggle('btn-enter-breakroom', isBreakroom);
+
+                modalList.innerHTML = '';
+                data.caps.forEach(item => {
+                    const li = document.createElement('li');
+                    li.textContent = item;
+                    modalList.appendChild(li);
+                });
+
+                briefModal.classList.add('open');
+                syncBodyLock();
+                document.getElementById('modal-close-x').focus();
+            }
+
+            function closeBrief() {
+                briefModal.classList.remove('open');
+                syncBodyLock();
+                if (lastFocusedEl && typeof lastFocusedEl.focus === 'function') lastFocusedEl.focus();
+            }
+
+            document.getElementById('modal-close-x').addEventListener('click', closeBrief);
+            document.getElementById('modal-close-btn').addEventListener('click', closeBrief);
+            briefModal.addEventListener('click', (e) => { if (e.target === briefModal) closeBrief(); });
+            modalToDispatch.addEventListener('click', () => {
+                closeBrief();
+                openDispatch(currentBriefKey);
+            });
+
+            // =========================================================================
+            // 7. LIVE DISPATCH TICKET ENGINE & LOCALSTORAGE QUEUE DRAWER
+            // =========================================================================
+            const STORAGE_KEY = 'wolf_citadel_dispatch_queue_v2';
+            const dispatchModal = document.getElementById('dispatch-modal');
+            const dispatchForm = document.getElementById('dispatch-form');
+            const dBay = document.getElementById('d-bay');
+            const dPriority = document.getElementById('d-priority');
+            const dLocation = document.getElementById('d-location');
+            const dContact = document.getElementById('d-contact');
+            const dScope = document.getElementById('d-scope');
+
+            const queueDrawer = document.getElementById('queue-drawer');
+            const queueList = document.getElementById('queue-list');
+            const queueCount = document.getElementById('queue-count');
+
+            function loadTickets() {
+                try {
+                    const raw = localStorage.getItem(STORAGE_KEY);
+                    return raw ? JSON.parse(raw) : [];
+                } catch (_) {
+                    return [];
+                }
+            }
+
+            function saveTickets(list) {
+                try {
+                    localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+                } catch (_) {}
+            }
+
+            let tickets = loadTickets();
+
+            function renderQueue() {
+                queueCount.textContent = String(tickets.length);
+                queueList.innerHTML = '';
+
+                if (tickets.length === 0) {
+                    const empty = document.createElement('div');
+                    empty.style.cssText = 'color: var(--text-dim); text-align: center; padding: 34px 12px; font-size: 0.82rem; border: 1px dashed var(--border-steel);';
+                    empty.textContent = 'NO ACTIVE DISPATCH TICKETS IN LOCAL QUEUE.';
+                    queueList.appendChild(empty);
+                    return;
+                }
+
+                tickets.forEach(t => {
+                    const card = document.createElement('div');
+                    card.className = 'ticket-card' + (t.priority === 'URGENT' ? ' prio-urgent' : t.priority === 'HIGH' ? ' prio-high' : '');
+
+                    const top = document.createElement('div');
+                    top.className = 'ticket-top';
+
+                    const idSpan = document.createElement('span');
+                    idSpan.textContent = `${t.id} // ${t.bay.toUpperCase()}`;
+
+                    const statusBtn = document.createElement('button');
+                    statusBtn.type = 'button';
+                    statusBtn.className = 'ticket-status';
+                    statusBtn.dataset.status = t.status;
+                    statusBtn.title = 'Click to cycle status';
+                    statusBtn.textContent = t.status;
+                    statusBtn.addEventListener('click', () => {
+                        playClick();
+                        const order = ['QUEUED', 'DISPATCHED', 'COMPLETE'];
+                        t.status = order[(order.indexOf(t.status) + 1) % order.length];
+                        saveTickets(tickets);
+                        renderQueue();
+                    });
+
+                    top.append(idSpan, statusBtn);
+
+                    const meta = document.createElement('div');
+                    meta.className = 'ticket-meta';
+                    meta.textContent = `[${t.priority}] ${t.location} • ${t.contact} • ${t.createdAt}`;
+
+                    const scope = document.createElement('div');
+                    scope.textContent = t.scope;
+
+                    const actions = document.createElement('div');
+                    actions.className = 'ticket-actions';
+                    const delBtn = document.createElement('button');
+                    delBtn.type = 'button';
+                    delBtn.className = 'ticket-del';
+                    delBtn.textContent = 'Remove';
+                    delBtn.addEventListener('click', () => {
+                        playClick();
+                        tickets = tickets.filter(item => item.id !== t.id);
+                        saveTickets(tickets);
+                        renderQueue();
+                    });
+                    actions.appendChild(delBtn);
+
+                    card.append(top, meta, scope, actions);
+                    queueList.appendChild(card);
+                });
+            }
+
+            function openDispatch(bayKey = 'tree') {
+                playClick();
+                lastFocusedEl = document.activeElement;
+                dBay.value = bayKey;
+                dispatchModal.classList.add('open');
+                syncBodyLock();
+                dLocation.focus();
+            }
+
+            function closeDispatch() {
+                dispatchModal.classList.remove('open');
+                syncBodyLock();
+                if (lastFocusedEl && typeof lastFocusedEl.focus === 'function') lastFocusedEl.focus();
+            }
+
+            function openQueue() {
+                playClick();
+                renderQueue();
+                queueDrawer.classList.add('open');
+                syncBodyLock();
+                document.getElementById('queue-close-btn').focus();
+            }
+
+            function closeQueue() {
+                queueDrawer.classList.remove('open');
+                syncBodyLock();
+            }
+
+            dispatchForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const now = new Date();
+                const ticket = {
+                    id: 'WLF-' + String(now.getTime()).slice(-5),
+                    bay: dBay.value,
+                    priority: dPriority.value,
+                    location: dLocation.value.trim(),
+                    contact: dContact.value.trim(),
+                    scope: dScope.value.trim(),
+                    status: 'QUEUED',
+                    createdAt: now.toISOString().replace('T', ' ').substring(0, 16) + 'Z'
+                };
+                tickets.unshift(ticket);
+                saveTickets(tickets);
+                renderQueue();
+                dispatchForm.reset();
+                closeDispatch();
+                playDispatchChime();
+                showToast(`TICKET ${ticket.id} LOGGED TO CITADEL QUEUE`);
+            });
+
+            document.getElementById('dispatch-close-x').addEventListener('click', closeDispatch);
+            document.getElementById('dispatch-cancel-btn').addEventListener('click', closeDispatch);
+            dispatchModal.addEventListener('click', (e) => { if (e.target === dispatchModal) closeDispatch(); });
+
+            document.getElementById('queue-open-btn').addEventListener('click', openQueue);
+            document.getElementById('queue-close-btn').addEventListener('click', closeQueue);
+            queueDrawer.addEventListener('click', (e) => { if (e.target === queueDrawer) closeQueue(); });
+
+            document.getElementById('queue-new-btn').addEventListener('click', () => {
+                closeQueue();
+                openDispatch('employment');
+            });
+
+            document.getElementById('queue-export-btn').addEventListener('click', () => {
+                playClick();
+                const payload = JSON.stringify(tickets, null, 2);
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    navigator.clipboard.writeText(payload)
+                        .then(() => showToast('DISPATCH QUEUE JSON COPIED'))
+                        .catch(() => showToast('CLIPBOARD BLOCKED BY BROWSER'));
+                } else {
+                    showToast('CLIPBOARD API UNAVAILABLE');
+                }
+            });
+
+            document.getElementById('queue-clear-btn').addEventListener('click', () => {
+                if (!tickets.length) return;
+                playClick();
+                tickets = [];
+                saveTickets(tickets);
+                renderQueue();
+                showToast('DISPATCH QUEUE PURGED');
+            });
+
+            // Event delegation for corridor buttons
+            document.getElementById('corridor').addEventListener('click', (e) => {
+                const briefBtn = e.target.closest('[data-brief]');
+                if (briefBtn) {
+                    e.stopPropagation();
+                    openBrief(briefBtn.dataset.brief);
+                    return;
+                }
+                const dispBtn = e.target.closest('[data-dispatch]');
+                if (dispBtn) {
+                    e.stopPropagation();
+                    openDispatch(dispBtn.dataset.dispatch);
+                }
+            });
+
+            // =========================================================================
+            // 8. KEYBOARD COMMAND DECK
+            // =========================================================================
+            document.addEventListener('keydown', (e) => {
+                const inInput = ['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName);
+
+                if (e.key === 'Escape') {
+                    if (dispatchModal.classList.contains('open')) closeDispatch();
+                    else if (briefModal.classList.contains('open')) closeBrief();
+                    else if (queueDrawer.classList.contains('open')) closeQueue();
+                    return;
+                }
+
+                if (inInput) return;
+
+                if (e.key === '/') {
+                    e.preventDefault();
+                    searchInput.focus();
+                } else if (e.key.toLowerCase() === 'o') {
+                    toggleAllBays();
+                } else if (e.key.toLowerCase() === 'd') {
+                    if (queueDrawer.classList.contains('open')) closeQueue();
+                    else openQueue();
+                } else if (/^[1-6]$/.test(e.key)) {
+                    const target = frames.find(f => f.dataset.index === e.key && !f.classList.contains('hidden'));
+                    if (target) toggleSingleBay(target);
+                }
+            });
+
+            renderQueue();
+        })();
+    </script>
+
+</body>
+</html>
+<!-- 🌀🧬🙃☯️🫠🧬🌀#I8A🍎 -->
