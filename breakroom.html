@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Break Room — Worker Rights & Safety | Steel Daddies Marketplace</title>
+  <style>
+    :root { --bg:#0e1012; --panel:#1d2228; --hazard:#f5c400; --orange:#ff6a00; --text:#eef2f5; --muted:#9aa6b2; --ok:#39ff14; --border:#333c45; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif; background:var(--bg); color:var(--text); line-height:1.5; }
+    .hazard-bar { height:12px; background:repeating-linear-gradient(-45deg,var(--hazard),var(--hazard) 14px,#111 14px,#111 28px); border-bottom:2px solid #000; }
+    .topbar { background:#121518; border-bottom:2px solid var(--orange); padding:12px 16px; display:flex; flex-wrap:wrap; gap:10px; align-items:center; justify-content:space-between; }
+    .brand { font-weight:900; letter-spacing:1.4px; color:var(--hazard); text-transform:uppercase; font-size:.95rem; }
+    .nav-links { display:flex; flex-wrap:wrap; gap:8px; }
+    .nav-links a { color:var(--text); text-decoration:none; background:var(--panel); border:1px solid var(--border); padding:6px 11px; border-radius:6px; font-size:.85rem; font-weight:700; }
+    .nav-links a:hover { border-color:var(--hazard); color:var(--hazard); }
+    .wrap { max-width:960px; margin:0 auto; padding:20px 16px 48px; }
+    .plate { position:relative; background:linear-gradient(180deg,#1d2228 0%,#14181c 100%); border:2px solid var(--border); border-radius:12px; padding:22px; margin-bottom:20px; box-shadow:0 10px 28px rgba(0,0,0,.45); }
+    .plate::before,.plate::after { content:""; position:absolute; width:10px; height:10px; border-radius:50%; background:radial-gradient(circle at 30% 30%,#7f8c99,#252b31); border:1px solid #000; top:10px; }
+    .plate::before { left:10px; } .plate::after { right:10px; }
+    .badge { display:inline-block; background:rgba(255,106,0,.16); border:1px solid var(--orange); color:var(--orange); font-weight:800; font-size:.75rem; letter-spacing:1.2px; text-transform:uppercase; padding:4px 10px; border-radius:999px; margin-bottom:10px; }
+    h1 { margin:0 0 8px; font-size:clamp(1.45rem,4vw,2.15rem); color:var(--hazard); text-transform:uppercase; letter-spacing:.8px; }
+    .lead { color:var(--muted); margin:0 0 18px; }
+    .cta-row { display:flex; flex-wrap:wrap; gap:10px; }
+    .btn { display:inline-flex; align-items:center; justify-content:center; padding:11px 16px; border-radius:8px; font-weight:800; text-decoration:none; cursor:pointer; border:none; font-size:.92rem; }
+    .btn-primary { background:var(--orange); color:#111; }
+    .btn-hazard { background:var(--hazard); color:#111; }
+    .btn-ghost { background:var(--panel); color:var(--text); border:1px solid var(--border); }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:14px; margin-top:12px; }
+    .card { background:#14181d; border:1px solid var(--border); border-left:4px solid var(--hazard); border-radius:8px; padding:14px; }
+    .card h3 { margin:0 0 6px; color:#fff; font-size:1rem; }
+    .card p { margin:0; color:var(--muted); font-size:.9rem; }
+    label { display:block; font-size:.82rem; font-weight:700; color:var(--hazard); text-transform:uppercase; letter-spacing:.8px; margin:12px 0 5px; }
+    input,select,textarea { width:100%; padding:10px 12px; background:#0d1013; color:var(--text); border:1px solid var(--border); border-radius:8px; font-size:.95rem; }
+    textarea { min-height:84px; resize:vertical; }
+    .status-msg { margin-top:10px; color:var(--ok); font-weight:700; font-size:.9rem; min-height:1.2em; }
+    .door-strip { display:flex; flex-wrap:wrap; gap:8px; margin-top:12px; }
+    .door-strip a { text-decoration:none; color:var(--muted); background:#13171b; border:1px solid var(--border); padding:7px 11px; border-radius:6px; font-size:.82rem; font-weight:700; }
+    .door-strip a.active { border-color:var(--orange); color:var(--hazard); }
+  </style>
+</head>
+<body>
+  <div class="hazard-bar"></div>
+  <header class="topbar">
+    <div class="brand">Steel Daddies // SECTOR 06 // WORKER RIGHTS & SAFETY</div>
+    <nav class="nav-links">
+      <a href="./marketplace.html">&larr; All 6 Doors</a>
+      <a href="./index.html">W.O.L.F. Hub</a>
+      <a href="./apps/citadel/">Citadel 3D</a>
+      <a href="./help.html">Safety / Help</a>
+    </nav>
+  </header>
+  <main class="wrap">
+    <section class="plate">
+      <div class="badge">Mandatory Crew Poster Board</div>
+      <h1>The Break Room: Worker Rights & Safety</h1>
+      <p class="lead">Digital breakroom poster board for Steel Daddies crews and community workers—safety standards, wage rights, and direct help.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="tel:678-748-0033">Call Dispatch: 678-748-0033</a>
+        <a class="btn btn-hazard" href="./marketplace.html">Return to Marketplace</a>
+      </div>
+    </section>
+    <section class="plate">
+      <h2 style="margin:0 0 8px;color:var(--orange);font-size:1.05rem;text-transform:uppercase;letter-spacing:1px;">Crew Standards on Every Site</h2>
+      <div class="grid"><div class="card"><h3>PPE & Rigging Check First</h3><p>Hard hats, eye/ear protection, inspected lines, and clear drop zones before any saw starts.</p></div><div class="card"><h3>Hydration & Heat Breaks</h3><p>Mandatory water access and shaded recovery rotations during Georgia heat indexes.</p></div><div class="card"><h3>Zero-Retaliation Reporting</h3><p>Speak up immediately on unstable structures, overhead hazards, or pay questions.</p></div></div>
+    </section>
+    <section class="plate">
+  <h2 style="margin:0 0 8px;color:var(--hazard);font-size:1.05rem;text-transform:uppercase;letter-spacing:1px;">Jobsite Rights &amp; Safety Quick-Check</h2>
+  <p class="lead">Core federal protections posted and accessible for every crew member on site.</p>
+  <div class="grid">
+    <div class="card"><h3>OSHA Safe Workplace</h3><p>Right to safe gear, PPE, hazard training, and reporting unsafe conditions without retaliation (OSHA 24/7: 1-800-321-6742).</p></div>
+    <div class="card"><h3>FLSA Wage &amp; Overtime</h3><p>Non-exempt crews earn federal minimum wage plus 1.5x overtime over 40 hours/week (DOL WHD: 1-866-487-9243).</p></div>
+    <div class="card"><h3>Rigging &amp; Heat Stop-Work</h3><p>Any rope-man, climber, or framer can call an immediate pause for compromised tie-ins, overhead lines, or heat exhaustion.</p></div>
+  </div>
+  <div class="cta-row" style="margin-top:16px;">
+    <a class="btn btn-primary" href="./help.html">Open W.O.L.F. Crisis &amp; Safety Portal</a>
+    <a class="btn btn-ghost" href="tel:1-800-321-6742">OSHA Safety Line: 1-800-321-6742</a>
+  </div>
+</section>
+    <section class="plate" style="padding:16px 22px;">
+      <div style="font-size:.8rem;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:1px;">Switch Sector Door</div>
+      <div class="door-strip"><a href="./tree.html" class="">Tree & Rigging</a><a href="./shoring.html" class="">Shoring & Framing</a><a href="./cleaning.html" class="">C&J Cleaning</a><a href="./employment.html" class="">Employment</a><a href="./logistics.html" class="">Logistics</a><a href="./breakroom.html" class="active">Break Room</a></div>
+    </section>
+  </main>
+  <script>
+    function buildTicket(){
+      var n=(document.getElementById('d_name')||{}).value||'Caller';
+      var a=(document.getElementById('d_area')||{}).value||'West Georgia';
+      var j=(document.getElementById('d_job')||{}).value||'SECTOR 06 // WORKER RIGHTS & SAFETY';
+      var t=(document.getElementById('d_notes')||{}).value||'Requesting callback.';
+      return '[STEEL DADDIES // SECTOR 06 // WORKER RIGHTS & SAFETY] Name: '+n.trim()+' | Area: '+a.trim()+' | Scope: '+j.trim()+' | Notes: '+t.trim();
+    }
+    function sendSmsTicket(){ window.location.href='sms:678-748-0033?body='+encodeURIComponent(buildTicket()); }
+    function copyTicket(){
+      var txt=buildTicket(), el=document.getElementById('d_status');
+      if(navigator.clipboard&&navigator.clipboard.writeText){
+        navigator.clipboard.writeText(txt).then(function(){ if(el) el.textContent='Ticket copied — paste into text or call 678-748-0033.'; });
+      } else if(el){ el.textContent=txt; }
+    }
+  </script>
+</body>
+</html>
