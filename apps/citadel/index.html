@@ -1824,6 +1824,29 @@
     players[kl] = pL; players[kd] = pD;
     savePlayers(players);
 
+
+/* WOLF_BIG_BRAIN_CORTEX_BRIDGE */
+const BIG_BRAIN_CORTEX_URL = 'https://script.google.com/macros/s/AKfycbzIiMBnzJbD0S6zpOvLe55BzzBGY7Kt4i_ITtxi1ak33Qf9oBbKN_aqaw-bKJAXHzPzpg/exec';
+function postMatchToBigBrain(matchPayload) {
+  try {
+    const env = {
+      app_id: 'CITADEL_ARENA',
+      hemisphere: 'RIGHT',
+      mode: 'INTERACTIVE',
+      tab: 'Matches',
+      schema_ver: 'v6.0',
+      hlc: Date.now() + ':0:CITADEL_ARENA',
+      payload: matchPayload || {}
+    };
+    fetch(BIG_BRAIN_CORTEX_URL, {
+      method: 'POST',
+      mode: 'no-cors',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(env)
+    }).catch(() => {});
+  } catch (_) {}
+}
+      postMatchToBigBrain(typeof payload !== "undefined" ? payload : {});
     if (typeof google !== 'undefined' && google.script && google.script.run) {
       const payload = {
         mode: state.vsAI ? ('PVE:' + (state.aiPersona || 'JOKER')) : 'PVP',
