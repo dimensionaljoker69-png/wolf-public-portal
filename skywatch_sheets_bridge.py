@@ -35,10 +35,23 @@ try:
 except ModuleNotFoundError:
     HAS_CDSHEALPIX = False
 
+def _load_wolf_env() -> None:
+    p = os.path.expanduser("~/.config/wolf/skywatch.env")
+    if not os.path.isfile(p):
+        return
+    with open(p, "r", encoding="utf-8") as fh:
+        for raw in fh:
+            line = raw.strip()
+            if line and not line.startswith("#") and "=" in line:
+                k, v = line.split("=", 1)
+                os.environ.setdefault(k.strip(), v.strip().strip('"').strip("'"))
+
+_load_wolf_env()
+
 DB_PATH = os.getenv("WOLF_SKY_DB", "wolf_sky_sentinel.db")
 SKYWATCH_EXEC_URL = os.getenv(
     "WOLF_SKYWATCH_EXEC_URL",
-    "https://script.google.com/macros/s/AKfycbz5NHeRd0HXdv31sBIYi11dFV49xJv5D-AzcXEnWk1w_BS5PP3HM1trViIQ2-fv20UW/exec",
+    "https://script.google.com/macros/s/AKfycbwEHJLEwsrM2LW_cVpjdLhPdwc4iGb48dMzW4i99xU6oH9rjOqI4-KtZhSn5EjlnwLr/exec",
 ).strip()
 NODE_ORIGIN_ID = os.getenv("WOLF_NODE_ID", "CITADEL_BASE").strip()
 

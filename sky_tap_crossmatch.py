@@ -31,6 +31,19 @@ try:
 except ModuleNotFoundError:
     HAS_ASTROPY = False
 
+def _load_wolf_env() -> None:
+    p = os.path.expanduser("~/.config/wolf/skywatch.env")
+    if not os.path.isfile(p):
+        return
+    with open(p, "r", encoding="utf-8") as fh:
+        for raw in fh:
+            line = raw.strip()
+            if line and not line.startswith("#") and "=" in line:
+                k, v = line.split("=", 1)
+                os.environ.setdefault(k.strip(), v.strip().strip('"').strip("'"))
+
+_load_wolf_env()
+
 DB_PATH = os.getenv("WOLF_SKY_DB", "wolf_sky_sentinel.db")
 
 IRSA_TAP_SYNC_URL = os.getenv(
@@ -52,8 +65,8 @@ RUBIN_TAP_TOKEN = os.getenv("RUBIN_TAP_TOKEN", "").strip()
 
 MATCH_RADIUS_ARCSEC = float(os.getenv("WOLF_MATCH_RADIUS_ARCSEC", "3.0"))
 MIN_ANOMALY_SCORE = float(os.getenv("WOLF_MIN_ANOMALY_SCORE", "0.0"))
-REQUEST_TIMEOUT_SEC = int(os.getenv("WOLF_TAP_TIMEOUT_SEC", "15"))
-REQUEST_DELAY_SEC = float(os.getenv("WOLF_TAP_DELAY_SEC", "0.25"))
+REQUEST_TIMEOUT_SEC = int(os.getenv("WOLF_TAP_TIMEOUT_SEC", "25"))
+REQUEST_DELAY_SEC = float(os.getenv("WOLF_TAP_DELAY_SEC", "0.40"))
 MAX_RETRIES = int(os.getenv("WOLF_TAP_MAX_RETRIES", "2"))
 MAX_CONE_ROWS = int(os.getenv("WOLF_TAP_MAX_CONE_ROWS", "10"))
 
@@ -536,10 +549,10 @@ def run_crossmatch(
         ),
         (
             "RUBIN_PPDB",
-            RUBIN_TAP_SYNC_URL,
-            rubin_table,
-            RUBIN_RA_COL,
-            RUBIN_DEC_COL,
+            os.getenv("PUBLIC_FALLBACK_TAP_URL", "https://irsa.ipac.caltech.edu/TAP/sync") if (not RUBIN_TAP_TOKEN and "lsst.cloud" in RUBIN_TAP_SYNC_URL.lower()) else RUBIN_TAP_SYNC_URL,
+            os.getenv("PUBLIC_FALLBACK_TABLE", "allwise_p3as_psd") if (not RUBIN_TAP_TOKEN and "lsst.cloud" in RUBIN_TAP_SYNC_URL.lower()) else rubin_table,
+            os.getenv("PUBLIC_FALLBACK_RA_COL", "ra") if (not RUBIN_TAP_TOKEN and "lsst.cloud" in RUBIN_TAP_SYNC_URL.lower()) else RUBIN_RA_COL,
+            os.getenv("PUBLIC_FALLBACK_DEC_COL", "dec") if (not RUBIN_TAP_TOKEN and "lsst.cloud" in RUBIN_TAP_SYNC_URL.lower()) else RUBIN_DEC_COL,
             RUBIN_TAP_TOKEN,
         ),
     ]

@@ -177,16 +177,12 @@ function doPost(e) {
   } catch (err) {
     return jsonOut({ status: "ERROR", message: "Invalid JSON body" });
   }
-
   const action = payload.action || "ingest_drone4_batch";
   if (action !== "ingest_drone4_batch") {
     return jsonOut({ status: "ERROR", message: `Unsupported POST action: ${action}` });
   }
-
   const incomingRows = Array.isArray(payload.rows) ? payload.rows : [];
-  if (incomingRows.length === 0) {
-    return jsonOut({ status: "OK", inserted: 0 });
-  }
+  if (incomingRows.length === 0) return jsonOut({ status: "OK", inserted: 0, updated: 0 });
 
   const headers = CANONICAL_SCHEMAS.CLEAN_INTEL_RETURN;
   const matrix = incomingRows.map((obj) => headers.map((h) => String(obj[h] ?? "")));
@@ -200,35 +196,60 @@ function doPost(e) {
       String(obj.SYSTEM_STATUS || "AMBER"),
     ]);
 
-  let updatedSheets = 0;
+  let insertedTotal = 0, updatedTotal = 0, safetyAddedTotal = 0, updatedSheets = 0;
   const droneBooks = openNativeSpreadsheets_(["🌀🧬🙃🫠🧬🌀Drone_4", "🌀🧬🙃🫠🧬🌀Drone_4_B"]);
   droneBooks.forEach((ss) => {
     try {
       ensureSheetStructure_(ss);
       const dest = ss.getSheetByName("CLEAN_INTEL_RETURN") || ss.getSheetByName("Sheet1");
-      dest
-        .getRange(dest.getLastRow() + 1, 1, matrix.length, headers.length)
-        .setValues(matrix);
-
+      const lastRow = dest.getLastRow();
+      const existingIndex = {};
+      if (lastRow >= 2) {
+        dest.getRange(2, 4, lastRow - 1, 1).getValues().forEach((r, i) => {
+          const oid = String(r[0] || "").trim().split(/\s+/)[0];
+          if (oid) existingIndex[oid] = i + 2;
+        });
+      }
+      const toAppend = [];
+      matrix.forEach((rowArr) => {
+        const oid = String(rowArr[3] || "").trim().split(/\s+/)[0];
+        if (oid && existingIndex[oid]) {
+          dest.getRange(existingIndex[oid], 1, 1, headers.length).setValues([rowArr]);
+          updatedTotal += 1;
+        } else {
+          toAppend.push(rowArr);
+        }
+      });
+      if (toAppend.length > 0) {
+        dest.getRange(dest.getLastRow() + 1, 1, toAppend.length, headers.length).setValues(toAppend);
+        insertedTotal += toAppend.length;
+      }
       if (safetyRows.length > 0) {
         const safetyTab = ss.getSheetByName("safety");
         if (safetyTab) {
-          safetyTab
-            .getRange(safetyTab.getLastRow() + 1, 1, safetyRows.length, 5)
-            .setValues(safetyRows);
+          const sLast = safetyTab.getLastRow();
+          const seen = new Set();
+          if (sLast >= 2) {
+            safetyTab.getRange(2, 4, sLast - 1, 1).getValues().forEach((r) => {
+              const k = String(r[0] || "").trim().split(/\s+/)[0];
+              if (k) seen.add(k);
+            });
+          }
+          const fresh = safetyRows.filter((sr) => {
+            const k = String(sr[3] || "").trim().split(/\s+/)[0];
+            if (!k || seen.has(k)) return false;
+            seen.add(k);
+            return true;
+          });
+          if (fresh.length > 0) {
+            safetyTab.getRange(safetyTab.getLastRow() + 1, 1, fresh.length, 5).setValues(fresh);
+            safetyAddedTotal += fresh.length;
+          }
         }
       }
       updatedSheets += 1;
-    } catch (err) {
-      // Continue to next workbook
-    }
+    } catch (err) {}
   });
-
-  return jsonOut({
-    status: "OK",
-    inserted: matrix.length,
-    safety_routed: safetyRows.length,
-    updated_sheets: updatedSheets,
-  });
+  return jsonOut({ status: "OK", inserted: insertedTotal, updated: updatedTotal, safety_routed: safetyAddedTotal, updated_sheets: updatedSheets });
 }
 // 🌀🧬🙃☯️🫠🧬🌀#I8A🍎
