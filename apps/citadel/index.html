@@ -136,7 +136,7 @@
     width: 100%; height: 100%; display: grid; grid-template-columns: repeat(8, 1fr); grid-template-rows: repeat(8, 1fr);
     border-radius: 10px; overflow: hidden; border: 2px solid rgba(235,197,112,0.55);
     box-shadow: 0 24px 60px rgba(0,0,0,0.8), 0 0 35px rgba(96,165,250,0.25);
-    transform: rotateX(16deg); transform-style: preserve-3d; transition: transform 320ms ease;
+    transform: rotateX(28deg); transform-style: preserve-3d; transition: transform 320ms ease;
   }
   .board-grid.flat { transform: rotateX(0deg); }
   .sq {
@@ -482,7 +482,7 @@
 
 <main id="main-content">
   <!-- ARENA VIEW -->
-  <section id="view-arena" class="hidden">
+  <section id="view-arena">
     <div class="status-bar">
       <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;">
         <span id="turn-badge" style="font-weight:800;font-size:1rem;color:var(--light)">Light to Move</span>
@@ -613,7 +613,7 @@
   </section>
 
   <!-- DJ STUDIO VIEW -->
-  <section id="view-studio">
+  <section id="view-studio" class="hidden">
     <div class="status-bar">
       <div>
         <strong style="color:var(--gold);font-size:1.1rem;">Open-Platter DJ Studio &amp; Live Synth Lab</strong>
@@ -2505,6 +2505,7 @@ function evaluateEndgameState(board, activeColor, hasLegalMoves, kingCapturedCol
       if (document.getElementById('citadel-tactical-hud')) return;
       const bar = document.createElement('div');
       bar.id = 'citadel-tactical-hud';
+      bar.classList.add('collapsed');
       bar.innerHTML =
         '<button type="button" class="hud-btn" id="hud-toggle" title="Collapse HUD">WOLF</button>' +
         '<select class="hud-sel hud-item" id="hud-persona" aria-label="AI Persona">' +
