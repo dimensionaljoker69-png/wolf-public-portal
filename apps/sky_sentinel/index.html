@@ -4,12 +4,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
-  <title>W.O.L.F. SKY SENTINEL // 3D Celestial Dome</title>
+  <title>W.O.L.F. SKY SENTINEL // Interactive Night Sky &amp; Transient Analyzer</title>
   <style>
     :root {
       --bg-slate: #080b0e;
-      --panel-bg: rgba(11, 16, 21, 0.92);
-      --panel-solid: #0d1319;
+      --panel-bg: rgba(11, 16, 21, 0.93);
       --border-steel: #273847;
       --forest-dark: #2f6f52;
       --forest-bright: #479c74;
@@ -18,16 +17,11 @@
       --crimson-hi: #c43b43;
       --gold: #b59038;
       --text-main: #d4dde5;
-      --text-dim: #7f93a4;
+      --text-dim: #8a9fb0;
       --font-mono: 'JetBrainsMono Nerd Font', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      -webkit-tap-highlight-color: transparent;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
 
     html, body {
       width: 100%;
@@ -39,21 +33,9 @@
       font-size: 13px;
     }
 
-    #dome-stage {
-      position: fixed;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      touch-action: none;
-    }
+    #dome-stage { position: fixed; inset: 0; width: 100%; height: 100%; touch-action: none; }
+    #dome-stage canvas { display: block; width: 100%; height: 100%; }
 
-    #dome-stage canvas {
-      display: block;
-      width: 100%;
-      height: 100%;
-    }
-
-    /* Top Telemetry Bar */
     #top-hud {
       position: fixed;
       top: 10px;
@@ -79,16 +61,14 @@
       box-shadow: 0 6px 20px rgba(0, 0, 0, 0.65);
     }
 
-    .hud-card.alert-border {
-      border-left-color: var(--crimson);
-    }
+    .hud-card.alert-border { border-left-color: var(--crimson); }
 
     .title-row {
       display: flex;
       align-items: center;
       gap: 8px;
       font-weight: 700;
-      letter-spacing: 0.06em;
+      letter-spacing: 0.05em;
       color: var(--forest-bright);
       font-size: 13px;
     }
@@ -101,28 +81,12 @@
       box-shadow: 0 0 8px var(--forest-bright);
     }
 
-    .status-dot.stale {
-      background: var(--gold);
-      box-shadow: 0 0 8px var(--gold);
-    }
+    .status-dot.stale { background: var(--gold); box-shadow: 0 0 8px var(--gold); }
 
-    .meta-line {
-      margin-top: 4px;
-      color: var(--text-dim);
-      font-size: 11px;
-      line-height: 1.4;
-    }
+    .meta-line { margin-top: 4px; color: var(--text-dim); font-size: 11px; line-height: 1.4; }
+    .meta-line strong { color: var(--text-main); }
 
-    .meta-line strong {
-      color: var(--text-main);
-    }
-
-    .controls-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      align-items: center;
-    }
+    .controls-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
 
     button {
       background: #111921;
@@ -138,28 +102,16 @@
       cursor: pointer;
     }
 
-    button:active {
-      transform: scale(0.97);
-    }
+    button:active { transform: scale(0.97); }
+    button.active { background: rgba(47, 111, 82, 0.30); border-color: var(--forest-bright); color: #b7e3cd; }
+    button.btn-gold { border-color: var(--gold); color: #e3c478; }
 
-    button.active {
-      background: rgba(47, 111, 82, 0.28);
-      border-color: var(--forest-bright);
-      color: #b7e3cd;
-    }
-
-    button.btn-gold {
-      border-color: var(--gold);
-      color: #e3c478;
-    }
-
-    /* Legend & Schedule Strip */
     #side-drawer {
       position: fixed;
-      top: 88px;
+      top: 86px;
       left: 10px;
-      width: min(320px, calc(100vw - 20px));
-      max-height: calc(100vh - 210px);
+      width: min(340px, calc(100vw - 20px));
+      max-height: calc(100vh - 235px);
       overflow-y: auto;
       z-index: 18;
       display: flex;
@@ -168,14 +120,12 @@
       pointer-events: none;
     }
 
-    #side-drawer.collapsed {
-      display: none;
-    }
+    #side-drawer.collapsed { display: none; }
 
     .section-hdr {
       font-size: 11px;
       font-weight: 700;
-      letter-spacing: 0.07em;
+      letter-spacing: 0.06em;
       color: var(--gold);
       margin-bottom: 6px;
       display: flex;
@@ -183,10 +133,10 @@
     }
 
     .target-row {
-      padding: 6px 8px;
-      border: 1px solid rgba(74, 111, 138, 0.3);
-      border-radius: 4px;
-      background: rgba(8, 11, 14, 0.72);
+      padding: 7px 9px;
+      border: 1px solid rgba(74, 111, 138, 0.32);
+      border-radius: 5px;
+      background: rgba(8, 11, 14, 0.78);
       margin-bottom: 5px;
       cursor: pointer;
       transition: border-color 120ms;
@@ -194,55 +144,19 @@
 
     .target-row:hover, .target-row.selected {
       border-color: var(--gold);
-      background: rgba(181, 144, 56, 0.12);
+      background: rgba(181, 144, 56, 0.14);
     }
 
-    .target-row-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-weight: 700;
-      font-size: 12px;
-    }
+    .target-row-top { display: flex; justify-content: space-between; align-items: center; font-weight: 700; font-size: 12px; }
 
-    .tier-badge {
-      padding: 1px 6px;
-      border-radius: 3px;
-      font-size: 10px;
-      font-weight: 800;
-    }
+    .tier-badge { padding: 2px 6px; border-radius: 3px; font-size: 10px; font-weight: 800; }
+    .tier-crit { background: rgba(140, 29, 36, 0.45); border: 1px solid var(--crimson-hi); color: #f2a2a7; }
+    .tier-high { background: rgba(181, 144, 56, 0.25); border: 1px solid var(--gold); color: #ebd08a; }
+    .tier-mid { background: rgba(47, 111, 82, 0.3); border: 1px solid var(--forest-bright); color: #a9dec4; }
+    .tier-low { background: rgba(74, 111, 138, 0.25); border: 1px solid var(--steel-blue); color: #adc7db; }
 
-    .tier-crit {
-      background: rgba(140, 29, 36, 0.45);
-      border: 1px solid var(--crimson-hi);
-      color: #f2a2a7;
-    }
+    .target-sub { margin-top: 3px; font-size: 10.5px; color: var(--text-dim); line-height: 1.35; }
 
-    .tier-high {
-      background: rgba(181, 144, 56, 0.25);
-      border: 1px solid var(--gold);
-      color: #ebd08a;
-    }
-
-    .tier-mid {
-      background: rgba(47, 111, 82, 0.3);
-      border: 1px solid var(--forest-bright);
-      color: #a9dec4;
-    }
-
-    .tier-low {
-      background: rgba(74, 111, 138, 0.25);
-      border: 1px solid var(--steel-blue);
-      color: #adc7db;
-    }
-
-    .target-sub {
-      margin-top: 3px;
-      font-size: 10px;
-      color: var(--text-dim);
-    }
-
-    /* Bottom Target Inspector */
     #inspector-bar {
       position: fixed;
       left: 10px;
@@ -251,42 +165,19 @@
       z-index: 20;
       display: flex;
       flex-wrap: wrap;
-      align-items: center;
+      align-items: stretch;
       justify-content: space-between;
-      gap: 10px;
-    }
-
-    #inspector-details {
-      flex: 1 1 420px;
-    }
-
-    .rationale-text {
-      margin-top: 4px;
-      color: #b8c6d1;
-      font-size: 11px;
-      line-height: 1.35;
-    }
-
-    .legend-pills {
-      display: flex;
-      flex-wrap: wrap;
       gap: 8px;
-      font-size: 10px;
-      color: var(--text-dim);
     }
 
-    .pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-    }
+    #inspector-details { flex: 1 1 480px; }
+    .hypothesis-line { margin-top: 4px; color: #e3c478; font-size: 11px; font-weight: 700; }
+    .rationale-text { margin-top: 3px; color: #c4d1dc; font-size: 11px; line-height: 1.38; }
 
-    .swatch {
-      width: 9px;
-      height: 9px;
-      border-radius: 50%;
-      display: inline-block;
-    }
+    .legend-card { display: flex; flex-direction: column; justify-content: space-between; gap: 6px; }
+    .legend-pills { display: flex; flex-wrap: wrap; gap: 8px; font-size: 10px; color: var(--text-dim); }
+    .pill { display: inline-flex; align-items: center; gap: 4px; }
+    .swatch { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
   </style>
 </head>
 <body>
@@ -296,19 +187,20 @@
     <div class="hud-card">
       <div class="title-row">
         <span id="conn-dot" class="status-dot"></span>
-        <span>W.O.L.F. SKY SENTINEL // 3D CELESTIAL DOME</span>
+        <span>W.O.L.F. SKY SENTINEL // LIVE TRANSIENT ANALYZER</span>
       </div>
       <div id="site-meta" class="meta-line">
-        Node: <strong>WOLF-NODE-ALPHA</strong> | MJD: <strong>--</strong> | Horizon Mask: <strong>25.0°</strong>
+        Scanning live night sky alerts...
       </div>
     </div>
 
     <div class="hud-card controls-row">
-      <button id="btn-drawer" class="active">TARGETS [T]</button>
-      <button id="btn-horizon" class="active">HORIZON [H]</button>
-      <button id="btn-slew" class="active">VOI BEAM [V]</button>
-      <button id="btn-spin" class="active">ORBIT [O]</button>
-      <button id="btn-refresh" class="btn-gold">SYNC JSON</button>
+      <button id="btn-mode" class="btn-gold">VISITOR VIEW</button>
+      <button id="btn-drawer" class="active">WATCHLIST</button>
+      <button id="btn-horizon" class="active">HORIZON</button>
+      <button id="btn-slew" class="active">WATCH PATH</button>
+      <button id="btn-spin" class="active">AUTO-ORBIT</button>
+      <button id="btn-refresh">REFRESH</button>
       <a href="../../index.html" style="text-decoration:none;"><button type="button">PORTAL</button></a>
     </div>
   </div>
@@ -316,15 +208,15 @@
   <div id="side-drawer">
     <div class="hud-card">
       <div class="section-hdr">
-        <span>VOI BEAM SCHEDULE</span>
-        <span id="sched-count">0 SLOTS</span>
+        <span id="sched-hdr">TONIGHT'S BEST VIEWING ORDER</span>
+        <span id="sched-count">0 READY</span>
       </div>
       <div id="schedule-list"></div>
     </div>
 
     <div class="hud-card">
       <div class="section-hdr">
-        <span>ACTIVE CAMPAIGN TARGETS</span>
+        <span id="targ-hdr">ANALYZED SKY EVENTS</span>
         <span id="target-count">0 OBJ</span>
       </div>
       <div id="target-list"></div>
@@ -333,22 +225,29 @@
 
   <div id="inspector-bar">
     <div id="inspector-details" class="hud-card alert-border">
-      <div class="title-row" style="justify-content:space-between;">
-        <span id="insp-title">SELECT ANY TARGET NODE IN DOME</span>
-        <span id="insp-tier" class="tier-badge tier-mid">READY</span>
+      <div class="title-row" style="justify-content:space-between;flex-wrap:wrap;gap:6px;">
+        <span id="insp-title">TAP ANY STAR BEACON TO INSPECT</span>
+        <div style="display:flex;gap:6px;align-items:center;">
+          <button id="btn-copy-coords" type="button" style="min-height:26px;padding:2px 8px;font-size:10px;">COPY SKY COORDS</button>
+          <span id="insp-tier" class="tier-badge tier-mid">READY</span>
+        </div>
       </div>
+      <div id="insp-hypothesis" class="hypothesis-line"></div>
       <div id="insp-metrics" class="meta-line">
-        Drag to orbit celestial sphere &bull; Pinch/scroll to zoom &bull; Tap beacon for Cerberus triage &amp; slew telemetry
+        Drag to look around the sky &bull; Pinch/scroll to zoom &bull; Tap any beacon for light-curve physics &amp; AI analysis
       </div>
       <div id="insp-rationale" class="rationale-text"></div>
     </div>
 
-    <div class="hud-card">
+    <div class="hud-card legend-card">
       <div class="legend-pills">
-        <span class="pill"><span class="swatch" style="background:#8c1d24;"></span>F7-F8 CRITICAL</span>
-        <span class="pill"><span class="swatch" style="background:#b59038;"></span>F5-F6 / VOI BEAM</span>
-        <span class="pill"><span class="swatch" style="background:#479c74;"></span>F3-F4 / >=25° MASK</span>
-        <span class="pill"><span class="swatch" style="background:#4a6f8a;"></span>F1-F2 / GRID</span>
+        <span class="pill"><span class="swatch" style="background:#c43b43;"></span>URGENT ALERT</span>
+        <span class="pill"><span class="swatch" style="background:#b59038;"></span>HIGH INTEREST</span>
+        <span class="pill"><span class="swatch" style="background:#479c74;"></span>ACTIVE / HORIZON</span>
+        <span class="pill"><span class="swatch" style="background:#4a6f8a;"></span>MONITORING</span>
+      </div>
+      <div class="meta-line" style="margin-top:0;">
+        Green ring = Local Horizon (0°) &bull; Gold ring = Clear Viewing Window (25°+)
       </div>
     </div>
   </div>
@@ -360,8 +259,8 @@
 
     const FALLBACK_TELEMETRY = {
       schema: "wolf.sky.dome.v1",
-      generated_utc: "EMBEDDED-SNAPSHOT",
-      now_mjd: 61385.076655,
+      generated_utc: "LIVE-STANDBY",
+      now_mjd: 61385.10,
       site: {
         node_id: "WOLF-NODE-ALPHA",
         lat_deg: 34.066,
@@ -370,69 +269,20 @@
         min_alt_deg: 25.0
       },
       moon: { ra_deg: 282.4, dec_deg: -21.5 },
-      targets: [
-        {
-          target_id: "ZTF26wolfalpha",
-          ra_deg: 68.42,
-          dec_deg: 31.15,
-          mag_ab: 18.62,
-          mag_dered: 18.46,
-          band: "ztf_r",
-          survey: "ZTF",
-          latest_mjd: 61385.076655,
-          tier: "F_6",
-          tier_score: 68.0,
-          effective_priority: 6.0,
-          detection_count: 2,
-          upper_limit_count: 1,
-          lease_node: "WOLF-NODE-ALPHA",
-          regime: "fast_fade",
-          confidence: 0.78,
-          cadence_hr: 2.0,
-          rationale: "Rapid intra-band fade in ztf_r following deep upper limit; priority follow-up locked."
-        },
-        {
-          target_id: "AT2026wbeta",
-          ra_deg: 95.10,
-          dec_deg: 22.40,
-          mag_ab: 17.65,
-          mag_dered: 17.42,
-          band: "ztf_g",
-          survey: "ZTF",
-          latest_mjd: 61385.076655,
-          tier: "F_5",
-          tier_score: 54.0,
-          effective_priority: 3.75,
-          detection_count: 2,
-          upper_limit_count: 0,
-          lease_node: null,
-          regime: "fast_rise",
-          confidence: 0.81,
-          cadence_hr: 4.0,
-          rationale: "Brightening ztf_g transient queued for next visibility window above 25 deg."
-        }
-      ],
-      schedule: [
-        {
-          slot_mjd: 61385.076655,
-          target_id: "ZTF26wolfalpha",
-          voi_utility: 5.42,
-          pred_mag: 18.62,
-          site_lim_mag: 20.14,
-          airmass: 1.12,
-          slew_deg: 7.2,
-          slew_overhead_sec: 32.4
-        }
-      ]
+      analysis_summary: { total_alerts: 0, distinct_targets: 0 },
+      targets: [],
+      schedule: []
     };
 
     const state = {
       telemetry: FALLBACK_TELEMETRY,
       selectedId: null,
+      visitorMode: true,
       showHorizon: true,
       showSlew: true,
       autoOrbit: true,
-      rendererMode: "initializing"
+      rendererMode: "initializing",
+      focusTargetVec: null
     };
 
     function radecToVec3(raDeg, decDeg, radius = SPHERE_RADIUS) {
@@ -452,6 +302,20 @@
       return ((gmst + lonDeg) % 360.0 + 360.0) % 360.0;
     }
 
+    function radecToAltAz(raDeg, decDeg, mjd, latDeg, lonDeg) {
+      const lst = mjdToLstDeg(mjd, lonDeg);
+      const ha = (((lst - raDeg + 180.0) % 360.0 + 360.0) % 360.0 - 180.0) * DEG2RAD;
+      const dec = decDeg * DEG2RAD;
+      const lat = latDeg * DEG2RAD;
+      const sinAlt = Math.sin(dec) * Math.sin(lat) + Math.cos(dec) * Math.cos(lat) * Math.cos(ha);
+      const altRad = Math.asin(Math.max(-1.0, Math.min(1.0, sinAlt)));
+      const cosAlt = Math.max(1e-9, Math.cos(altRad));
+      const cosAz = (Math.sin(dec) - Math.sin(altRad) * Math.sin(lat)) / (cosAlt * Math.cos(lat));
+      let azDeg = Math.acos(Math.max(-1.0, Math.min(1.0, cosAz))) * RAD2DEG;
+      if (Math.sin(ha) > 0) azDeg = 360.0 - azDeg;
+      return { altDeg: altRad * RAD2DEG, azDeg };
+    }
+
     function altAzToRaDec(altDeg, azDeg, mjd, latDeg, lonDeg) {
       const alt = altDeg * DEG2RAD;
       const az = azDeg * DEG2RAD;
@@ -465,6 +329,31 @@
       const lstDeg = mjdToLstDeg(mjd, lonDeg);
       const raDeg = ((lstDeg - haDeg) % 360.0 + 360.0) % 360.0;
       return { raDeg, decDeg: decRad * RAD2DEG };
+    }
+
+    function compassFromAz(azDeg) {
+      const dirs = ["N", "NE", "E", "SE", "S", "SW", "W", "NW"];
+      return dirs[Math.round(((azDeg % 360) / 45)) % 8];
+    }
+
+    function friendlyRegime(regime) {
+      const map = {
+        fast_fade: "Fading Fast (Short Window)",
+        fast_rise: "Brightening Rapidly",
+        rebrightening: "Flaring / Rebrightening",
+        slow_rise: "Steady Brightening",
+        mover_candidate: "Moving Solar-System Object",
+        ambiguous: "New Unclassified Flash",
+        likely_artifact: "Filtered Sensor Glitch"
+      };
+      return map[regime] || "Active Sky Transient";
+    }
+
+    function friendlyTierLabel(tier) {
+      if (tier === "F_8" || tier === "F_7") return "URGENT WATCH";
+      if (tier === "F_6" || tier === "F_5") return "PRIME TARGET";
+      if (tier === "F_4" || tier === "F_3") return "ACTIVE WATCH";
+      return "MONITORING";
     }
 
     function tierColorHex(tier) {
@@ -481,87 +370,141 @@
       return "tier-low";
     }
 
-    function selectTarget(targetId) {
+    function selectTarget(targetId, glideCamera = true) {
       state.selectedId = targetId;
-      const t = (state.telemetry.targets || []).find((x) => x.target_id === targetId);
-      const slot = (state.telemetry.schedule || []).find((s) => s.target_id === targetId);
+      const tel = state.telemetry;
+      const t = (tel.targets || []).find((x) => x.target_id === targetId);
+      const slot = (tel.schedule || []).find((s) => s.target_id === targetId);
 
       document.querySelectorAll(".target-row").forEach((el) => {
         el.classList.toggle("selected", el.dataset.tid === targetId);
       });
 
       if (!t) return;
-      document.getElementById("insp-title").textContent = `${t.target_id} [${t.survey} / ${t.band}]`;
+      const skyPos = radecToAltAz(t.ra_deg, t.dec_deg, tel.now_mjd, tel.site.lat_deg, tel.site.lon_deg);
+      const compass = compassFromAz(skyPos.azDeg);
+      const aboveMask = skyPos.altDeg >= tel.site.min_alt_deg;
+      const ana = t.analysis || {};
+
+      if (glideCamera) {
+        state.focusTargetVec = radecToVec3(t.ra_deg, t.dec_deg, 1.0);
+        state.autoOrbit = false;
+        document.getElementById("btn-spin").classList.remove("active");
+      }
+
+      document.getElementById("insp-title").textContent = state.visitorMode
+        ? `${t.target_id} — ${friendlyRegime(t.regime)}`
+        : `${t.target_id} [${t.survey} / ${t.band}]`;
+
       const badge = document.getElementById("insp-tier");
-      badge.textContent = `${t.tier} (${t.tier_score})`;
+      badge.textContent = state.visitorMode ? friendlyTierLabel(t.tier) : `${t.tier} (${t.tier_score})`;
       badge.className = `tier-badge ${tierBadgeClass(t.tier)}`;
 
-      const slotStr = slot
-        ? ` | Next Slot: MJD ${slot.slot_mjd.toFixed(4)} (VoI=${slot.voi_utility}, Air=${slot.airmass}, Slew=${slot.slew_deg}°)`
-        : " | Status: Queued / Horizon-Gated";
-      const leaseStr = t.lease_node ? ` | Lease: ${t.lease_node}` : "";
+      const tags = (ana.anomaly_tags || []).length ? ` [${ana.anomaly_tags.join(", ")}]` : "";
+      document.getElementById("insp-hypothesis").textContent = ana.astro_hypothesis
+        ? `Physics Diagnosis: ${ana.astro_hypothesis}${state.visitorMode ? "" : tags}`
+        : "";
 
-      document.getElementById("insp-metrics").innerHTML =
-        `RA/Dec: <strong>${t.ra_deg.toFixed(4)}°, ${t.dec_deg.toFixed(4)}°</strong> | ` +
-        `Mag(AB/dered): <strong>${t.mag_ab ?? "--"} / ${t.mag_dered ?? "--"}</strong> | ` +
-        `Regime: <strong>${t.regime}</strong> (${t.confidence ?? "--"})${leaseStr}${slotStr}`;
+      if (state.visitorMode) {
+        const whereText = skyPos.altDeg > 0
+          ? `${skyPos.altDeg.toFixed(0)}° up in the ${compass} sky (${aboveMask ? "Clear view now" : "Low near horizon"})`
+          : `Currently below horizon (${compass}) — waiting to rise`;
+        const ampText = ana.variability_amp_mag != null ? `Brightness Swing: ${ana.variability_amp_mag} mag` : "";
+        document.getElementById("insp-metrics").innerHTML =
+          `Where to look: <strong>${whereText}</strong> &bull; Mag <strong>${t.mag_ab ?? "--"}</strong>` +
+          (ampText ? ` &bull; <strong>${ampText}</strong>` : "");
+      } else {
+        const slotStr = slot
+          ? ` | Slot MJD ${slot.slot_mjd.toFixed(4)} (VoI=${slot.voi_utility}, Air=${slot.airmass}, Slew=${slot.slew_deg}°)`
+          : " | Horizon-Gated";
+        const tauStr = ana.efolding_fade_days
+          ? ` | tau_fade=${ana.efolding_fade_days}d`
+          : (ana.efolding_rise_days ? ` | tau_rise=${ana.efolding_rise_days}d` : "");
+        document.getElementById("insp-metrics").innerHTML =
+          `RA/Dec: <strong>${t.ra_deg.toFixed(4)}°, ${t.dec_deg.toFixed(4)}°</strong> | ` +
+          `Alt/Az: <strong>${skyPos.altDeg.toFixed(1)}° / ${skyPos.azDeg.toFixed(1)}° (${compass})</strong> | ` +
+          `Mag: <strong>${t.mag_ab ?? "--"}</strong> (dM=${ana.variability_amp_mag ?? 0})${tauStr}${slotStr}`;
+      }
+
       document.getElementById("insp-rationale").textContent =
-        t.rationale || "Awaiting Cerberus synthesis rationale.";
+        t.rationale || "Captured by automated sky survey; Cerberus AI is analyzing multi-epoch light-curve evolution.";
     }
 
     function renderHudLists() {
       const tel = state.telemetry;
       const targets = tel.targets || [];
       const schedule = tel.schedule || [];
+      const summary = tel.analysis_summary || {};
 
-      document.getElementById("site-meta").innerHTML =
-        `Node: <strong>${tel.site.node_id}</strong> | MJD: <strong>${tel.now_mjd.toFixed(5)}</strong> | ` +
-        `Lim: <strong>${tel.site.base_lim_mag} mag</strong> | Mode: <strong>${state.rendererMode}</strong>`;
+      document.getElementById("btn-mode").textContent = state.visitorMode ? "VISITOR VIEW" : "TELEMETRY VIEW";
+      document.getElementById("sched-hdr").textContent = state.visitorMode
+        ? "TONIGHT'S BEST VIEWING ORDER"
+        : "VOI BEAM SCHEDULE";
+      document.getElementById("targ-hdr").textContent = state.visitorMode
+        ? "ANALYZED SKY EVENTS"
+        : "ACTIVE CAMPAIGN TARGETS";
 
-      document.getElementById("sched-count").textContent = `${schedule.length} SLOTS`;
+      document.getElementById("site-meta").innerHTML = state.visitorMode
+        ? `Analyzing <strong>${targets.length}</strong> sky events (${summary.total_alerts || 0} epochs) &bull; Updated <strong>${tel.generated_utc}</strong>`
+        : `Node: <strong>${tel.site.node_id}</strong> | MJD: <strong>${tel.now_mjd.toFixed(5)}</strong> | ` +
+          `Epochs: <strong>${summary.total_alerts || 0}</strong> | <strong>${state.rendererMode}</strong>`;
+
+      document.getElementById("sched-count").textContent = `${schedule.length} READY`;
       const schedEl = document.getElementById("schedule-list");
       schedEl.innerHTML = schedule.length
         ? schedule
-            .map(
-              (s, i) => `
-              <div class="target-row ${state.selectedId === s.target_id ? "selected" : ""}" data-tid="${s.target_id}">
-                <div class="target-row-top">
-                  <span style="color:#e3c478;">#${i + 1} ${s.target_id}</span>
-                  <span>VoI ${s.voi_utility.toFixed(2)}</span>
-                </div>
-                <div class="target-sub">
-                  MJD ${s.slot_mjd.toFixed(4)} &bull; Air ${s.airmass} &bull; Slew ${s.slew_deg}° (${s.slew_overhead_sec}s)
-                </div>
-              </div>`
-            )
+            .map((s, i) => {
+              const tObj = targets.find((x) => x.target_id === s.target_id);
+              const sky = tObj
+                ? radecToAltAz(tObj.ra_deg, tObj.dec_deg, tel.now_mjd, tel.site.lat_deg, tel.site.lon_deg)
+                : null;
+              const sub = state.visitorMode
+                ? `Look ${sky ? compassFromAz(sky.azDeg) + " (" + sky.altDeg.toFixed(0) + "° high)" : "up"} &bull; Mag ${s.pred_mag}`
+                : `MJD ${s.slot_mjd.toFixed(4)} &bull; VoI ${s.voi_utility.toFixed(2)} &bull; Air ${s.airmass} &bull; Slew ${s.slew_deg}°`;
+              return `
+                <div class="target-row ${state.selectedId === s.target_id ? "selected" : ""}" data-tid="${s.target_id}">
+                  <div class="target-row-top">
+                    <span style="color:#e3c478;">#${i + 1} ${s.target_id}</span>
+                    <span>${state.visitorMode ? "CLEAR NOW" : "VoI " + s.voi_utility.toFixed(2)}</span>
+                  </div>
+                  <div class="target-sub">${sub}</div>
+                </div>`;
+            })
             .join("")
-        : `<div class="target-sub">No targets above ${tel.site.min_alt_deg}° altitude mask in current window.</div>`;
+        : `<div class="target-sub">Waiting for tracked objects to rise above the ${tel.site.min_alt_deg}° viewing mask.</div>`;
 
       document.getElementById("target-count").textContent = `${targets.length} OBJ`;
       const targEl = document.getElementById("target-list");
-      targEl.innerHTML = targets
-        .map(
-          (t) => `
-          <div class="target-row ${state.selectedId === t.target_id ? "selected" : ""}" data-tid="${t.target_id}">
-            <div class="target-row-top">
-              <span>${t.target_id}</span>
-              <span class="tier-badge ${tierBadgeClass(t.tier)}">${t.tier}</span>
-            </div>
-            <div class="target-sub">
-              ${t.regime} &bull; ${t.band} ${t.mag_ab ?? "--"}m &bull; Det:${t.detection_count} UL:${t.upper_limit_count}
-            </div>
-          </div>`
-        )
-        .join("");
+      targEl.innerHTML = targets.length
+        ? targets
+            .map((t) => {
+              const sky = radecToAltAz(t.ra_deg, t.dec_deg, tel.now_mjd, tel.site.lat_deg, tel.site.lon_deg);
+              const sub = state.visitorMode
+                ? `${friendlyRegime(t.regime)} &bull; ${sky.altDeg > 0 ? compassFromAz(sky.azDeg) + " " + sky.altDeg.toFixed(0) + "°" : "Below horizon"}`
+                : `${t.regime} &bull; ${t.band} ${t.mag_ab ?? "--"}m &bull; Det:${t.detection_count} UL:${t.upper_limit_count}`;
+              return `
+                <div class="target-row ${state.selectedId === t.target_id ? "selected" : ""}" data-tid="${t.target_id}">
+                  <div class="target-row-top">
+                    <span>${t.target_id}</span>
+                    <span class="tier-badge ${tierBadgeClass(t.tier)}">${state.visitorMode ? friendlyTierLabel(t.tier) : t.tier}</span>
+                  </div>
+                  <div class="target-sub">${sub}</div>
+                </div>`;
+            })
+            .join("")
+        : `<div class="target-sub">No active detections yet — background daemon is polling live sky surveys.</div>`;
 
       document.querySelectorAll(".target-row").forEach((el) => {
-        el.onclick = () => selectTarget(el.dataset.tid);
+        el.onclick = () => {
+          selectTarget(el.dataset.tid, true);
+          if (window.__rebuildDomeScene) window.__rebuildDomeScene();
+        };
       });
 
       if (!state.selectedId && targets.length > 0) {
-        selectTarget(targets[0].target_id);
+        selectTarget(targets[0].target_id, false);
       } else if (state.selectedId) {
-        selectTarget(state.selectedId);
+        selectTarget(state.selectedId, false);
       }
     }
 
@@ -585,8 +528,30 @@
       if (window.__rebuildDomeScene) window.__rebuildDomeScene();
     }
 
+    function makeCompassSprite(THREE, label, hexColor) {
+      const c = document.createElement("canvas");
+      c.width = 128;
+      c.height = 64;
+      const ctx = c.getContext("2d");
+      ctx.fillStyle = "rgba(8, 11, 14, 0.78)";
+      ctx.fillRect(14, 10, 100, 44);
+      ctx.strokeStyle = hexColor;
+      ctx.lineWidth = 3;
+      ctx.strokeRect(14, 10, 100, 44);
+      ctx.fillStyle = hexColor;
+      ctx.font = "bold 28px monospace";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText(label, 64, 33);
+      const tex = new THREE.CanvasTexture(c);
+      const mat = new THREE.SpriteMaterial({ map: tex, transparent: true });
+      const sprite = new THREE.Sprite(mat);
+      sprite.scale.set(16, 8, 1);
+      return sprite;
+    }
+
     function initCanvas2DFallback(container) {
-      state.rendererMode = "2D-STEREOGRAPHIC-FALLBACK";
+      state.rendererMode = "2D-SKY-MAP";
       const canvas = document.createElement("canvas");
       container.innerHTML = "";
       container.appendChild(canvas);
@@ -614,8 +579,8 @@
         const px = (e.clientX - rect.left) * window.devicePixelRatio;
         const py = (e.clientY - rect.top) * window.devicePixelRatio;
         for (const pin of screenPins) {
-          if (Math.hypot(px - pin.x, py - pin.y) < 22 * window.devicePixelRatio) {
-            selectTarget(pin.target_id);
+          if (Math.hypot(px - pin.x, py - pin.y) < 24 * window.devicePixelRatio) {
+            selectTarget(pin.target_id, false);
             break;
           }
         }
@@ -627,9 +592,7 @@
         lastX = e.clientX;
         lastY = e.clientY;
       });
-      window.addEventListener("pointerup", () => {
-        dragging = false;
-      });
+      window.addEventListener("pointerup", () => { dragging = false; });
 
       function project(raDeg, decDeg, cx, cy, R) {
         const ra = raDeg * DEG2RAD;
@@ -659,10 +622,9 @@
         ctx.arc(cx, cy, R, 0, Math.PI * 2);
         ctx.stroke();
 
-        // Horizon and 25-deg mask rings
+        const tel = state.telemetry;
         if (state.showHorizon) {
-          const tel = state.telemetry;
-          for (const [alt, col] of [[0, "rgba(71, 156, 116, 0.45)"], [tel.site.min_alt_deg, "rgba(181, 144, 56, 0.55)"]]) {
+          for (const [alt, col] of [[0, "rgba(71, 156, 116, 0.5)"], [tel.site.min_alt_deg, "rgba(181, 144, 56, 0.6)"]]) {
             ctx.strokeStyle = col;
             ctx.beginPath();
             let started = false;
@@ -678,10 +640,19 @@
             }
             ctx.stroke();
           }
+          for (const [az, lbl] of [[0, "N"], [90, "E"], [180, "S"], [270, "W"]]) {
+            const eq = altAzToRaDec(2.0, az, tel.now_mjd, tel.site.lat_deg, tel.site.lon_deg);
+            const pt = project(eq.raDeg, eq.decDeg, cx, cy, R);
+            if (pt.front) {
+              ctx.fillStyle = "#479c74";
+              ctx.font = `bold ${12 * window.devicePixelRatio}px monospace`;
+              ctx.fillText(lbl, pt.x - 5, pt.y);
+            }
+          }
         }
 
         screenPins = [];
-        for (const t of state.telemetry.targets || []) {
+        for (const t of tel.targets || []) {
           const pt = project(t.ra_deg, t.dec_deg, cx, cy, R);
           screenPins.push({ target_id: t.target_id, x: pt.x, y: pt.y });
           ctx.globalAlpha = pt.front ? 1.0 : 0.28;
@@ -691,7 +662,7 @@
           ctx.fill();
           ctx.fillStyle = "#d4dde5";
           ctx.font = `${11 * window.devicePixelRatio}px monospace`;
-          ctx.fillText(`${t.target_id} [${t.tier}]`, pt.x + 10, pt.y + 4);
+          ctx.fillText(t.target_id, pt.x + 10, pt.y + 4);
         }
         ctx.globalAlpha = 1.0;
         requestAnimationFrame(draw);
@@ -734,7 +705,6 @@
       controls.autoRotate = state.autoOrbit;
       controls.autoRotateSpeed = 0.45;
 
-      // Celestial Grid Wireframe
       const gridGeo = new THREE.SphereGeometry(SPHERE_RADIUS, 24, 16);
       const gridMat = new THREE.MeshBasicMaterial({
         color: 0x4a6f8a,
@@ -744,7 +714,6 @@
       });
       scene.add(new THREE.Mesh(gridGeo, gridMat));
 
-      // Background Starfield
       const starCount = 650;
       const starPos = new Float32Array(starCount * 3);
       for (let i = 0; i < starCount; i++) {
@@ -788,9 +757,21 @@
         if (state.showHorizon) {
           dynamicGroup.add(buildAltRing(0.0, 0x479c74, 0.55));
           dynamicGroup.add(buildAltRing(tel.site.min_alt_deg, 0xb59038, 0.72));
+
+          for (const [az, lbl, col] of [
+            [0, "NORTH", "#479c74"],
+            [90, "EAST", "#479c74"],
+            [180, "SOUTH", "#479c74"],
+            [270, "WEST", "#479c74"]
+          ]) {
+            const eq = altAzToRaDec(3.0, az, tel.now_mjd, tel.site.lat_deg, tel.site.lon_deg);
+            const v = radecToVec3(eq.raDeg, eq.decDeg, SPHERE_RADIUS * 1.06);
+            const sp = makeCompassSprite(THREE, lbl, col);
+            sp.position.set(v.x, v.y, v.z);
+            dynamicGroup.add(sp);
+          }
         }
 
-        // Moon marker
         if (tel.moon) {
           const mv = radecToVec3(tel.moon.ra_deg, tel.moon.dec_deg, SPHERE_RADIUS * 0.99);
           const moonMesh = new THREE.Mesh(
@@ -801,7 +782,6 @@
           dynamicGroup.add(moonMesh);
         }
 
-        // Target Beacons
         const targetVecMap = new Map();
         for (const t of tel.targets || []) {
           const tv = radecToVec3(t.ra_deg, t.dec_deg, SPHERE_RADIUS);
@@ -809,7 +789,7 @@
           targetVecMap.set(t.target_id, pos);
 
           const isCrit = t.tier === "F_7" || t.tier === "F_8";
-          const radius = isCrit ? 2.4 : 1.75;
+          const radius = isCrit ? 2.5 : 1.85;
           const colorInt = parseInt(tierColorHex(t.tier).replace("#", ""), 16);
 
           const mesh = new THREE.Mesh(
@@ -836,7 +816,6 @@
           }
         }
 
-        // Scheduled VoI Slew Path
         if (state.showSlew && (tel.schedule || []).length > 0) {
           const pathPts = [];
           for (const slot of tel.schedule) {
@@ -854,13 +833,14 @@
       const raycaster = new THREE.Raycaster();
       const pointer = new THREE.Vector2();
       renderer.domElement.addEventListener("pointerdown", (ev) => {
+        state.focusTargetVec = null;
         const rect = renderer.domElement.getBoundingClientRect();
         pointer.x = ((ev.clientX - rect.left) / rect.width) * 2 - 1;
         pointer.y = -((ev.clientY - rect.top) / rect.height) * 2 + 1;
         raycaster.setFromCamera(pointer, camera);
         const hits = raycaster.intersectObjects(clickableMeshes, false);
         if (hits.length > 0 && hits[0].object.userData.targetId) {
-          selectTarget(hits[0].object.userData.targetId);
+          selectTarget(hits[0].object.userData.targetId, true);
           if (window.__rebuildDomeScene) window.__rebuildDomeScene();
         }
       });
@@ -880,13 +860,28 @@
 
       function animate() {
         requestAnimationFrame(animate);
+        if (state.focusTargetVec) {
+          const dist = camera.position.length();
+          const desired = new THREE.Vector3(
+            state.focusTargetVec.x,
+            state.focusTargetVec.y,
+            state.focusTargetVec.z
+          ).normalize().multiplyScalar(dist);
+          camera.position.lerp(desired, 0.08);
+          if (camera.position.distanceTo(desired) < 1.5) {
+            state.focusTargetVec = null;
+          }
+        }
         controls.update();
         renderer.render(scene, camera);
       }
       animate();
     }
 
-    // UI Button Bindings
+    document.getElementById("btn-mode").onclick = () => {
+      state.visitorMode = !state.visitorMode;
+      renderHudLists();
+    };
     document.getElementById("btn-drawer").onclick = (e) => {
       document.getElementById("side-drawer").classList.toggle("collapsed");
       e.currentTarget.classList.toggle("active");
@@ -907,6 +902,20 @@
       if (window.__toggleOrbit) window.__toggleOrbit();
     };
     document.getElementById("btn-refresh").onclick = () => fetchTelemetry();
+
+    document.getElementById("btn-copy-coords").onclick = async (e) => {
+      const btn = e.currentTarget;
+      const t = (state.telemetry.targets || []).find((x) => x.target_id === state.selectedId);
+      if (!t) return;
+      const summary = `${t.target_id} | RA ${t.ra_deg.toFixed(4)}°, Dec ${t.dec_deg.toFixed(4)}° | ${friendlyRegime(t.regime)} (Mag ${t.mag_ab ?? "--"})`;
+      try {
+        await navigator.clipboard.writeText(summary);
+        btn.textContent = "COPIED";
+        setTimeout(() => { btn.textContent = "COPY SKY COORDS"; }, 1600);
+      } catch (_err) {
+        btn.textContent = `${t.ra_deg.toFixed(2)}°, ${t.dec_deg.toFixed(2)}°`;
+      }
+    };
 
     await initThreeDome();
     await fetchTelemetry();

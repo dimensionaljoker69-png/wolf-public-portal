@@ -1,7 +1,7 @@
 {
   "schema": "wolf.sky.dome.v1",
-  "generated_utc": "2026-12-11T01:52:58Z",
-  "now_mjd": 61385.078452,
+  "generated_utc": "2026-12-11T02:11:37Z",
+  "now_mjd": 61385.091403,
   "site": {
     "node_id": "WOLF-NODE-ALPHA",
     "lat_deg": 34.066,
@@ -10,61 +10,168 @@
     "min_alt_deg": 25.0
   },
   "moon": {
-    "ra_deg": 282.7783,
-    "dec_deg": -26.3822
+    "ra_deg": 282.9459,
+    "dec_deg": -26.3574
+  },
+  "analysis_summary": {
+    "total_alerts": 55,
+    "total_detections": 5,
+    "total_upper_limits": 50,
+    "distinct_targets": 5,
+    "regime_breakdown": {},
+    "tier_breakdown": {
+      "F_1": 5
+    },
+    "top_anomaly": null
   },
   "targets": [
     {
-      "target_id": "AT2026wbeta",
-      "ra_deg": 95.1001,
-      "dec_deg": 22.4001,
-      "mag_ab": 17.65,
-      "mag_dered": 17.65,
-      "band": "ztf_g",
-      "survey": "ZTF",
-      "latest_mjd": 61385.07587,
-      "tier": "F_4",
-      "tier_score": 43.0,
-      "effective_priority": 3.0,
-      "detection_count": 2,
-      "upper_limit_count": 0,
-      "lease_node": "WOLF-NODE-ALPHA",
-      "regime": "slow_rise",
-      "confidence": 0.0,
-      "cadence_hr": 1.0,
-      "rationale": "The astrophysical transient AT2026wbeta is classified as a slow-rise transient, which is consistent with its photometric features. The lack of recent upper limits and sparse sampling hints towards a transient with a low peak-to-late fade slope, further supporting this classification."
-    },
-    {
-      "target_id": "ZTF26wolfalpha",
-      "ra_deg": 68.4201,
-      "dec_deg": 31.1501,
-      "mag_ab": 18.62,
-      "mag_dered": 18.464,
+      "target_id": "ZTF26aclfonf",
+      "ra_deg": 154.76132,
+      "dec_deg": 6.62045,
+      "mag_ab": 18.545,
+      "mag_dered": 18.545,
       "band": "ztf_r",
       "survey": "ZTF",
-      "latest_mjd": 61385.07587,
+      "latest_mjd": 61384.57784,
       "tier": "F_1",
-      "tier_score": 5.0,
-      "effective_priority": 0.5,
-      "detection_count": 2,
-      "upper_limit_count": 1,
+      "tier_score": 0.0,
+      "effective_priority": 0.25,
+      "detection_count": 1,
+      "upper_limit_count": 10,
       "lease_node": null,
-      "regime": "likely_artifact",
-      "confidence": 0.0,
-      "cadence_hr": 2.0,
-      "rationale": "Given the low confidence and ambiguity flags, a cadence of 2 hours is recommended to further investigate the transient."
+      "regime": "unclassified",
+      "confidence": null,
+      "cadence_hr": null,
+      "rationale": "",
+      "analysis": {
+        "astro_hypothesis": "Extragalactic Transient / Variable Candidate",
+        "anomaly_tags": [],
+        "variability_amp_mag": 0.0,
+        "efolding_fade_days": null,
+        "efolding_rise_days": null,
+        "cross_survey_matches": [],
+        "colors": {}
+      }
+    },
+    {
+      "target_id": "ZTF26aclfoln",
+      "ra_deg": 155.75603,
+      "dec_deg": 8.04797,
+      "mag_ab": 18.269,
+      "mag_dered": 18.269,
+      "band": "ztf_r",
+      "survey": "ZTF",
+      "latest_mjd": 61384.57784,
+      "tier": "F_1",
+      "tier_score": 0.0,
+      "effective_priority": 0.25,
+      "detection_count": 1,
+      "upper_limit_count": 10,
+      "lease_node": null,
+      "regime": "unclassified",
+      "confidence": null,
+      "cadence_hr": null,
+      "rationale": "",
+      "analysis": {
+        "astro_hypothesis": "Extragalactic Transient / Variable Candidate",
+        "anomaly_tags": [],
+        "variability_amp_mag": 0.0,
+        "efolding_fade_days": null,
+        "efolding_rise_days": null,
+        "cross_survey_matches": [],
+        "colors": {}
+      }
+    },
+    {
+      "target_id": "ZTF26aclfokw",
+      "ra_deg": 160.72609,
+      "dec_deg": 7.48904,
+      "mag_ab": 18.081,
+      "mag_dered": 18.081,
+      "band": "ztf_r",
+      "survey": "ZTF",
+      "latest_mjd": 61384.57784,
+      "tier": "F_1",
+      "tier_score": 0.0,
+      "effective_priority": 0.25,
+      "detection_count": 1,
+      "upper_limit_count": 10,
+      "lease_node": null,
+      "regime": "unclassified",
+      "confidence": null,
+      "cadence_hr": null,
+      "rationale": "",
+      "analysis": {
+        "astro_hypothesis": "Extragalactic Transient / Variable Candidate",
+        "anomaly_tags": [],
+        "variability_amp_mag": 0.0,
+        "efolding_fade_days": null,
+        "efolding_rise_days": null,
+        "cross_survey_matches": [],
+        "colors": {}
+      }
+    },
+    {
+      "target_id": "ZTF26aclfoji",
+      "ra_deg": 154.76335,
+      "dec_deg": 3.62984,
+      "mag_ab": 18.956,
+      "mag_dered": 18.956,
+      "band": "ztf_r",
+      "survey": "ZTF",
+      "latest_mjd": 61384.57784,
+      "tier": "F_1",
+      "tier_score": 0.0,
+      "effective_priority": 0.25,
+      "detection_count": 1,
+      "upper_limit_count": 10,
+      "lease_node": null,
+      "regime": "unclassified",
+      "confidence": null,
+      "cadence_hr": null,
+      "rationale": "",
+      "analysis": {
+        "astro_hypothesis": "Extragalactic Transient / Variable Candidate",
+        "anomaly_tags": [],
+        "variability_amp_mag": 0.0,
+        "efolding_fade_days": null,
+        "efolding_rise_days": null,
+        "cross_survey_matches": [],
+        "colors": {}
+      }
+    },
+    {
+      "target_id": "ZTF26aclfolh",
+      "ra_deg": 154.40282,
+      "dec_deg": 5.69389,
+      "mag_ab": 17.511,
+      "mag_dered": 17.511,
+      "band": "ztf_r",
+      "survey": "ZTF",
+      "latest_mjd": 61384.57784,
+      "tier": "F_1",
+      "tier_score": 0.0,
+      "effective_priority": 0.25,
+      "detection_count": 1,
+      "upper_limit_count": 10,
+      "lease_node": null,
+      "regime": "unclassified",
+      "confidence": null,
+      "cadence_hr": null,
+      "rationale": "",
+      "analysis": {
+        "astro_hypothesis": "Extragalactic Transient / Variable Candidate",
+        "anomaly_tags": [
+          "deep_upper_limit_breakout"
+        ],
+        "variability_amp_mag": 0.0,
+        "efolding_fade_days": null,
+        "efolding_rise_days": null,
+        "cross_survey_matches": [],
+        "colors": {}
+      }
     }
   ],
-  "schedule": [
-    {
-      "slot_mjd": 61385.078452,
-      "target_id": "AT2026wbeta",
-      "voi_utility": 2.9241,
-      "pred_mag": 17.649,
-      "site_lim_mag": 19.985,
-      "airmass": 2.197,
-      "slew_deg": 32.26,
-      "slew_overhead_sec": 40.8
-    }
-  ]
+  "schedule": []
 }
