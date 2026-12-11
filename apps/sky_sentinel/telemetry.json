@@ -1,7 +1,7 @@
 {
   "schema": "wolf.sky.dome.v1",
-  "generated_utc": "2026-12-11T02:11:37Z",
-  "now_mjd": 61385.091403,
+  "generated_utc": "2026-12-11T02:39:00Z",
+  "now_mjd": 61385.110421,
   "site": {
     "node_id": "WOLF-NODE-ALPHA",
     "lat_deg": 34.066,
@@ -10,21 +10,3533 @@
     "min_alt_deg": 25.0
   },
   "moon": {
-    "ra_deg": 282.9459,
-    "dec_deg": -26.3574
+    "ra_deg": 283.192,
+    "dec_deg": -26.3206
   },
   "analysis_summary": {
-    "total_alerts": 55,
-    "total_detections": 5,
-    "total_upper_limits": 50,
-    "distinct_targets": 5,
-    "regime_breakdown": {},
-    "tier_breakdown": {
-      "F_1": 5
+    "total_alerts": 632,
+    "total_detections": 342,
+    "total_upper_limits": 290,
+    "distinct_targets": 29,
+    "regime_breakdown": {
+      "rebrightening": 7,
+      "mover_candidate": 5,
+      "slow_rise": 1
     },
-    "top_anomaly": null
+    "tier_breakdown": {
+      "F_8": 1,
+      "F_7": 3,
+      "F_6": 2,
+      "F_4": 6,
+      "F_3": 1,
+      "F_1": 16
+    },
+    "top_anomaly": {
+      "target_id": "ZTF17aaajiyv",
+      "physical_regime": "rebrightening",
+      "actionability_tier": "F_8",
+      "tier_score": 86.0
+    }
   },
   "targets": [
+    {
+      "target_id": "ZTF17aaajiyv",
+      "ra_deg": 155.70733,
+      "dec_deg": 3.97733,
+      "mag_ab": 15.798,
+      "mag_dered": 15.798,
+      "band": "ztf_r",
+      "survey": "ZTF",
+      "latest_mjd": 61384.57784,
+      "tier": "F_8",
+      "tier_score": 86.0,
+      "effective_priority": 21.0,
+      "detection_count": 25,
+      "upper_limit_count": 10,
+      "lease_node": null,
+      "regime": "rebrightening",
+      "confidence": 0.55,
+      "cadence_hr": 4.0,
+      "rationale": "Post-peak rebrightening detected in homogenized photometry; multi-band confirmation needed.",
+      "epochs": [
+        {
+          "mjd": 61320.54126,
+          "band": "ztf_r",
+          "ul": 0,
+          "mag": 16.025,
+          "err": 0.035
+        },
+        {
+          "mjd": 61322.53122,
+          "band": "ztf_r",
+          "ul": 0,
+          "mag": 15.555,
+          "err": 0.03
+        },
+        {
+          "mjd": 61322.5363,
+          "band": "ztf_r",
+          "ul": 0,
+          "mag": 15.437,
+          "err": 0.026
+        },
+        {
+          "mjd": 61340.53582,
+          "band": "ztf_r",
+          "ul": 0,
+          "mag": 16.371,
+          "err": 0.098
+        },
+        {
+          "mjd": 61347.53345,
+          "band": "ztf_r",
+          "ul": 0,
+          "mag": 16.178,
+          "err": 0.041
+        },
+        {
+          "mjd": 61370.49998,
+          "band": "ztf_g",
+          "ul": 0,
+          "mag": 16.811,
+          "err": 0.064
+        },
+        {
+          "mjd": 61370.49998,
+          "band": "ztf_g",
+          "ul": 1,
+          "mag": 19.406,
+          "err": 0.08
+        },
+        {
+          "mjd": 61370.50763,
+          "band": "ztf_r",
+          "ul": 0,
+          "mag": 16.281,
+          "err": 0.06
+        },
+        {
+          "mjd": 61370.53719,
+          "band": "ztf_i",
+          "ul": 0,
+          "mag": 16.726,
+          "err": 0.054
+        },
+        {
+          "mjd": 61371.44789,
+          "band": "ztf_g",
+          "ul": 0,
+          "mag": 15.489,
+          "err": 0.028
+        },
+        {
+          "mjd": 61371.50259,
+          "band": "ztf_r",
+          "ul": 1,
+          "mag": 19.904,
+          "err": 0.08
+        },
+        {
+          "mjd": 61371.53762,
+          "band": "ztf_i",
+          "ul": 1,
+          "mag": 19.597,
+          "err": 0.08
+        },
+        {
+          "mjd": 61373.44095,
+          "band": "ztf_r",
+          "ul": 1,
+          "mag": 18.459,
+          "err": 0.08
+        },
+        {
+          "mjd": 61373.48601,
+          "band": "ztf_g",
+          "ul": 1,
+          "mag": 19.587,
+          "err": 0.08
+        },
+        {
+          "mjd": 61373.53196,
+          "band": "ztf_i",
+          "ul": 1,
+          "mag": 19.507,
+          "err": 0.08
+        },
+        {
+          "mjd": 61379.44487,
+          "band": "ztf_g",
+          "ul": 0,
+          "mag": 16.49,
+          "err": 0.032
+        },
+        {
+          "mjd": 61379.4891,
+          "band": "ztf_i",
+          "ul": 0,
+          "mag": 18.366,
+          "err": 0.139
+        },
+        {
+          "mjd": 61379.4891,
+          "band": "ztf_i",
+          "ul": 1,
+          "mag": 19.329,
+          "err": 0.08
+        },
+        {
+          "mjd": 61379.54923,
+          "band": "ztf_r",
+          "ul": 0,
+          "mag": 15.614,
+          "err": 0.03
+        },
+        {
+          "mjd": 61380.44177,
+          "band": "ztf_g",
+          "ul": 0,
+          "mag": 17.334,
+          "err": 0.078
+        },
+        {
+          "mjd": 61380.49526,
+          "band": "ztf_i",
+          "ul": 0,
+          "mag": 16.822,
+          "err": 0.086
+        },
+        {
+          "mjd": 61380.49526,
+          "band": "ztf_i",
+          "ul": 0,
+          "mag": 16.822,
+          "err": 0.086
+        },
+        {
+          "mjd": 61380.53867,
+          "band": "ztf_r",
+          "ul": 0,
+          "mag": 16.296,
+          "err": 0.049
+        },
+        {
+          "mjd": 61381.46763,
+          "band": "ztf_i",
+          "ul": 0,
+          "mag": 16.362,
+          "err": 0.047
+        },
+        {
+          "mjd": 61381.49794,
+          "band": "ztf_r",
+          "ul": 0,
+          "mag": 16.636,
+          "err": 0.051
+        },
+        {
+          "mjd": 61381.54045,
+          "band": "ztf_g",
+          "ul": 0,
+          "mag": 16.327,
+          "err": 0.04
+        },
+        {
+          "mjd": 61382.46707,
+          "band": "ztf_i",
+          "ul": 0,
+          "mag": 16.608,
+          "err": 0.049
+        },
+        {
+          "mjd": 61382.50557,
+          "band": "ztf_r",
+          "ul": 0,
+          "mag": 16.199,
+          "err": 0.035
+        },
+        {
+          "mjd": 61382.50557,
+          "band": "ztf_r",
+          "ul": 1,
+          "mag": 19.504,
+          "err": 0.08
+        },
+        {
+          "mjd": 61383.47499,
+          "band": "ztf_g",
+          "ul": 0,
+          "mag": 17.331,
+          "err": 0.072
+        },
+        {
+          "mjd": 61383.47499,
+          "band": "ztf_g",
+          "ul": 1,
+          "mag": 19.799,
+          "err": 0.08
+        },
+        {
+          "mjd": 61383.49925,
+          "band": "ztf_i",
+          "ul": 1,
+          "mag": 19.435,
+          "err": 0.08
+        },
+        {
+          "mjd": 61383.52075,
+          "band": "ztf_r",
+          "ul": 0,
+          "mag": 17.169,
+          "err": 0.06
+        },
+        {
+          "mjd": 61384.44934,
+          "band": "ztf_i",
+          "ul": 0,
+          "mag": 16.223,
+          "err": 0.048
+        },
+        {
+          "mjd": 61384.57784,
+          "band": "ztf_r",
+          "ul": 0,
+          "mag": 15.798,
+          "err": 0.038
+        }
+      ],
+      "analysis": {
+        "astro_hypothesis": "CSM-Interacting SN / Flare Star / AGN Flare",
+        "anomaly_tags": [
+          "rapid_timescale_transient",
+          "post_peak_rebrightening",
+          "high_amplitude_outburst"
+        ],
+        "variability_amp_mag": 2.929,
+        "efolding_fade_days": 2.092,
+        "efolding_rise_days": 0.837,
+        "cross_survey_matches": [],
+        "colors": {
+          "ztf_g_minus_ztf_i": 0.084,
+          "ztf_g_minus_ztf_r": 0.529,
+          "ztf_i_minus_ztf_r": 0.445
+        }
+      }
+    },
+    {
+      "target_id": "ZTF26aclfnvl",
+      "ra_deg": 155.02829,
+      "dec_deg": 8.07316,
+      "mag_ab": 17.795,
+      "mag_dered": 17.795,
+      "band": "ztf_r",
+      "survey": "ZTF",
+      "latest_mjd": 61384.57784,
+      "tier": "F_7",
+      "tier_score": 79.0,
+      "effective_priority": 13.0,
+      "detection_count": 2,
+      "upper_limit_count": 10,
+      "lease_node": null,
+      "regime": "rebrightening",
+      "confidence": 0.0,
+      "cadence_hr": 1.0,
+      "rationale": "The transient is currently in a rapid timescale transient phase, suggesting a need for continued monitoring to confirm its nature and stability.",
+      "epochs": [
+        {
+          "mjd": 61381.54045,
+          "band": "ztf_g",
+          "ul": 1,
+          "mag": 20.087,
+          "err": 0.08
+        },
+        {
+          "mjd": 61382.46755,
+          "band": "ztf_i",
+          "ul": 1,
+          "mag": 18.924,
+          "err": 0.08
+        },
+        {
+          "mjd": 61382.50557,
+          "band": "ztf_r",
+          "ul": 1,
+          "mag": 19.417,
+          "err": 0.08
+        },
+        {
+          "mjd": 61382.50604,
+          "band": "ztf_r",
+          "ul": 1,
+          "mag": 19.507,
+          "err": 0.08
+        },
+        {
+          "mjd": 61383.47451,
+          "band": "ztf_g",
+          "ul": 1,
+          "mag": 19.797,
+          "err": 0.08
+        },
+        {
+          "mjd": 61383.47499,
+          "band": "ztf_g",
+          "ul": 1,
+          "mag": 19.637,
+          "err": 0.08
+        },
+        {
+          "mjd": 61383.49548,
+          "band": "ztf_i",
+          "ul": 1,
+          "mag": 19.209,
+          "err": 0.08
+        },
+        {
+          "mjd": 61383.52075,
+          "band": "ztf_r",
+          "ul": 1,
+          "mag": 19.776,
+          "err": 0.08
+        },
+        {
+          "mjd": 61383.52312,
+          "band": "ztf_r",
+          "ul": 1,
+          "mag": 19.928,
+          "err": 0.08
+        },
+        {
+          "mjd": 61384.44981,
+          "band": "ztf_i",
+          "ul": 1,
+          "mag": 19.366,
+          "err": 0.08
+        },
+        {
+          "mjd": 61384.57591,
+          "band": "ztf_r",
+          "ul": 0,
+          "mag": 17.877,
+          "err": 0.074
+        },
+        {
+          "mjd": 61384.57784,
+          "band": "ztf_r",
+          "ul": 0,
+          "mag": 17.795,
+          "err": 0.108
+        }
+      ],
+      "analysis": {
+        "astro_hypothesis": "Extragalactic Transient / Variable Candidate",
+        "anomaly_tags": [
+          "rapid_timescale_transient"
+        ],
+        "variability_amp_mag": 0.082,
+        "efolding_fade_days": null,
+        "efolding_rise_days": 0.025,
+        "cross_survey_matches": [],
+        "colors": {}
+      }
+    },
+    {
+      "target_id": "ZTF18acusnrx",
+      "ra_deg": 159.48865,
+      "dec_deg": 6.12002,
+      "mag_ab": 17.251,
+      "mag_dered": 17.251,
+      "band": "ztf_r",
+      "survey": "ZTF",
+      "latest_mjd": 61384.57784,
+      "tier": "F_7",
+      "tier_score": 76.0,
+      "effective_priority": 13.0,
+      "detection_count": 25,
+      "upper_limit_count": 10,
+      "lease_node": null,
+      "regime": "rebrightening",
+      "confidence": 0.8,
+      "cadence_hr": 2.0,
+      "rationale": "The transient is currently in a rapid timescale transient phase, suggesting a possible rebrightening event. The lack of recent upper limits and the presence of a recent rebrightening hint supports this hypothesis.",
+      "epochs": [
+        {
+          "mjd": 61121.33359,
+          "band": "ztf_g",
+          "ul": 0,
+          "mag": 17.803,
+          "err": 0.166
+        },
+        {
+          "mjd": 61123.37403,
+          "band": "ztf_g",
+          "ul": 0,
+          "mag": 17.545,
+          "err": 0.096
+        },
+        {
+          "mjd": 61125.21319,
+          "band": "ztf_r",
+          "ul": 0,
+          "mag": 17.153,
+          "err": 0.046
+        },
+        {
+          "mjd": 61125.32081,
+          "band": "ztf_g",
+          "ul": 0,
+          "mag": 17.911,
+          "err": 0.068
+        },
+        {
+          "mjd": 61139.23318,
+          "band": "ztf_g",
+          "ul": 0,
+          "mag": 17.73,
+          "err": 0.071
+        },
+        {
+          "mjd": 61147.28045,
+          "band": "ztf_r",
+          "ul": 0,
+          "mag": 17.537,
+          "err": 0.086
+        },
+        {
+          "mjd": 61153.30021,
+          "band": "ztf_g",
+          "ul": 0,
+          "mag": 18.428,
+          "err": 0.134
+        },
+        {
+          "mjd": 61159.25616,
+          "band": "ztf_r",
+          "ul": 0,
+          "mag": 17.807,
+          "err": 0.157
+        },
+        {
+          "mjd": 61162.17115,
+          "band": "ztf_g",
+          "ul": 0,
+          "mag": 17.819,
+          "err": 0.098
+        },
+        {
+          "mjd": 61162.28927,
+          "band": "ztf_r",
+          "ul": 0,
+          "mag": 17.308,
+          "err": 0.058
+        },
+        {
+          "mjd": 61168.17091,
+          "band": "ztf_r",
+          "ul": 0,
+          "mag": 17.299,
+          "err": 0.082
+        },
+        {
+          "mjd": 61173.26729,
+          "band": "ztf_g",
+          "ul": 0,
+          "mag": 17.986,
+          "err": 0.094
+        },
+        {
+          "mjd": 61179.17561,
+          "band": "ztf_g",
+          "ul": 0,
+          "mag": 17.753,
+          "err": 0.062
+        },
+        {
+          "mjd": 61318.53464,
+          "band": "ztf_r",
+          "ul": 0,
+          "mag": 16.787,
+          "err": 0.061
+        },
+        {
+          "mjd": 61340.53678,
+          "band": "ztf_r",
+          "ul": 0,
+          "mag": 17.851,
+          "err": 0.099
+        },
+        {
+          "mjd": 61341.5355,
+          "band": "ztf_r",
+          "ul": 1,
+          "mag": 18.802,
+          "err": 0.08
+        },
+        {
+          "mjd": 61342.54292,
+          "band": "ztf_r",
+          "ul": 1,
+          "mag": 19.848,
+          "err": 0.08
+        },
+        {
+          "mjd": 61347.53441,
+          "band": "ztf_r",
+          "ul": 1,
+          "mag": 19.666,
+          "err": 0.08
+        },
+        {
+          "mjd": 61350.5361,
+          "band": "ztf_r",
+          "ul": 0,
+          "mag": 17.105,
+          "err": 0.081
+        },
+        {
+          "mjd": 61370.49998,
+          "band": "ztf_g",
+          "ul": 0,
+          "mag": 17.556,
+          "err": 0.059
+        },
+        {
+          "mjd": 61370.50763,
+          "band": "ztf_r",
+          "ul": 1,
+          "mag": 19.733,
+          "err": 0.08
+        },
+        {
+          "mjd": 61371.44789,
+          "band": "ztf_g",
+          "ul": 1,
+          "mag": 19.28,
+          "err": 0.08
+        },
+        {
+          "mjd": 61371.50259,
+          "band": "ztf_r",
+          "ul": 1,
+          "mag": 19.818,
+          "err": 0.08
+        },
+        {
+          "mjd": 61373.44095,
+          "band": "ztf_r",
+          "ul": 1,
+          "mag": 18.851,
+          "err": 0.08
+        },
+        {
+          "mjd": 61373.48601,
+          "band": "ztf_g",
+          "ul": 0,
+          "mag": 17.951,
+          "err": 0.084
+        },
+        {
+          "mjd": 61379.44487,
+          "band": "ztf_g",
+          "ul": 0,
+          "mag": 17.722,
+          "err": 0.075
+        },
+        {
+          "mjd": 61379.54923,
+          "band": "ztf_r",
+          "ul": 1,
+          "mag": 19.907,
+          "err": 0.08
+        },
+        {
+          "mjd": 61380.44177,
+          "band": "ztf_g",
+          "ul": 0,
+          "mag": 18.085,
+          "err": 0.084
+        },
+        {
+          "mjd": 61380.53867,
+          "band": "ztf_r",
+          "ul": 1,
+          "mag": 20.198,
+          "err": 0.08
+        },
+        {
+          "mjd": 61381.49794,
+          "band": "ztf_r",
+          "ul": 0,
+          "mag": 17.333,
+          "err": 0.066
+        },
+        {
+          "mjd": 61381.54045,
+          "band": "ztf_g",
+          "ul": 0,
+          "mag": 17.456,
+          "err": 0.068
+        },
+        {
+          "mjd": 61382.50557,
+          "band": "ztf_r",
+          "ul": 0,
+          "mag": 17.005,
+          "err": 0.074
+        },
+        {
+          "mjd": 61383.47499,
+          "band": "ztf_g",
+          "ul": 1,
+          "mag": 19.607,
+          "err": 0.08
+        },
+        {
+          "mjd": 61383.52075,
+          "band": "ztf_r",
+          "ul": 0,
+          "mag": 16.993,
+          "err": 0.068
+        },
+        {
+          "mjd": 61384.57784,
+          "band": "ztf_r",
+          "ul": 0,
+          "mag": 17.251,
+          "err": 0.1
+        }
+      ],
+      "analysis": {
+        "astro_hypothesis": "CSM-Interacting SN / Flare Star / AGN Flare",
+        "anomaly_tags": [
+          "rapid_timescale_transient",
+          "post_peak_rebrightening",
+          "high_amplitude_outburst"
+        ],
+        "variability_amp_mag": 1.641,
+        "efolding_fade_days": 4.437,
+        "efolding_rise_days": 1.894,
+        "cross_survey_matches": [],
+        "colors": {
+          "ztf_g_minus_ztf_r": 0.122
+        }
+      }
+    },
+    {
+      "target_id": "ZTF17aaappqj",
+      "ra_deg": 154.89956,
+      "dec_deg": 6.08236,
+      "mag_ab": 16.338,
+      "mag_dered": 16.338,
+      "band": "ztf_r",
+      "survey": "ZTF",
+      "latest_mjd": 61384.57784,
+      "tier": "F_7",
+      "tier_score": 78.0,
+      "effective_priority": 13.0,
+      "detection_count": 25,
+      "upper_limit_count": 10,
+      "lease_node": null,
+      "regime": "rebrightening",
+      "confidence": 0.55,
+      "cadence_hr": 4.0,
+      "rationale": "Post-peak rebrightening detected in homogenized photometry; multi-band confirmation needed.",
+      "epochs": [
+        {
+          "mjd": 61191.21869,
+          "band": "ztf_i",
+          "ul": 0,
+          "mag": 18.192,
+          "err": 0.167
+        },
+        {
+          "mjd": 61317.52825,
+          "band": "ztf_r",
+          "ul": 0,
+          "mag": 17.233,
+          "err": 0.088
+        },
+        {
+          "mjd": 61317.53223,
+          "band": "ztf_r",
+          "ul": 0,
+          "mag": 17.319,
+          "err": 0.06
+        },
+        {
+          "mjd": 61321.5319,
+          "band": "ztf_r",
+          "ul": 0,
+          "mag": 17.171,
+          "err": 0.073
+        },
+        {
+          "mjd": 61322.52922,
+          "band": "ztf_r",
+          "ul": 0,
+          "mag": 17.894,
+          "err": 0.114
+        },
+        {
+          "mjd": 61322.53367,
+          "band": "ztf_r",
+          "ul": 0,
+          "mag": 18.195,
+          "err": 0.147
+        },
+        {
+          "mjd": 61322.53822,
+          "band": "ztf_r",
+          "ul": 1,
+          "mag": 18.617,
+          "err": 0.08
+        },
+        {
+          "mjd": 61337.53366,
+          "band": "ztf_r",
+          "ul": 0,
+          "mag": 17.366,
+          "err": 0.055
+        },
+        {
+          "mjd": 61370.49998,
+          "band": "ztf_g",
+          "ul": 0,
+          "mag": 18.368,
+          "err": 0.098
+        },
+        {
+          "mjd": 61370.49998,
+          "band": "ztf_g",
+          "ul": 1,
+          "mag": 19.403,
+          "err": 0.08
+        },
+        {
+          "mjd": 61370.50763,
+          "band": "ztf_r",
+          "ul": 1,
+          "mag": 19.704,
+          "err": 0.08
+        },
+        {
+          "mjd": 61370.53719,
+          "band": "ztf_i",
+          "ul": 1,
+          "mag": 19.313,
+          "err": 0.08
+        },
+        {
+          "mjd": 61371.44789,
+          "band": "ztf_g",
+          "ul": 0,
+          "mag": 16.615,
+          "err": 0.045
+        },
+        {
+          "mjd": 61371.50259,
+          "band": "ztf_r",
+          "ul": 0,
+          "mag": 17.845,
+          "err": 0.106
+        },
+        {
+          "mjd": 61371.50259,
+          "band": "ztf_r",
+          "ul": 1,
+          "mag": 19.785,
+          "err": 0.08
+        },
+        {
+          "mjd": 61371.53762,
+          "band": "ztf_i",
+          "ul": 0,
+          "mag": 16.616,
+          "err": 0.036
+        },
+        {
+          "mjd": 61373.48601,
+          "band": "ztf_g",
+          "ul": 0,
+          "mag": 17.816,
+          "err": 0.061
+        },
+        {
+          "mjd": 61373.53196,
+          "band": "ztf_i",
+          "ul": 1,
+          "mag": 19.526,
+          "err": 0.08
+        },
+        {
+          "mjd": 61379.44487,
+          "band": "ztf_g",
+          "ul": 0,
+          "mag": 17.402,
+          "err": 0.046
+        },
+        {
+          "mjd": 61379.4891,
+          "band": "ztf_i",
+          "ul": 1,
+          "mag": 19.441,
+          "err": 0.08
+        },
+        {
+          "mjd": 61379.54923,
+          "band": "ztf_r",
+          "ul": 0,
+          "mag": 17.273,
+          "err": 0.052
+        },
+        {
+          "mjd": 61380.44177,
+          "band": "ztf_g",
+          "ul": 0,
+          "mag": 16.132,
+          "err": 0.032
+        },
+        {
+          "mjd": 61380.49526,
+          "band": "ztf_i",
+          "ul": 0,
+          "mag": 17.373,
+          "err": 0.066
+        },
+        {
+          "mjd": 61380.49526,
+          "band": "ztf_i",
+          "ul": 0,
+          "mag": 17.373,
+          "err": 0.066
+        },
+        {
+          "mjd": 61380.53867,
+          "band": "ztf_r",
+          "ul": 1,
+          "mag": 20.144,
+          "err": 0.08
+        },
+        {
+          "mjd": 61381.46763,
+          "band": "ztf_i",
+          "ul": 0,
+          "mag": 17.703,
+          "err": 0.083
+        },
+        {
+          "mjd": 61381.49794,
+          "band": "ztf_r",
+          "ul": 0,
+          "mag": 17.055,
+          "err": 0.041
+        },
+        {
+          "mjd": 61381.54045,
+          "band": "ztf_g",
+          "ul": 0,
+          "mag": 16.608,
+          "err": 0.033
+        },
+        {
+          "mjd": 61382.46707,
+          "band": "ztf_i",
+          "ul": 0,
+          "mag": 18.559,
+          "err": 0.169
+        },
+        {
+          "mjd": 61382.50557,
+          "band": "ztf_r",
+          "ul": 0,
+          "mag": 17.228,
+          "err": 0.07
+        },
+        {
+          "mjd": 61383.47499,
+          "band": "ztf_g",
+          "ul": 0,
+          "mag": 17.965,
+          "err": 0.078
+        },
+        {
+          "mjd": 61383.49925,
+          "band": "ztf_i",
+          "ul": 1,
+          "mag": 19.383,
+          "err": 0.08
+        },
+        {
+          "mjd": 61383.52075,
+          "band": "ztf_r",
+          "ul": 1,
+          "mag": 19.849,
+          "err": 0.08
+        },
+        {
+          "mjd": 61384.44934,
+          "band": "ztf_i",
+          "ul": 0,
+          "mag": 17.661,
+          "err": 0.081
+        },
+        {
+          "mjd": 61384.57784,
+          "band": "ztf_r",
+          "ul": 0,
+          "mag": 16.338,
+          "err": 0.037
+        }
+      ],
+      "analysis": {
+        "astro_hypothesis": "FBOT / Kilonova / Early Shock-Cooling Candidate",
+        "anomaly_tags": [
+          "rapid_timescale_transient",
+          "post_peak_rebrightening",
+          "hot_blue_continuum",
+          "high_amplitude_outburst"
+        ],
+        "variability_amp_mag": 2.426,
+        "efolding_fade_days": 1.548,
+        "efolding_rise_days": 2.398,
+        "cross_survey_matches": [],
+        "colors": {
+          "ztf_g_minus_ztf_i": -1.241,
+          "ztf_g_minus_ztf_r": -0.447,
+          "ztf_i_minus_ztf_r": 0.649
+        }
+      }
+    },
+    {
+      "target_id": "ZTF17aaajjcs",
+      "ra_deg": 156.46402,
+      "dec_deg": 5.19593,
+      "mag_ab": 17.707,
+      "mag_dered": 17.707,
+      "band": "ztf_r",
+      "survey": "ZTF",
+      "latest_mjd": 61384.57784,
+      "tier": "F_6",
+      "tier_score": 61.0,
+      "effective_priority": 8.0,
+      "detection_count": 25,
+      "upper_limit_count": 10,
+      "lease_node": null,
+      "regime": "rebrightening",
+      "confidence": 0.55,
+      "cadence_hr": 4.0,
+      "rationale": "Post-peak rebrightening detected in homogenized photometry; multi-band confirmation needed.",
+      "epochs": [
+        {
+          "mjd": 61160.19126,
+          "band": "ztf_i",
+          "ul": 0,
+          "mag": 17.699,
+          "err": 0.112
+        },
+        {
+          "mjd": 61167.16957,
+          "band": "ztf_i",
+          "ul": 0,
+          "mag": 17.291,
+          "err": 0.082
+        },
+        {
+          "mjd": 61167.26455,
+          "band": "ztf_g",
+          "ul": 0,
+          "mag": 16.891,
+          "err": 0.075
+        },
+        {
+          "mjd": 61168.17091,
+          "band": "ztf_r",
+          "ul": 0,
+          "mag": 17.042,
+          "err": 0.052
+        },
+        {
+          "mjd": 61168.19291,
+          "band": "ztf_g",
+          "ul": 0,
+          "mag": 16.73,
+          "err": 0.061
+        },
+        {
+          "mjd": 61175.17116,
+          "band": "ztf_i",
+          "ul": 0,
+          "mag": 17.275,
+          "err": 0.072
+        },
+        {
+          "mjd": 61179.17561,
+          "band": "ztf_g",
+          "ul": 0,
+          "mag": 16.641,
+          "err": 0.063
+        },
+        {
+          "mjd": 61179.21343,
+          "band": "ztf_r",
+          "ul": 0,
+          "mag": 16.915,
+          "err": 0.062
+        },
+        {
+          "mjd": 61321.54192,
+          "band": "ztf_r",
+          "ul": 0,
+          "mag": 16.792,
+          "err": 0.077
+        },
+        {
+          "mjd": 61322.52922,
+          "band": "ztf_r",
+          "ul": 0,
+          "mag": 17.381,
+          "err": 0.104
+        },
+        {
+          "mjd": 61337.53366,
+          "band": "ztf_r",
+          "ul": 0,
+          "mag": 17.415,
+          "err": 0.054
+        },
+        {
+          "mjd": 61370.49998,
+          "band": "ztf_g",
+          "ul": 0,
+          "mag": 16.572,
+          "err": 0.042
+        },
+        {
+          "mjd": 61370.50763,
+          "band": "ztf_r",
+          "ul": 0,
+          "mag": 16.933,
+          "err": 0.067
+        },
+        {
+          "mjd": 61370.53719,
+          "band": "ztf_i",
+          "ul": 0,
+          "mag": 17.326,
+          "err": 0.078
+        },
+        {
+          "mjd": 61371.44789,
+          "band": "ztf_g",
+          "ul": 0,
+          "mag": 16.67,
+          "err": 0.058
+        },
+        {
+          "mjd": 61371.53762,
+          "band": "ztf_i",
+          "ul": 1,
+          "mag": 19.6,
+          "err": 0.08
+        },
+        {
+          "mjd": 61373.44095,
+          "band": "ztf_r",
+          "ul": 1,
+          "mag": 18.51,
+          "err": 0.08
+        },
+        {
+          "mjd": 61373.48601,
+          "band": "ztf_g",
+          "ul": 0,
+          "mag": 16.643,
+          "err": 0.042
+        },
+        {
+          "mjd": 61373.53196,
+          "band": "ztf_i",
+          "ul": 1,
+          "mag": 19.498,
+          "err": 0.08
+        },
+        {
+          "mjd": 61379.44487,
+          "band": "ztf_g",
+          "ul": 0,
+          "mag": 16.634,
+          "err": 0.037
+        },
+        {
+          "mjd": 61379.4891,
+          "band": "ztf_i",
+          "ul": 1,
+          "mag": 19.402,
+          "err": 0.08
+        },
+        {
+          "mjd": 61379.54923,
+          "band": "ztf_r",
+          "ul": 0,
+          "mag": 17.332,
+          "err": 0.05
+        },
+        {
+          "mjd": 61380.44177,
+          "band": "ztf_g",
+          "ul": 0,
+          "mag": 16.753,
+          "err": 0.036
+        },
+        {
+          "mjd": 61380.49526,
+          "band": "ztf_i",
+          "ul": 1,
+          "mag": 19.482,
+          "err": 0.08
+        },
+        {
+          "mjd": 61380.53867,
+          "band": "ztf_r",
+          "ul": 1,
+          "mag": 20.164,
+          "err": 0.08
+        },
+        {
+          "mjd": 61381.46763,
+          "band": "ztf_i",
+          "ul": 0,
+          "mag": 17.757,
+          "err": 0.108
+        },
+        {
+          "mjd": 61381.49794,
+          "band": "ztf_r",
+          "ul": 0,
+          "mag": 16.922,
+          "err": 0.04
+        },
+        {
+          "mjd": 61381.54045,
+          "band": "ztf_g",
+          "ul": 0,
+          "mag": 16.538,
+          "err": 0.039
+        },
+        {
+          "mjd": 61382.46707,
+          "band": "ztf_i",
+          "ul": 1,
+          "mag": 19.206,
+          "err": 0.08
+        },
+        {
+          "mjd": 61382.50557,
+          "band": "ztf_r",
+          "ul": 0,
+          "mag": 17.601,
+          "err": 0.086
+        },
+        {
+          "mjd": 61383.47499,
+          "band": "ztf_g",
+          "ul": 0,
+          "mag": 17.1,
+          "err": 0.094
+        },
+        {
+          "mjd": 61383.49925,
+          "band": "ztf_i",
+          "ul": 1,
+          "mag": 19.401,
+          "err": 0.08
+        },
+        {
+          "mjd": 61383.52075,
+          "band": "ztf_r",
+          "ul": 1,
+          "mag": 19.795,
+          "err": 0.08
+        },
+        {
+          "mjd": 61384.44934,
+          "band": "ztf_i",
+          "ul": 1,
+          "mag": 19.39,
+          "err": 0.08
+        },
+        {
+          "mjd": 61384.57784,
+          "band": "ztf_r",
+          "ul": 0,
+          "mag": 17.707,
+          "err": 0.103
+        }
+      ],
+      "analysis": {
+        "astro_hypothesis": "CSM-Interacting SN / Flare Star / AGN Flare",
+        "anomaly_tags": [
+          "post_peak_rebrightening",
+          "hot_blue_continuum",
+          "high_amplitude_outburst"
+        ],
+        "variability_amp_mag": 1.219,
+        "efolding_fade_days": 3.739,
+        "efolding_rise_days": null,
+        "cross_survey_matches": [],
+        "colors": {
+          "ztf_g_minus_ztf_i": -0.754,
+          "ztf_g_minus_ztf_r": -0.361,
+          "ztf_i_minus_ztf_r": 0.393
+        }
+      }
+    },
+    {
+      "target_id": "ZTF18aaanpjv",
+      "ra_deg": 159.00506,
+      "dec_deg": 8.11504,
+      "mag_ab": 16.132,
+      "mag_dered": 16.132,
+      "band": "ztf_r",
+      "survey": "ZTF",
+      "latest_mjd": 61384.57784,
+      "tier": "F_6",
+      "tier_score": 64.0,
+      "effective_priority": 8.0,
+      "detection_count": 25,
+      "upper_limit_count": 10,
+      "lease_node": null,
+      "regime": "rebrightening",
+      "confidence": 0.55,
+      "cadence_hr": 4.0,
+      "rationale": "Post-peak rebrightening detected in homogenized photometry; multi-band confirmation needed.",
+      "epochs": [
+        {
+          "mjd": 61371.51661,
+          "band": "ztf_r",
+          "ul": 0,
+          "mag": 16.079,
+          "err": 0.083
+        },
+        {
+          "mjd": 61371.53809,
+          "band": "ztf_i",
+          "ul": 0,
+          "mag": 16.162,
+          "err": 0.086
+        },
+        {
+          "mjd": 61373.44095,
+          "band": "ztf_r",
+          "ul": 1,
+          "mag": 18.776,
+          "err": 0.08
+        },
+        {
+          "mjd": 61373.48601,
+          "band": "ztf_g",
+          "ul": 0,
+          "mag": 16.482,
+          "err": 0.086
+        },
+        {
+          "mjd": 61373.53196,
+          "band": "ztf_i",
+          "ul": 1,
+          "mag": 19.491,
+          "err": 0.08
+        },
+        {
+          "mjd": 61379.44441,
+          "band": "ztf_g",
+          "ul": 0,
+          "mag": 16.692,
+          "err": 0.056
+        },
+        {
+          "mjd": 61379.44487,
+          "band": "ztf_g",
+          "ul": 0,
+          "mag": 16.453,
+          "err": 0.057
+        },
+        {
+          "mjd": 61379.4891,
+          "band": "ztf_i",
+          "ul": 1,
+          "mag": 19.401,
+          "err": 0.08
+        },
+        {
+          "mjd": 61379.48956,
+          "band": "ztf_i",
+          "ul": 0,
+          "mag": 15.838,
+          "err": 0.142
+        },
+        {
+          "mjd": 61379.54923,
+          "band": "ztf_r",
+          "ul": 0,
+          "mag": 15.904,
+          "err": 0.084
+        },
+        {
+          "mjd": 61379.57419,
+          "band": "ztf_r",
+          "ul": 0,
+          "mag": 15.975,
+          "err": 0.063
+        },
+        {
+          "mjd": 61380.44177,
+          "band": "ztf_g",
+          "ul": 0,
+          "mag": 16.424,
+          "err": 0.076
+        },
+        {
+          "mjd": 61380.45553,
+          "band": "ztf_g",
+          "ul": 0,
+          "mag": 16.656,
+          "err": 0.063
+        },
+        {
+          "mjd": 61380.491,
+          "band": "ztf_i",
+          "ul": 1,
+          "mag": 19.515,
+          "err": 0.08
+        },
+        {
+          "mjd": 61380.49526,
+          "band": "ztf_i",
+          "ul": 1,
+          "mag": 19.337,
+          "err": 0.08
+        },
+        {
+          "mjd": 61380.53819,
+          "band": "ztf_r",
+          "ul": 0,
+          "mag": 16.083,
+          "err": 0.116
+        },
+        {
+          "mjd": 61380.53867,
+          "band": "ztf_r",
+          "ul": 0,
+          "mag": 15.914,
+          "err": 0.098
+        },
+        {
+          "mjd": 61381.46716,
+          "band": "ztf_i",
+          "ul": 0,
+          "mag": 15.847,
+          "err": 0.099
+        },
+        {
+          "mjd": 61381.46763,
+          "band": "ztf_i",
+          "ul": 1,
+          "mag": 18.939,
+          "err": 0.08
+        },
+        {
+          "mjd": 61381.49794,
+          "band": "ztf_r",
+          "ul": 0,
+          "mag": 15.959,
+          "err": 0.077
+        },
+        {
+          "mjd": 61381.50523,
+          "band": "ztf_r",
+          "ul": 1,
+          "mag": 20.136,
+          "err": 0.08
+        },
+        {
+          "mjd": 61381.53999,
+          "band": "ztf_g",
+          "ul": 0,
+          "mag": 16.964,
+          "err": 0.092
+        },
+        {
+          "mjd": 61381.54045,
+          "band": "ztf_g",
+          "ul": 0,
+          "mag": 16.548,
+          "err": 0.062
+        },
+        {
+          "mjd": 61382.46707,
+          "band": "ztf_i",
+          "ul": 1,
+          "mag": 18.944,
+          "err": 0.08
+        },
+        {
+          "mjd": 61382.46755,
+          "band": "ztf_i",
+          "ul": 0,
+          "mag": 16.084,
+          "err": 0.08
+        },
+        {
+          "mjd": 61382.50557,
+          "band": "ztf_r",
+          "ul": 0,
+          "mag": 16.14,
+          "err": 0.079
+        },
+        {
+          "mjd": 61382.50604,
+          "band": "ztf_r",
+          "ul": 0,
+          "mag": 16.485,
+          "err": 0.044
+        },
+        {
+          "mjd": 61383.47451,
+          "band": "ztf_g",
+          "ul": 0,
+          "mag": 16.863,
+          "err": 0.062
+        },
+        {
+          "mjd": 61383.47499,
+          "band": "ztf_g",
+          "ul": 0,
+          "mag": 16.606,
+          "err": 0.069
+        },
+        {
+          "mjd": 61383.49548,
+          "band": "ztf_i",
+          "ul": 0,
+          "mag": 15.954,
+          "err": 0.121
+        },
+        {
+          "mjd": 61383.49925,
+          "band": "ztf_i",
+          "ul": 1,
+          "mag": 19.11,
+          "err": 0.08
+        },
+        {
+          "mjd": 61383.52075,
+          "band": "ztf_r",
+          "ul": 0,
+          "mag": 16.085,
+          "err": 0.083
+        },
+        {
+          "mjd": 61383.52312,
+          "band": "ztf_r",
+          "ul": 0,
+          "mag": 16.227,
+          "err": 0.063
+        },
+        {
+          "mjd": 61384.44934,
+          "band": "ztf_i",
+          "ul": 1,
+          "mag": 19.13,
+          "err": 0.08
+        },
+        {
+          "mjd": 61384.57784,
+          "band": "ztf_r",
+          "ul": 0,
+          "mag": 16.132,
+          "err": 0.043
+        }
+      ],
+      "analysis": {
+        "astro_hypothesis": "CSM-Interacting SN / Flare Star / AGN Flare",
+        "anomaly_tags": [
+          "rapid_timescale_transient",
+          "post_peak_rebrightening"
+        ],
+        "variability_amp_mag": 1.126,
+        "efolding_fade_days": 18.096,
+        "efolding_rise_days": 0.002,
+        "cross_survey_matches": [],
+        "colors": {
+          "ztf_g_minus_ztf_i": 0.652,
+          "ztf_g_minus_ztf_r": 1.005,
+          "ztf_i_minus_ztf_r": 0.083
+        }
+      }
+    },
+    {
+      "target_id": "ZTF20aanqeli",
+      "ra_deg": 159.62994,
+      "dec_deg": 6.15346,
+      "mag_ab": 18.505,
+      "mag_dered": 18.505,
+      "band": "ztf_r",
+      "survey": "ZTF",
+      "latest_mjd": 61384.57784,
+      "tier": "F_4",
+      "tier_score": 39.0,
+      "effective_priority": 3.0,
+      "detection_count": 25,
+      "upper_limit_count": 10,
+      "lease_node": null,
+      "regime": "mover_candidate",
+      "confidence": 0.0,
+      "cadence_hr": 24.0,
+      "rationale": "The provided photometric features suggest a transient candidate, but the lack of recent upper limits and no recent rise or fade slopes indicates a potential need for further investigation.",
+      "epochs": [
+        {
+          "mjd": 61081.44382,
+          "band": "ztf_g",
+          "ul": 1,
+          "mag": 17.476,
+          "err": 0.08
+        },
+        {
+          "mjd": 61086.37282,
+          "band": "ztf_g",
+          "ul": 1,
+          "mag": 18.291,
+          "err": 0.08
+        },
+        {
+          "mjd": 61107.24694,
+          "band": "ztf_r",
+          "ul": 1,
+          "mag": 19.247,
+          "err": 0.08
+        },
+        {
+          "mjd": 61113.3506,
+          "band": "ztf_r",
+          "ul": 1,
+          "mag": 18.497,
+          "err": 0.08
+        },
+        {
+          "mjd": 61121.33359,
+          "band": "ztf_g",
+          "ul": 1,
+          "mag": 18.467,
+          "err": 0.08
+        },
+        {
+          "mjd": 61126.1858,
+          "band": "ztf_r",
+          "ul": 1,
+          "mag": 20.157,
+          "err": 0.08
+        },
+        {
+          "mjd": 61161.25639,
+          "band": "ztf_r",
+          "ul": 1,
+          "mag": 19.157,
+          "err": 0.08
+        },
+        {
+          "mjd": 61167.20541,
+          "band": "ztf_r",
+          "ul": 0,
+          "mag": 19.053,
+          "err": 0.089
+        },
+        {
+          "mjd": 61167.26455,
+          "band": "ztf_g",
+          "ul": 0,
+          "mag": 19.044,
+          "err": 0.136
+        },
+        {
+          "mjd": 61168.17091,
+          "band": "ztf_r",
+          "ul": 0,
+          "mag": 19.054,
+          "err": 0.083
+        },
+        {
+          "mjd": 61168.19291,
+          "band": "ztf_g",
+          "ul": 0,
+          "mag": 19.028,
+          "err": 0.094
+        },
+        {
+          "mjd": 61169.16698,
+          "band": "ztf_g",
+          "ul": 0,
+          "mag": 19.026,
+          "err": 0.095
+        },
+        {
+          "mjd": 61169.28741,
+          "band": "ztf_r",
+          "ul": 0,
+          "mag": 19.062,
+          "err": 0.104
+        },
+        {
+          "mjd": 61170.18561,
+          "band": "ztf_r",
+          "ul": 0,
+          "mag": 19.02,
+          "err": 0.087
+        },
+        {
+          "mjd": 61173.26729,
+          "band": "ztf_g",
+          "ul": 1,
+          "mag": 19.813,
+          "err": 0.08
+        },
+        {
+          "mjd": 61179.17561,
+          "band": "ztf_g",
+          "ul": 0,
+          "mag": 19.04,
+          "err": 0.112
+        },
+        {
+          "mjd": 61179.21343,
+          "band": "ztf_r",
+          "ul": 0,
+          "mag": 18.98,
+          "err": 0.134
+        },
+        {
+          "mjd": 61338.53639,
+          "band": "ztf_r",
+          "ul": 0,
+          "mag": 18.747,
+          "err": 0.105
+        },
+        {
+          "mjd": 61350.5361,
+          "band": "ztf_r",
+          "ul": 1,
+          "mag": 19.94,
+          "err": 0.08
+        },
+        {
+          "mjd": 61370.49998,
+          "band": "ztf_g",
+          "ul": 0,
+          "mag": 18.706,
+          "err": 0.126
+        },
+        {
+          "mjd": 61370.50763,
+          "band": "ztf_r",
+          "ul": 0,
+          "mag": 18.765,
+          "err": 0.111
+        },
+        {
+          "mjd": 61371.44789,
+          "band": "ztf_g",
+          "ul": 0,
+          "mag": 18.674,
+          "err": 0.136
+        },
+        {
+          "mjd": 61371.50259,
+          "band": "ztf_r",
+          "ul": 0,
+          "mag": 18.715,
+          "err": 0.103
+        },
+        {
+          "mjd": 61373.44095,
+          "band": "ztf_r",
+          "ul": 0,
+          "mag": 18.71,
+          "err": 0.128
+        },
+        {
+          "mjd": 61373.48601,
+          "band": "ztf_g",
+          "ul": 0,
+          "mag": 18.624,
+          "err": 0.111
+        },
+        {
+          "mjd": 61379.44487,
+          "band": "ztf_g",
+          "ul": 1,
+          "mag": 20.021,
+          "err": 0.08
+        },
+        {
+          "mjd": 61379.54923,
+          "band": "ztf_r",
+          "ul": 0,
+          "mag": 18.68,
+          "err": 0.113
+        },
+        {
+          "mjd": 61380.44177,
+          "band": "ztf_g",
+          "ul": 0,
+          "mag": 18.67,
+          "err": 0.119
+        },
+        {
+          "mjd": 61380.53867,
+          "band": "ztf_r",
+          "ul": 0,
+          "mag": 18.774,
+          "err": 0.091
+        },
+        {
+          "mjd": 61381.49794,
+          "band": "ztf_r",
+          "ul": 0,
+          "mag": 18.737,
+          "err": 0.118
+        },
+        {
+          "mjd": 61381.54045,
+          "band": "ztf_g",
+          "ul": 0,
+          "mag": 18.699,
+          "err": 0.084
+        },
+        {
+          "mjd": 61382.50557,
+          "band": "ztf_r",
+          "ul": 0,
+          "mag": 18.609,
+          "err": 0.146
+        },
+        {
+          "mjd": 61383.47499,
+          "band": "ztf_g",
+          "ul": 0,
+          "mag": 18.784,
+          "err": 0.148
+        },
+        {
+          "mjd": 61383.52075,
+          "band": "ztf_r",
+          "ul": 0,
+          "mag": 18.726,
+          "err": 0.125
+        },
+        {
+          "mjd": 61384.57784,
+          "band": "ztf_r",
+          "ul": 0,
+          "mag": 18.505,
+          "err": 0.153
+        }
+      ],
+      "analysis": {
+        "astro_hypothesis": "Extragalactic Transient / Variable Candidate",
+        "anomaly_tags": [],
+        "variability_amp_mag": 0.557,
+        "efolding_fade_days": 24.732,
+        "efolding_rise_days": 5.21,
+        "cross_survey_matches": [],
+        "colors": {
+          "ztf_g_minus_ztf_r": -0.058
+        }
+      }
+    },
+    {
+      "target_id": "ZTF23abnzwuu",
+      "ra_deg": 159.33425,
+      "dec_deg": 7.73889,
+      "mag_ab": 18.223,
+      "mag_dered": 18.223,
+      "band": "ztf_r",
+      "survey": "ZTF",
+      "latest_mjd": 61384.57784,
+      "tier": "F_4",
+      "tier_score": 41.0,
+      "effective_priority": 3.0,
+      "detection_count": 25,
+      "upper_limit_count": 10,
+      "lease_node": null,
+      "regime": "rebrightening",
+      "confidence": 0.55,
+      "cadence_hr": 4.0,
+      "rationale": "Post-peak rebrightening detected in homogenized photometry; multi-band confirmation needed.",
+      "epochs": [
+        {
+          "mjd": 60964.53515,
+          "band": "ztf_r",
+          "ul": 0,
+          "mag": 18.064,
+          "err": 0.134
+        },
+        {
+          "mjd": 61153.30021,
+          "band": "ztf_g",
+          "ul": 0,
+          "mag": 18.49,
+          "err": 0.098
+        },
+        {
+          "mjd": 61155.18401,
+          "band": "ztf_g",
+          "ul": 0,
+          "mag": 18.438,
+          "err": 0.137
+        },
+        {
+          "mjd": 61155.21434,
+          "band": "ztf_r",
+          "ul": 0,
+          "mag": 18.031,
+          "err": 0.114
+        },
+        {
+          "mjd": 61161.25639,
+          "band": "ztf_r",
+          "ul": 0,
+          "mag": 18.066,
+          "err": 0.155
+        },
+        {
+          "mjd": 61162.17115,
+          "band": "ztf_g",
+          "ul": 0,
+          "mag": 18.378,
+          "err": 0.125
+        },
+        {
+          "mjd": 61162.28927,
+          "band": "ztf_r",
+          "ul": 0,
+          "mag": 18.285,
+          "err": 0.152
+        },
+        {
+          "mjd": 61167.26455,
+          "band": "ztf_g",
+          "ul": 0,
+          "mag": 18.424,
+          "err": 0.114
+        },
+        {
+          "mjd": 61168.19291,
+          "band": "ztf_g",
+          "ul": 0,
+          "mag": 18.37,
+          "err": 0.162
+        },
+        {
+          "mjd": 61173.26729,
+          "band": "ztf_g",
+          "ul": 0,
+          "mag": 18.363,
+          "err": 0.111
+        },
+        {
+          "mjd": 61175.17116,
+          "band": "ztf_i",
+          "ul": 0,
+          "mag": 18.422,
+          "err": 0.264
+        },
+        {
+          "mjd": 61179.17561,
+          "band": "ztf_g",
+          "ul": 0,
+          "mag": 18.585,
+          "err": 0.172
+        },
+        {
+          "mjd": 61179.21343,
+          "band": "ztf_r",
+          "ul": 0,
+          "mag": 18.334,
+          "err": 0.167
+        },
+        {
+          "mjd": 61370.49998,
+          "band": "ztf_g",
+          "ul": 0,
+          "mag": 18.301,
+          "err": 0.129
+        },
+        {
+          "mjd": 61371.44789,
+          "band": "ztf_g",
+          "ul": 0,
+          "mag": 18.448,
+          "err": 0.112
+        },
+        {
+          "mjd": 61371.53762,
+          "band": "ztf_i",
+          "ul": 1,
+          "mag": 19.27,
+          "err": 0.08
+        },
+        {
+          "mjd": 61373.44095,
+          "band": "ztf_r",
+          "ul": 1,
+          "mag": 18.776,
+          "err": 0.08
+        },
+        {
+          "mjd": 61373.48601,
+          "band": "ztf_g",
+          "ul": 0,
+          "mag": 18.381,
+          "err": 0.143
+        },
+        {
+          "mjd": 61373.53196,
+          "band": "ztf_i",
+          "ul": 1,
+          "mag": 19.491,
+          "err": 0.08
+        },
+        {
+          "mjd": 61379.44487,
+          "band": "ztf_g",
+          "ul": 0,
+          "mag": 18.792,
+          "err": 0.111
+        },
+        {
+          "mjd": 61379.4891,
+          "band": "ztf_i",
+          "ul": 1,
+          "mag": 19.401,
+          "err": 0.08
+        },
+        {
+          "mjd": 61379.54923,
+          "band": "ztf_r",
+          "ul": 0,
+          "mag": 18.375,
+          "err": 0.153
+        },
+        {
+          "mjd": 61380.44177,
+          "band": "ztf_g",
+          "ul": 0,
+          "mag": 18.6,
+          "err": 0.145
+        },
+        {
+          "mjd": 61380.49526,
+          "band": "ztf_i",
+          "ul": 1,
+          "mag": 19.337,
+          "err": 0.08
+        },
+        {
+          "mjd": 61380.53867,
+          "band": "ztf_r",
+          "ul": 1,
+          "mag": 20.097,
+          "err": 0.08
+        },
+        {
+          "mjd": 61381.46763,
+          "band": "ztf_i",
+          "ul": 0,
+          "mag": 18.751,
+          "err": 0.212
+        },
+        {
+          "mjd": 61381.49794,
+          "band": "ztf_r",
+          "ul": 1,
+          "mag": 19.945,
+          "err": 0.08
+        },
+        {
+          "mjd": 61381.54045,
+          "band": "ztf_g",
+          "ul": 0,
+          "mag": 18.325,
+          "err": 0.11
+        },
+        {
+          "mjd": 61382.46707,
+          "band": "ztf_i",
+          "ul": 1,
+          "mag": 18.944,
+          "err": 0.08
+        },
+        {
+          "mjd": 61382.50557,
+          "band": "ztf_r",
+          "ul": 0,
+          "mag": 18.213,
+          "err": 0.146
+        },
+        {
+          "mjd": 61383.47499,
+          "band": "ztf_g",
+          "ul": 0,
+          "mag": 18.611,
+          "err": 0.166
+        },
+        {
+          "mjd": 61383.49925,
+          "band": "ztf_i",
+          "ul": 1,
+          "mag": 19.11,
+          "err": 0.08
+        },
+        {
+          "mjd": 61383.52075,
+          "band": "ztf_r",
+          "ul": 0,
+          "mag": 18.388,
+          "err": 0.158
+        },
+        {
+          "mjd": 61384.44934,
+          "band": "ztf_i",
+          "ul": 1,
+          "mag": 19.13,
+          "err": 0.08
+        },
+        {
+          "mjd": 61384.57784,
+          "band": "ztf_r",
+          "ul": 0,
+          "mag": 18.223,
+          "err": 0.147
+        }
+      ],
+      "analysis": {
+        "astro_hypothesis": "CSM-Interacting SN / Flare Star / AGN Flare",
+        "anomaly_tags": [
+          "post_peak_rebrightening"
+        ],
+        "variability_amp_mag": 0.76,
+        "efolding_fade_days": 7.351,
+        "efolding_rise_days": 6.973,
+        "cross_survey_matches": [],
+        "colors": {
+          "ztf_g_minus_ztf_i": -0.426,
+          "ztf_g_minus_ztf_r": 0.407
+        }
+      }
+    },
+    {
+      "target_id": "ZTF20aaayist",
+      "ra_deg": 155.86559,
+      "dec_deg": 2.27042,
+      "mag_ab": 17.771,
+      "mag_dered": 17.771,
+      "band": "ztf_r",
+      "survey": "ZTF",
+      "latest_mjd": 61384.57784,
+      "tier": "F_4",
+      "tier_score": 41.0,
+      "effective_priority": 3.0,
+      "detection_count": 25,
+      "upper_limit_count": 10,
+      "lease_node": null,
+      "regime": "mover_candidate",
+      "confidence": 0.8,
+      "cadence_hr": 24.0,
+      "rationale": "The provided photometric features suggest a transient event, and the absence of recent upper limits indicates a potential candidate for further investigation. The recommended cadence of 24 hours is intended to minimize false positives while allowing for a thorough analysis of the transient's properties.",
+      "epochs": [
+        {
+          "mjd": 61116.28902,
+          "band": "ztf_g",
+          "ul": 0,
+          "mag": 19.032,
+          "err": 0.202
+        },
+        {
+          "mjd": 61118.29996,
+          "band": "ztf_r",
+          "ul": 0,
+          "mag": 17.062,
+          "err": 0.117
+        },
+        {
+          "mjd": 61118.33901,
+          "band": "ztf_g",
+          "ul": 0,
+          "mag": 18.662,
+          "err": 0.158
+        },
+        {
+          "mjd": 61119.21049,
+          "band": "ztf_r",
+          "ul": 0,
+          "mag": 17.586,
+          "err": 0.17
+        },
+        {
+          "mjd": 61122.26576,
+          "band": "ztf_r",
+          "ul": 0,
+          "mag": 17.513,
+          "err": 0.13
+        },
+        {
+          "mjd": 61125.21319,
+          "band": "ztf_r",
+          "ul": 0,
+          "mag": 17.551,
+          "err": 0.169
+        },
+        {
+          "mjd": 61127.39564,
+          "band": "ztf_r",
+          "ul": 0,
+          "mag": 17.374,
+          "err": 0.101
+        },
+        {
+          "mjd": 61139.17301,
+          "band": "ztf_r",
+          "ul": 0,
+          "mag": 17.14,
+          "err": 0.132
+        },
+        {
+          "mjd": 61147.28045,
+          "band": "ztf_r",
+          "ul": 0,
+          "mag": 17.822,
+          "err": 0.148
+        },
+        {
+          "mjd": 61154.27382,
+          "band": "ztf_g",
+          "ul": 0,
+          "mag": 18.675,
+          "err": 0.143
+        },
+        {
+          "mjd": 61155.21434,
+          "band": "ztf_r",
+          "ul": 0,
+          "mag": 17.684,
+          "err": 0.151
+        },
+        {
+          "mjd": 61159.25616,
+          "band": "ztf_r",
+          "ul": 0,
+          "mag": 17.717,
+          "err": 0.215
+        },
+        {
+          "mjd": 61160.2753,
+          "band": "ztf_r",
+          "ul": 0,
+          "mag": 17.275,
+          "err": 0.13
+        },
+        {
+          "mjd": 61168.17091,
+          "band": "ztf_r",
+          "ul": 0,
+          "mag": 17.402,
+          "err": 0.149
+        },
+        {
+          "mjd": 61169.16698,
+          "band": "ztf_g",
+          "ul": 0,
+          "mag": 18.801,
+          "err": 0.181
+        },
+        {
+          "mjd": 61169.28741,
+          "band": "ztf_r",
+          "ul": 0,
+          "mag": 17.234,
+          "err": 0.109
+        },
+        {
+          "mjd": 61179.21343,
+          "band": "ztf_r",
+          "ul": 0,
+          "mag": 17.771,
+          "err": 0.136
+        },
+        {
+          "mjd": 61346.53589,
+          "band": "ztf_r",
+          "ul": 0,
+          "mag": 17.828,
+          "err": 0.111
+        },
+        {
+          "mjd": 61370.49998,
+          "band": "ztf_g",
+          "ul": 0,
+          "mag": 19.069,
+          "err": 0.204
+        },
+        {
+          "mjd": 61370.50763,
+          "band": "ztf_r",
+          "ul": 0,
+          "mag": 17.538,
+          "err": 0.136
+        },
+        {
+          "mjd": 61379.44487,
+          "band": "ztf_g",
+          "ul": 0,
+          "mag": 19.545,
+          "err": 0.17
+        },
+        {
+          "mjd": 61379.4891,
+          "band": "ztf_i",
+          "ul": 1,
+          "mag": 19.349,
+          "err": 0.08
+        },
+        {
+          "mjd": 61379.54923,
+          "band": "ztf_r",
+          "ul": 1,
+          "mag": 19.866,
+          "err": 0.08
+        },
+        {
+          "mjd": 61380.44177,
+          "band": "ztf_g",
+          "ul": 1,
+          "mag": 20.28,
+          "err": 0.08
+        },
+        {
+          "mjd": 61380.49526,
+          "band": "ztf_i",
+          "ul": 1,
+          "mag": 19.567,
+          "err": 0.08
+        },
+        {
+          "mjd": 61380.53867,
+          "band": "ztf_r",
+          "ul": 1,
+          "mag": 20.147,
+          "err": 0.08
+        },
+        {
+          "mjd": 61381.46763,
+          "band": "ztf_i",
+          "ul": 1,
+          "mag": 19.072,
+          "err": 0.08
+        },
+        {
+          "mjd": 61381.49794,
+          "band": "ztf_r",
+          "ul": 0,
+          "mag": 17.981,
+          "err": 0.144
+        },
+        {
+          "mjd": 61381.54045,
+          "band": "ztf_g",
+          "ul": 0,
+          "mag": 19.732,
+          "err": 0.2
+        },
+        {
+          "mjd": 61382.46707,
+          "band": "ztf_i",
+          "ul": 1,
+          "mag": 19.072,
+          "err": 0.08
+        },
+        {
+          "mjd": 61383.47499,
+          "band": "ztf_g",
+          "ul": 1,
+          "mag": 19.749,
+          "err": 0.08
+        },
+        {
+          "mjd": 61383.49925,
+          "band": "ztf_i",
+          "ul": 1,
+          "mag": 19.276,
+          "err": 0.08
+        },
+        {
+          "mjd": 61383.52075,
+          "band": "ztf_r",
+          "ul": 0,
+          "mag": 17.762,
+          "err": 0.131
+        },
+        {
+          "mjd": 61384.44934,
+          "band": "ztf_i",
+          "ul": 1,
+          "mag": 19.129,
+          "err": 0.08
+        },
+        {
+          "mjd": 61384.57784,
+          "band": "ztf_r",
+          "ul": 0,
+          "mag": 17.771,
+          "err": 0.211
+        }
+      ],
+      "analysis": {
+        "astro_hypothesis": "CSM-Interacting SN / Flare Star / AGN Flare",
+        "anomaly_tags": [
+          "post_peak_rebrightening",
+          "high_amplitude_outburst"
+        ],
+        "variability_amp_mag": 2.669,
+        "efolding_fade_days": 12.199,
+        "efolding_rise_days": null,
+        "cross_survey_matches": [],
+        "colors": {
+          "ztf_g_minus_ztf_r": 1.531
+        }
+      }
+    },
+    {
+      "target_id": "ZTF17aaajjbu",
+      "ra_deg": 160.64064,
+      "dec_deg": 7.58234,
+      "mag_ab": 17.611,
+      "mag_dered": 17.611,
+      "band": "ztf_r",
+      "survey": "ZTF",
+      "latest_mjd": 61384.57784,
+      "tier": "F_4",
+      "tier_score": 41.0,
+      "effective_priority": 3.0,
+      "detection_count": 25,
+      "upper_limit_count": 10,
+      "lease_node": null,
+      "regime": "mover_candidate",
+      "confidence": 0.5,
+      "cadence_hr": 2.0,
+      "rationale": "The astrophysical transient is currently in a post-peak rebrightening phase, suggesting it is still evolving and may not have reached its peak brightness yet. A cadence of 2 hours is recommended to monitor its evolution and determine if it has reached its peak brightness.",
+      "epochs": [
+        {
+          "mjd": 61076.38268,
+          "band": "ztf_g",
+          "ul": 0,
+          "mag": 17.986,
+          "err": 0.128
+        },
+        {
+          "mjd": 61079.42094,
+          "band": "ztf_r",
+          "ul": 0,
+          "mag": 17.698,
+          "err": 0.129
+        },
+        {
+          "mjd": 61097.38071,
+          "band": "ztf_g",
+          "ul": 0,
+          "mag": 18.576,
+          "err": 0.145
+        },
+        {
+          "mjd": 61105.36085,
+          "band": "ztf_i",
+          "ul": 0,
+          "mag": 17.572,
+          "err": 0.126
+        },
+        {
+          "mjd": 61106.21392,
+          "band": "ztf_g",
+          "ul": 0,
+          "mag": 18.553,
+          "err": 0.154
+        },
+        {
+          "mjd": 61107.27738,
+          "band": "ztf_g",
+          "ul": 0,
+          "mag": 18.287,
+          "err": 0.122
+        },
+        {
+          "mjd": 61108.40258,
+          "band": "ztf_r",
+          "ul": 0,
+          "mag": 17.888,
+          "err": 0.149
+        },
+        {
+          "mjd": 61115.30784,
+          "band": "ztf_i",
+          "ul": 0,
+          "mag": 17.5,
+          "err": 0.123
+        },
+        {
+          "mjd": 61115.31853,
+          "band": "ztf_g",
+          "ul": 0,
+          "mag": 18.087,
+          "err": 0.092
+        },
+        {
+          "mjd": 61119.21049,
+          "band": "ztf_r",
+          "ul": 0,
+          "mag": 17.659,
+          "err": 0.102
+        },
+        {
+          "mjd": 61119.27713,
+          "band": "ztf_g",
+          "ul": 0,
+          "mag": 18.591,
+          "err": 0.13
+        },
+        {
+          "mjd": 61126.22605,
+          "band": "ztf_g",
+          "ul": 0,
+          "mag": 18.45,
+          "err": 0.19
+        },
+        {
+          "mjd": 61139.23318,
+          "band": "ztf_g",
+          "ul": 0,
+          "mag": 18.315,
+          "err": 0.12
+        },
+        {
+          "mjd": 61150.34434,
+          "band": "ztf_i",
+          "ul": 0,
+          "mag": 17.539,
+          "err": 0.129
+        },
+        {
+          "mjd": 61155.18401,
+          "band": "ztf_g",
+          "ul": 0,
+          "mag": 18.329,
+          "err": 0.136
+        },
+        {
+          "mjd": 61155.21434,
+          "band": "ztf_r",
+          "ul": 0,
+          "mag": 17.702,
+          "err": 0.15
+        },
+        {
+          "mjd": 61161.25639,
+          "band": "ztf_r",
+          "ul": 0,
+          "mag": 17.983,
+          "err": 0.207
+        },
+        {
+          "mjd": 61167.26455,
+          "band": "ztf_g",
+          "ul": 0,
+          "mag": 18.29,
+          "err": 0.114
+        },
+        {
+          "mjd": 61169.28741,
+          "band": "ztf_r",
+          "ul": 0,
+          "mag": 17.895,
+          "err": 0.15
+        },
+        {
+          "mjd": 61173.26729,
+          "band": "ztf_g",
+          "ul": 0,
+          "mag": 18.162,
+          "err": 0.088
+        },
+        {
+          "mjd": 61379.44487,
+          "band": "ztf_g",
+          "ul": 0,
+          "mag": 18.391,
+          "err": 0.106
+        },
+        {
+          "mjd": 61379.54923,
+          "band": "ztf_r",
+          "ul": 1,
+          "mag": 19.616,
+          "err": 0.08
+        },
+        {
+          "mjd": 61380.44177,
+          "band": "ztf_g",
+          "ul": 1,
+          "mag": 19.991,
+          "err": 0.08
+        },
+        {
+          "mjd": 61380.49526,
+          "band": "ztf_i",
+          "ul": 1,
+          "mag": 19.352,
+          "err": 0.08
+        },
+        {
+          "mjd": 61380.53867,
+          "band": "ztf_r",
+          "ul": 1,
+          "mag": 19.961,
+          "err": 0.08
+        },
+        {
+          "mjd": 61381.46763,
+          "band": "ztf_i",
+          "ul": 1,
+          "mag": 18.814,
+          "err": 0.08
+        },
+        {
+          "mjd": 61381.49794,
+          "band": "ztf_r",
+          "ul": 0,
+          "mag": 18.15,
+          "err": 0.113
+        },
+        {
+          "mjd": 61381.54045,
+          "band": "ztf_g",
+          "ul": 0,
+          "mag": 17.99,
+          "err": 0.086
+        },
+        {
+          "mjd": 61382.46707,
+          "band": "ztf_i",
+          "ul": 1,
+          "mag": 18.95,
+          "err": 0.08
+        },
+        {
+          "mjd": 61382.50557,
+          "band": "ztf_r",
+          "ul": 1,
+          "mag": 19.13,
+          "err": 0.08
+        },
+        {
+          "mjd": 61383.47499,
+          "band": "ztf_g",
+          "ul": 1,
+          "mag": 19.452,
+          "err": 0.08
+        },
+        {
+          "mjd": 61383.49925,
+          "band": "ztf_i",
+          "ul": 0,
+          "mag": 17.598,
+          "err": 0.157
+        },
+        {
+          "mjd": 61383.52075,
+          "band": "ztf_r",
+          "ul": 1,
+          "mag": 19.675,
+          "err": 0.08
+        },
+        {
+          "mjd": 61384.44934,
+          "band": "ztf_i",
+          "ul": 1,
+          "mag": 19.078,
+          "err": 0.08
+        },
+        {
+          "mjd": 61384.57784,
+          "band": "ztf_r",
+          "ul": 0,
+          "mag": 17.611,
+          "err": 0.124
+        }
+      ],
+      "analysis": {
+        "astro_hypothesis": "CSM-Interacting SN / Flare Star / AGN Flare",
+        "anomaly_tags": [
+          "post_peak_rebrightening"
+        ],
+        "variability_amp_mag": 1.091,
+        "efolding_fade_days": 2714.34,
+        "efolding_rise_days": 5.673,
+        "cross_survey_matches": [],
+        "colors": {
+          "ztf_g_minus_ztf_i": 0.587,
+          "ztf_g_minus_ztf_r": 0.627
+        }
+      }
+    },
+    {
+      "target_id": "ZTF19aaogyoj",
+      "ra_deg": 156.94098,
+      "dec_deg": 5.26641,
+      "mag_ab": 18.632,
+      "mag_dered": 18.632,
+      "band": "ztf_r",
+      "survey": "ZTF",
+      "latest_mjd": 61384.57784,
+      "tier": "F_4",
+      "tier_score": 37.0,
+      "effective_priority": 3.0,
+      "detection_count": 25,
+      "upper_limit_count": 10,
+      "lease_node": null,
+      "regime": "slow_rise",
+      "confidence": 0.0,
+      "cadence_hr": 24.0,
+      "rationale": "The astrophysical transient is exhibiting slow rise behavior, which is consistent with a slow-riese transient. Given the lack of recent upper limits and the absence of significant variability, the transient is likely to remain in its current state for an extended period.",
+      "epochs": [
+        {
+          "mjd": 61168.19291,
+          "band": "ztf_g",
+          "ul": 0,
+          "mag": 18.732,
+          "err": 0.133
+        },
+        {
+          "mjd": 61169.16698,
+          "band": "ztf_g",
+          "ul": 0,
+          "mag": 18.706,
+          "err": 0.097
+        },
+        {
+          "mjd": 61169.28741,
+          "band": "ztf_r",
+          "ul": 0,
+          "mag": 18.636,
+          "err": 0.102
+        },
+        {
+          "mjd": 61170.18561,
+          "band": "ztf_r",
+          "ul": 0,
+          "mag": 18.684,
+          "err": 0.069
+        },
+        {
+          "mjd": 61175.17116,
+          "band": "ztf_i",
+          "ul": 0,
+          "mag": 19.673,
+          "err": 0.248
+        },
+        {
+          "mjd": 61179.17561,
+          "band": "ztf_g",
+          "ul": 0,
+          "mag": 18.758,
+          "err": 0.101
+        },
+        {
+          "mjd": 61179.21343,
+          "band": "ztf_r",
+          "ul": 0,
+          "mag": 18.595,
+          "err": 0.126
+        },
+        {
+          "mjd": 61320.53097,
+          "band": "ztf_r",
+          "ul": 0,
+          "mag": 18.939,
+          "err": 0.161
+        },
+        {
+          "mjd": 61320.53097,
+          "band": "ztf_r",
+          "ul": 0,
+          "mag": 18.939,
+          "err": 0.161
+        },
+        {
+          "mjd": 61338.53639,
+          "band": "ztf_r",
+          "ul": 0,
+          "mag": 18.906,
+          "err": 0.169
+        },
+        {
+          "mjd": 61370.49998,
+          "band": "ztf_g",
+          "ul": 0,
+          "mag": 18.767,
+          "err": 0.17
+        },
+        {
+          "mjd": 61370.50763,
+          "band": "ztf_r",
+          "ul": 0,
+          "mag": 18.659,
+          "err": 0.121
+        },
+        {
+          "mjd": 61370.53719,
+          "band": "ztf_i",
+          "ul": 1,
+          "mag": 19.339,
+          "err": 0.08
+        },
+        {
+          "mjd": 61371.44789,
+          "band": "ztf_g",
+          "ul": 0,
+          "mag": 18.731,
+          "err": 0.168
+        },
+        {
+          "mjd": 61371.50259,
+          "band": "ztf_r",
+          "ul": 0,
+          "mag": 18.71,
+          "err": 0.102
+        },
+        {
+          "mjd": 61371.53762,
+          "band": "ztf_i",
+          "ul": 1,
+          "mag": 19.6,
+          "err": 0.08
+        },
+        {
+          "mjd": 61373.44095,
+          "band": "ztf_r",
+          "ul": 1,
+          "mag": 18.51,
+          "err": 0.08
+        },
+        {
+          "mjd": 61373.48601,
+          "band": "ztf_g",
+          "ul": 0,
+          "mag": 18.679,
+          "err": 0.099
+        },
+        {
+          "mjd": 61373.53196,
+          "band": "ztf_i",
+          "ul": 1,
+          "mag": 19.498,
+          "err": 0.08
+        },
+        {
+          "mjd": 61379.44487,
+          "band": "ztf_g",
+          "ul": 0,
+          "mag": 18.827,
+          "err": 0.1
+        },
+        {
+          "mjd": 61379.4891,
+          "band": "ztf_i",
+          "ul": 1,
+          "mag": 19.402,
+          "err": 0.08
+        },
+        {
+          "mjd": 61379.54923,
+          "band": "ztf_r",
+          "ul": 0,
+          "mag": 18.69,
+          "err": 0.111
+        },
+        {
+          "mjd": 61380.44177,
+          "band": "ztf_g",
+          "ul": 0,
+          "mag": 18.61,
+          "err": 0.085
+        },
+        {
+          "mjd": 61380.49526,
+          "band": "ztf_i",
+          "ul": 1,
+          "mag": 19.482,
+          "err": 0.08
+        },
+        {
+          "mjd": 61380.53867,
+          "band": "ztf_r",
+          "ul": 0,
+          "mag": 18.678,
+          "err": 0.089
+        },
+        {
+          "mjd": 61381.46763,
+          "band": "ztf_i",
+          "ul": 1,
+          "mag": 19.154,
+          "err": 0.08
+        },
+        {
+          "mjd": 61381.49794,
+          "band": "ztf_r",
+          "ul": 0,
+          "mag": 18.564,
+          "err": 0.081
+        },
+        {
+          "mjd": 61381.54045,
+          "band": "ztf_g",
+          "ul": 0,
+          "mag": 18.587,
+          "err": 0.091
+        },
+        {
+          "mjd": 61382.46707,
+          "band": "ztf_i",
+          "ul": 1,
+          "mag": 19.206,
+          "err": 0.08
+        },
+        {
+          "mjd": 61382.50557,
+          "band": "ztf_r",
+          "ul": 0,
+          "mag": 18.517,
+          "err": 0.142
+        },
+        {
+          "mjd": 61383.47499,
+          "band": "ztf_g",
+          "ul": 0,
+          "mag": 18.539,
+          "err": 0.189
+        },
+        {
+          "mjd": 61383.49925,
+          "band": "ztf_i",
+          "ul": 1,
+          "mag": 19.401,
+          "err": 0.08
+        },
+        {
+          "mjd": 61383.52075,
+          "band": "ztf_r",
+          "ul": 0,
+          "mag": 18.555,
+          "err": 0.115
+        },
+        {
+          "mjd": 61384.44934,
+          "band": "ztf_i",
+          "ul": 1,
+          "mag": 19.39,
+          "err": 0.08
+        },
+        {
+          "mjd": 61384.57784,
+          "band": "ztf_r",
+          "ul": 0,
+          "mag": 18.632,
+          "err": 0.169
+        }
+      ],
+      "analysis": {
+        "astro_hypothesis": "CSM-Interacting SN / Flare Star / AGN Flare",
+        "anomaly_tags": [
+          "post_peak_rebrightening"
+        ],
+        "variability_amp_mag": 1.156,
+        "efolding_fade_days": 14.752,
+        "efolding_rise_days": 43.604,
+        "cross_survey_matches": [],
+        "colors": {
+          "ztf_g_minus_ztf_r": 0.108
+        }
+      }
+    },
+    {
+      "target_id": "ZTF19aadeufw",
+      "ra_deg": 154.87486,
+      "dec_deg": 2.00703,
+      "mag_ab": 17.025,
+      "mag_dered": 17.025,
+      "band": "ztf_r",
+      "survey": "ZTF",
+      "latest_mjd": 61384.57784,
+      "tier": "F_4",
+      "tier_score": 46.0,
+      "effective_priority": 3.0,
+      "detection_count": 25,
+      "upper_limit_count": 10,
+      "lease_node": null,
+      "regime": "mover_candidate",
+      "confidence": 0.8,
+      "cadence_hr": 24.0,
+      "rationale": "The provided photometric features suggest a transient event, and the absence of recent upper limits indicates a potential candidate for a mover. The recommended cadence of 24 hours is based on the typical variability of such events.",
+      "epochs": [
+        {
+          "mjd": 61127.39564,
+          "band": "ztf_r",
+          "ul": 0,
+          "mag": 17.251,
+          "err": 0.06
+        },
+        {
+          "mjd": 61132.31701,
+          "band": "ztf_g",
+          "ul": 0,
+          "mag": 17.954,
+          "err": 0.076
+        },
+        {
+          "mjd": 61135.18687,
+          "band": "ztf_r",
+          "ul": 0,
+          "mag": 17.421,
+          "err": 0.093
+        },
+        {
+          "mjd": 61135.22594,
+          "band": "ztf_g",
+          "ul": 0,
+          "mag": 18.659,
+          "err": 0.109
+        },
+        {
+          "mjd": 61138.21392,
+          "band": "ztf_g",
+          "ul": 0,
+          "mag": 18.114,
+          "err": 0.071
+        },
+        {
+          "mjd": 61146.25273,
+          "band": "ztf_g",
+          "ul": 0,
+          "mag": 18.213,
+          "err": 0.089
+        },
+        {
+          "mjd": 61147.28045,
+          "band": "ztf_r",
+          "ul": 0,
+          "mag": 17.78,
+          "err": 0.129
+        },
+        {
+          "mjd": 61153.30021,
+          "band": "ztf_g",
+          "ul": 0,
+          "mag": 18.89,
+          "err": 0.165
+        },
+        {
+          "mjd": 61161.25639,
+          "band": "ztf_r",
+          "ul": 0,
+          "mag": 17.571,
+          "err": 0.096
+        },
+        {
+          "mjd": 61168.19291,
+          "band": "ztf_g",
+          "ul": 0,
+          "mag": 18.045,
+          "err": 0.092
+        },
+        {
+          "mjd": 61320.53097,
+          "band": "ztf_r",
+          "ul": 0,
+          "mag": 17.079,
+          "err": 0.094
+        },
+        {
+          "mjd": 61320.53097,
+          "band": "ztf_r",
+          "ul": 0,
+          "mag": 17.079,
+          "err": 0.094
+        },
+        {
+          "mjd": 61347.53345,
+          "band": "ztf_r",
+          "ul": 0,
+          "mag": 18.114,
+          "err": 0.124
+        },
+        {
+          "mjd": 61370.49998,
+          "band": "ztf_g",
+          "ul": 0,
+          "mag": 17.733,
+          "err": 0.07
+        },
+        {
+          "mjd": 61370.50763,
+          "band": "ztf_r",
+          "ul": 0,
+          "mag": 16.854,
+          "err": 0.063
+        },
+        {
+          "mjd": 61371.44789,
+          "band": "ztf_g",
+          "ul": 0,
+          "mag": 18.202,
+          "err": 0.123
+        },
+        {
+          "mjd": 61371.50259,
+          "band": "ztf_r",
+          "ul": 1,
+          "mag": 19.669,
+          "err": 0.08
+        },
+        {
+          "mjd": 61371.53762,
+          "band": "ztf_i",
+          "ul": 1,
+          "mag": 19.473,
+          "err": 0.08
+        },
+        {
+          "mjd": 61373.48601,
+          "band": "ztf_g",
+          "ul": 0,
+          "mag": 18.257,
+          "err": 0.09
+        },
+        {
+          "mjd": 61373.53196,
+          "band": "ztf_i",
+          "ul": 1,
+          "mag": 19.104,
+          "err": 0.08
+        },
+        {
+          "mjd": 61379.44487,
+          "band": "ztf_g",
+          "ul": 1,
+          "mag": 20.024,
+          "err": 0.08
+        },
+        {
+          "mjd": 61379.4891,
+          "band": "ztf_i",
+          "ul": 1,
+          "mag": 19.387,
+          "err": 0.08
+        },
+        {
+          "mjd": 61379.54923,
+          "band": "ztf_r",
+          "ul": 0,
+          "mag": 17.047,
+          "err": 0.053
+        },
+        {
+          "mjd": 61380.44177,
+          "band": "ztf_g",
+          "ul": 0,
+          "mag": 18.004,
+          "err": 0.088
+        },
+        {
+          "mjd": 61380.49526,
+          "band": "ztf_i",
+          "ul": 1,
+          "mag": 19.48,
+          "err": 0.08
+        },
+        {
+          "mjd": 61380.53867,
+          "band": "ztf_r",
+          "ul": 0,
+          "mag": 17.029,
+          "err": 0.06
+        },
+        {
+          "mjd": 61381.46763,
+          "band": "ztf_i",
+          "ul": 1,
+          "mag": 19.024,
+          "err": 0.08
+        },
+        {
+          "mjd": 61381.49794,
+          "band": "ztf_r",
+          "ul": 0,
+          "mag": 17.201,
+          "err": 0.061
+        },
+        {
+          "mjd": 61381.54045,
+          "band": "ztf_g",
+          "ul": 0,
+          "mag": 18.081,
+          "err": 0.072
+        },
+        {
+          "mjd": 61382.46707,
+          "band": "ztf_i",
+          "ul": 1,
+          "mag": 19.021,
+          "err": 0.08
+        },
+        {
+          "mjd": 61383.47499,
+          "band": "ztf_g",
+          "ul": 0,
+          "mag": 18.237,
+          "err": 0.115
+        },
+        {
+          "mjd": 61383.49925,
+          "band": "ztf_i",
+          "ul": 1,
+          "mag": 19.226,
+          "err": 0.08
+        },
+        {
+          "mjd": 61383.52075,
+          "band": "ztf_r",
+          "ul": 0,
+          "mag": 17.108,
+          "err": 0.06
+        },
+        {
+          "mjd": 61384.44934,
+          "band": "ztf_i",
+          "ul": 1,
+          "mag": 19.058,
+          "err": 0.08
+        },
+        {
+          "mjd": 61384.57784,
+          "band": "ztf_r",
+          "ul": 0,
+          "mag": 17.025,
+          "err": 0.08
+        }
+      ],
+      "analysis": {
+        "astro_hypothesis": "CSM-Interacting SN / Flare Star / AGN Flare",
+        "anomaly_tags": [
+          "post_peak_rebrightening",
+          "high_amplitude_outburst"
+        ],
+        "variability_amp_mag": 2.036,
+        "efolding_fade_days": 13.437,
+        "efolding_rise_days": 13.778,
+        "cross_survey_matches": [],
+        "colors": {
+          "ztf_g_minus_ztf_r": 0.878
+        }
+      }
+    },
+    {
+      "target_id": "ZTF18aczdwzn",
+      "ra_deg": 157.6358,
+      "dec_deg": 1.8172,
+      "mag_ab": 17.211,
+      "mag_dered": 17.211,
+      "band": "ztf_r",
+      "survey": "ZTF",
+      "latest_mjd": 61384.57784,
+      "tier": "F_3",
+      "tier_score": 34.0,
+      "effective_priority": 2.0,
+      "detection_count": 25,
+      "upper_limit_count": 10,
+      "lease_node": null,
+      "regime": "mover_candidate",
+      "confidence": 0.0,
+      "cadence_hr": 24.0,
+      "rationale": "The provided photometric features suggest an extragalactic transient, but the lack of recent upper limits and the presence of variability hints towards a variable candidate. A cadence of 24 hours is recommended to monitor the transient's behavior and determine its physical regime.",
+      "epochs": [
+        {
+          "mjd": 61153.30021,
+          "band": "ztf_g",
+          "ul": 0,
+          "mag": 17.575,
+          "err": 0.077
+        },
+        {
+          "mjd": 61155.18401,
+          "band": "ztf_g",
+          "ul": 0,
+          "mag": 16.933,
+          "err": 0.066
+        },
+        {
+          "mjd": 61155.21434,
+          "band": "ztf_r",
+          "ul": 0,
+          "mag": 16.831,
+          "err": 0.057
+        },
+        {
+          "mjd": 61159.18444,
+          "band": "ztf_i",
+          "ul": 0,
+          "mag": 17.278,
+          "err": 0.115
+        },
+        {
+          "mjd": 61161.2998,
+          "band": "ztf_g",
+          "ul": 0,
+          "mag": 17.53,
+          "err": 0.096
+        },
+        {
+          "mjd": 61162.17115,
+          "band": "ztf_g",
+          "ul": 0,
+          "mag": 16.899,
+          "err": 0.055
+        },
+        {
+          "mjd": 61167.16957,
+          "band": "ztf_i",
+          "ul": 0,
+          "mag": 17.541,
+          "err": 0.098
+        },
+        {
+          "mjd": 61168.17091,
+          "band": "ztf_r",
+          "ul": 0,
+          "mag": 16.773,
+          "err": 0.07
+        },
+        {
+          "mjd": 61168.17091,
+          "band": "ztf_r",
+          "ul": 0,
+          "mag": 16.888,
+          "err": 0.027
+        },
+        {
+          "mjd": 61169.16698,
+          "band": "ztf_g",
+          "ul": 0,
+          "mag": 16.861,
+          "err": 0.05
+        },
+        {
+          "mjd": 61169.16698,
+          "band": "ztf_g",
+          "ul": 0,
+          "mag": 16.867,
+          "err": 0.022
+        },
+        {
+          "mjd": 61170.18561,
+          "band": "ztf_r",
+          "ul": 0,
+          "mag": 17.059,
+          "err": 0.13
+        },
+        {
+          "mjd": 61320.53097,
+          "band": "ztf_r",
+          "ul": 0,
+          "mag": 16.937,
+          "err": 0.077
+        },
+        {
+          "mjd": 61320.53097,
+          "band": "ztf_r",
+          "ul": 0,
+          "mag": 16.937,
+          "err": 0.077
+        },
+        {
+          "mjd": 61321.5319,
+          "band": "ztf_r",
+          "ul": 0,
+          "mag": 16.756,
+          "err": 0.046
+        },
+        {
+          "mjd": 61321.53693,
+          "band": "ztf_r",
+          "ul": 0,
+          "mag": 16.645,
+          "err": 0.1
+        },
+        {
+          "mjd": 61321.54192,
+          "band": "ztf_r",
+          "ul": 0,
+          "mag": 16.537,
+          "err": 0.058
+        },
+        {
+          "mjd": 61338.53639,
+          "band": "ztf_r",
+          "ul": 0,
+          "mag": 16.837,
+          "err": 0.079
+        },
+        {
+          "mjd": 61370.49998,
+          "band": "ztf_g",
+          "ul": 0,
+          "mag": 17.102,
+          "err": 0.053
+        },
+        {
+          "mjd": 61373.48601,
+          "band": "ztf_g",
+          "ul": 0,
+          "mag": 16.917,
+          "err": 0.045
+        },
+        {
+          "mjd": 61379.44487,
+          "band": "ztf_g",
+          "ul": 0,
+          "mag": 17.262,
+          "err": 0.074
+        },
+        {
+          "mjd": 61379.54923,
+          "band": "ztf_r",
+          "ul": 1,
+          "mag": 19.914,
+          "err": 0.08
+        },
+        {
+          "mjd": 61380.44177,
+          "band": "ztf_g",
+          "ul": 1,
+          "mag": 20.064,
+          "err": 0.08
+        },
+        {
+          "mjd": 61380.49526,
+          "band": "ztf_i",
+          "ul": 1,
+          "mag": 19.458,
+          "err": 0.08
+        },
+        {
+          "mjd": 61380.53867,
+          "band": "ztf_r",
+          "ul": 1,
+          "mag": 20.036,
+          "err": 0.08
+        },
+        {
+          "mjd": 61381.46763,
+          "band": "ztf_i",
+          "ul": 1,
+          "mag": 19.084,
+          "err": 0.08
+        },
+        {
+          "mjd": 61381.49794,
+          "band": "ztf_r",
+          "ul": 1,
+          "mag": 19.999,
+          "err": 0.08
+        },
+        {
+          "mjd": 61381.54045,
+          "band": "ztf_g",
+          "ul": 1,
+          "mag": 20.037,
+          "err": 0.08
+        },
+        {
+          "mjd": 61382.46707,
+          "band": "ztf_i",
+          "ul": 0,
+          "mag": 17.772,
+          "err": 0.073
+        },
+        {
+          "mjd": 61382.50557,
+          "band": "ztf_r",
+          "ul": 1,
+          "mag": 19.373,
+          "err": 0.08
+        },
+        {
+          "mjd": 61383.47499,
+          "band": "ztf_g",
+          "ul": 0,
+          "mag": 17.031,
+          "err": 0.057
+        },
+        {
+          "mjd": 61383.49925,
+          "band": "ztf_i",
+          "ul": 1,
+          "mag": 19.366,
+          "err": 0.08
+        },
+        {
+          "mjd": 61383.52075,
+          "band": "ztf_r",
+          "ul": 1,
+          "mag": 19.869,
+          "err": 0.08
+        },
+        {
+          "mjd": 61384.44934,
+          "band": "ztf_i",
+          "ul": 0,
+          "mag": 17.624,
+          "err": 0.101
+        },
+        {
+          "mjd": 61384.57784,
+          "band": "ztf_r",
+          "ul": 0,
+          "mag": 17.211,
+          "err": 0.074
+        }
+      ],
+      "analysis": {
+        "astro_hypothesis": "Extragalactic Transient / Variable Candidate",
+        "anomaly_tags": [
+          "high_amplitude_outburst"
+        ],
+        "variability_amp_mag": 1.235,
+        "efolding_fade_days": 101.471,
+        "efolding_rise_days": 14.496,
+        "cross_survey_matches": [],
+        "colors": {
+          "ztf_g_minus_ztf_r": 0.102,
+          "ztf_i_minus_ztf_r": 0.413
+        }
+      }
+    },
     {
       "target_id": "ZTF26aclfonf",
       "ra_deg": 154.76132,
@@ -44,6 +3556,85 @@
       "confidence": null,
       "cadence_hr": null,
       "rationale": "",
+      "epochs": [
+        {
+          "mjd": 61382.50557,
+          "band": "ztf_r",
+          "ul": 1,
+          "mag": 19.422,
+          "err": 0.08
+        },
+        {
+          "mjd": 61382.52359,
+          "band": "ztf_g",
+          "ul": 1,
+          "mag": 19.672,
+          "err": 0.08
+        },
+        {
+          "mjd": 61383.47499,
+          "band": "ztf_g",
+          "ul": 1,
+          "mag": 19.725,
+          "err": 0.08
+        },
+        {
+          "mjd": 61383.47734,
+          "band": "ztf_g",
+          "ul": 1,
+          "mag": 19.563,
+          "err": 0.08
+        },
+        {
+          "mjd": 61383.49311,
+          "band": "ztf_i",
+          "ul": 1,
+          "mag": 19.229,
+          "err": 0.08
+        },
+        {
+          "mjd": 61383.52075,
+          "band": "ztf_r",
+          "ul": 1,
+          "mag": 19.849,
+          "err": 0.08
+        },
+        {
+          "mjd": 61383.52266,
+          "band": "ztf_r",
+          "ul": 1,
+          "mag": 19.694,
+          "err": 0.08
+        },
+        {
+          "mjd": 61384.44839,
+          "band": "ztf_i",
+          "ul": 1,
+          "mag": 19.305,
+          "err": 0.08
+        },
+        {
+          "mjd": 61384.50197,
+          "band": "ztf_g",
+          "ul": 1,
+          "mag": 20.309,
+          "err": 0.08
+        },
+        {
+          "mjd": 61384.5245,
+          "band": "ztf_r",
+          "ul": 1,
+          "mag": 20.015,
+          "err": 0.08
+        },
+        {
+          "mjd": 61384.57784,
+          "band": "ztf_r",
+          "ul": 0,
+          "mag": 18.545,
+          "err": 0.183
+        }
+      ],
       "analysis": {
         "astro_hypothesis": "Extragalactic Transient / Variable Candidate",
         "anomaly_tags": [],
@@ -73,6 +3664,85 @@
       "confidence": null,
       "cadence_hr": null,
       "rationale": "",
+      "epochs": [
+        {
+          "mjd": 61379.44487,
+          "band": "ztf_g",
+          "ul": 1,
+          "mag": 19.995,
+          "err": 0.08
+        },
+        {
+          "mjd": 61379.54923,
+          "band": "ztf_r",
+          "ul": 1,
+          "mag": 19.884,
+          "err": 0.08
+        },
+        {
+          "mjd": 61380.44177,
+          "band": "ztf_g",
+          "ul": 1,
+          "mag": 20.198,
+          "err": 0.08
+        },
+        {
+          "mjd": 61380.53867,
+          "band": "ztf_r",
+          "ul": 1,
+          "mag": 20.165,
+          "err": 0.08
+        },
+        {
+          "mjd": 61381.49794,
+          "band": "ztf_r",
+          "ul": 1,
+          "mag": 19.955,
+          "err": 0.08
+        },
+        {
+          "mjd": 61381.54045,
+          "band": "ztf_g",
+          "ul": 1,
+          "mag": 20.158,
+          "err": 0.08
+        },
+        {
+          "mjd": 61382.50557,
+          "band": "ztf_r",
+          "ul": 1,
+          "mag": 19.501,
+          "err": 0.08
+        },
+        {
+          "mjd": 61383.47499,
+          "band": "ztf_g",
+          "ul": 1,
+          "mag": 19.73,
+          "err": 0.08
+        },
+        {
+          "mjd": 61383.52075,
+          "band": "ztf_r",
+          "ul": 1,
+          "mag": 19.908,
+          "err": 0.08
+        },
+        {
+          "mjd": 61384.57591,
+          "band": "ztf_r",
+          "ul": 1,
+          "mag": 19.092,
+          "err": 0.08
+        },
+        {
+          "mjd": 61384.57784,
+          "band": "ztf_r",
+          "ul": 0,
+          "mag": 18.269,
+          "err": 0.177
+        }
+      ],
       "analysis": {
         "astro_hypothesis": "Extragalactic Transient / Variable Candidate",
         "anomaly_tags": [],
@@ -102,6 +3772,85 @@
       "confidence": null,
       "cadence_hr": null,
       "rationale": "",
+      "epochs": [
+        {
+          "mjd": 61380.53867,
+          "band": "ztf_r",
+          "ul": 1,
+          "mag": 19.961,
+          "err": 0.08
+        },
+        {
+          "mjd": 61381.46763,
+          "band": "ztf_i",
+          "ul": 1,
+          "mag": 18.814,
+          "err": 0.08
+        },
+        {
+          "mjd": 61381.49794,
+          "band": "ztf_r",
+          "ul": 1,
+          "mag": 19.885,
+          "err": 0.08
+        },
+        {
+          "mjd": 61381.54045,
+          "band": "ztf_g",
+          "ul": 1,
+          "mag": 20.056,
+          "err": 0.08
+        },
+        {
+          "mjd": 61382.46707,
+          "band": "ztf_i",
+          "ul": 1,
+          "mag": 18.95,
+          "err": 0.08
+        },
+        {
+          "mjd": 61382.50557,
+          "band": "ztf_r",
+          "ul": 1,
+          "mag": 19.13,
+          "err": 0.08
+        },
+        {
+          "mjd": 61383.47499,
+          "band": "ztf_g",
+          "ul": 1,
+          "mag": 19.452,
+          "err": 0.08
+        },
+        {
+          "mjd": 61383.49925,
+          "band": "ztf_i",
+          "ul": 1,
+          "mag": 19.104,
+          "err": 0.08
+        },
+        {
+          "mjd": 61383.52075,
+          "band": "ztf_r",
+          "ul": 1,
+          "mag": 19.675,
+          "err": 0.08
+        },
+        {
+          "mjd": 61384.44934,
+          "band": "ztf_i",
+          "ul": 1,
+          "mag": 19.078,
+          "err": 0.08
+        },
+        {
+          "mjd": 61384.57784,
+          "band": "ztf_r",
+          "ul": 0,
+          "mag": 18.081,
+          "err": 0.153
+        }
+      ],
       "analysis": {
         "astro_hypothesis": "Extragalactic Transient / Variable Candidate",
         "anomaly_tags": [],
@@ -131,6 +3880,85 @@
       "confidence": null,
       "cadence_hr": null,
       "rationale": "",
+      "epochs": [
+        {
+          "mjd": 61382.50463,
+          "band": "ztf_r",
+          "ul": 1,
+          "mag": 19.443,
+          "err": 0.08
+        },
+        {
+          "mjd": 61382.50557,
+          "band": "ztf_r",
+          "ul": 1,
+          "mag": 19.405,
+          "err": 0.08
+        },
+        {
+          "mjd": 61382.52359,
+          "band": "ztf_g",
+          "ul": 1,
+          "mag": 19.887,
+          "err": 0.08
+        },
+        {
+          "mjd": 61383.47499,
+          "band": "ztf_g",
+          "ul": 1,
+          "mag": 19.741,
+          "err": 0.08
+        },
+        {
+          "mjd": 61383.47734,
+          "band": "ztf_g",
+          "ul": 1,
+          "mag": 19.704,
+          "err": 0.08
+        },
+        {
+          "mjd": 61383.49311,
+          "band": "ztf_i",
+          "ul": 1,
+          "mag": 19.415,
+          "err": 0.08
+        },
+        {
+          "mjd": 61383.49925,
+          "band": "ztf_i",
+          "ul": 1,
+          "mag": 19.434,
+          "err": 0.08
+        },
+        {
+          "mjd": 61383.52075,
+          "band": "ztf_r",
+          "ul": 1,
+          "mag": 19.798,
+          "err": 0.08
+        },
+        {
+          "mjd": 61383.52266,
+          "band": "ztf_r",
+          "ul": 1,
+          "mag": 19.794,
+          "err": 0.08
+        },
+        {
+          "mjd": 61384.44934,
+          "band": "ztf_i",
+          "ul": 1,
+          "mag": 19.412,
+          "err": 0.08
+        },
+        {
+          "mjd": 61384.57784,
+          "band": "ztf_r",
+          "ul": 0,
+          "mag": 18.956,
+          "err": 0.214
+        }
+      ],
       "analysis": {
         "astro_hypothesis": "Extragalactic Transient / Variable Candidate",
         "anomaly_tags": [],
@@ -160,6 +3988,1456 @@
       "confidence": null,
       "cadence_hr": null,
       "rationale": "",
+      "epochs": [
+        {
+          "mjd": 61383.47499,
+          "band": "ztf_g",
+          "ul": 1,
+          "mag": 19.743,
+          "err": 0.08
+        },
+        {
+          "mjd": 61383.47734,
+          "band": "ztf_g",
+          "ul": 1,
+          "mag": 19.534,
+          "err": 0.08
+        },
+        {
+          "mjd": 61383.49311,
+          "band": "ztf_i",
+          "ul": 1,
+          "mag": 19.332,
+          "err": 0.08
+        },
+        {
+          "mjd": 61383.49925,
+          "band": "ztf_i",
+          "ul": 1,
+          "mag": 19.383,
+          "err": 0.08
+        },
+        {
+          "mjd": 61383.52075,
+          "band": "ztf_r",
+          "ul": 1,
+          "mag": 19.849,
+          "err": 0.08
+        },
+        {
+          "mjd": 61383.52266,
+          "band": "ztf_r",
+          "ul": 1,
+          "mag": 19.782,
+          "err": 0.08
+        },
+        {
+          "mjd": 61384.44839,
+          "band": "ztf_i",
+          "ul": 1,
+          "mag": 19.416,
+          "err": 0.08
+        },
+        {
+          "mjd": 61384.44934,
+          "band": "ztf_i",
+          "ul": 1,
+          "mag": 19.342,
+          "err": 0.08
+        },
+        {
+          "mjd": 61384.50197,
+          "band": "ztf_g",
+          "ul": 1,
+          "mag": 20.392,
+          "err": 0.08
+        },
+        {
+          "mjd": 61384.5245,
+          "band": "ztf_r",
+          "ul": 1,
+          "mag": 20.163,
+          "err": 0.08
+        },
+        {
+          "mjd": 61384.57784,
+          "band": "ztf_r",
+          "ul": 0,
+          "mag": 17.511,
+          "err": 0.204
+        }
+      ],
+      "analysis": {
+        "astro_hypothesis": "Extragalactic Transient / Variable Candidate",
+        "anomaly_tags": [
+          "deep_upper_limit_breakout"
+        ],
+        "variability_amp_mag": 0.0,
+        "efolding_fade_days": null,
+        "efolding_rise_days": null,
+        "cross_survey_matches": [],
+        "colors": {}
+      }
+    },
+    {
+      "target_id": "ZTF26aclfoka",
+      "ra_deg": 156.66788,
+      "dec_deg": 0.90015,
+      "mag_ab": 18.767,
+      "mag_dered": 18.767,
+      "band": "ztf_r",
+      "survey": "ZTF",
+      "latest_mjd": 61384.57784,
+      "tier": "F_1",
+      "tier_score": 0.0,
+      "effective_priority": 0.25,
+      "detection_count": 2,
+      "upper_limit_count": 10,
+      "lease_node": null,
+      "regime": "unclassified",
+      "confidence": null,
+      "cadence_hr": null,
+      "rationale": "",
+      "epochs": [
+        {
+          "mjd": 61382.50557,
+          "band": "ztf_r",
+          "ul": 1,
+          "mag": 19.334,
+          "err": 0.08
+        },
+        {
+          "mjd": 61383.47499,
+          "band": "ztf_g",
+          "ul": 1,
+          "mag": 19.745,
+          "err": 0.08
+        },
+        {
+          "mjd": 61383.47686,
+          "band": "ztf_g",
+          "ul": 1,
+          "mag": 19.538,
+          "err": 0.08
+        },
+        {
+          "mjd": 61383.49925,
+          "band": "ztf_i",
+          "ul": 1,
+          "mag": 19.356,
+          "err": 0.08
+        },
+        {
+          "mjd": 61383.49972,
+          "band": "ztf_i",
+          "ul": 1,
+          "mag": 19.217,
+          "err": 0.08
+        },
+        {
+          "mjd": 61383.52075,
+          "band": "ztf_r",
+          "ul": 1,
+          "mag": 19.843,
+          "err": 0.08
+        },
+        {
+          "mjd": 61383.52122,
+          "band": "ztf_r",
+          "ul": 1,
+          "mag": 19.838,
+          "err": 0.08
+        },
+        {
+          "mjd": 61384.44887,
+          "band": "ztf_i",
+          "ul": 1,
+          "mag": 18.954,
+          "err": 0.08
+        },
+        {
+          "mjd": 61384.44934,
+          "band": "ztf_i",
+          "ul": 1,
+          "mag": 19.197,
+          "err": 0.08
+        },
+        {
+          "mjd": 61384.50149,
+          "band": "ztf_g",
+          "ul": 1,
+          "mag": 20.127,
+          "err": 0.08
+        },
+        {
+          "mjd": 61384.5769,
+          "band": "ztf_r",
+          "ul": 0,
+          "mag": 18.774,
+          "err": 0.205
+        },
+        {
+          "mjd": 61384.57784,
+          "band": "ztf_r",
+          "ul": 0,
+          "mag": 18.767,
+          "err": 0.186
+        }
+      ],
+      "analysis": {
+        "astro_hypothesis": "Extragalactic Transient / Variable Candidate",
+        "anomaly_tags": [
+          "rapid_timescale_transient"
+        ],
+        "variability_amp_mag": 0.007,
+        "efolding_fade_days": null,
+        "efolding_rise_days": 0.146,
+        "cross_survey_matches": [],
+        "colors": {}
+      }
+    },
+    {
+      "target_id": "ZTF19aaqyihq",
+      "ra_deg": 158.39947,
+      "dec_deg": 7.59752,
+      "mag_ab": 15.954,
+      "mag_dered": 15.954,
+      "band": "ztf_r",
+      "survey": "ZTF",
+      "latest_mjd": 61384.57784,
+      "tier": "F_1",
+      "tier_score": 0.0,
+      "effective_priority": 0.25,
+      "detection_count": 6,
+      "upper_limit_count": 10,
+      "lease_node": null,
+      "regime": "unclassified",
+      "confidence": null,
+      "cadence_hr": null,
+      "rationale": "",
+      "epochs": [
+        {
+          "mjd": 58591.3574,
+          "band": "ztf_r",
+          "ul": 0,
+          "mag": 14.848,
+          "err": 0.078
+        },
+        {
+          "mjd": 58827.43966,
+          "band": "ztf_r",
+          "ul": 0,
+          "mag": 16.255,
+          "err": 0.051
+        },
+        {
+          "mjd": 59520.46675,
+          "band": "ztf_r",
+          "ul": 0,
+          "mag": 13.669,
+          "err": 0.058
+        },
+        {
+          "mjd": 59703.2777,
+          "band": "ztf_r",
+          "ul": 0,
+          "mag": 16.707,
+          "err": 0.071
+        },
+        {
+          "mjd": 61168.17091,
+          "band": "ztf_r",
+          "ul": 0,
+          "mag": 16.022,
+          "err": 0.037
+        },
+        {
+          "mjd": 61380.53867,
+          "band": "ztf_r",
+          "ul": 1,
+          "mag": 20.138,
+          "err": 0.08
+        },
+        {
+          "mjd": 61381.46763,
+          "band": "ztf_i",
+          "ul": 1,
+          "mag": 18.996,
+          "err": 0.08
+        },
+        {
+          "mjd": 61381.49794,
+          "band": "ztf_r",
+          "ul": 1,
+          "mag": 19.984,
+          "err": 0.08
+        },
+        {
+          "mjd": 61381.54045,
+          "band": "ztf_g",
+          "ul": 1,
+          "mag": 20.083,
+          "err": 0.08
+        },
+        {
+          "mjd": 61382.46707,
+          "band": "ztf_i",
+          "ul": 1,
+          "mag": 19.034,
+          "err": 0.08
+        },
+        {
+          "mjd": 61382.50557,
+          "band": "ztf_r",
+          "ul": 1,
+          "mag": 19.251,
+          "err": 0.08
+        },
+        {
+          "mjd": 61383.47499,
+          "band": "ztf_g",
+          "ul": 1,
+          "mag": 19.538,
+          "err": 0.08
+        },
+        {
+          "mjd": 61383.49925,
+          "band": "ztf_i",
+          "ul": 1,
+          "mag": 19.144,
+          "err": 0.08
+        },
+        {
+          "mjd": 61383.52075,
+          "band": "ztf_r",
+          "ul": 1,
+          "mag": 19.739,
+          "err": 0.08
+        },
+        {
+          "mjd": 61384.44934,
+          "band": "ztf_i",
+          "ul": 1,
+          "mag": 19.139,
+          "err": 0.08
+        },
+        {
+          "mjd": 61384.57784,
+          "band": "ztf_r",
+          "ul": 0,
+          "mag": 15.954,
+          "err": 0.041
+        }
+      ],
+      "analysis": {
+        "astro_hypothesis": "Extragalactic Transient / Variable Candidate",
+        "anomaly_tags": [
+          "high_amplitude_outburst"
+        ],
+        "variability_amp_mag": 3.038,
+        "efolding_fade_days": 904.78,
+        "efolding_rise_days": 3619.12,
+        "cross_survey_matches": [],
+        "colors": {}
+      }
+    },
+    {
+      "target_id": "ZTF18acxfvsz",
+      "ra_deg": 156.28219,
+      "dec_deg": 5.22636,
+      "mag_ab": 17.22,
+      "mag_dered": 17.22,
+      "band": "ztf_r",
+      "survey": "ZTF",
+      "latest_mjd": 61384.57784,
+      "tier": "F_1",
+      "tier_score": 0.0,
+      "effective_priority": 0.25,
+      "detection_count": 9,
+      "upper_limit_count": 10,
+      "lease_node": null,
+      "regime": "unclassified",
+      "confidence": null,
+      "cadence_hr": null,
+      "rationale": "",
+      "epochs": [
+        {
+          "mjd": 58467.5419,
+          "band": "ztf_r",
+          "ul": 0,
+          "mag": 16.749,
+          "err": 0.119
+        },
+        {
+          "mjd": 58901.37175,
+          "band": "ztf_r",
+          "ul": 0,
+          "mag": 17.807,
+          "err": 0.141
+        },
+        {
+          "mjd": 59199.5247,
+          "band": "ztf_g",
+          "ul": 0,
+          "mag": 18.258,
+          "err": 0.102
+        },
+        {
+          "mjd": 59249.42346,
+          "band": "ztf_g",
+          "ul": 0,
+          "mag": 18.038,
+          "err": 0.149
+        },
+        {
+          "mjd": 59367.23404,
+          "band": "ztf_g",
+          "ul": 0,
+          "mag": 16.319,
+          "err": 0.06
+        },
+        {
+          "mjd": 59497.5305,
+          "band": "ztf_r",
+          "ul": 0,
+          "mag": 17.292,
+          "err": 0.129
+        },
+        {
+          "mjd": 59520.46675,
+          "band": "ztf_r",
+          "ul": 0,
+          "mag": 13.317,
+          "err": 0.031
+        },
+        {
+          "mjd": 59676.34138,
+          "band": "ztf_r",
+          "ul": 0,
+          "mag": 17.63,
+          "err": 0.16
+        },
+        {
+          "mjd": 61380.53867,
+          "band": "ztf_r",
+          "ul": 1,
+          "mag": 20.164,
+          "err": 0.08
+        },
+        {
+          "mjd": 61381.46763,
+          "band": "ztf_i",
+          "ul": 1,
+          "mag": 19.154,
+          "err": 0.08
+        },
+        {
+          "mjd": 61381.49794,
+          "band": "ztf_r",
+          "ul": 1,
+          "mag": 20.063,
+          "err": 0.08
+        },
+        {
+          "mjd": 61381.54045,
+          "band": "ztf_g",
+          "ul": 1,
+          "mag": 20.202,
+          "err": 0.08
+        },
+        {
+          "mjd": 61382.46707,
+          "band": "ztf_i",
+          "ul": 1,
+          "mag": 19.206,
+          "err": 0.08
+        },
+        {
+          "mjd": 61382.50557,
+          "band": "ztf_r",
+          "ul": 1,
+          "mag": 19.463,
+          "err": 0.08
+        },
+        {
+          "mjd": 61383.47499,
+          "band": "ztf_g",
+          "ul": 1,
+          "mag": 19.556,
+          "err": 0.08
+        },
+        {
+          "mjd": 61383.49925,
+          "band": "ztf_i",
+          "ul": 1,
+          "mag": 19.401,
+          "err": 0.08
+        },
+        {
+          "mjd": 61383.52075,
+          "band": "ztf_r",
+          "ul": 1,
+          "mag": 19.795,
+          "err": 0.08
+        },
+        {
+          "mjd": 61384.44934,
+          "band": "ztf_i",
+          "ul": 1,
+          "mag": 19.39,
+          "err": 0.08
+        },
+        {
+          "mjd": 61384.57784,
+          "band": "ztf_r",
+          "ul": 0,
+          "mag": 17.22,
+          "err": 0.155
+        }
+      ],
+      "analysis": {
+        "astro_hypothesis": "Extragalactic Transient / Variable Candidate",
+        "anomaly_tags": [
+          "high_amplitude_outburst"
+        ],
+        "variability_amp_mag": 4.941,
+        "efolding_fade_days": 517.017,
+        "efolding_rise_days": 74.365,
+        "cross_survey_matches": [],
+        "colors": {}
+      }
+    },
+    {
+      "target_id": "ZTF19aahjafe",
+      "ra_deg": 155.31449,
+      "dec_deg": 5.53111,
+      "mag_ab": 17.576,
+      "mag_dered": 17.576,
+      "band": "ztf_r",
+      "survey": "ZTF",
+      "latest_mjd": 61384.57784,
+      "tier": "F_1",
+      "tier_score": 0.0,
+      "effective_priority": 0.25,
+      "detection_count": 9,
+      "upper_limit_count": 10,
+      "lease_node": null,
+      "regime": "unclassified",
+      "confidence": null,
+      "cadence_hr": null,
+      "rationale": "",
+      "epochs": [
+        {
+          "mjd": 58514.45724,
+          "band": "ztf_g",
+          "ul": 0,
+          "mag": 16.117,
+          "err": 0.08
+        },
+        {
+          "mjd": 58543.27765,
+          "band": "ztf_g",
+          "ul": 0,
+          "mag": 17.088,
+          "err": 0.144
+        },
+        {
+          "mjd": 59367.23404,
+          "band": "ztf_g",
+          "ul": 0,
+          "mag": 16.219,
+          "err": 0.026
+        },
+        {
+          "mjd": 59367.23404,
+          "band": "ztf_g",
+          "ul": 0,
+          "mag": 16.204,
+          "err": 0.025
+        },
+        {
+          "mjd": 59695.25686,
+          "band": "ztf_g",
+          "ul": 0,
+          "mag": 15.925,
+          "err": 0.04
+        },
+        {
+          "mjd": 60953.53913,
+          "band": "ztf_r",
+          "ul": 0,
+          "mag": 16.254,
+          "err": 0.047
+        },
+        {
+          "mjd": 60958.52932,
+          "band": "ztf_r",
+          "ul": 0,
+          "mag": 15.463,
+          "err": 0.116
+        },
+        {
+          "mjd": 61173.26729,
+          "band": "ztf_g",
+          "ul": 0,
+          "mag": 16.588,
+          "err": 0.094
+        },
+        {
+          "mjd": 61380.53867,
+          "band": "ztf_r",
+          "ul": 1,
+          "mag": 20.24,
+          "err": 0.08
+        },
+        {
+          "mjd": 61381.46763,
+          "band": "ztf_i",
+          "ul": 1,
+          "mag": 19.276,
+          "err": 0.08
+        },
+        {
+          "mjd": 61381.49794,
+          "band": "ztf_r",
+          "ul": 1,
+          "mag": 20.067,
+          "err": 0.08
+        },
+        {
+          "mjd": 61381.54045,
+          "band": "ztf_g",
+          "ul": 1,
+          "mag": 20.222,
+          "err": 0.08
+        },
+        {
+          "mjd": 61382.46707,
+          "band": "ztf_i",
+          "ul": 1,
+          "mag": 19.188,
+          "err": 0.08
+        },
+        {
+          "mjd": 61382.50557,
+          "band": "ztf_r",
+          "ul": 1,
+          "mag": 19.531,
+          "err": 0.08
+        },
+        {
+          "mjd": 61383.47499,
+          "band": "ztf_g",
+          "ul": 1,
+          "mag": 19.766,
+          "err": 0.08
+        },
+        {
+          "mjd": 61383.49925,
+          "band": "ztf_i",
+          "ul": 1,
+          "mag": 19.394,
+          "err": 0.08
+        },
+        {
+          "mjd": 61383.52075,
+          "band": "ztf_r",
+          "ul": 1,
+          "mag": 19.928,
+          "err": 0.08
+        },
+        {
+          "mjd": 61384.44934,
+          "band": "ztf_i",
+          "ul": 1,
+          "mag": 19.362,
+          "err": 0.08
+        },
+        {
+          "mjd": 61384.57784,
+          "band": "ztf_r",
+          "ul": 0,
+          "mag": 17.576,
+          "err": 0.207
+        }
+      ],
+      "analysis": {
+        "astro_hypothesis": "CSM-Interacting SN / Flare Star / AGN Flare",
+        "anomaly_tags": [
+          "post_peak_rebrightening",
+          "high_amplitude_outburst"
+        ],
+        "variability_amp_mag": 2.113,
+        "efolding_fade_days": 217.147,
+        "efolding_rise_days": null,
+        "cross_survey_matches": [],
+        "colors": {}
+      }
+    },
+    {
+      "target_id": "ZTF22aabitbe",
+      "ra_deg": 161.68537,
+      "dec_deg": 5.06978,
+      "mag_ab": 18.396,
+      "mag_dered": 18.396,
+      "band": "ztf_r",
+      "survey": "ZTF",
+      "latest_mjd": 61384.57784,
+      "tier": "F_1",
+      "tier_score": 0.0,
+      "effective_priority": 0.25,
+      "detection_count": 2,
+      "upper_limit_count": 10,
+      "lease_node": null,
+      "regime": "unclassified",
+      "confidence": null,
+      "cadence_hr": null,
+      "rationale": "",
+      "epochs": [
+        {
+          "mjd": 59629.33779,
+          "band": "ztf_r",
+          "ul": 0,
+          "mag": 18.821,
+          "err": 0.145
+        },
+        {
+          "mjd": 61383.47309,
+          "band": "ztf_g",
+          "ul": 1,
+          "mag": 19.688,
+          "err": 0.08
+        },
+        {
+          "mjd": 61383.47499,
+          "band": "ztf_g",
+          "ul": 1,
+          "mag": 19.564,
+          "err": 0.08
+        },
+        {
+          "mjd": 61383.49831,
+          "band": "ztf_i",
+          "ul": 1,
+          "mag": 19.413,
+          "err": 0.08
+        },
+        {
+          "mjd": 61383.49925,
+          "band": "ztf_i",
+          "ul": 1,
+          "mag": 19.328,
+          "err": 0.08
+        },
+        {
+          "mjd": 61383.51838,
+          "band": "ztf_r",
+          "ul": 1,
+          "mag": 19.713,
+          "err": 0.08
+        },
+        {
+          "mjd": 61383.52075,
+          "band": "ztf_r",
+          "ul": 1,
+          "mag": 19.605,
+          "err": 0.08
+        },
+        {
+          "mjd": 61384.44934,
+          "band": "ztf_i",
+          "ul": 1,
+          "mag": 19.212,
+          "err": 0.08
+        },
+        {
+          "mjd": 61384.45359,
+          "band": "ztf_i",
+          "ul": 1,
+          "mag": 19.357,
+          "err": 0.08
+        },
+        {
+          "mjd": 61384.48247,
+          "band": "ztf_g",
+          "ul": 1,
+          "mag": 20.38,
+          "err": 0.08
+        },
+        {
+          "mjd": 61384.5438,
+          "band": "ztf_r",
+          "ul": 1,
+          "mag": 20.235,
+          "err": 0.08
+        },
+        {
+          "mjd": 61384.57784,
+          "band": "ztf_r",
+          "ul": 0,
+          "mag": 18.396,
+          "err": 0.216
+        }
+      ],
+      "analysis": {
+        "astro_hypothesis": "Extragalactic Transient / Variable Candidate",
+        "anomaly_tags": [],
+        "variability_amp_mag": 0.425,
+        "efolding_fade_days": null,
+        "efolding_rise_days": 5428.68,
+        "cross_survey_matches": [],
+        "colors": {}
+      }
+    },
+    {
+      "target_id": "ZTF26aclfoiu",
+      "ra_deg": 156.27439,
+      "dec_deg": 3.92627,
+      "mag_ab": 17.573,
+      "mag_dered": 17.573,
+      "band": "ztf_r",
+      "survey": "ZTF",
+      "latest_mjd": 61384.57784,
+      "tier": "F_1",
+      "tier_score": 0.0,
+      "effective_priority": 0.25,
+      "detection_count": 2,
+      "upper_limit_count": 10,
+      "lease_node": null,
+      "regime": "unclassified",
+      "confidence": null,
+      "cadence_hr": null,
+      "rationale": "",
+      "epochs": [
+        {
+          "mjd": 61371.44789,
+          "band": "ztf_g",
+          "ul": 0,
+          "mag": 19.31,
+          "err": 0.304
+        },
+        {
+          "mjd": 61373.48601,
+          "band": "ztf_g",
+          "ul": 1,
+          "mag": 19.579,
+          "err": 0.08
+        },
+        {
+          "mjd": 61379.44487,
+          "band": "ztf_g",
+          "ul": 1,
+          "mag": 19.887,
+          "err": 0.08
+        },
+        {
+          "mjd": 61379.54923,
+          "band": "ztf_r",
+          "ul": 1,
+          "mag": 19.925,
+          "err": 0.08
+        },
+        {
+          "mjd": 61380.44177,
+          "band": "ztf_g",
+          "ul": 1,
+          "mag": 20.107,
+          "err": 0.08
+        },
+        {
+          "mjd": 61380.53867,
+          "band": "ztf_r",
+          "ul": 1,
+          "mag": 20.143,
+          "err": 0.08
+        },
+        {
+          "mjd": 61381.49794,
+          "band": "ztf_r",
+          "ul": 1,
+          "mag": 20.038,
+          "err": 0.08
+        },
+        {
+          "mjd": 61381.54045,
+          "band": "ztf_g",
+          "ul": 1,
+          "mag": 20.19,
+          "err": 0.08
+        },
+        {
+          "mjd": 61382.50557,
+          "band": "ztf_r",
+          "ul": 1,
+          "mag": 19.419,
+          "err": 0.08
+        },
+        {
+          "mjd": 61383.47499,
+          "band": "ztf_g",
+          "ul": 1,
+          "mag": 19.7,
+          "err": 0.08
+        },
+        {
+          "mjd": 61383.52075,
+          "band": "ztf_r",
+          "ul": 1,
+          "mag": 19.849,
+          "err": 0.08
+        },
+        {
+          "mjd": 61384.57784,
+          "band": "ztf_r",
+          "ul": 0,
+          "mag": 17.573,
+          "err": 0.18
+        }
+      ],
+      "analysis": {
+        "astro_hypothesis": "Extragalactic Transient / Variable Candidate",
+        "anomaly_tags": [
+          "high_amplitude_outburst"
+        ],
+        "variability_amp_mag": 1.737,
+        "efolding_fade_days": null,
+        "efolding_rise_days": null,
+        "cross_survey_matches": [],
+        "colors": {}
+      }
+    },
+    {
+      "target_id": "ZTF26aclfoij",
+      "ra_deg": 155.97136,
+      "dec_deg": 3.88705,
+      "mag_ab": 18.808,
+      "mag_dered": 18.808,
+      "band": "ztf_r",
+      "survey": "ZTF",
+      "latest_mjd": 61384.57784,
+      "tier": "F_1",
+      "tier_score": 0.0,
+      "effective_priority": 0.25,
+      "detection_count": 1,
+      "upper_limit_count": 10,
+      "lease_node": null,
+      "regime": "unclassified",
+      "confidence": null,
+      "cadence_hr": null,
+      "rationale": "",
+      "epochs": [
+        {
+          "mjd": 61380.53867,
+          "band": "ztf_r",
+          "ul": 1,
+          "mag": 20.225,
+          "err": 0.08
+        },
+        {
+          "mjd": 61381.46763,
+          "band": "ztf_i",
+          "ul": 1,
+          "mag": 19.247,
+          "err": 0.08
+        },
+        {
+          "mjd": 61381.49794,
+          "band": "ztf_r",
+          "ul": 1,
+          "mag": 20.076,
+          "err": 0.08
+        },
+        {
+          "mjd": 61381.54045,
+          "band": "ztf_g",
+          "ul": 1,
+          "mag": 20.215,
+          "err": 0.08
+        },
+        {
+          "mjd": 61382.46707,
+          "band": "ztf_i",
+          "ul": 1,
+          "mag": 19.213,
+          "err": 0.08
+        },
+        {
+          "mjd": 61382.50557,
+          "band": "ztf_r",
+          "ul": 1,
+          "mag": 19.504,
+          "err": 0.08
+        },
+        {
+          "mjd": 61383.47499,
+          "band": "ztf_g",
+          "ul": 1,
+          "mag": 19.799,
+          "err": 0.08
+        },
+        {
+          "mjd": 61383.49925,
+          "band": "ztf_i",
+          "ul": 1,
+          "mag": 19.435,
+          "err": 0.08
+        },
+        {
+          "mjd": 61383.52075,
+          "band": "ztf_r",
+          "ul": 1,
+          "mag": 19.93,
+          "err": 0.08
+        },
+        {
+          "mjd": 61384.44934,
+          "band": "ztf_i",
+          "ul": 1,
+          "mag": 19.441,
+          "err": 0.08
+        },
+        {
+          "mjd": 61384.57784,
+          "band": "ztf_r",
+          "ul": 0,
+          "mag": 18.808,
+          "err": 0.201
+        }
+      ],
+      "analysis": {
+        "astro_hypothesis": "Extragalactic Transient / Variable Candidate",
+        "anomaly_tags": [],
+        "variability_amp_mag": 0.0,
+        "efolding_fade_days": null,
+        "efolding_rise_days": null,
+        "cross_survey_matches": [],
+        "colors": {}
+      }
+    },
+    {
+      "target_id": "ZTF26aclfoma",
+      "ra_deg": 160.39302,
+      "dec_deg": 7.15515,
+      "mag_ab": 17.326,
+      "mag_dered": 17.326,
+      "band": "ztf_r",
+      "survey": "ZTF",
+      "latest_mjd": 61384.57784,
+      "tier": "F_1",
+      "tier_score": 0.0,
+      "effective_priority": 0.25,
+      "detection_count": 1,
+      "upper_limit_count": 10,
+      "lease_node": null,
+      "regime": "unclassified",
+      "confidence": null,
+      "cadence_hr": null,
+      "rationale": "",
+      "epochs": [
+        {
+          "mjd": 61380.53867,
+          "band": "ztf_r",
+          "ul": 1,
+          "mag": 20.037,
+          "err": 0.08
+        },
+        {
+          "mjd": 61381.46763,
+          "band": "ztf_i",
+          "ul": 1,
+          "mag": 18.956,
+          "err": 0.08
+        },
+        {
+          "mjd": 61381.49794,
+          "band": "ztf_r",
+          "ul": 1,
+          "mag": 19.937,
+          "err": 0.08
+        },
+        {
+          "mjd": 61381.54045,
+          "band": "ztf_g",
+          "ul": 1,
+          "mag": 20.137,
+          "err": 0.08
+        },
+        {
+          "mjd": 61382.46707,
+          "band": "ztf_i",
+          "ul": 1,
+          "mag": 19.078,
+          "err": 0.08
+        },
+        {
+          "mjd": 61382.50557,
+          "band": "ztf_r",
+          "ul": 1,
+          "mag": 19.187,
+          "err": 0.08
+        },
+        {
+          "mjd": 61383.47499,
+          "band": "ztf_g",
+          "ul": 1,
+          "mag": 19.484,
+          "err": 0.08
+        },
+        {
+          "mjd": 61383.49925,
+          "band": "ztf_i",
+          "ul": 1,
+          "mag": 19.186,
+          "err": 0.08
+        },
+        {
+          "mjd": 61383.52075,
+          "band": "ztf_r",
+          "ul": 1,
+          "mag": 19.711,
+          "err": 0.08
+        },
+        {
+          "mjd": 61384.44934,
+          "band": "ztf_i",
+          "ul": 1,
+          "mag": 19.173,
+          "err": 0.08
+        },
+        {
+          "mjd": 61384.57784,
+          "band": "ztf_r",
+          "ul": 0,
+          "mag": 17.326,
+          "err": 0.187
+        }
+      ],
+      "analysis": {
+        "astro_hypothesis": "Extragalactic Transient / Variable Candidate",
+        "anomaly_tags": [
+          "deep_upper_limit_breakout"
+        ],
+        "variability_amp_mag": 0.0,
+        "efolding_fade_days": null,
+        "efolding_rise_days": null,
+        "cross_survey_matches": [],
+        "colors": {}
+      }
+    },
+    {
+      "target_id": "ZTF26aclfokx",
+      "ra_deg": 159.00906,
+      "dec_deg": 6.27072,
+      "mag_ab": 18.079,
+      "mag_dered": 18.079,
+      "band": "ztf_r",
+      "survey": "ZTF",
+      "latest_mjd": 61384.57784,
+      "tier": "F_1",
+      "tier_score": 0.0,
+      "effective_priority": 0.25,
+      "detection_count": 1,
+      "upper_limit_count": 10,
+      "lease_node": null,
+      "regime": "unclassified",
+      "confidence": null,
+      "cadence_hr": null,
+      "rationale": "",
+      "epochs": [
+        {
+          "mjd": 61373.48601,
+          "band": "ztf_g",
+          "ul": 1,
+          "mag": 19.818,
+          "err": 0.08
+        },
+        {
+          "mjd": 61379.44487,
+          "band": "ztf_g",
+          "ul": 1,
+          "mag": 20.021,
+          "err": 0.08
+        },
+        {
+          "mjd": 61379.54923,
+          "band": "ztf_r",
+          "ul": 1,
+          "mag": 19.907,
+          "err": 0.08
+        },
+        {
+          "mjd": 61380.44177,
+          "band": "ztf_g",
+          "ul": 1,
+          "mag": 20.154,
+          "err": 0.08
+        },
+        {
+          "mjd": 61380.53867,
+          "band": "ztf_r",
+          "ul": 1,
+          "mag": 20.198,
+          "err": 0.08
+        },
+        {
+          "mjd": 61381.49794,
+          "band": "ztf_r",
+          "ul": 1,
+          "mag": 20.035,
+          "err": 0.08
+        },
+        {
+          "mjd": 61381.54045,
+          "band": "ztf_g",
+          "ul": 1,
+          "mag": 20.203,
+          "err": 0.08
+        },
+        {
+          "mjd": 61382.50557,
+          "band": "ztf_r",
+          "ul": 1,
+          "mag": 19.417,
+          "err": 0.08
+        },
+        {
+          "mjd": 61383.47499,
+          "band": "ztf_g",
+          "ul": 1,
+          "mag": 19.607,
+          "err": 0.08
+        },
+        {
+          "mjd": 61383.52075,
+          "band": "ztf_r",
+          "ul": 1,
+          "mag": 19.844,
+          "err": 0.08
+        },
+        {
+          "mjd": 61384.57784,
+          "band": "ztf_r",
+          "ul": 0,
+          "mag": 18.079,
+          "err": 0.143
+        }
+      ],
+      "analysis": {
+        "astro_hypothesis": "Extragalactic Transient / Variable Candidate",
+        "anomaly_tags": [],
+        "variability_amp_mag": 0.0,
+        "efolding_fade_days": null,
+        "efolding_rise_days": null,
+        "cross_survey_matches": [],
+        "colors": {}
+      }
+    },
+    {
+      "target_id": "ZTF26aclfolo",
+      "ra_deg": 155.85256,
+      "dec_deg": 7.73766,
+      "mag_ab": 18.617,
+      "mag_dered": 18.617,
+      "band": "ztf_r",
+      "survey": "ZTF",
+      "latest_mjd": 61384.57784,
+      "tier": "F_1",
+      "tier_score": 0.0,
+      "effective_priority": 0.25,
+      "detection_count": 1,
+      "upper_limit_count": 10,
+      "lease_node": null,
+      "regime": "unclassified",
+      "confidence": null,
+      "cadence_hr": null,
+      "rationale": "",
+      "epochs": [
+        {
+          "mjd": 61373.48601,
+          "band": "ztf_g",
+          "ul": 1,
+          "mag": 19.464,
+          "err": 0.08
+        },
+        {
+          "mjd": 61379.44487,
+          "band": "ztf_g",
+          "ul": 1,
+          "mag": 19.995,
+          "err": 0.08
+        },
+        {
+          "mjd": 61379.54923,
+          "band": "ztf_r",
+          "ul": 1,
+          "mag": 19.884,
+          "err": 0.08
+        },
+        {
+          "mjd": 61380.44177,
+          "band": "ztf_g",
+          "ul": 1,
+          "mag": 20.198,
+          "err": 0.08
+        },
+        {
+          "mjd": 61380.53867,
+          "band": "ztf_r",
+          "ul": 1,
+          "mag": 20.165,
+          "err": 0.08
+        },
+        {
+          "mjd": 61381.49794,
+          "band": "ztf_r",
+          "ul": 1,
+          "mag": 19.955,
+          "err": 0.08
+        },
+        {
+          "mjd": 61381.54045,
+          "band": "ztf_g",
+          "ul": 1,
+          "mag": 20.158,
+          "err": 0.08
+        },
+        {
+          "mjd": 61382.50557,
+          "band": "ztf_r",
+          "ul": 1,
+          "mag": 19.501,
+          "err": 0.08
+        },
+        {
+          "mjd": 61383.47499,
+          "band": "ztf_g",
+          "ul": 1,
+          "mag": 19.73,
+          "err": 0.08
+        },
+        {
+          "mjd": 61383.52075,
+          "band": "ztf_r",
+          "ul": 1,
+          "mag": 19.908,
+          "err": 0.08
+        },
+        {
+          "mjd": 61384.57784,
+          "band": "ztf_r",
+          "ul": 0,
+          "mag": 18.617,
+          "err": 0.195
+        }
+      ],
+      "analysis": {
+        "astro_hypothesis": "Extragalactic Transient / Variable Candidate",
+        "anomaly_tags": [],
+        "variability_amp_mag": 0.0,
+        "efolding_fade_days": null,
+        "efolding_rise_days": null,
+        "cross_survey_matches": [],
+        "colors": {}
+      }
+    },
+    {
+      "target_id": "ZTF26aclfoko",
+      "ra_deg": 161.40748,
+      "dec_deg": 7.13081,
+      "mag_ab": 17.679,
+      "mag_dered": 17.679,
+      "band": "ztf_r",
+      "survey": "ZTF",
+      "latest_mjd": 61384.57784,
+      "tier": "F_1",
+      "tier_score": 0.0,
+      "effective_priority": 0.25,
+      "detection_count": 1,
+      "upper_limit_count": 10,
+      "lease_node": null,
+      "regime": "unclassified",
+      "confidence": null,
+      "cadence_hr": null,
+      "rationale": "",
+      "epochs": [
+        {
+          "mjd": 61383.47309,
+          "band": "ztf_g",
+          "ul": 1,
+          "mag": 19.636,
+          "err": 0.08
+        },
+        {
+          "mjd": 61383.47499,
+          "band": "ztf_g",
+          "ul": 1,
+          "mag": 19.534,
+          "err": 0.08
+        },
+        {
+          "mjd": 61383.49831,
+          "band": "ztf_i",
+          "ul": 1,
+          "mag": 19.174,
+          "err": 0.08
+        },
+        {
+          "mjd": 61383.49925,
+          "band": "ztf_i",
+          "ul": 1,
+          "mag": 19.133,
+          "err": 0.08
+        },
+        {
+          "mjd": 61383.51838,
+          "band": "ztf_r",
+          "ul": 1,
+          "mag": 19.685,
+          "err": 0.08
+        },
+        {
+          "mjd": 61383.52075,
+          "band": "ztf_r",
+          "ul": 1,
+          "mag": 19.664,
+          "err": 0.08
+        },
+        {
+          "mjd": 61384.44934,
+          "band": "ztf_i",
+          "ul": 1,
+          "mag": 19.061,
+          "err": 0.08
+        },
+        {
+          "mjd": 61384.45359,
+          "band": "ztf_i",
+          "ul": 1,
+          "mag": 19.161,
+          "err": 0.08
+        },
+        {
+          "mjd": 61384.48247,
+          "band": "ztf_g",
+          "ul": 1,
+          "mag": 20.303,
+          "err": 0.08
+        },
+        {
+          "mjd": 61384.5438,
+          "band": "ztf_r",
+          "ul": 1,
+          "mag": 20.243,
+          "err": 0.08
+        },
+        {
+          "mjd": 61384.57784,
+          "band": "ztf_r",
+          "ul": 0,
+          "mag": 17.679,
+          "err": 0.083
+        }
+      ],
       "analysis": {
         "astro_hypothesis": "Extragalactic Transient / Variable Candidate",
         "anomaly_tags": [

@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
-  <title>W.O.L.F. SKY SENTINEL // Interactive Night Sky &amp; Transient Analyzer</title>
+  <title>W.O.L.F. SKY SENTINEL // Visual Live Skywatch</title>
   <style>
     :root {
       --bg-slate: #080b0e;
@@ -110,8 +110,8 @@
       position: fixed;
       top: 86px;
       left: 10px;
-      width: min(340px, calc(100vw - 20px));
-      max-height: calc(100vh - 235px);
+      width: min(335px, calc(100vw - 20px));
+      max-height: calc(100vh - 265px);
       overflow-y: auto;
       z-index: 18;
       display: flex;
@@ -170,14 +170,31 @@
       gap: 8px;
     }
 
-    #inspector-details { flex: 1 1 480px; }
+    #inspector-details { flex: 1 1 430px; }
     .hypothesis-line { margin-top: 4px; color: #e3c478; font-size: 11px; font-weight: 700; }
     .rationale-text { margin-top: 3px; color: #c4d1dc; font-size: 11px; line-height: 1.38; }
 
-    .legend-card { display: flex; flex-direction: column; justify-content: space-between; gap: 6px; }
-    .legend-pills { display: flex; flex-wrap: wrap; gap: 8px; font-size: 10px; color: var(--text-dim); }
+    #lc-card {
+      flex: 0 1 340px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-width: 270px;
+    }
+
+    #lc-canvas {
+      width: 100%;
+      height: 82px;
+      background: rgba(8, 11, 14, 0.85);
+      border: 1px solid rgba(74, 111, 138, 0.35);
+      border-radius: 4px;
+      margin-top: 4px;
+      display: block;
+    }
+
+    .legend-pills { display: flex; flex-wrap: wrap; gap: 8px; font-size: 10px; color: var(--text-dim); margin-top: 5px; }
     .pill { display: inline-flex; align-items: center; gap: 4px; }
-    .swatch { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+    .swatch { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
   </style>
 </head>
 <body>
@@ -187,7 +204,7 @@
     <div class="hud-card">
       <div class="title-row">
         <span id="conn-dot" class="status-dot"></span>
-        <span>W.O.L.F. SKY SENTINEL // LIVE TRANSIENT ANALYZER</span>
+        <span>W.O.L.F. SKY SENTINEL // VISUAL LIVE SKYWATCH</span>
       </div>
       <div id="site-meta" class="meta-line">
         Scanning live night sky alerts...
@@ -196,9 +213,9 @@
 
     <div class="hud-card controls-row">
       <button id="btn-mode" class="btn-gold">VISITOR VIEW</button>
+      <button id="btn-gps">MY SKY (GPS)</button>
       <button id="btn-drawer" class="active">WATCHLIST</button>
       <button id="btn-horizon" class="active">HORIZON</button>
-      <button id="btn-slew" class="active">WATCH PATH</button>
       <button id="btn-spin" class="active">AUTO-ORBIT</button>
       <button id="btn-refresh">REFRESH</button>
       <a href="../../index.html" style="text-decoration:none;"><button type="button">PORTAL</button></a>
@@ -234,20 +251,22 @@
       </div>
       <div id="insp-hypothesis" class="hypothesis-line"></div>
       <div id="insp-metrics" class="meta-line">
-        Drag to look around the sky &bull; Pinch/scroll to zoom &bull; Tap any beacon for light-curve physics &amp; AI analysis
+        Drag to look around the sky &bull; Pinch/scroll to zoom &bull; Tap any beacon for light curve &amp; AI analysis
       </div>
       <div id="insp-rationale" class="rationale-text"></div>
     </div>
 
-    <div class="hud-card legend-card">
-      <div class="legend-pills">
-        <span class="pill"><span class="swatch" style="background:#c43b43;"></span>URGENT ALERT</span>
-        <span class="pill"><span class="swatch" style="background:#b59038;"></span>HIGH INTEREST</span>
-        <span class="pill"><span class="swatch" style="background:#479c74;"></span>ACTIVE / HORIZON</span>
-        <span class="pill"><span class="swatch" style="background:#4a6f8a;"></span>MONITORING</span>
+    <div id="lc-card" class="hud-card">
+      <div class="section-hdr" style="margin-bottom:0;">
+        <span>LIGHT CURVE (BRIGHTNESS VS TIME)</span>
+        <span id="lc-span">--</span>
       </div>
-      <div class="meta-line" style="margin-top:0;">
-        Green ring = Local Horizon (0°) &bull; Gold ring = Clear Viewing Window (25°+)
+      <canvas id="lc-canvas" width="320" height="82"></canvas>
+      <div class="legend-pills">
+        <span class="pill"><span class="swatch" style="background:#479c74;"></span>Green (g)</span>
+        <span class="pill"><span class="swatch" style="background:#c43b43;"></span>Red (r)</span>
+        <span class="pill"><span class="swatch" style="background:#b59038;"></span>IR (i)</span>
+        <span class="pill">&#9661; Upper Limit</span>
       </div>
     </div>
   </div>
@@ -282,8 +301,22 @@
       showSlew: true,
       autoOrbit: true,
       rendererMode: "initializing",
-      focusTargetVec: null
+      focusTargetVec: null,
+      customObserver: null
     };
+
+    function getObserverSite() {
+      const base = state.telemetry.site || FALLBACK_TELEMETRY.site;
+      if (state.customObserver) {
+        return {
+          ...base,
+          node_id: "VISITOR-GPS-SKY",
+          lat_deg: state.customObserver.lat_deg,
+          lon_deg: state.customObserver.lon_deg
+        };
+      }
+      return base;
+    }
 
     function radecToVec3(raDeg, decDeg, radius = SPHERE_RADIUS) {
       const ra = raDeg * DEG2RAD;
@@ -370,9 +403,103 @@
       return "tier-low";
     }
 
+    function drawLightCurve(target) {
+      const canvas = document.getElementById("lc-canvas");
+      const spanLbl = document.getElementById("lc-span");
+      if (!canvas) return;
+      const ctx = canvas.getContext("2d");
+      const w = canvas.width;
+      const h = canvas.height;
+      ctx.clearRect(0, 0, w, h);
+
+      const epochs = (target && target.epochs ? target.epochs : []).filter((e) => e.mag != null);
+      if (epochs.length === 0) {
+        spanLbl.textContent = "NO EPOCHS";
+        ctx.fillStyle = "#7f93a4";
+        ctx.font = "11px monospace";
+        ctx.fillText("Awaiting multi-epoch photometry...", 14, 44);
+        return;
+      }
+
+      const mjds = epochs.map((e) => e.mjd);
+      const mags = epochs.map((e) => e.mag);
+      const minMjd = Math.min(...mjds);
+      const maxMjd = Math.max(...mjds);
+      const spanDays = Math.max(0.01, maxMjd - minMjd);
+      spanLbl.textContent = spanDays >= 1.0 ? `${spanDays.toFixed(1)} DAYS` : `${(spanDays * 24).toFixed(1)} HRS`;
+
+      const minMag = Math.min(...mags) - 0.35;
+      const maxMag = Math.max(...mags) + 0.35;
+      const magRange = Math.max(0.5, maxMag - minMag);
+
+      const padL = 32;
+      const padR = 10;
+      const padT = 10;
+      const padB = 14;
+      const plotW = w - padL - padR;
+      const plotH = h - padT - padB;
+
+      // Subtle magnitude grid
+      ctx.strokeStyle = "rgba(74, 111, 138, 0.25)";
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(padL, padT);
+      ctx.lineTo(w - padR, padT);
+      ctx.moveTo(padL, h - padB);
+      ctx.lineTo(w - padR, h - padB);
+      ctx.stroke();
+
+      ctx.fillStyle = "#7f93a4";
+      ctx.font = "9px monospace";
+      ctx.fillText(`${minMag.toFixed(1)}m`, 2, padT + 7);
+      ctx.fillText(`${maxMag.toFixed(1)}m`, 2, h - padB);
+
+      const bandCol = { ztf_g: "#479c74", ztf_r: "#c43b43", ztf_i: "#b59038" };
+
+      // Connect detections per band
+      for (const [band, col] of Object.entries(bandCol)) {
+        const detPts = epochs.filter((e) => e.ul === 0 && e.band === band);
+        if (detPts.length >= 2) {
+          ctx.strokeStyle = col;
+          ctx.lineWidth = 1.4;
+          ctx.beginPath();
+          detPts.forEach((pt, idx) => {
+            const x = padL + ((pt.mjd - minMjd) / spanDays) * plotW;
+            const y = padT + ((pt.mag - minMag) / magRange) * plotH;
+            if (idx === 0) ctx.moveTo(x, y);
+            else ctx.lineTo(x, y);
+          });
+          ctx.stroke();
+        }
+      }
+
+      // Draw points & upper-limit triangles
+      for (const pt of epochs) {
+        const x = epochs.length === 1 ? padL + plotW * 0.5 : padL + ((pt.mjd - minMjd) / spanDays) * plotW;
+        const y = padT + ((pt.mag - minMag) / magRange) * plotH;
+        const col = bandCol[pt.band] || "#4a6f8a";
+        ctx.strokeStyle = col;
+        ctx.fillStyle = col;
+
+        if (pt.ul === 1) {
+          ctx.beginPath();
+          ctx.moveTo(x - 3.5, y - 3);
+          ctx.lineTo(x + 3.5, y - 3);
+          ctx.lineTo(x, y + 3.5);
+          ctx.closePath();
+          ctx.stroke();
+        } else {
+          ctx.beginPath();
+          ctx.arc(x, y, 3.2, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+    }
+
     function selectTarget(targetId, glideCamera = true) {
       state.selectedId = targetId;
       const tel = state.telemetry;
+      const site = getObserverSite();
       const t = (tel.targets || []).find((x) => x.target_id === targetId);
       const slot = (tel.schedule || []).find((s) => s.target_id === targetId);
 
@@ -381,9 +508,11 @@
       });
 
       if (!t) return;
-      const skyPos = radecToAltAz(t.ra_deg, t.dec_deg, tel.now_mjd, tel.site.lat_deg, tel.site.lon_deg);
+      drawLightCurve(t);
+
+      const skyPos = radecToAltAz(t.ra_deg, t.dec_deg, tel.now_mjd, site.lat_deg, site.lon_deg);
       const compass = compassFromAz(skyPos.azDeg);
-      const aboveMask = skyPos.altDeg >= tel.site.min_alt_deg;
+      const aboveMask = skyPos.altDeg >= site.min_alt_deg;
       const ana = t.analysis || {};
 
       if (glideCamera) {
@@ -409,21 +538,18 @@
         const whereText = skyPos.altDeg > 0
           ? `${skyPos.altDeg.toFixed(0)}° up in the ${compass} sky (${aboveMask ? "Clear view now" : "Low near horizon"})`
           : `Currently below horizon (${compass}) — waiting to rise`;
-        const ampText = ana.variability_amp_mag != null ? `Brightness Swing: ${ana.variability_amp_mag} mag` : "";
+        const ampText = ana.variability_amp_mag != null ? `Swing: ${ana.variability_amp_mag} mag` : "";
         document.getElementById("insp-metrics").innerHTML =
           `Where to look: <strong>${whereText}</strong> &bull; Mag <strong>${t.mag_ab ?? "--"}</strong>` +
           (ampText ? ` &bull; <strong>${ampText}</strong>` : "");
       } else {
         const slotStr = slot
-          ? ` | Slot MJD ${slot.slot_mjd.toFixed(4)} (VoI=${slot.voi_utility}, Air=${slot.airmass}, Slew=${slot.slew_deg}°)`
+          ? ` | Slot MJD ${slot.slot_mjd.toFixed(4)} (VoI=${slot.voi_utility}, Air=${slot.airmass})`
           : " | Horizon-Gated";
-        const tauStr = ana.efolding_fade_days
-          ? ` | tau_fade=${ana.efolding_fade_days}d`
-          : (ana.efolding_rise_days ? ` | tau_rise=${ana.efolding_rise_days}d` : "");
         document.getElementById("insp-metrics").innerHTML =
           `RA/Dec: <strong>${t.ra_deg.toFixed(4)}°, ${t.dec_deg.toFixed(4)}°</strong> | ` +
           `Alt/Az: <strong>${skyPos.altDeg.toFixed(1)}° / ${skyPos.azDeg.toFixed(1)}° (${compass})</strong> | ` +
-          `Mag: <strong>${t.mag_ab ?? "--"}</strong> (dM=${ana.variability_amp_mag ?? 0})${tauStr}${slotStr}`;
+          `Mag: <strong>${t.mag_ab ?? "--"}</strong> (dM=${ana.variability_amp_mag ?? 0})${slotStr}`;
       }
 
       document.getElementById("insp-rationale").textContent =
@@ -432,6 +558,7 @@
 
     function renderHudLists() {
       const tel = state.telemetry;
+      const site = getObserverSite();
       const targets = tel.targets || [];
       const schedule = tel.schedule || [];
       const summary = tel.analysis_summary || {};
@@ -445,8 +572,8 @@
         : "ACTIVE CAMPAIGN TARGETS";
 
       document.getElementById("site-meta").innerHTML = state.visitorMode
-        ? `Analyzing <strong>${targets.length}</strong> sky events (${summary.total_alerts || 0} epochs) &bull; Updated <strong>${tel.generated_utc}</strong>`
-        : `Node: <strong>${tel.site.node_id}</strong> | MJD: <strong>${tel.now_mjd.toFixed(5)}</strong> | ` +
+        ? `Tracking <strong>${targets.length}</strong> cosmic events (${summary.total_alerts || 0} epochs) &bull; Sky: <strong>${site.lat_deg.toFixed(2)}°, ${site.lon_deg.toFixed(2)}°</strong>`
+        : `Node: <strong>${site.node_id}</strong> | MJD: <strong>${tel.now_mjd.toFixed(5)}</strong> | ` +
           `Epochs: <strong>${summary.total_alerts || 0}</strong> | <strong>${state.rendererMode}</strong>`;
 
       document.getElementById("sched-count").textContent = `${schedule.length} READY`;
@@ -456,7 +583,7 @@
             .map((s, i) => {
               const tObj = targets.find((x) => x.target_id === s.target_id);
               const sky = tObj
-                ? radecToAltAz(tObj.ra_deg, tObj.dec_deg, tel.now_mjd, tel.site.lat_deg, tel.site.lon_deg)
+                ? radecToAltAz(tObj.ra_deg, tObj.dec_deg, tel.now_mjd, site.lat_deg, site.lon_deg)
                 : null;
               const sub = state.visitorMode
                 ? `Look ${sky ? compassFromAz(sky.azDeg) + " (" + sky.altDeg.toFixed(0) + "° high)" : "up"} &bull; Mag ${s.pred_mag}`
@@ -471,14 +598,14 @@
                 </div>`;
             })
             .join("")
-        : `<div class="target-sub">Waiting for tracked objects to rise above the ${tel.site.min_alt_deg}° viewing mask.</div>`;
+        : `<div class="target-sub">Waiting for tracked objects to rise above the ${site.min_alt_deg}° viewing mask.</div>`;
 
       document.getElementById("target-count").textContent = `${targets.length} OBJ`;
       const targEl = document.getElementById("target-list");
       targEl.innerHTML = targets.length
         ? targets
             .map((t) => {
-              const sky = radecToAltAz(t.ra_deg, t.dec_deg, tel.now_mjd, tel.site.lat_deg, tel.site.lon_deg);
+              const sky = radecToAltAz(t.ra_deg, t.dec_deg, tel.now_mjd, site.lat_deg, site.lon_deg);
               const sub = state.visitorMode
                 ? `${friendlyRegime(t.regime)} &bull; ${sky.altDeg > 0 ? compassFromAz(sky.azDeg) + " " + sky.altDeg.toFixed(0) + "°" : "Below horizon"}`
                 : `${t.regime} &bull; ${t.band} ${t.mag_ab ?? "--"}m &bull; Det:${t.detection_count} UL:${t.upper_limit_count}`;
@@ -610,8 +737,8 @@
         const w = canvas.width;
         const h = canvas.height;
         const cx = w * 0.54;
-        const cy = h * 0.50;
-        const R = Math.min(w, h) * 0.37;
+        const cy = h * 0.46;
+        const R = Math.min(w, h) * 0.35;
 
         ctx.fillStyle = "#080b0e";
         ctx.fillRect(0, 0, w, h);
@@ -623,13 +750,14 @@
         ctx.stroke();
 
         const tel = state.telemetry;
+        const site = getObserverSite();
         if (state.showHorizon) {
-          for (const [alt, col] of [[0, "rgba(71, 156, 116, 0.5)"], [tel.site.min_alt_deg, "rgba(181, 144, 56, 0.6)"]]) {
+          for (const [alt, col] of [[0, "rgba(71, 156, 116, 0.5)"], [site.min_alt_deg, "rgba(181, 144, 56, 0.6)"]]) {
             ctx.strokeStyle = col;
             ctx.beginPath();
             let started = false;
             for (let az = 0; az <= 360; az += 4) {
-              const eq = altAzToRaDec(alt, az, tel.now_mjd, tel.site.lat_deg, tel.site.lon_deg);
+              const eq = altAzToRaDec(alt, az, tel.now_mjd, site.lat_deg, site.lon_deg);
               const pt = project(eq.raDeg, eq.decDeg, cx, cy, R);
               if (pt.front) {
                 if (!started) { ctx.moveTo(pt.x, pt.y); started = true; }
@@ -641,7 +769,7 @@
             ctx.stroke();
           }
           for (const [az, lbl] of [[0, "N"], [90, "E"], [180, "S"], [270, "W"]]) {
-            const eq = altAzToRaDec(2.0, az, tel.now_mjd, tel.site.lat_deg, tel.site.lon_deg);
+            const eq = altAzToRaDec(2.0, az, tel.now_mjd, site.lat_deg, site.lon_deg);
             const pt = project(eq.raDeg, eq.decDeg, cx, cy, R);
             if (pt.front) {
               ctx.fillStyle = "#479c74";
@@ -736,9 +864,10 @@
 
       function buildAltRing(altDeg, hexColor, opacity) {
         const tel = state.telemetry;
+        const site = getObserverSite();
         const pts = [];
         for (let az = 0; az <= 360; az += 3) {
-          const eq = altAzToRaDec(altDeg, az, tel.now_mjd, tel.site.lat_deg, tel.site.lon_deg);
+          const eq = altAzToRaDec(altDeg, az, tel.now_mjd, site.lat_deg, site.lon_deg);
           const v = radecToVec3(eq.raDeg, eq.decDeg, SPHERE_RADIUS * 1.003);
           pts.push(new THREE.Vector3(v.x, v.y, v.z));
         }
@@ -753,10 +882,11 @@
         }
         clickableMeshes = [];
         const tel = state.telemetry;
+        const site = getObserverSite();
 
         if (state.showHorizon) {
           dynamicGroup.add(buildAltRing(0.0, 0x479c74, 0.55));
-          dynamicGroup.add(buildAltRing(tel.site.min_alt_deg, 0xb59038, 0.72));
+          dynamicGroup.add(buildAltRing(site.min_alt_deg, 0xb59038, 0.72));
 
           for (const [az, lbl, col] of [
             [0, "NORTH", "#479c74"],
@@ -764,7 +894,7 @@
             [180, "SOUTH", "#479c74"],
             [270, "WEST", "#479c74"]
           ]) {
-            const eq = altAzToRaDec(3.0, az, tel.now_mjd, tel.site.lat_deg, tel.site.lon_deg);
+            const eq = altAzToRaDec(3.0, az, tel.now_mjd, site.lat_deg, site.lon_deg);
             const v = radecToVec3(eq.raDeg, eq.decDeg, SPHERE_RADIUS * 1.06);
             const sp = makeCompassSprite(THREE, lbl, col);
             sp.position.set(v.x, v.y, v.z);
@@ -788,8 +918,8 @@
           const pos = new THREE.Vector3(tv.x, tv.y, tv.z);
           targetVecMap.set(t.target_id, pos);
 
-          const isCrit = t.tier === "F_7" || t.tier === "F_8";
-          const radius = isCrit ? 2.5 : 1.85;
+          const isCrit = t.tier === "F_7" || t.tier === "F_8" || t.tier === "F_4";
+          const radius = isCrit ? 2.4 : 1.8;
           const colorInt = parseInt(tierColorHex(t.tier).replace("#", ""), 16);
 
           const mesh = new THREE.Mesh(
@@ -813,19 +943,6 @@
             ring.position.copy(pos);
             ring.lookAt(0, 0, 0);
             dynamicGroup.add(ring);
-          }
-        }
-
-        if (state.showSlew && (tel.schedule || []).length > 0) {
-          const pathPts = [];
-          for (const slot of tel.schedule) {
-            const v = targetVecMap.get(slot.target_id);
-            if (v) pathPts.push(v.clone().multiplyScalar(1.01));
-          }
-          if (pathPts.length >= 2) {
-            const lineGeo = new THREE.BufferGeometry().setFromPoints(pathPts);
-            const lineMat = new THREE.LineBasicMaterial({ color: 0xb59038 });
-            dynamicGroup.add(new THREE.Line(lineGeo, lineMat));
           }
         }
       };
@@ -882,6 +999,35 @@
       state.visitorMode = !state.visitorMode;
       renderHudLists();
     };
+    document.getElementById("btn-gps").onclick = (e) => {
+      const btn = e.currentTarget;
+      if (state.customObserver) {
+        state.customObserver = null;
+        btn.classList.remove("active");
+        btn.textContent = "MY SKY (GPS)";
+        renderHudLists();
+        if (window.__rebuildDomeScene) window.__rebuildDomeScene();
+        return;
+      }
+      if (!navigator.geolocation) return;
+      btn.textContent = "LOCATING...";
+      navigator.geolocation.getCurrentPosition(
+        (pos) => {
+          state.customObserver = {
+            lat_deg: pos.coords.latitude,
+            lon_deg: pos.coords.longitude
+          };
+          btn.classList.add("active");
+          btn.textContent = "LOCAL GPS ON";
+          renderHudLists();
+          if (window.__rebuildDomeScene) window.__rebuildDomeScene();
+        },
+        () => {
+          btn.textContent = "MY SKY (GPS)";
+        },
+        { timeout: 8000 }
+      );
+    };
     document.getElementById("btn-drawer").onclick = (e) => {
       document.getElementById("side-drawer").classList.toggle("collapsed");
       e.currentTarget.classList.toggle("active");
@@ -889,11 +1035,6 @@
     document.getElementById("btn-horizon").onclick = (e) => {
       state.showHorizon = !state.showHorizon;
       e.currentTarget.classList.toggle("active", state.showHorizon);
-      if (window.__rebuildDomeScene) window.__rebuildDomeScene();
-    };
-    document.getElementById("btn-slew").onclick = (e) => {
-      state.showSlew = !state.showSlew;
-      e.currentTarget.classList.toggle("active", state.showSlew);
       if (window.__rebuildDomeScene) window.__rebuildDomeScene();
     };
     document.getElementById("btn-spin").onclick = (e) => {
