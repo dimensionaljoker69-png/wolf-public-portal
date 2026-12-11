@@ -1,0 +1,38 @@
+{
+  "schema": "wolf-cbom-v1",
+  "generated_utc": "2026-12-11T04:06:51Z",
+  "node": "localhost",
+  "arch": "aarch64",
+  "tooling": {
+    "openssh": "OpenSSH_10.6p2, OpenSSL 3.6.5 29 Sep 2026",
+    "openssl": "OpenSSL 3.6.5 29 Sep 2026 (Library: OpenSSL 3.6.5 29 Sep 2026)",
+    "cloudflared": "cloudflared version 2026.12.0 (built 2026.12.04-00:41 UTC)",
+    "age": "(devel)",
+    "sops": "sops 3.13.3 (latest)"
+  },
+  "edge_tls_probe": {
+    "warriorsoflightwolf.org": "Negotiated TLS1.3 group: <NULL>\nhandshake-check-failed",
+    "warriorsoflightbeastmode.com": "Negotiated TLS1.3 group: X25519MLKEM768"
+  },
+  "mesh_nodes": [
+    {
+      "name": "moto-pad-citadel",
+      "model": "XT2575-4",
+      "role": "primary-citadel"
+    },
+    {
+      "name": "moto-g-stylus",
+      "ip": "192.168.1.92",
+      "role": "logistics"
+    },
+    {
+      "name": "moto-g-power",
+      "ip": "192.168.1.94",
+      "role": "peer-node"
+    },
+    {
+      "name": "moto-g-2025",
+      "role": "anti-node"
+    }
+  ]
+}
