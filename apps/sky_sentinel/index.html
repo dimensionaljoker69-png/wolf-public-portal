@@ -1,0 +1,917 @@
+<!-- 🌀🧬🙃☯️🫠🧬🌀#I8A🍎 -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+  <title>W.O.L.F. SKY SENTINEL // 3D Celestial Dome</title>
+  <style>
+    :root {
+      --bg-slate: #080b0e;
+      --panel-bg: rgba(11, 16, 21, 0.92);
+      --panel-solid: #0d1319;
+      --border-steel: #273847;
+      --forest-dark: #2f6f52;
+      --forest-bright: #479c74;
+      --steel-blue: #4a6f8a;
+      --crimson: #8c1d24;
+      --crimson-hi: #c43b43;
+      --gold: #b59038;
+      --text-main: #d4dde5;
+      --text-dim: #7f93a4;
+      --font-mono: 'JetBrainsMono Nerd Font', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: var(--bg-slate);
+      color: var(--text-main);
+      font-family: var(--font-mono);
+      font-size: 13px;
+    }
+
+    #dome-stage {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      touch-action: none;
+    }
+
+    #dome-stage canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    /* Top Telemetry Bar */
+    #top-hud {
+      position: fixed;
+      top: 10px;
+      left: 10px;
+      right: 10px;
+      z-index: 20;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+      pointer-events: none;
+    }
+
+    .hud-card {
+      pointer-events: auto;
+      background: var(--panel-bg);
+      border: 1px solid var(--border-steel);
+      border-left: 3px solid var(--forest-bright);
+      border-radius: 6px;
+      padding: 8px 12px;
+      backdrop-filter: blur(6px);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.65);
+    }
+
+    .hud-card.alert-border {
+      border-left-color: var(--crimson);
+    }
+
+    .title-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: var(--forest-bright);
+      font-size: 13px;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--forest-bright);
+      box-shadow: 0 0 8px var(--forest-bright);
+    }
+
+    .status-dot.stale {
+      background: var(--gold);
+      box-shadow: 0 0 8px var(--gold);
+    }
+
+    .meta-line {
+      margin-top: 4px;
+      color: var(--text-dim);
+      font-size: 11px;
+      line-height: 1.4;
+    }
+
+    .meta-line strong {
+      color: var(--text-main);
+    }
+
+    .controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+
+    button {
+      background: #111921;
+      color: var(--text-main);
+      border: 1px solid var(--border-steel);
+      border-radius: 5px;
+      min-height: 34px;
+      padding: 4px 10px;
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+    }
+
+    button:active {
+      transform: scale(0.97);
+    }
+
+    button.active {
+      background: rgba(47, 111, 82, 0.28);
+      border-color: var(--forest-bright);
+      color: #b7e3cd;
+    }
+
+    button.btn-gold {
+      border-color: var(--gold);
+      color: #e3c478;
+    }
+
+    /* Legend & Schedule Strip */
+    #side-drawer {
+      position: fixed;
+      top: 88px;
+      left: 10px;
+      width: min(320px, calc(100vw - 20px));
+      max-height: calc(100vh - 210px);
+      overflow-y: auto;
+      z-index: 18;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      pointer-events: none;
+    }
+
+    #side-drawer.collapsed {
+      display: none;
+    }
+
+    .section-hdr {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.07em;
+      color: var(--gold);
+      margin-bottom: 6px;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .target-row {
+      padding: 6px 8px;
+      border: 1px solid rgba(74, 111, 138, 0.3);
+      border-radius: 4px;
+      background: rgba(8, 11, 14, 0.72);
+      margin-bottom: 5px;
+      cursor: pointer;
+      transition: border-color 120ms;
+    }
+
+    .target-row:hover, .target-row.selected {
+      border-color: var(--gold);
+      background: rgba(181, 144, 56, 0.12);
+    }
+
+    .target-row-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 700;
+      font-size: 12px;
+    }
+
+    .tier-badge {
+      padding: 1px 6px;
+      border-radius: 3px;
+      font-size: 10px;
+      font-weight: 800;
+    }
+
+    .tier-crit {
+      background: rgba(140, 29, 36, 0.45);
+      border: 1px solid var(--crimson-hi);
+      color: #f2a2a7;
+    }
+
+    .tier-high {
+      background: rgba(181, 144, 56, 0.25);
+      border: 1px solid var(--gold);
+      color: #ebd08a;
+    }
+
+    .tier-mid {
+      background: rgba(47, 111, 82, 0.3);
+      border: 1px solid var(--forest-bright);
+      color: #a9dec4;
+    }
+
+    .tier-low {
+      background: rgba(74, 111, 138, 0.25);
+      border: 1px solid var(--steel-blue);
+      color: #adc7db;
+    }
+
+    .target-sub {
+      margin-top: 3px;
+      font-size: 10px;
+      color: var(--text-dim);
+    }
+
+    /* Bottom Target Inspector */
+    #inspector-bar {
+      position: fixed;
+      left: 10px;
+      right: 10px;
+      bottom: 10px;
+      z-index: 20;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    #inspector-details {
+      flex: 1 1 420px;
+    }
+
+    .rationale-text {
+      margin-top: 4px;
+      color: #b8c6d1;
+      font-size: 11px;
+      line-height: 1.35;
+    }
+
+    .legend-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 10px;
+      color: var(--text-dim);
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .swatch {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+  </style>
+</head>
+<body>
+  <div id="dome-stage"></div>
+
+  <div id="top-hud">
+    <div class="hud-card">
+      <div class="title-row">
+        <span id="conn-dot" class="status-dot"></span>
+        <span>W.O.L.F. SKY SENTINEL // 3D CELESTIAL DOME</span>
+      </div>
+      <div id="site-meta" class="meta-line">
+        Node: <strong>WOLF-NODE-ALPHA</strong> | MJD: <strong>--</strong> | Horizon Mask: <strong>25.0°</strong>
+      </div>
+    </div>
+
+    <div class="hud-card controls-row">
+      <button id="btn-drawer" class="active">TARGETS [T]</button>
+      <button id="btn-horizon" class="active">HORIZON [H]</button>
+      <button id="btn-slew" class="active">VOI BEAM [V]</button>
+      <button id="btn-spin" class="active">ORBIT [O]</button>
+      <button id="btn-refresh" class="btn-gold">SYNC JSON</button>
+      <a href="../../index.html" style="text-decoration:none;"><button type="button">PORTAL</button></a>
+    </div>
+  </div>
+
+  <div id="side-drawer">
+    <div class="hud-card">
+      <div class="section-hdr">
+        <span>VOI BEAM SCHEDULE</span>
+        <span id="sched-count">0 SLOTS</span>
+      </div>
+      <div id="schedule-list"></div>
+    </div>
+
+    <div class="hud-card">
+      <div class="section-hdr">
+        <span>ACTIVE CAMPAIGN TARGETS</span>
+        <span id="target-count">0 OBJ</span>
+      </div>
+      <div id="target-list"></div>
+    </div>
+  </div>
+
+  <div id="inspector-bar">
+    <div id="inspector-details" class="hud-card alert-border">
+      <div class="title-row" style="justify-content:space-between;">
+        <span id="insp-title">SELECT ANY TARGET NODE IN DOME</span>
+        <span id="insp-tier" class="tier-badge tier-mid">READY</span>
+      </div>
+      <div id="insp-metrics" class="meta-line">
+        Drag to orbit celestial sphere &bull; Pinch/scroll to zoom &bull; Tap beacon for Cerberus triage &amp; slew telemetry
+      </div>
+      <div id="insp-rationale" class="rationale-text"></div>
+    </div>
+
+    <div class="hud-card">
+      <div class="legend-pills">
+        <span class="pill"><span class="swatch" style="background:#8c1d24;"></span>F7-F8 CRITICAL</span>
+        <span class="pill"><span class="swatch" style="background:#b59038;"></span>F5-F6 / VOI BEAM</span>
+        <span class="pill"><span class="swatch" style="background:#479c74;"></span>F3-F4 / >=25° MASK</span>
+        <span class="pill"><span class="swatch" style="background:#4a6f8a;"></span>F1-F2 / GRID</span>
+      </div>
+    </div>
+  </div>
+
+  <script type="module">
+    const DEG2RAD = Math.PI / 180.0;
+    const RAD2DEG = 180.0 / Math.PI;
+    const SPHERE_RADIUS = 100.0;
+
+    const FALLBACK_TELEMETRY = {
+      schema: "wolf.sky.dome.v1",
+      generated_utc: "EMBEDDED-SNAPSHOT",
+      now_mjd: 61385.076655,
+      site: {
+        node_id: "WOLF-NODE-ALPHA",
+        lat_deg: 34.066,
+        lon_deg: -84.677,
+        base_lim_mag: 20.2,
+        min_alt_deg: 25.0
+      },
+      moon: { ra_deg: 282.4, dec_deg: -21.5 },
+      targets: [
+        {
+          target_id: "ZTF26wolfalpha",
+          ra_deg: 68.42,
+          dec_deg: 31.15,
+          mag_ab: 18.62,
+          mag_dered: 18.46,
+          band: "ztf_r",
+          survey: "ZTF",
+          latest_mjd: 61385.076655,
+          tier: "F_6",
+          tier_score: 68.0,
+          effective_priority: 6.0,
+          detection_count: 2,
+          upper_limit_count: 1,
+          lease_node: "WOLF-NODE-ALPHA",
+          regime: "fast_fade",
+          confidence: 0.78,
+          cadence_hr: 2.0,
+          rationale: "Rapid intra-band fade in ztf_r following deep upper limit; priority follow-up locked."
+        },
+        {
+          target_id: "AT2026wbeta",
+          ra_deg: 95.10,
+          dec_deg: 22.40,
+          mag_ab: 17.65,
+          mag_dered: 17.42,
+          band: "ztf_g",
+          survey: "ZTF",
+          latest_mjd: 61385.076655,
+          tier: "F_5",
+          tier_score: 54.0,
+          effective_priority: 3.75,
+          detection_count: 2,
+          upper_limit_count: 0,
+          lease_node: null,
+          regime: "fast_rise",
+          confidence: 0.81,
+          cadence_hr: 4.0,
+          rationale: "Brightening ztf_g transient queued for next visibility window above 25 deg."
+        }
+      ],
+      schedule: [
+        {
+          slot_mjd: 61385.076655,
+          target_id: "ZTF26wolfalpha",
+          voi_utility: 5.42,
+          pred_mag: 18.62,
+          site_lim_mag: 20.14,
+          airmass: 1.12,
+          slew_deg: 7.2,
+          slew_overhead_sec: 32.4
+        }
+      ]
+    };
+
+    const state = {
+      telemetry: FALLBACK_TELEMETRY,
+      selectedId: null,
+      showHorizon: true,
+      showSlew: true,
+      autoOrbit: true,
+      rendererMode: "initializing"
+    };
+
+    function radecToVec3(raDeg, decDeg, radius = SPHERE_RADIUS) {
+      const ra = raDeg * DEG2RAD;
+      const dec = decDeg * DEG2RAD;
+      const cosD = Math.cos(dec);
+      return {
+        x: radius * cosD * Math.cos(ra),
+        y: radius * Math.sin(dec),
+        z: -radius * cosD * Math.sin(ra)
+      };
+    }
+
+    function mjdToLstDeg(mjd, lonDeg) {
+      const d = mjd - 51544.5;
+      const gmst = (280.46061837 + 360.98564736629 * d) % 360.0;
+      return ((gmst + lonDeg) % 360.0 + 360.0) % 360.0;
+    }
+
+    function altAzToRaDec(altDeg, azDeg, mjd, latDeg, lonDeg) {
+      const alt = altDeg * DEG2RAD;
+      const az = azDeg * DEG2RAD;
+      const lat = latDeg * DEG2RAD;
+      const sinDec = Math.sin(alt) * Math.sin(lat) + Math.cos(alt) * Math.cos(lat) * Math.cos(az);
+      const decRad = Math.asin(Math.max(-1.0, Math.min(1.0, sinDec)));
+      const cosDec = Math.max(1e-9, Math.cos(decRad));
+      const sinHa = -Math.sin(az) * Math.cos(alt) / cosDec;
+      const cosHa = (Math.sin(alt) - Math.sin(decRad) * Math.sin(lat)) / (cosDec * Math.cos(lat));
+      const haDeg = Math.atan2(sinHa, cosHa) * RAD2DEG;
+      const lstDeg = mjdToLstDeg(mjd, lonDeg);
+      const raDeg = ((lstDeg - haDeg) % 360.0 + 360.0) % 360.0;
+      return { raDeg, decDeg: decRad * RAD2DEG };
+    }
+
+    function tierColorHex(tier) {
+      if (tier === "F_8" || tier === "F_7") return "#c43b43";
+      if (tier === "F_6" || tier === "F_5") return "#b59038";
+      if (tier === "F_4" || tier === "F_3") return "#479c74";
+      return "#4a6f8a";
+    }
+
+    function tierBadgeClass(tier) {
+      if (tier === "F_8" || tier === "F_7") return "tier-crit";
+      if (tier === "F_6" || tier === "F_5") return "tier-high";
+      if (tier === "F_4" || tier === "F_3") return "tier-mid";
+      return "tier-low";
+    }
+
+    function selectTarget(targetId) {
+      state.selectedId = targetId;
+      const t = (state.telemetry.targets || []).find((x) => x.target_id === targetId);
+      const slot = (state.telemetry.schedule || []).find((s) => s.target_id === targetId);
+
+      document.querySelectorAll(".target-row").forEach((el) => {
+        el.classList.toggle("selected", el.dataset.tid === targetId);
+      });
+
+      if (!t) return;
+      document.getElementById("insp-title").textContent = `${t.target_id} [${t.survey} / ${t.band}]`;
+      const badge = document.getElementById("insp-tier");
+      badge.textContent = `${t.tier} (${t.tier_score})`;
+      badge.className = `tier-badge ${tierBadgeClass(t.tier)}`;
+
+      const slotStr = slot
+        ? ` | Next Slot: MJD ${slot.slot_mjd.toFixed(4)} (VoI=${slot.voi_utility}, Air=${slot.airmass}, Slew=${slot.slew_deg}°)`
+        : " | Status: Queued / Horizon-Gated";
+      const leaseStr = t.lease_node ? ` | Lease: ${t.lease_node}` : "";
+
+      document.getElementById("insp-metrics").innerHTML =
+        `RA/Dec: <strong>${t.ra_deg.toFixed(4)}°, ${t.dec_deg.toFixed(4)}°</strong> | ` +
+        `Mag(AB/dered): <strong>${t.mag_ab ?? "--"} / ${t.mag_dered ?? "--"}</strong> | ` +
+        `Regime: <strong>${t.regime}</strong> (${t.confidence ?? "--"})${leaseStr}${slotStr}`;
+      document.getElementById("insp-rationale").textContent =
+        t.rationale || "Awaiting Cerberus synthesis rationale.";
+    }
+
+    function renderHudLists() {
+      const tel = state.telemetry;
+      const targets = tel.targets || [];
+      const schedule = tel.schedule || [];
+
+      document.getElementById("site-meta").innerHTML =
+        `Node: <strong>${tel.site.node_id}</strong> | MJD: <strong>${tel.now_mjd.toFixed(5)}</strong> | ` +
+        `Lim: <strong>${tel.site.base_lim_mag} mag</strong> | Mode: <strong>${state.rendererMode}</strong>`;
+
+      document.getElementById("sched-count").textContent = `${schedule.length} SLOTS`;
+      const schedEl = document.getElementById("schedule-list");
+      schedEl.innerHTML = schedule.length
+        ? schedule
+            .map(
+              (s, i) => `
+              <div class="target-row ${state.selectedId === s.target_id ? "selected" : ""}" data-tid="${s.target_id}">
+                <div class="target-row-top">
+                  <span style="color:#e3c478;">#${i + 1} ${s.target_id}</span>
+                  <span>VoI ${s.voi_utility.toFixed(2)}</span>
+                </div>
+                <div class="target-sub">
+                  MJD ${s.slot_mjd.toFixed(4)} &bull; Air ${s.airmass} &bull; Slew ${s.slew_deg}° (${s.slew_overhead_sec}s)
+                </div>
+              </div>`
+            )
+            .join("")
+        : `<div class="target-sub">No targets above ${tel.site.min_alt_deg}° altitude mask in current window.</div>`;
+
+      document.getElementById("target-count").textContent = `${targets.length} OBJ`;
+      const targEl = document.getElementById("target-list");
+      targEl.innerHTML = targets
+        .map(
+          (t) => `
+          <div class="target-row ${state.selectedId === t.target_id ? "selected" : ""}" data-tid="${t.target_id}">
+            <div class="target-row-top">
+              <span>${t.target_id}</span>
+              <span class="tier-badge ${tierBadgeClass(t.tier)}">${t.tier}</span>
+            </div>
+            <div class="target-sub">
+              ${t.regime} &bull; ${t.band} ${t.mag_ab ?? "--"}m &bull; Det:${t.detection_count} UL:${t.upper_limit_count}
+            </div>
+          </div>`
+        )
+        .join("");
+
+      document.querySelectorAll(".target-row").forEach((el) => {
+        el.onclick = () => selectTarget(el.dataset.tid);
+      });
+
+      if (!state.selectedId && targets.length > 0) {
+        selectTarget(targets[0].target_id);
+      } else if (state.selectedId) {
+        selectTarget(state.selectedId);
+      }
+    }
+
+    async function fetchTelemetry() {
+      const dot = document.getElementById("conn-dot");
+      try {
+        const resp = await fetch(`./telemetry.json?t=${Date.now()}`, { cache: "no-store" });
+        if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+        const data = await resp.json();
+        if (data && data.schema === "wolf.sky.dome.v1") {
+          state.telemetry = data;
+          dot.classList.remove("stale");
+          renderHudLists();
+          if (window.__rebuildDomeScene) window.__rebuildDomeScene();
+          return;
+        }
+      } catch (_err) {
+        dot.classList.add("stale");
+      }
+      renderHudLists();
+      if (window.__rebuildDomeScene) window.__rebuildDomeScene();
+    }
+
+    function initCanvas2DFallback(container) {
+      state.rendererMode = "2D-STEREOGRAPHIC-FALLBACK";
+      const canvas = document.createElement("canvas");
+      container.innerHTML = "";
+      container.appendChild(canvas);
+      const ctx = canvas.getContext("2d");
+
+      let rotLon = 65.0;
+      let rotLat = 22.0;
+      let dragging = false;
+      let lastX = 0;
+      let lastY = 0;
+      let screenPins = [];
+
+      function resize() {
+        canvas.width = window.innerWidth * window.devicePixelRatio;
+        canvas.height = window.innerHeight * window.devicePixelRatio;
+      }
+      window.addEventListener("resize", resize);
+      resize();
+
+      canvas.addEventListener("pointerdown", (e) => {
+        dragging = true;
+        lastX = e.clientX;
+        lastY = e.clientY;
+        const rect = canvas.getBoundingClientRect();
+        const px = (e.clientX - rect.left) * window.devicePixelRatio;
+        const py = (e.clientY - rect.top) * window.devicePixelRatio;
+        for (const pin of screenPins) {
+          if (Math.hypot(px - pin.x, py - pin.y) < 22 * window.devicePixelRatio) {
+            selectTarget(pin.target_id);
+            break;
+          }
+        }
+      });
+      window.addEventListener("pointermove", (e) => {
+        if (!dragging) return;
+        rotLon = (rotLon - (e.clientX - lastX) * 0.28 + 360) % 360;
+        rotLat = Math.max(-85, Math.min(85, rotLat + (e.clientY - lastY) * 0.25));
+        lastX = e.clientX;
+        lastY = e.clientY;
+      });
+      window.addEventListener("pointerup", () => {
+        dragging = false;
+      });
+
+      function project(raDeg, decDeg, cx, cy, R) {
+        const ra = raDeg * DEG2RAD;
+        const dec = decDeg * DEG2RAD;
+        const lon0 = rotLon * DEG2RAD;
+        const lat0 = rotLat * DEG2RAD;
+        const cosC = Math.sin(lat0) * Math.sin(dec) + Math.cos(lat0) * Math.cos(dec) * Math.cos(ra - lon0);
+        const x = R * Math.cos(dec) * Math.sin(ra - lon0);
+        const y = -R * (Math.cos(lat0) * Math.sin(dec) - Math.sin(lat0) * Math.cos(dec) * Math.cos(ra - lon0));
+        return { x: cx + x, y: cy + y, front: cosC >= 0 };
+      }
+
+      function draw() {
+        if (state.autoOrbit && !dragging) rotLon = (rotLon + 0.06) % 360;
+        const w = canvas.width;
+        const h = canvas.height;
+        const cx = w * 0.54;
+        const cy = h * 0.50;
+        const R = Math.min(w, h) * 0.37;
+
+        ctx.fillStyle = "#080b0e";
+        ctx.fillRect(0, 0, w, h);
+
+        ctx.strokeStyle = "rgba(74, 111, 138, 0.35)";
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.arc(cx, cy, R, 0, Math.PI * 2);
+        ctx.stroke();
+
+        // Horizon and 25-deg mask rings
+        if (state.showHorizon) {
+          const tel = state.telemetry;
+          for (const [alt, col] of [[0, "rgba(71, 156, 116, 0.45)"], [tel.site.min_alt_deg, "rgba(181, 144, 56, 0.55)"]]) {
+            ctx.strokeStyle = col;
+            ctx.beginPath();
+            let started = false;
+            for (let az = 0; az <= 360; az += 4) {
+              const eq = altAzToRaDec(alt, az, tel.now_mjd, tel.site.lat_deg, tel.site.lon_deg);
+              const pt = project(eq.raDeg, eq.decDeg, cx, cy, R);
+              if (pt.front) {
+                if (!started) { ctx.moveTo(pt.x, pt.y); started = true; }
+                else ctx.lineTo(pt.x, pt.y);
+              } else {
+                started = false;
+              }
+            }
+            ctx.stroke();
+          }
+        }
+
+        screenPins = [];
+        for (const t of state.telemetry.targets || []) {
+          const pt = project(t.ra_deg, t.dec_deg, cx, cy, R);
+          screenPins.push({ target_id: t.target_id, x: pt.x, y: pt.y });
+          ctx.globalAlpha = pt.front ? 1.0 : 0.28;
+          ctx.fillStyle = tierColorHex(t.tier);
+          ctx.beginPath();
+          ctx.arc(pt.x, pt.y, t.target_id === state.selectedId ? 8 : 5.5, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.fillStyle = "#d4dde5";
+          ctx.font = `${11 * window.devicePixelRatio}px monospace`;
+          ctx.fillText(`${t.target_id} [${t.tier}]`, pt.x + 10, pt.y + 4);
+        }
+        ctx.globalAlpha = 1.0;
+        requestAnimationFrame(draw);
+      }
+      requestAnimationFrame(draw);
+    }
+
+    async function initThreeDome() {
+      const container = document.getElementById("dome-stage");
+      let THREE, OrbitControls;
+      try {
+        const cdnBase = "https" + "://cdn.jsdelivr.net/npm/three@0.170.0";
+        THREE = await import(`${cdnBase}/build/three.module.js`);
+        const ctrlMod = await import(`${cdnBase}/examples/jsm/controls/OrbitControls.js`);
+        OrbitControls = ctrlMod.OrbitControls;
+      } catch (_err) {
+        initCanvas2DFallback(container);
+        renderHudLists();
+        return;
+      }
+
+      state.rendererMode = "WEBGL-3D-DOME";
+      const scene = new THREE.Scene();
+      scene.background = new THREE.Color(0x080b0e);
+
+      const camera = new THREE.PerspectiveCamera(52, window.innerWidth / window.innerHeight, 0.1, 1000);
+      camera.position.set(0, 65, 225);
+
+      const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: "low-power" });
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      renderer.setSize(window.innerWidth, window.innerHeight);
+      container.innerHTML = "";
+      container.appendChild(renderer.domElement);
+
+      const controls = new OrbitControls(camera, renderer.domElement);
+      controls.enableDamping = true;
+      controls.dampingFactor = 0.06;
+      controls.minDistance = 80;
+      controls.maxDistance = 360;
+      controls.autoRotate = state.autoOrbit;
+      controls.autoRotateSpeed = 0.45;
+
+      // Celestial Grid Wireframe
+      const gridGeo = new THREE.SphereGeometry(SPHERE_RADIUS, 24, 16);
+      const gridMat = new THREE.MeshBasicMaterial({
+        color: 0x4a6f8a,
+        wireframe: true,
+        transparent: true,
+        opacity: 0.14
+      });
+      scene.add(new THREE.Mesh(gridGeo, gridMat));
+
+      // Background Starfield
+      const starCount = 650;
+      const starPos = new Float32Array(starCount * 3);
+      for (let i = 0; i < starCount; i++) {
+        const u = Math.random();
+        const v = Math.random();
+        const theta = 2 * Math.PI * u;
+        const phi = Math.acos(2 * v - 1);
+        const r = SPHERE_RADIUS * 1.18;
+        starPos[i * 3] = r * Math.sin(phi) * Math.cos(theta);
+        starPos[i * 3 + 1] = r * Math.cos(phi);
+        starPos[i * 3 + 2] = r * Math.sin(phi) * Math.sin(theta);
+      }
+      const starGeo = new THREE.BufferGeometry();
+      starGeo.setAttribute("position", new THREE.BufferAttribute(starPos, 3));
+      scene.add(new THREE.Points(starGeo, new THREE.PointsMaterial({ color: 0x6c879c, size: 1.1 })));
+
+      const dynamicGroup = new THREE.Group();
+      scene.add(dynamicGroup);
+      let clickableMeshes = [];
+
+      function buildAltRing(altDeg, hexColor, opacity) {
+        const tel = state.telemetry;
+        const pts = [];
+        for (let az = 0; az <= 360; az += 3) {
+          const eq = altAzToRaDec(altDeg, az, tel.now_mjd, tel.site.lat_deg, tel.site.lon_deg);
+          const v = radecToVec3(eq.raDeg, eq.decDeg, SPHERE_RADIUS * 1.003);
+          pts.push(new THREE.Vector3(v.x, v.y, v.z));
+        }
+        const geo = new THREE.BufferGeometry().setFromPoints(pts);
+        const mat = new THREE.LineBasicMaterial({ color: hexColor, transparent: true, opacity });
+        return new THREE.Line(geo, mat);
+      }
+
+      window.__rebuildDomeScene = function rebuildDomeScene() {
+        while (dynamicGroup.children.length > 0) {
+          dynamicGroup.remove(dynamicGroup.children[0]);
+        }
+        clickableMeshes = [];
+        const tel = state.telemetry;
+
+        if (state.showHorizon) {
+          dynamicGroup.add(buildAltRing(0.0, 0x479c74, 0.55));
+          dynamicGroup.add(buildAltRing(tel.site.min_alt_deg, 0xb59038, 0.72));
+        }
+
+        // Moon marker
+        if (tel.moon) {
+          const mv = radecToVec3(tel.moon.ra_deg, tel.moon.dec_deg, SPHERE_RADIUS * 0.99);
+          const moonMesh = new THREE.Mesh(
+            new THREE.SphereGeometry(2.6, 16, 16),
+            new THREE.MeshBasicMaterial({ color: 0xd9c282 })
+          );
+          moonMesh.position.set(mv.x, mv.y, mv.z);
+          dynamicGroup.add(moonMesh);
+        }
+
+        // Target Beacons
+        const targetVecMap = new Map();
+        for (const t of tel.targets || []) {
+          const tv = radecToVec3(t.ra_deg, t.dec_deg, SPHERE_RADIUS);
+          const pos = new THREE.Vector3(tv.x, tv.y, tv.z);
+          targetVecMap.set(t.target_id, pos);
+
+          const isCrit = t.tier === "F_7" || t.tier === "F_8";
+          const radius = isCrit ? 2.4 : 1.75;
+          const colorInt = parseInt(tierColorHex(t.tier).replace("#", ""), 16);
+
+          const mesh = new THREE.Mesh(
+            new THREE.SphereGeometry(radius, 16, 16),
+            new THREE.MeshBasicMaterial({ color: colorInt })
+          );
+          mesh.position.copy(pos);
+          mesh.userData = { targetId: t.target_id };
+          dynamicGroup.add(mesh);
+          clickableMeshes.push(mesh);
+
+          if (isCrit || t.target_id === state.selectedId) {
+            const ringGeo = new THREE.RingGeometry(radius * 1.45, radius * 1.95, 24);
+            const ringMat = new THREE.MeshBasicMaterial({
+              color: t.target_id === state.selectedId ? 0xe3c478 : colorInt,
+              side: THREE.DoubleSide,
+              transparent: true,
+              opacity: 0.85
+            });
+            const ring = new THREE.Mesh(ringGeo, ringMat);
+            ring.position.copy(pos);
+            ring.lookAt(0, 0, 0);
+            dynamicGroup.add(ring);
+          }
+        }
+
+        // Scheduled VoI Slew Path
+        if (state.showSlew && (tel.schedule || []).length > 0) {
+          const pathPts = [];
+          for (const slot of tel.schedule) {
+            const v = targetVecMap.get(slot.target_id);
+            if (v) pathPts.push(v.clone().multiplyScalar(1.01));
+          }
+          if (pathPts.length >= 2) {
+            const lineGeo = new THREE.BufferGeometry().setFromPoints(pathPts);
+            const lineMat = new THREE.LineBasicMaterial({ color: 0xb59038 });
+            dynamicGroup.add(new THREE.Line(lineGeo, lineMat));
+          }
+        }
+      };
+
+      const raycaster = new THREE.Raycaster();
+      const pointer = new THREE.Vector2();
+      renderer.domElement.addEventListener("pointerdown", (ev) => {
+        const rect = renderer.domElement.getBoundingClientRect();
+        pointer.x = ((ev.clientX - rect.left) / rect.width) * 2 - 1;
+        pointer.y = -((ev.clientY - rect.top) / rect.height) * 2 + 1;
+        raycaster.setFromCamera(pointer, camera);
+        const hits = raycaster.intersectObjects(clickableMeshes, false);
+        if (hits.length > 0 && hits[0].object.userData.targetId) {
+          selectTarget(hits[0].object.userData.targetId);
+          if (window.__rebuildDomeScene) window.__rebuildDomeScene();
+        }
+      });
+
+      window.addEventListener("resize", () => {
+        camera.aspect = window.innerWidth / window.innerHeight;
+        camera.updateProjectionMatrix();
+        renderer.setSize(window.innerWidth, window.innerHeight);
+      });
+
+      window.__toggleOrbit = () => {
+        controls.autoRotate = state.autoOrbit;
+      };
+
+      window.__rebuildDomeScene();
+      renderHudLists();
+
+      function animate() {
+        requestAnimationFrame(animate);
+        controls.update();
+        renderer.render(scene, camera);
+      }
+      animate();
+    }
+
+    // UI Button Bindings
+    document.getElementById("btn-drawer").onclick = (e) => {
+      document.getElementById("side-drawer").classList.toggle("collapsed");
+      e.currentTarget.classList.toggle("active");
+    };
+    document.getElementById("btn-horizon").onclick = (e) => {
+      state.showHorizon = !state.showHorizon;
+      e.currentTarget.classList.toggle("active", state.showHorizon);
+      if (window.__rebuildDomeScene) window.__rebuildDomeScene();
+    };
+    document.getElementById("btn-slew").onclick = (e) => {
+      state.showSlew = !state.showSlew;
+      e.currentTarget.classList.toggle("active", state.showSlew);
+      if (window.__rebuildDomeScene) window.__rebuildDomeScene();
+    };
+    document.getElementById("btn-spin").onclick = (e) => {
+      state.autoOrbit = !state.autoOrbit;
+      e.currentTarget.classList.toggle("active", state.autoOrbit);
+      if (window.__toggleOrbit) window.__toggleOrbit();
+    };
+    document.getElementById("btn-refresh").onclick = () => fetchTelemetry();
+
+    await initThreeDome();
+    await fetchTelemetry();
+    setInterval(fetchTelemetry, 15000);
+  </script>
+</body>
+</html>
+<!-- 🌀🧬🙃☯️🫠🧬🌀#I8A🍎 -->

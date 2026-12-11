@@ -1,0 +1,70 @@
+{
+  "schema": "wolf.sky.dome.v1",
+  "generated_utc": "2026-12-11T01:52:58Z",
+  "now_mjd": 61385.078452,
+  "site": {
+    "node_id": "WOLF-NODE-ALPHA",
+    "lat_deg": 34.066,
+    "lon_deg": -84.677,
+    "base_lim_mag": 20.2,
+    "min_alt_deg": 25.0
+  },
+  "moon": {
+    "ra_deg": 282.7783,
+    "dec_deg": -26.3822
+  },
+  "targets": [
+    {
+      "target_id": "AT2026wbeta",
+      "ra_deg": 95.1001,
+      "dec_deg": 22.4001,
+      "mag_ab": 17.65,
+      "mag_dered": 17.65,
+      "band": "ztf_g",
+      "survey": "ZTF",
+      "latest_mjd": 61385.07587,
+      "tier": "F_4",
+      "tier_score": 43.0,
+      "effective_priority": 3.0,
+      "detection_count": 2,
+      "upper_limit_count": 0,
+      "lease_node": "WOLF-NODE-ALPHA",
+      "regime": "slow_rise",
+      "confidence": 0.0,
+      "cadence_hr": 1.0,
+      "rationale": "The astrophysical transient AT2026wbeta is classified as a slow-rise transient, which is consistent with its photometric features. The lack of recent upper limits and sparse sampling hints towards a transient with a low peak-to-late fade slope, further supporting this classification."
+    },
+    {
+      "target_id": "ZTF26wolfalpha",
+      "ra_deg": 68.4201,
+      "dec_deg": 31.1501,
+      "mag_ab": 18.62,
+      "mag_dered": 18.464,
+      "band": "ztf_r",
+      "survey": "ZTF",
+      "latest_mjd": 61385.07587,
+      "tier": "F_1",
+      "tier_score": 5.0,
+      "effective_priority": 0.5,
+      "detection_count": 2,
+      "upper_limit_count": 1,
+      "lease_node": null,
+      "regime": "likely_artifact",
+      "confidence": 0.0,
+      "cadence_hr": 2.0,
+      "rationale": "Given the low confidence and ambiguity flags, a cadence of 2 hours is recommended to further investigate the transient."
+    }
+  ],
+  "schedule": [
+    {
+      "slot_mjd": 61385.078452,
+      "target_id": "AT2026wbeta",
+      "voi_utility": 2.9241,
+      "pred_mag": 17.649,
+      "site_lim_mag": 19.985,
+      "airmass": 2.197,
+      "slew_deg": 32.26,
+      "slew_overhead_sec": 40.8
+    }
+  ]
+}
