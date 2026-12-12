@@ -1,1086 +1,2403 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>W.O.L.F. COMMAND NEXUS // v3.0</title>
-  <link href="https://fonts.googleapis.com/css2?family=Lobster&family=Courier+Prime:wght@400;700&family=Roboto:wght@400;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Warriors of Light Foundation | Public Safety &amp; Multi-State Resource Hub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Inter:wght@400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
   <style>
-    :root { 
-      --neon: #39ff14; 
-      --alert: #ff3131; 
-      --bg: #020502; 
-      --dim: #112211; 
-      --terminal: #050a05;
-      --cyan: #00ffff;
-      --warning: #ffcc00;
-      --golden: #ffd700;
-      --wolf-green: #228B22;
-      --forest-green: #013220;
-    }
-    
-    body { 
-      background: var(--bg); 
-      color: #fff; 
-      font-family: 'Courier Prime', monospace; 
-      margin: 0; 
-      padding: 0; 
-      overflow-x: hidden; 
-      -webkit-tap-highlight-color: transparent;
-    }
-    
-    .scanlines {
-      position: fixed;
-      top: 0; left: 0; width: 100vw; height: 100vh;
-      background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.35) 50%), 
-                  linear-gradient(90deg, rgba(255, 0, 0, 0.03), rgba(0, 255, 0, 0.01), rgba(0, 0, 255, 0.03));
-      background-size: 100% 3px, 4px 100%;
-      z-index: 9999;
-      pointer-events: none;
-      opacity: 0.55;
+    :root {
+      --bg-public: #0b1116;
+      --surface-public: #121b22;
+      --surface-elevated: #18242e;
+      --border-public: #253644;
+      --text-main: #eef3f7;
+      --text-muted: #9bb0c1;
+      --accent-safe: #22c55e;
+      --accent-amber: #f59e0b;
+      --accent-crisis: #ef4444;
+      --accent-info: #38bdf8;
+      --accent-purple: #a78bfa;
+
+      --jester-slate: #080b0e;
+      --jester-steel: #4a6f8a;
+      --jester-gold: #b59038;
+      --jester-crimson: #8c1d24;
+      --jester-neon: #39ff14;
     }
 
-    .command-ribbon {
-      background: rgba(5, 12, 5, 0.98);
-      border-bottom: 2px solid var(--neon);
-      padding: 10px;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 10px;
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background: var(--bg-public);
+      color: var(--text-main);
+      min-height: 100vh;
+      overflow-x: hidden;
+      line-height: 1.45;
+    }
+
+    body.jester-mode { background: var(--jester-slate); }
+
+    :focus-visible {
+      outline: 2px solid var(--accent-info);
+      outline-offset: 2px;
+    }
+
+    #cosmos-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: 0;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.45s ease;
+    }
+    body.jester-mode #cosmos-canvas { opacity: 1; }
+
+    .top-shell {
       position: sticky;
       top: 0;
-      z-index: 3000;
-      backdrop-filter: blur(6px);
+      z-index: 900;
+      background: rgba(11, 17, 22, 0.95);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-public);
+    }
+    body.jester-mode .top-shell {
+      background: rgba(8, 11, 14, 0.94);
+      border-bottom-color: rgba(181, 144, 56, 0.45);
     }
 
-    .cmd-tab {
-      background: #081408;
-      color: var(--neon);
-      border: 1px solid var(--neon);
-      padding: 8px 14px;
-      font-family: 'Courier Prime', monospace;
-      font-size: 0.75rem;
-      font-weight: bold;
-      text-transform: uppercase;
-      cursor: pointer;
-      transition: all 0.2s ease;
-      box-shadow: 0 0 8px rgba(57, 255, 20, 0.2);
-    }
-
-    .cmd-tab:hover, .cmd-tab.active {
-      background: var(--neon);
-      color: #000;
-      box-shadow: 0 0 15px var(--neon);
-    }
-
-    .disclaimer { 
-      background: #2a0000; 
-      color: #ff9999; 
-      font-size: 0.65rem; 
-      padding: 8px; 
-      text-align: center; 
-      border-bottom: 1px solid var(--alert); 
-      letter-spacing: 2px; 
-      text-transform: uppercase;
-      font-weight: bold;
-    }
-
-    #status-msg { 
-      text-align: center; 
-      font-size: 0.8rem; 
-      padding: 12px; 
-      background: var(--terminal); 
-      border-bottom: 2px solid var(--dim); 
-      color: var(--neon); 
-      text-shadow: 0 0 10px var(--neon);
-      letter-spacing: 1px;
-    }
-
-    .view-section {
-      display: none;
-    }
-    .view-section.active-view {
-      display: block;
-    }
-
-    .map-wrapper { 
-      position: relative; 
-      width: 100%; 
-      height: 50vh; 
-      background: #000; 
-      border-bottom: 2px solid var(--dim); 
-    }
-    
-    #map { 
-      width: 100%; 
-      height: 100%; 
-    }
-
-    .leaflet-layer {
-      filter: grayscale(100%) invert(100%) sepia(100%) hue-rotate(70deg) saturate(500%) brightness(0.7) contrast(1.5);
-    }
-    
-    .leaflet-control-attribution {
-      background: rgba(0,0,0,0.8) !important;
-      color: var(--neon) !important;
-    }
-
-    #sitrep-panel {
-      position: absolute;
-      top: 10px; left: 10px;
-      background: rgba(5, 15, 5, 0.9);
-      border: 1px solid var(--neon);
-      padding: 8px 12px;
-      font-size: 0.7rem;
-      z-index: 1001;
-      color: var(--neon);
-      box-shadow: 0 0 10px rgba(57, 255, 20, 0.3);
-    }
-
-    .sos-gateway-container {
-      position: absolute;
-      bottom: 15px; 
-      right: 15px;
-      width: 125px;
-      height: 125px;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      cursor: pointer;
-      z-index: 1001; 
-    }
-
-    .rotating-svg {
-      position: absolute;
-      width: 100%;
-      height: 100%;
-      animation: spin 15s linear infinite;
-      pointer-events: none;
-    }
-
-    .rotating-svg text {
-      fill: var(--golden);
-      font-family: 'Courier Prime', monospace;
-      font-size: 11px;
-      font-weight: bold;
-      letter-spacing: 2px;
-    }
-
-    .sos-core {
-      width: 65px;
-      height: 65px;
-      background: #330000;
-      border: 3px solid var(--alert);
-      border-radius: 50%;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      color: var(--alert);
-      font-size: 1.2rem;
-      font-weight: bold;
-      box-shadow: 0 0 25px rgba(255, 49, 49, 0.7), inset 0 0 10px rgba(255, 49, 49, 0.4);
-      animation: pulseCore 2s infinite;
-      z-index: 2;
-    }
-
-    @keyframes spin {
-      100% { transform: rotate(360deg); }
-    }
-
-    @keyframes pulseCore {
-      0% { transform: scale(1); box-shadow: 0 0 15px rgba(255, 49, 49, 0.5); }
-      50% { transform: scale(1.08); box-shadow: 0 0 35px rgba(255, 49, 49, 0.95); }
-      100% { transform: scale(1); box-shadow: 0 0 15px rgba(255, 49, 49, 0.5); }
-    }
-
-    .form-container {
-      padding: 30px 20px;
-      max-width: 800px;
+    .brand-bar {
+      max-width: 1180px;
       margin: 0 auto;
+      padding: 10px 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
     }
+
+    .brand-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-badge {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #16a34a, #0ea5e9);
+      display: grid;
+      place-items: center;
+      font-family: 'Share Tech Mono', monospace;
+      font-weight: 700;
+      color: #041017;
+      font-size: 13px;
+      flex-shrink: 0;
+    }
+    body.jester-mode .brand-badge {
+      background: linear-gradient(135deg, var(--jester-gold), var(--jester-crimson));
+      color: #fff;
+    }
+
+    .brand-title h1 { font-size: 15px; font-weight: 700; letter-spacing: 0.3px; }
+    .brand-title span { display: block; font-size: 11px; color: var(--text-muted); }
+
+    .shell-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .pill-btn {
+      border: 1px solid var(--border-public);
+      background: var(--surface-public);
+      color: var(--text-main);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: border-color 0.2s ease, background 0.2s ease, color 0.2s ease;
+    }
+    .pill-btn:hover { border-color: var(--accent-info); }
+    .pill-btn.radio-live {
+      border-color: var(--jester-neon);
+      color: var(--jester-neon);
+      box-shadow: 0 0 12px rgba(57, 255, 20, 0.2);
+    }
+    .pill-btn.jester-portal {
+      border-color: var(--jester-gold);
+      background: linear-gradient(135deg, rgba(181, 144, 56, 0.2), rgba(140, 29, 36, 0.28));
+      color: #f6d57e;
+    }
+    body.jester-mode .pill-btn.jester-portal {
+      background: var(--jester-gold);
+      color: #080b0e;
+    }
+
+    .house-nav {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 14px 10px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .house-tab {
+      background: var(--surface-public);
+      border: 1px solid var(--border-public);
+      color: var(--text-muted);
+      padding: 9px 10px;
+      border-radius: 10px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.2s ease;
+    }
+    .house-tab:hover { color: var(--text-main); border-color: #3a5266; }
+    .house-tab.active[data-house="public"] {
+      background: rgba(34, 197, 94, 0.16);
+      border-color: var(--accent-safe);
+      color: #86efac;
+    }
+    .house-tab.active[data-house="business"] {
+      background: rgba(245, 158, 11, 0.16);
+      border-color: var(--accent-amber);
+      color: #fcd34d;
+    }
+    .house-tab.active[data-house="jester"] {
+      background: rgba(181, 144, 56, 0.2);
+      border-color: var(--jester-gold);
+      color: #fde68a;
+    }
+
+    .main-wrap {
+      position: relative;
+      z-index: 2;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 14px 14px 96px;
+    }
+
+    .house-view { display: none; }
+    .house-view.active { display: block; }
+
+    .crisis-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .crisis-btn {
+      text-decoration: none;
+      text-align: center;
+      padding: 10px 8px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 12.5px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      border: 1px solid transparent;
+      transition: transform 0.15s ease, filter 0.15s ease;
+    }
+    .crisis-btn:hover { transform: translateY(-1px); filter: brightness(1.1); }
+    .crisis-btn small { font-weight: 500; font-size: 10.5px; opacity: 0.9; }
+    .crisis-911 { background: rgba(239, 68, 68, 0.18); border-color: var(--accent-crisis); color: #fca5a5; }
+    .crisis-988 { background: rgba(56, 189, 248, 0.16); border-color: var(--accent-info); color: #bae6fd; }
+    .crisis-211 { background: rgba(34, 197, 94, 0.16); border-color: var(--accent-safe); color: #bbf7d0; }
+
+    .tucked-drawer {
+      background: var(--surface-public);
+      border: 1px solid var(--border-public);
+      border-radius: 12px;
+      margin-bottom: 12px;
+      overflow: hidden;
+    }
+
+    .drawer-trigger {
+      width: 100%;
+      background: transparent;
+      border: none;
+      color: var(--text-main);
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      cursor: pointer;
+      text-align: left;
+      font-size: 13.5px;
+      font-weight: 700;
+    }
+    .drawer-trigger:hover { background: rgba(255, 255, 255, 0.03); }
+    .drawer-sub {
+      display: block;
+      font-size: 11.5px;
+      font-weight: 400;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+    .drawer-chevron {
+      font-family: 'Share Tech Mono', monospace;
+      color: var(--accent-info);
+      transition: transform 0.2s ease;
+    }
+    .tucked-drawer.open .drawer-chevron { transform: rotate(180deg); }
+
+    .drawer-body {
+      display: none;
+      padding: 14px;
+      border-top: 1px solid var(--border-public);
+      background: var(--surface-elevated);
+    }
+    .tucked-drawer.open .drawer-body { display: block; }
 
     .form-grid {
       display: grid;
-      grid-template-columns: 1fr;
-      gap: 15px;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 10px;
     }
-
-    @media (min-width: 768px) {
-      .form-grid {
-        grid-template-columns: 1fr 1fr;
-      }
-      .full-width {
-        grid-column: 1 / -1;
-      }
+    .field label {
+      display: block;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+      text-transform: uppercase;
     }
-
-    .form-group {
-      display: flex;
-      flex-direction: column;
+    .field input, .field select, .field textarea {
+      width: 100%;
+      background: #0c1318;
+      border: 1px solid var(--border-public);
+      border-radius: 8px;
+      padding: 9px 10px;
+      color: var(--text-main);
+      font-size: 13px;
+      font-family: inherit;
     }
+    .field input:focus, .field select:focus, .field textarea:focus { border-color: var(--accent-info); }
 
-    label { 
-      margin-bottom: 6px; 
-      color: var(--cyan); 
-      font-size: 0.75rem; 
-      text-transform: uppercase; 
-      letter-spacing: 1px;
+    .ice-responder-view {
+      display: none;
+      background: #091116;
+      border: 2px solid var(--accent-crisis);
+      border-radius: 10px;
+      padding: 14px;
+      margin-bottom: 12px;
     }
-
-    input, textarea, select {
-      padding: 14px; 
-      background: rgba(7, 12, 7, 0.95); 
-      color: var(--neon);
-      border: 1px solid var(--dim); 
-      box-sizing: border-box;
-      font-family: 'Courier Prime', monospace;
-      font-size: 0.9rem;
-      transition: all 0.3s ease;
+    .ice-responder-view.active { display: block; }
+    .ice-responder-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 10px;
+      margin-top: 8px;
     }
-
-    input:focus, textarea:focus, select:focus {
-      outline: none; 
-      border-color: var(--neon); 
-      box-shadow: inset 0 0 12px rgba(57, 255, 20, 0.3);
+    .ice-kv strong {
+      display: block;
+      font-size: 10.5px;
+      text-transform: uppercase;
+      color: #fca5a5;
     }
+    .ice-kv span { font-size: 14px; font-weight: 600; }
+    .ice-kv a { color: #86efac; text-decoration: underline; }
 
-    ::placeholder {
-      color: #335533;
-    }
-
-    .triage-section {
-      margin-top: 20px;
-      padding-top: 20px;
-      border-top: 1px dashed var(--alert);
-    }
-
-    .triage-label {
-      color: var(--alert) !important;
-      font-weight: bold;
-    }
-
-    .triage-input {
-      border-color: #550000 !important;
-    }
-
-    .action-panel {
-      margin-top: 35px;
-      display: flex;
-      flex-direction: column;
-      gap: 15px;
-    }
-
-    .btn {
-      width: 100%; 
-      padding: 16px; 
-      font-weight: bold; 
-      font-family: 'Courier Prime', monospace;
-      text-transform: uppercase; 
-      cursor: pointer; 
+    .action-btn {
+      background: var(--accent-safe);
+      color: #041309;
       border: none;
-      letter-spacing: 2px;
-      transition: all 0.2s ease;
-    }
-
-    .btn-primary { 
-      background: #0d260d; 
-      color: var(--neon); 
-      border: 1px solid var(--neon); 
-      box-shadow: 0 0 12px rgba(57, 255, 20, 0.25);
-    }
-    
-    .btn-primary:active { 
-      background: var(--neon); 
-      color: #000; 
-    }
-
-    .radio-section {
-      width: 100%;
-      display: flex;
-      flex-direction: column;
+      border-radius: 8px;
+      padding: 10px 14px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
       align-items: center;
-      padding: 20px 0;
+      justify-content: center;
+      gap: 6px;
+    }
+    .action-btn:hover { filter: brightness(1.08); }
+    .action-btn.secondary {
+      background: var(--surface-public);
+      color: var(--text-main);
+      border: 1px solid var(--border-public);
+    }
+    .action-btn.amber { background: var(--accent-amber); color: #160e02; }
+    .action-btn.danger {
+      background: rgba(239, 68, 68, 0.18);
+      color: #fca5a5;
+      border: 1px solid var(--accent-crisis);
     }
 
-    .warrior-header {
-      font-family: 'Lobster', cursive;
-      font-size: clamp(2.5rem, 6vw, 4rem); 
-      color: var(--golden);
-      text-align: center;
-      margin: 15px 10px;
-      text-shadow: 0 0 20px var(--wolf-green), 3px 3px 6px rgba(0,0,0,0.9);
-      letter-spacing: 2px;
+    .hub-toolbar {
+      background: var(--surface-public);
+      border: 1px solid var(--border-public);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 12px;
     }
 
-    .tv-cabinet {
+    .search-row {
+      display: grid;
+      grid-template-columns: 155px 1fr auto;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    @media (max-width: 600px) {
+      .search-row { grid-template-columns: 1fr 1fr; }
+      .search-row .gps-btn { grid-column: span 2; }
+    }
+
+    .search-row select, .search-row input {
+      background: #0c1318;
+      border: 1px solid var(--border-public);
+      border-radius: 8px;
+      padding: 9px 10px;
+      color: var(--text-main);
+      font-size: 13px;
+    }
+
+    .chip-row {
       display: flex;
-      flex-direction: column;
-      background: #1a1512;
-      padding: 20px 0;
-      box-shadow: inset 0 0 20px #000, 0 15px 35px rgba(0,0,0,0.9);
-      border-top: 2px solid #333;
-      width: 100%;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+    }
+    .cat-chip {
+      background: #0c1318;
+      border: 1px solid var(--border-public);
+      color: var(--text-muted);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+    .cat-chip.active {
+      background: rgba(56, 189, 248, 0.18);
+      border-color: var(--accent-info);
+      color: #e0f2fe;
     }
 
-    .display-unit {
-      position: relative;
-      width: 100%;
-      aspect-ratio: 16 / 9; 
-      background: #050505;
-      box-shadow: inset 0 0 60px rgba(0,0,0,0.9), 0 0 20px rgba(34, 139, 34, 0.15);
+    .resource-split {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    @media (max-width: 860px) {
+      .resource-split { grid-template-columns: 1fr; }
+    }
+
+    .map-card {
+      background: var(--surface-public);
+      border: 1px solid var(--border-public);
+      border-radius: 12px;
       overflow: hidden;
-      border-top: 12px solid #080808;
-      border-bottom: 12px solid #080808;
-      margin-bottom: 25px;
-    }
-
-    .crt-overlay {
-      position: absolute;
-      top: 0; left: 0;
-      width: 100%; height: 100%;
-      background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
-      background-size: 100% 3px, 3px 100%;
-      z-index: 4;
-      pointer-events: none;
-      opacity: 0.8;
-    }
-
-    .player-wrapper {
-      position: absolute;
-      top: 0; left: 0;
-      width: 100%; height: 100%;
-      z-index: 1;
-    }
-
-    #player-visual {
-      position: absolute !important;
-      top: 0 !important; left: 0 !important;
-      width: 100% !important; height: 100% !important;
-      border: none !important;
-      display: block !important;
-    }
-
-    .control-panel {
       display: flex;
-      flex-direction: row;
+      flex-direction: column;
+    }
+    .map-status-bar {
+      padding: 8px 12px;
+      background: #0e161d;
+      border-bottom: 1px solid var(--border-public);
+      font-size: 12px;
+      color: var(--text-muted);
+      display: flex;
+      justify-content: space-between;
       align-items: center;
-      justify-content: space-around;
-      background: #181818;
-      padding: 20px;
+      gap: 8px;
+    }
+    #resource-map .leaflet-tile-pane {
+      filter: invert(100%) hue-rotate(180deg) brightness(92%) contrast(92%);
+    }
+    #resource-map {
       width: 100%;
-      border-top: 1px solid #222;
-      gap: 20px;
+      height: 360px;
+      z-index: 1;
+      background: #091015;
+    }
+    .map-fallback {
+      height: 100%;
+      display: grid;
+      place-items: center;
+      padding: 20px;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 13px;
+    }
+
+    .resource-list {
+      max-height: 396px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding-right: 2px;
+    }
+
+    .res-card {
+      background: var(--surface-public);
+      border: 1px solid var(--border-public);
+      border-radius: 10px;
+      padding: 12px;
+      cursor: pointer;
+      transition: border-color 0.2s ease, background 0.15s ease;
+    }
+    .res-card:hover, .res-card.highlighted {
+      border-color: var(--accent-info);
+      background: var(--surface-elevated);
+    }
+    .res-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+    .res-tag {
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.16);
+      color: #7dd3fc;
+      white-space: nowrap;
+    }
+    .res-card h3 { font-size: 14px; font-weight: 700; }
+    .res-meta { font-size: 12px; color: var(--text-muted); margin-bottom: 8px; }
+    .res-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+    .res-link {
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 6px;
+      background: #0c1318;
+      border: 1px solid var(--border-public);
+      color: var(--text-main);
+    }
+    .res-link:hover { border-color: var(--accent-info); }
+    .res-link.call { border-color: var(--accent-safe); color: #86efac; }
+
+    .portal-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 10px;
+    }
+    .portal-card {
+      background: #0c1318;
+      border: 1px solid var(--border-public);
+      border-radius: 10px;
+      padding: 12px;
+    }
+    .portal-card h4 { font-size: 13.5px; color: #fde68a; margin-bottom: 4px; }
+    .portal-card p { font-size: 12px; color: var(--text-muted); margin-bottom: 8px; }
+
+    /* TIER 2: BUSINESS & 6-BAY MARKETPLACE */
+    .biz-header {
+      background: var(--surface-public);
+      border: 1px solid var(--border-public);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .biz-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .biz-card {
+      background: var(--surface-public);
+      border: 1px solid var(--border-public);
+      border-radius: 12px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .biz-card h3 { font-size: 15px; color: #fcd34d; }
+    .biz-card p { font-size: 12.5px; color: var(--text-muted); }
+
+    .bay-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 10px 12px;
+      background: #0d1318;
+      border: 1px solid var(--accent-amber);
+      border-radius: 10px;
+      margin-bottom: 10px;
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 12px;
+    }
+    .bay-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 12px;
+    }
+    .bay-door-card {
+      position: relative;
+      background: linear-gradient(180deg, #161f27 0%, #0d1318 100%);
+      border: 2px solid #334155;
+      border-radius: 12px;
+      padding: 14px;
+      cursor: pointer;
+      transition: transform 0.18s ease, border-color 0.2s ease;
+      overflow: hidden;
+      text-align: left;
+      width: 100%;
+      color: inherit;
+      font-family: inherit;
+    }
+    .bay-door-card:hover { transform: translateY(-2px); border-color: var(--accent-amber); }
+    .hazard-stripe {
+      height: 8px;
+      margin: -14px -14px 12px;
+      background: repeating-linear-gradient(
+        -45deg,
+        #f59e0b,
+        #f59e0b 10px,
+        #111827 10px,
+        #111827 20px
+      );
+      pointer-events: none;
+    }
+    .bay-door-card h4 {
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 14px;
+      color: #fde68a;
+      margin-bottom: 4px;
+    }
+    .bay-door-card p { font-size: 12.5px; color: var(--text-muted); margin-bottom: 10px; }
+    .bay-cta-row { display: flex; gap: 6px; flex-wrap: wrap; }
+    .bay-mini-pill {
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 11px;
+      padding: 4px 8px;
+      border-radius: 6px;
+      background: rgba(245, 158, 11, 0.14);
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      color: #fcd34d;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 1500;
+      background: rgba(2, 6, 10, 0.78);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-panel {
+      width: 100%;
+      max-width: 560px;
+      max-height: 88vh;
+      overflow-y: auto;
+      background: #121b22;
+      border: 1px solid var(--accent-amber);
+      border-radius: 14px;
+      padding: 18px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.85);
+    }
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border-public);
+      margin-bottom: 12px;
+    }
+    .modal-tabs { display: flex; gap: 6px; margin-bottom: 12px; }
+    .modal-tab-btn {
+      flex: 1;
+      padding: 8px;
+      border-radius: 8px;
+      border: 1px solid var(--border-public);
+      background: #0c1318;
+      color: var(--text-muted);
+      font-weight: 700;
+      font-size: 12px;
+      cursor: pointer;
+    }
+    .modal-tab-btn.active {
+      border-color: var(--accent-amber);
+      color: #fde68a;
+      background: rgba(245, 158, 11, 0.15);
+    }
+    .ticket-item {
+      background: #0c1318;
+      border: 1px solid var(--border-public);
+      border-radius: 8px;
+      padding: 10px;
+      margin-top: 8px;
+      font-size: 12.5px;
+      line-height: 1.5;
+    }
+
+    /* TIER 3: DARK JESTER STUDIOS */
+    .jester-banner {
+      background: linear-gradient(135deg, rgba(181, 144, 56, 0.16), rgba(140, 29, 36, 0.22));
+      border: 1px solid var(--jester-gold);
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .jester-banner h2 {
+      font-family: 'Cinzel', serif;
+      color: #fde68a;
+      font-size: 20px;
+      letter-spacing: 0.8px;
+    }
+    .jester-banner p { font-size: 12.5px; color: #cbd5e1; }
+
+    .cabinet-bar {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    @media (max-width: 680px) {
+      .cabinet-bar { grid-template-columns: repeat(2, 1fr); }
+    }
+    .cabinet-btn {
+      background: rgba(13, 18, 24, 0.9);
+      border: 1px solid var(--jester-steel);
+      color: #cbd5e1;
+      padding: 10px;
+      border-radius: 10px;
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+    }
+    .cabinet-btn.active {
+      border-color: var(--jester-gold);
+      color: #fde68a;
+      box-shadow: 0 0 18px rgba(181, 144, 56, 0.25);
+    }
+
+    .cabinet-panel { display: none; }
+    .cabinet-panel.active { display: block; }
+
+    .arena-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      justify-content: space-between;
+      background: rgba(13, 18, 24, 0.88);
+      border: 1px solid var(--jester-steel);
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-bottom: 12px;
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 12px;
+    }
+
+    .board-stage-3d {
+      perspective: 1100px;
+      perspective-origin: 50% 35%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 26px 0 36px;
+      overflow: hidden;
+    }
+
+    .chess-board-3d {
+      width: min(380px, 84vw);
+      aspect-ratio: 1 / 1;
+      display: grid;
+      grid-template-columns: repeat(8, 1fr);
+      grid-template-rows: repeat(8, 1fr);
+      border: 4px solid var(--jester-gold);
+      border-radius: 8px;
+      box-shadow: 0 28px 60px rgba(0, 0, 0, 0.9), 0 0 32px rgba(74, 111, 138, 0.45);
+      transform: rotateX(45deg) rotateZ(0deg);
+      transform-style: preserve-3d;
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .chess-board-3d.flat { transform: rotateX(0deg) rotateZ(0deg); }
+    .chess-board-3d.spin { animation: arenaOrbitSpin 28s linear infinite; }
+    .chess-board-3d.spin .sq span {
+      display: inline-block;
+      animation: counterOrbitSpin 28s linear infinite;
+    }
+
+    @keyframes arenaOrbitSpin {
+      0%   { transform: rotateX(45deg) rotateZ(0deg); }
+      50%  { transform: rotateX(45deg) rotateZ(180deg); }
+      100% { transform: rotateX(45deg) rotateZ(360deg); }
+    }
+    @keyframes counterOrbitSpin {
+      0%   { transform: rotateZ(0deg); }
+      50%  { transform: rotateZ(-180deg); }
+      100% { transform: rotateZ(-360deg); }
+    }
+
+    .sq {
+      display: grid;
+      place-items: center;
+      font-size: clamp(18px, 4.5vw, 26px);
+      line-height: 1;
+      user-select: none;
+      cursor: pointer;
+      border: none;
+      padding: 0;
+    }
+    .sq.light { background: rgba(74, 111, 138, 0.32); }
+    .sq.dark  { background: rgba(8, 11, 14, 0.86); }
+    .sq.selected { outline: 2px solid var(--jester-gold); outline-offset: -2px; background: rgba(181, 144, 56, 0.32); }
+    .sq.valid-target { box-shadow: inset 0 0 0 2px rgba(57, 255, 20, 0.65); }
+    .piece-light { color: var(--jester-neon); text-shadow: 0 0 8px rgba(57, 255, 20, 0.7); }
+    .piece-dark  { color: #ff4d5e; text-shadow: 0 0 8px rgba(255, 77, 94, 0.75); }
+
+    .lightgrid-wrap {
+      background: rgba(8, 11, 14, 0.92);
+      border: 1px solid var(--jester-gold);
+      border-radius: 12px;
+      padding: 14px;
+      text-align: center;
+    }
+    #lightgrid-canvas {
+      width: 100%;
+      max-width: 520px;
+      height: auto;
+      aspect-ratio: 520 / 300;
+      background: #04070a;
+      border: 1px solid var(--jester-steel);
+      border-radius: 8px;
+      display: block;
+      margin: 10px auto;
+      touch-action: none;
+    }
+    .dpad-row {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 8px;
       flex-wrap: wrap;
     }
 
-    .speaker-grille {
-      height: 70px;
-      flex-grow: 1;
-      min-width: 80px;
-      background: repeating-linear-gradient(90deg, #0c0c0c, #0c0c0c 4px, #1a1a1a 4px, #1a1a1a 8px);
-      border-radius: 5px;
-      box-shadow: inset 0 0 15px #000;
+    .reader-box {
+      background: rgba(11, 15, 20, 0.94);
+      border: 1px solid var(--jester-gold);
+      border-radius: 12px;
+      padding: 16px;
+    }
+    .chapter-pills {
       display: flex;
-      align-items: center;
-      justify-content: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
     }
-
-    .led-indicator {
-      width: 12px; height: 12px;
-      border-radius: 50%;
-      background: #4a0000; 
-      box-shadow: inset 0 0 4px #000;
-      border: 2px solid #111;
-      transition: all 0.3s ease;
+    .lore-callout {
+      border-left: 3px solid var(--jester-gold);
+      padding: 8px 12px;
+      margin: 10px 0 12px;
+      background: rgba(181, 144, 56, 0.08);
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 12px;
+      color: #fde68a;
     }
-
-    .led-on {
-      background: var(--neon);
-      box-shadow: 0 0 10px var(--neon), inset 0 0 4px #fff;
-      border: 2px solid #000;
-    }
-
-    .knob-container { 
-      text-align: center; 
-      display: flex; 
-      flex-direction: column; 
-      align-items: center; 
-    }
-    
-    .knob-label { 
-      font-family: 'Courier New', monospace; 
-      color: #777; 
-      font-size: 0.85rem; 
-      margin-bottom: 12px; 
-      text-transform: uppercase; 
-      font-weight: bold; 
-    }
-    
-    .retro-knob {
-      width: 60px; height: 60px;
-      background: conic-gradient(#333, #111, #444, #111, #333);
-      border-radius: 50%;
-      border: 4px solid #0d0d0d;
-      box-shadow: 4px 4px 12px rgba(0,0,0,0.9), inset 0 0 8px rgba(255,255,255,0.15);
-      position: relative;
-      cursor: pointer;
-      transition: transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-    }
-    
-    .retro-knob::after {
-      content: '';
-      position: absolute;
-      top: 6px; left: 50%;
-      width: 4px; height: 20px;
-      background: var(--golden);
-      transform: translateX(-50%);
-      border-radius: 2px;
-      box-shadow: 0 0 8px var(--golden);
-    }
-
-    .content-panel {
-      padding: 30px 20px;
-      max-width: 800px;
-      margin: 0 auto;
+    .die-card {
+      background: #0b1116;
+      border: 1px solid var(--jester-steel);
+      border-radius: 10px;
+      padding: 10px;
       text-align: center;
+      font-family: 'Share Tech Mono', monospace;
+    }
+    .die-val { font-size: 24px; font-weight: 700; color: #fde68a; }
+    .rift-meter-track {
+      height: 10px;
+      background: #091015;
+      border: 1px solid var(--jester-steel);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 10px;
+    }
+    .rift-meter-fill {
+      height: 100%;
+      width: 50%;
+      background: linear-gradient(90deg, var(--jester-crimson), var(--jester-gold), var(--jester-neon));
+      transition: width 0.35s ease;
     }
 
-    .content-panel h2 {
-      font-family: 'Lobster', cursive;
-      color: var(--cyan);
-      font-size: 2.5rem;
-      text-shadow: 0 0 15px rgba(0,255,255,0.4);
+    .toast-replay-btn {
+      position: fixed;
+      bottom: 14px;
+      right: 14px;
+      z-index: 1200;
+      background: #121b22;
+      color: #fde68a;
+      border: 1px solid var(--jester-gold);
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.75);
+    }
+    .toasty-stack {
+      position: fixed;
+      bottom: 58px;
+      right: 14px;
+      z-index: 1250;
+      width: min(330px, calc(100vw - 28px));
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      pointer-events: none;
+    }
+    .toasty-card {
+      pointer-events: auto;
+      background: rgba(14, 21, 28, 0.97);
+      border-left: 4px solid var(--jester-gold);
+      border-top: 1px solid var(--border-public);
+      border-right: 1px solid var(--border-public);
+      border-bottom: 1px solid var(--border-public);
+      border-radius: 10px;
+      padding: 11px 13px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.8);
+    }
+    .toasty-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #fde68a;
+      margin-bottom: 4px;
+    }
+    .toasty-card p { font-size: 12px; color: #cbd5e1; }
+    .toasty-close {
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      font-size: 14px;
+      cursor: pointer;
+      padding: 2px 4px;
     }
 
-    .content-panel p {
-      color: #bbb;
-      line-height: 1.6;
+    @media (prefers-reduced-motion: reduce) {
+      .chess-board-3d.spin, .chess-board-3d.spin .sq span { animation: none; }
+      * { transition-duration: 0.01ms !important; }
     }
   </style>
-  <link rel="stylesheet" href="./assets/wolf-toast-cards.css">
 </head>
 <body>
-<!-- WOLF_COMMERCIAL_ADMIN_GATE_START -->
-<style id="wolf-commercial-admin-styles">
-  .wolf-admin-locked #view-tactical,
-  .wolf-admin-locked [data-admin-only="true"] {
-    display: none !important;
-  }
-  .wolf-admin-badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    padding: 6px 12px;
-    border-radius: 6px;
-    font-size: 0.78rem;
-    letter-spacing: 0.04em;
-    border: 1px solid rgba(212, 175, 55, 0.45);
-    background: rgba(15, 23, 20, 0.92);
-    color: #e6d28a;
-    cursor: pointer;
-  }
-  .wolf-admin-badge.unlocked {
-    border-color: rgba(74, 222, 128, 0.55);
-    color: #86efac;
-  }
-  #wolf-commercial-hub {
-    max-width: 1120px;
-    margin: 18px auto 24px auto;
-    padding: 18px;
-    border-radius: 10px;
-    border: 1px solid rgba(110, 145, 122, 0.32);
-    background: linear-gradient(180deg, rgba(16, 24, 21, 0.96) 0%, rgba(11, 16, 15, 0.98) 100%);
-    color: #e5ece8;
-    font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
-  }
-  .wolf-ch-top {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    align-items: center;
-    gap: 12px;
-    border-bottom: 1px solid rgba(110, 145, 122, 0.22);
-    padding-bottom: 12px;
-    margin-bottom: 14px;
-  }
-  .wolf-ch-title {
-    margin: 0;
-    font-size: 1.15rem;
-    font-weight: 700;
-    color: #f3f6f4;
-  }
-  .wolf-ch-sub {
-    margin: 4px 0 0 0;
-    font-size: 0.86rem;
-    color: #a8b8af;
-  }
-  .wolf-ch-actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-    align-items: center;
-  }
-  .wolf-btn-call {
-    display: inline-block;
-    padding: 8px 14px;
-    border-radius: 6px;
-    background: #c89b2b;
-    color: #0b0f0d;
-    font-weight: 700;
-    font-size: 0.86rem;
-    text-decoration: none;
-  }
-  .wolf-btn-alt {
-    display: inline-block;
-    padding: 8px 12px;
-    border-radius: 6px;
-    border: 1px solid rgba(148, 163, 184, 0.35);
-    background: rgba(25, 35, 31, 0.85);
-    color: #dce6e0;
-    font-size: 0.84rem;
-    text-decoration: none;
-    cursor: pointer;
-  }
-  .wolf-ch-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-    gap: 12px;
-    margin-bottom: 14px;
-  }
-  .wolf-ch-card {
-    padding: 12px 14px;
-    border-radius: 8px;
-    border: 1px solid rgba(110, 145, 122, 0.22);
-    background: rgba(19, 28, 25, 0.85);
-  }
-  .wolf-ch-card h3 {
-    margin: 0 0 6px 0;
-    font-size: 0.95rem;
-    color: #f0d78c;
-  }
-  .wolf-ch-card p {
-    margin: 0 0 8px 0;
-    font-size: 0.83rem;
-    line-height: 1.4;
-    color: #c4d0c9;
-  }
-  .wolf-ch-card a {
-    font-size: 0.82rem;
-    color: #7dd3fc;
-    text-decoration: none;
-    font-weight: 600;
-  }
-  .wolf-quote-bar {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    align-items: center;
-    padding-top: 10px;
-    border-top: 1px solid rgba(110, 145, 122, 0.2);
-  }
-  .wolf-quote-bar input,
-  .wolf-quote-bar select {
-    padding: 8px 10px;
-    border-radius: 6px;
-    border: 1px solid rgba(148, 163, 184, 0.3);
-    background: #0c1210;
-    color: #f1f5f9;
-    font-size: 0.84rem;
-  }
-  #wolf-quote-status {
-    font-size: 0.82rem;
-    color: #a7f3d0;
-    margin-left: 4px;
-  }
-</style>
+  <canvas id="cosmos-canvas" aria-hidden="true"></canvas>
 
-<section id="wolf-commercial-hub" aria-label="Steel Daddies Commercial & Fleet Dispatch">
-  <div class="wolf-ch-top">
-    <div>
-      <h2 class="wolf-ch-title">STEEL DADDIES COMMERCIAL &amp; FLEET DISPATCH</h2>
-      <p class="wolf-ch-sub">West Georgia Operations (Acworth &bull; Villa Rica &bull; Douglasville) &mdash; Direct Line: <strong>678-748-0033</strong></p>
-    </div>
-    <div class="wolf-ch-actions">
-      <a class="wolf-btn-call" href="tel:678-748-0033">Call 678-748-0033</a>
-      <a class="wolf-btn-alt" href="./marketplace.html">Steel Daddies Marketplace</a>
-      <a class="wolf-btn-alt" href="./apps/forge/">Citadel 3D</a>
-      <a class="wolf-btn-alt" href="./apps/forge/vector-arena/">Vector Arena</a>
-      <a class="wolf-btn-alt" href="./apps/citadel/">Citadel v4.5 Studio</a>
-      <a class="wolf-btn-alt" href="./apps/dj/">DJ Studio</a>
-      <a class="wolf-btn-alt" href="./apps/spin/">Spin Board</a>
-      <a class="wolf-btn-alt" href="./apps/physics_lab/">Physics Lab</a>
-    </div>
-  </div>
-
-  <div class="wolf-ch-grid">
-    <div class="wolf-ch-card">
-      <h3>Logistics, Fleet &amp; Ambulance Support</h3>
-      <p>Commercial haulage, non-emergency medical/ambulance fleet logistics &amp; transport coordination, route telemetry, and rapid dispatch.</p>
-      <a href="tel:678-748-0033">Request Fleet / Ambulance Dispatch &rarr;</a>
-    </div>
-    <div class="wolf-ch-card">
-      <h3>Ian-Credible Tree Service &amp; Rigging</h3>
-      <p>Controlled tree removal, ground rope rigging, hazard clearance, and storm debris recovery with experienced crew coordination.</p>
-      <a href="tel:678-748-0033">Book Tree &amp; Rigging Quote &rarr;</a>
-    </div>
-    <div class="wolf-ch-card">
-      <h3>C&amp;J Cleaning &amp; Handy Services</h3>
-      <p>Commercial and residential turnover cleaning, site cleanup, structural repairs, carpentry, and general field maintenance.</p>
-      <a href="tel:678-748-0033">Schedule Cleaning / Handy Work &rarr;</a>
-    </div>
-    <div class="wolf-ch-card">
-      <h3>Shoring, Scaffolding &amp; Marketplace</h3>
-      <p>Heavy shoring &amp; scaffolding support, jobsite staging, and regional workforce &amp; contractor dispatch through Steel Daddies.</p>
-      <a href="tel:678-748-0033">Dispatch &amp; Marketplace Line &rarr;</a>
-      <br><a href="./marketplace.html">Open Steel Daddies Marketplace &rarr;</a>
-    </div>
-  </div>
-
-  <form id="wolf-quick-dispatch-form" class="wolf-quote-bar" onsubmit="return wolfSubmitDispatch(event);">
-    <select id="wolf-svc-division" aria-label="Service Division">
-      <option value="Logistics / Fleet / Ambulance Support">Logistics / Fleet / Ambulance Support</option>
-      <option value="Ian-Credible Tree Service & Rigging">Ian-Credible Tree Service &amp; Rigging</option>
-      <option value="C&J Cleaning & Handy Services">C&amp;J Cleaning &amp; Handy Services</option>
-      <option value="Shoring, Scaffolding & Marketplace">Shoring, Scaffolding &amp; Marketplace</option>
-    </select>
-    <input id="wolf-svc-location" type="text" placeholder="City / ZIP (e.g. Acworth, Villa Rica, Douglasville)" required />
-    <input id="wolf-svc-contact" type="text" placeholder="Your Name &amp; Callback Number" required />
-    <button class="wolf-btn-call" type="submit">Log Dispatch Request</button>
-    <span id="wolf-quote-status">Ready &bull; Dispatch: 678-748-0033</span>
-  </form>
-</section>
-
-<script id="wolf-commercial-dispatch-script">
-(function() {
-  window.wolfSubmitDispatch = function(ev) {
-    ev.preventDefault();
-    const divEl = document.getElementById("wolf-svc-division");
-    const locEl = document.getElementById("wolf-svc-location");
-    const conEl = document.getElementById("wolf-svc-contact");
-    const stEl = document.getElementById("wolf-quote-status");
-    const payload = {
-      ts: new Date().toISOString(),
-      division: divEl ? divEl.value : "",
-      location: locEl ? locEl.value.trim() : "",
-      contact: conEl ? conEl.value.trim() : ""
-    };
-    try {
-      const queue = JSON.parse(localStorage.getItem("wolf_dispatch_queue") || "[]");
-      queue.push(payload);
-      localStorage.setItem("wolf_dispatch_queue", JSON.stringify(queue));
-    } catch (_) {}
-    if (stEl) {
-      stEl.textContent = "Queued locally for " + payload.division + " — Call 678-748-0033 for immediate dispatch.";
-    }
-    if (locEl) locEl.value = "";
-    if (conEl) conEl.value = "";
-    return false;
-  };
-})();
-</script>
-<!-- WOLF_COMMERCIAL_ADMIN_GATE_END -->
-
-  <div class="scanlines"></div>
-  
-  <div class="command-ribbon">
-    <button class="cmd-tab active" onclick="switchView('safety')">SAFETY HUB</button>
-    <button class="cmd-tab" onclick="switchView('radio')">WARRIOR RADIO</button>
-    <button class="cmd-tab" onclick="switchView('chaos')">CHAOS DJ</button>
-    <button class="cmd-tab" onclick="switchView('survival')">SURVIVAL</button>
-    <button class="cmd-tab" onclick="switchView('arcade')">3D CITADEL &amp; APPS</button>
-  </div>
-
-  <div class="disclaimer">UNAUTHORIZED ACCESS RESTRICTED // SECURE TACTICAL UPLINK v3.0</div>
-  <div id="status-msg">SYSTEM STANDBY - INITIALIZING SECURE MESH...</div>
-
-  <div id="view-safety" class="view-section active-view">
-    <div style="max-width:900px;margin:0 auto 14px auto;border:1px solid #2b4c42;border-radius:6px;overflow:hidden;background:#0d1414;">
-      <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 12px;background:#13201e;border-bottom:1px solid #2b4c42;font-size:0.82rem;color:#9cc2b5;letter-spacing:0.04em;">
-        <span>SAFETY APP // FIELD LOCATION MAP (CLICK MAP TO SET GPS)</span>
-        <span id="safety-map-coords" style="color:#6fa393;">34.0500, -84.6700</span>
+  <header class="top-shell">
+    <div class="brand-bar">
+      <div class="brand-title">
+        <div class="brand-badge" aria-hidden="true">WOLF</div>
+        <div>
+          <h1 id="shell-heading">Warriors of Light Foundation</h1>
+          <span id="shell-subheading">Public Safety, Regional Resource Directory &amp; Community Aid</span>
+        </div>
       </div>
-      <div id="safety-map" style="width:100%;height:260px;background:#0b1111;"></div>
+
+      <div class="shell-controls">
+        <button id="radio-btn" class="pill-btn" type="button" aria-pressed="false" onclick="toggleRadio()">
+          <span id="radio-label">Chaos FM: Standby</span>
+        </button>
+        <button id="jester-switch-btn" class="pill-btn jester-portal" type="button" onclick="toggleJesterQuick()">
+          Dark Jester Studios ↗
+        </button>
+      </div>
     </div>
-    <div class="form-container">
-      <form id="telemetryForm" onsubmit="event.preventDefault(); transmitData('TELEMETRY');">
-        <div class="form-grid">
-          <div class="form-group full-width">
-            <label>Pack Name / Operator Identifier (Required)</label>
-            <input type="text" id="packName" required placeholder="e.g. ALPHA_WOLF_01">
+
+    <nav class="house-nav" role="tablist" aria-label="Primary Platform Sections">
+      <button class="house-tab active" role="tab" aria-selected="true" data-house="public" type="button" onclick="switchHouse('public')">
+        1. Safety &amp; Resources
+      </button>
+      <button class="house-tab" role="tab" aria-selected="false" data-house="business" type="button" onclick="switchHouse('business')">
+        2. Business &amp; Bays
+      </button>
+      <button class="house-tab" role="tab" aria-selected="false" data-house="jester" type="button" onclick="switchHouse('jester')">
+        3. Dark Jester Studios
+      </button>
+    </nav>
+  </header>
+
+  <main class="main-wrap">
+    <!-- TIER 1: PUBLIC SAFETY & REGIONAL RESOURCE HUB -->
+    <section id="view-public" class="house-view active" role="tabpanel">
+      <div class="crisis-strip">
+        <a class="crisis-btn crisis-911" href="tel:911">
+          <span>Call 911</span>
+          <small>Immediate Emergency</small>
+        </a>
+        <a class="crisis-btn crisis-988" href="tel:988">
+          <span>Crisis 988</span>
+          <small>24/7 Mental Health</small>
+        </a>
+        <a class="crisis-btn crisis-211" href="tel:211">
+          <span>Local 211</span>
+          <small>Food, Shelter &amp; Bills</small>
+        </a>
+      </div>
+
+      <div id="drawer-ice" class="tucked-drawer">
+        <button class="drawer-trigger" type="button" aria-expanded="false" aria-controls="drawer-ice-body" onclick="toggleDrawer('drawer-ice', this)">
+          <div>
+            <span>My Medical &amp; ICE Card (Saved Locally on This Device)</span>
+            <span class="drawer-sub" id="ice-summary-line">Tap to store blood type, medications, primary physician &amp; emergency contacts</span>
           </div>
-          
-          <div class="form-group full-width">
-            <label>Manual GPS Override (Sensor Fallback)</label>
-            <input type="text" id="manualGps" placeholder="e.g. 34.0522, -84.6769">
+          <span class="drawer-chevron" aria-hidden="true">▾</span>
+        </button>
+        <div id="drawer-ice-body" class="drawer-body">
+          <div id="ice-responder-view" class="ice-responder-view" aria-live="polite"></div>
+
+          <div class="form-grid" id="ice-form-grid">
+            <div class="field"><label for="ice-name">Full Name</label><input id="ice-name" placeholder="Full legal or preferred name" /></div>
+            <div class="field"><label for="ice-blood">Blood Type</label><input id="ice-blood" placeholder="e.g. O+, A-, B+" /></div>
+            <div class="field"><label for="ice-meds">Active Medications</label><input id="ice-meds" placeholder="List current medications" /></div>
+            <div class="field"><label for="ice-allergies">Known Allergies</label><input id="ice-allergies" placeholder="e.g. Penicillin, Peanuts" /></div>
+            <div class="field"><label for="ice-doctor">Primary Physician</label><input id="ice-doctor" placeholder="Dr. Name &amp; Phone" /></div>
+            <div class="field"><label for="ice-dnr">DNR / Special Instructions</label><input id="ice-dnr" placeholder="Full Code, DNR, Medical Alert" /></div>
+            <div class="field"><label for="ice-contact1">Primary Emergency Contact</label><input id="ice-contact1" placeholder="Name &amp; Phone" /></div>
+            <div class="field"><label for="ice-contact2">Secondary Emergency Contact</label><input id="ice-contact2" placeholder="Name &amp; Phone" /></div>
           </div>
 
-          <div class="form-group">
-            <label>Operator Email Address</label>
-            <input type="email" id="email" placeholder="operator@domain.com">
-          </div>
-          <div class="form-group">
-            <label>Operator Phone Number</label>
-            <input type="tel" id="phone" placeholder="404-555-0199">
-          </div>
+          <p style="font-size: 11px; color: var(--text-muted); margin-top: 8px;">
+            Privacy note: Data stays strictly in this browser's local storage on your device and is never transmitted over the network.
+          </p>
 
-          <div class="form-group">
-            <label>Blood Type</label>
-            <input type="text" id="bloodType" placeholder="O+, A-, etc.">
-          </div>
-          <div class="form-group">
-            <label>Active Medications</label>
-            <input type="text" id="meds" placeholder="List medications">
-          </div>
-          <div class="form-group full-width">
-            <label>Known Allergies</label>
-            <input type="text" id="allergies" placeholder="Penicillin, etc.">
-          </div>
-          <div class="form-group">
-            <label>Primary Physician</label>
-            <input type="text" id="doctor" placeholder="Dr. Name">
-          </div>
-          <div class="form-group">
-            <label>Special Instructions / DNR Status</label>
-            <input type="text" id="dnr" placeholder="FULL CODE, DNR, etc.">
-          </div>
-          <div class="form-group full-width">
-            <label>Medical Insurance Provider</label>
-            <input type="text" id="insurance" placeholder="Provider ID">
-          </div>
-
-          <div class="form-group">
-            <label>Primary Emergency Contact</label>
-            <input type="tel" id="emergencyPhone1" placeholder="Name / Number">
-          </div>
-          <div class="form-group">
-            <label>Secondary Emergency Contact</label>
-            <input type="tel" id="emergencyPhone2" placeholder="Name / Number">
+          <div style="margin-top: 10px; display: flex; gap: 8px; flex-wrap: wrap;">
+            <button class="action-btn" type="button" onclick="saveIceCard()">Save Medical Card</button>
+            <button class="action-btn secondary" type="button" onclick="toggleResponderView()">Responder Card View</button>
+            <button class="action-btn danger" type="button" onclick="clearIceCard()">Clear Card</button>
           </div>
         </div>
+      </div>
 
-        <div class="form-grid triage-section">
-          <div class="form-group">
-            <label class="triage-label">Triage Priority</label>
-            <select id="priority" class="triage-input">
-              <option value="ROUTINE">ROUTINE - Minor / Observation</option>
-              <option value="PRIORITY">PRIORITY - Urgent Attention</option>
-              <option value="IMMEDIATE">IMMEDIATE - Life Threatening</option>
-            </select>
-          </div>
-          <div class="form-group">
-            <label class="triage-label">Procedure / Event Title</label>
-            <input type="text" id="procedureTitle" class="triage-input" placeholder="e.g. Field Injury, Extraction">
-          </div>
-          <div class="form-group full-width">
-            <label class="triage-label">Triage Details & Field Notes</label>
-            <textarea id="emergencyDetails" class="triage-input" rows="3" placeholder="Describe symptoms and field context..."></textarea>
-          </div>
+      <div class="hub-toolbar">
+        <div class="search-row">
+          <select id="state-filter" onchange="filterResources()" aria-label="Filter by State">
+            <option value="ALL">All Listed States</option>
+            <option value="GA" selected>Georgia (GA)</option>
+            <option value="TN">Tennessee (TN)</option>
+            <option value="FL">Florida (FL)</option>
+            <option value="NC">North Carolina (NC)</option>
+          </select>
+          <input id="search-input" type="search" aria-label="Search resources" placeholder="Search city, county, food pantry, DFCS, advocacy..." oninput="filterResources()" />
+          <button class="action-btn secondary gps-btn" type="button" onclick="locateUser()">Use My GPS</button>
         </div>
 
-        <div class="action-panel">
-          <button type="submit" id="ping-btn" class="btn btn-primary">TRANSMIT TELEMETRY (PING)</button>
+        <div class="chip-row" id="category-chips" role="group" aria-label="Resource categories">
+          <button class="cat-chip active" aria-pressed="true" data-cat="ALL" type="button" onclick="setCategory('ALL', this)">All Resources</button>
+          <button class="cat-chip" aria-pressed="false" data-cat="Food Assistance" type="button" onclick="setCategory('Food Assistance', this)">Food &amp; Pantries</button>
+          <button class="cat-chip" aria-pressed="false" data-cat="Child Safety" type="button" onclick="setCategory('Child Safety', this)">Child &amp; Family Safety</button>
+          <button class="cat-chip" aria-pressed="false" data-cat="Government Assistance" type="button" onclick="setCategory('Government Assistance', this)">DFCS / State Benefits</button>
+          <button class="cat-chip" aria-pressed="false" data-cat="Emergency & Safety" type="button" onclick="setCategory('Emergency & Safety', this)">Emergency / 911 / Fire</button>
         </div>
-      </form>
-    </div>
-  </div>
+      </div>
 
-  <div id="view-radio" class="view-section">
-    <section class="radio-section">
-      <h1 class="warrior-header">Warrior Radio</h1>
-      <div class="tv-cabinet">
-        <div class="display-unit">
-          <div class="crt-overlay"></div>
-          <div class="player-wrapper">
-            <div id="player-visual"></div>
+      <div class="resource-split">
+        <div class="map-card">
+          <div class="map-status-bar">
+            <span id="map-count-label" aria-live="polite">Showing verified resources</span>
+            <span id="gps-status-label" aria-live="polite">Center: West Georgia</span>
           </div>
+          <div id="resource-map"></div>
         </div>
 
-        <div class="control-panel">
-          <div class="speaker-grille">
-            <div class="led-indicator" id="power-led"></div>
-          </div>
+        <div class="resource-list" id="resource-list" aria-live="polite"></div>
+      </div>
 
-          <div class="knob-container">
-            <div class="knob-label">Volume -</div>
-            <div class="retro-knob" onclick="volumeDown()"></div>
+      <div id="drawer-portals" class="tucked-drawer">
+        <button class="drawer-trigger" type="button" aria-expanded="false" aria-controls="drawer-portals-body" onclick="toggleDrawer('drawer-portals', this)">
+          <div>
+            <span>State SNAP / Medicaid Portals &amp; EBT Card Protection</span>
+            <span class="drawer-sub">Direct links to Georgia Gateway, Alabama MyDHR, TN One DHS, FL MyACCESS, NC ePASS &amp; SC DSS</span>
           </div>
-
-          <div class="knob-container">
-            <div class="knob-label">Volume +</div>
-            <div class="retro-knob" onclick="volumeUp()"></div>
+          <span class="drawer-chevron" aria-hidden="true">▾</span>
+        </button>
+        <div id="drawer-portals-body" class="drawer-body">
+          <div class="portal-grid">
+            <div class="portal-card">
+              <h4>Georgia Gateway &amp; ConnectEBT</h4>
+              <p>Apply or renew SNAP, TANF, Medicaid &amp; CAPS. Lock your EBT card against skimming via ConnectEBT.</p>
+              <div class="res-actions">
+                <a class="res-link" href="https://www.gateway.ga.gov/" target="_blank" rel="noopener noreferrer">Open Gateway.ga.gov ↗</a>
+                <a class="res-link call" href="tel:18774234746">Call 1-877-423-4746</a>
+              </div>
+            </div>
+            <div class="portal-card">
+              <h4>Alabama MyDHR</h4>
+              <p>Statewide SNAP food assistance, TANF, and county Department of Human Resources case portal.</p>
+              <div class="res-actions">
+                <a class="res-link" href="https://mydhr.alabama.gov/" target="_blank" rel="noopener noreferrer">Open MyDHR ↗</a>
+                <a class="res-link call" href="tel:13342421700">Call 334-242-1700</a>
+              </div>
+            </div>
+            <div class="portal-card">
+              <h4>Tennessee One DHS</h4>
+              <p>Apply for SNAP, Families First, and child care assistance across East &amp; Middle Tennessee.</p>
+              <div class="res-actions">
+                <a class="res-link" href="https://onedhs.tn.gov/" target="_blank" rel="noopener noreferrer">Open One DHS ↗</a>
+                <a class="res-link call" href="tel:18663114287">Call 1-866-311-4287</a>
+              </div>
+            </div>
+            <div class="portal-card">
+              <h4>Florida MyACCESS</h4>
+              <p>Florida DCF portal for food assistance, Medicaid, and temporary cash assistance.</p>
+              <div class="res-actions">
+                <a class="res-link" href="https://myaccess.myflfamilies.com/" target="_blank" rel="noopener noreferrer">Open MyACCESS ↗</a>
+                <a class="res-link call" href="tel:18667622237">Call 1-866-762-2237</a>
+              </div>
+            </div>
+            <div class="portal-card">
+              <h4>North Carolina ePASS</h4>
+              <p>Food &amp; Nutrition Services (FNS), Medicaid expansion, and energy assistance portal.</p>
+              <div class="res-actions">
+                <a class="res-link" href="https://epass.nc.gov/" target="_blank" rel="noopener noreferrer">Open ePASS.nc.gov ↗</a>
+                <a class="res-link call" href="tel:18667190141">Call 1-866-719-0141</a>
+              </div>
+            </div>
+            <div class="portal-card">
+              <h4>South Carolina DSS</h4>
+              <p>SC Department of Social Services SNAP, family preservation, and child welfare portal.</p>
+              <div class="res-actions">
+                <a class="res-link" href="https://dss.sc.gov/" target="_blank" rel="noopener noreferrer">Open SC DSS ↗</a>
+                <a class="res-link call" href="tel:18006161309">Call 1-800-616-1309</a>
+              </div>
+            </div>
           </div>
-
-          <div class="speaker-grille"></div>
         </div>
       </div>
     </section>
-  </div>
+    <!-- TIER 2: STEEL DADDIES BUSINESS & 6-BAY MARKETPLACE -->
+    <section id="view-business" class="house-view" role="tabpanel">
+      <div class="biz-header">
+        <div>
+          <h2 style="font-size: 17px; color: #fcd34d;">Steel Daddies Commercial &amp; Field Operations</h2>
+          <p style="font-size: 12.5px; color: var(--text-muted);">West Georgia Operations (Acworth &bull; Villa Rica &bull; Douglasville &bull; Carrollton)</p>
+        </div>
+        <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+          <a class="action-btn amber" style="text-decoration: none;" href="tel:6787480033">Call 678-748-0033</a>
+          <button class="action-btn secondary" type="button" onclick="openBayModal(0, 'dispatch')">Request Quote / Inquiry</button>
+        </div>
+      </div>
 
-  <div id="view-chaos" class="view-section">
-    <div class="content-panel">
-      <h2>Chaos DJ Blueprint</h2>
-      <p>Industrial IDM breakbeats, analog synth-funk basslines, and wall-of-sound punk audio generators online.</p>
+      <div class="biz-grid">
+        <div class="biz-card">
+          <div>
+            <h3>Logistics, Fleet &amp; Ambulance Support</h3>
+            <p>Commercial haulage, non-emergency medical/ambulance fleet logistics, and regional transport support.</p>
+          </div>
+          <button class="action-btn secondary" type="button" onclick="openBayModal(4, 'dispatch')">Open Road Warrior Bay →</button>
+        </div>
+        <div class="biz-card">
+          <div>
+            <h3>Ian-Credible Tree Service &amp; Rigging</h3>
+            <p>Controlled tree removal, multi-anchor rope rigging, hazard clearance, and storm debris recovery.</p>
+          </div>
+          <button class="action-btn secondary" type="button" onclick="openBayModal(0, 'dispatch')">Open Tree &amp; Rigging Bay →</button>
+        </div>
+        <div class="biz-card">
+          <div>
+            <h3>C&amp;J Cleaning &amp; Handy Services</h3>
+            <p>Commercial and residential turnover cleaning, post-construction cleanup, and general repairs.</p>
+          </div>
+          <button class="action-btn secondary" type="button" onclick="openBayModal(2, 'dispatch')">Open C&amp;J Cleaning Bay →</button>
+        </div>
+        <div class="biz-card">
+          <div>
+            <h3>Shoring, Scaffolding &amp; Labor Exchange</h3>
+            <p>Jobsite shoring and scaffolding staging alongside open peer-to-peer temp labor opportunities.</p>
+          </div>
+          <button class="action-btn secondary" type="button" onclick="openBayModal(1, 'dispatch')">Open Shoring &amp; Staging Bay →</button>
+        </div>
+      </div>
+
+      <div class="bay-toolbar">
+        <span>STEEL DADDIES MARKETPLACE // 6 SECTOR BAYS</span>
+        <span>DIRECT LINE: <a href="tel:6787480033" style="color: #fde68a; text-decoration: none;">678-748-0033</a></span>
+      </div>
+
+      <div class="bay-grid" id="bay-grid"></div>
+    </section>
+
+    <!-- TIER 3: DARK JESTER STUDIOS -->
+    <section id="view-jester" class="house-view" role="tabpanel">
+      <div class="jester-banner">
+        <div>
+          <h2>DARK JESTER STUDIOS</h2>
+          <p>Dreams of Chaos v5.1 &bull; 3D Citadel Chess Arena &bull; Tactical Light-Grid &bull; Chaos FM</p>
+        </div>
+        <button class="pill-btn" type="button" onclick="switchHouse('public')">← Back to Public Safety Hub</button>
+      </div>
+
+      <div class="cabinet-bar">
+        <button class="cabinet-btn active" type="button" onclick="switchCabinet('chess', this)">1. 3D Chess Arena</button>
+        <button class="cabinet-btn" type="button" onclick="switchCabinet('lightgrid', this)">2. Tactical Light-Grid</button>
+        <button class="cabinet-btn" type="button" onclick="switchCabinet('comic', this)">3. Dreams of Chaos v5.1</button>
+        <button class="cabinet-btn" type="button" onclick="switchCabinet('dice', this)">4. 6-Dice &amp; Rift Engine</button>
+      </div>
+
+      <div id="cab-chess" class="cabinet-panel active">
+        <div class="arena-controls">
+          <div>
+            <strong>Opponent: Dimensional Joker</strong> &bull;
+            Polarity: <span id="polarity-readout" style="color: #39ff14;">BALANCED</span> &bull;
+            <span id="chess-turn-status" style="color: #fde68a;">Your Move (Neon)</span>
+          </div>
+          <div style="display: flex; gap: 6px; flex-wrap: wrap;">
+            <button id="btn-3d-tilt" class="pill-btn" type="button" onclick="toggleBoardTilt()">3D Tilt: On</button>
+            <button id="btn-orbit-spin" class="pill-btn" type="button" onclick="toggleBoardSpin()">Orbit Spin: Off</button>
+            <button class="pill-btn" type="button" onclick="resetChessBoard()">Reset Board</button>
+          </div>
+        </div>
+
+        <div class="board-stage-3d">
+          <div id="chess-board" class="chess-board-3d" role="grid" aria-label="3D Chess Board"></div>
+        </div>
+      </div>
+
+      <div id="cab-lightgrid" class="cabinet-panel">
+        <div class="lightgrid-wrap">
+          <h3 style="font-family: 'Cinzel', serif; color: #fde68a; margin-bottom: 4px;">TACTICAL LIGHT-GRID // RIFT RUNNER</h3>
+          <p style="font-size: 12px; color: #9bb0c1;">Steer Dimensional Joker's neon trail (Swipe canvas, Arrow Keys/WASD, or D-pad) against the Crimson trail.</p>
+          <canvas id="lightgrid-canvas" width="520" height="300"></canvas>
+          <div style="display: flex; justify-content: center; gap: 8px; flex-wrap: wrap;">
+            <button class="action-btn" type="button" onclick="startLightGrid()">Launch / Restart Grid Run</button>
+            <span id="lightgrid-status" style="font-family: 'Share Tech Mono', monospace; font-size: 12px; align-self: center; color: #fde68a;">Ready</span>
+          </div>
+          <div class="dpad-row">
+            <button class="pill-btn" type="button" onclick="setGridDir(0, -1)">▲ UP</button>
+            <button class="pill-btn" type="button" onclick="setGridDir(-1, 0)">◀ LEFT</button>
+            <button class="pill-btn" type="button" onclick="setGridDir(0, 1)">▼ DOWN</button>
+            <button class="pill-btn" type="button" onclick="setGridDir(1, 0)">▶ RIGHT</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="cab-comic" class="cabinet-panel">
+        <div class="reader-box">
+          <div class="chapter-pills" id="chapter-pills"></div>
+          <div id="chapter-content"></div>
+        </div>
+      </div>
+
+      <div id="cab-dice" class="cabinet-panel">
+        <div class="reader-box">
+          <h3 style="font-family: 'Cinzel', serif; color: #fde68a; margin-bottom: 6px;">6-DICE CAUSE &amp; EFFECT // RIFT MATRIX</h3>
+          <p style="font-size: 12.5px; color: #9bb0c1; margin-bottom: 12px;">Roll the 6-die chaos matrix to shift Light/Dark Rift balance and trigger Wingman or Spark Bend modifiers.</p>
+          <button class="action-btn amber" type="button" onclick="rollSixDice()">Roll 6-Dice Matrix</button>
+          <div id="rift-readout" style="font-family: 'Share Tech Mono', monospace; font-size: 12.5px; color: #fde68a; margin-top: 12px;">Awaiting matrix roll...</div>
+          <div class="rift-meter-track"><div id="rift-meter-fill" class="rift-meter-fill"></div></div>
+          <div id="dice-results" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 8px; margin-top: 12px;"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="bay-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-bay-title" onclick="if(event.target===this) closeBayModal()">
+    <div class="modal-panel">
+      <div class="modal-head">
+        <div>
+          <h3 id="modal-bay-title" style="color: #fde68a; font-family: 'Share Tech Mono', monospace;">BAY-01</h3>
+          <span id="modal-bay-sub" style="font-size: 12px; color: var(--text-muted);">Sector Operations</span>
+        </div>
+        <button class="pill-btn" type="button" onclick="closeBayModal()">✕ Close</button>
+      </div>
+
+      <div class="modal-tabs">
+        <button class="modal-tab-btn active" data-mtab="room" type="button" onclick="switchModalTab('room')">Overview</button>
+        <button class="modal-tab-btn" data-mtab="notice" type="button" onclick="switchModalTab('notice')">Details &amp; Rights</button>
+        <button class="modal-tab-btn" data-mtab="dispatch" type="button" onclick="switchModalTab('dispatch')">Contact / Quote</button>
+      </div>
+
+      <div id="modal-tab-body"></div>
     </div>
   </div>
 
-  <div id="view-survival" class="view-section">
-    <div class="content-panel">
-      <h2>Survival Essentials</h2>
-      <p>Foraging nodes, knot-tying protocols, and wilderness logistics database active.</p>
-    </div>
-  </div>
+  <button class="toast-replay-btn" type="button" onclick="resetToasts()">? Guide Cards</button>
+  <div class="toasty-stack" id="toasty-stack" aria-live="polite"></div>
 
-  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-  <script src="https://www.youtube.com/iframe_api"></script>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
   <script>
-    const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzywd5cTOGK-67ZxJmzy7hbRbzSzD8TMHacrdUMHohICBwOxIhE4ld9IkNbFRNBKyBQ/exec';
-
-    let currentGps = "NO_COORDINATES";
-    let isMapLocked = false;
-    
-    const map = document.getElementById('safety-map') ? L.map('safety-map', { zoomControl: true }).setView([34.05, -84.67], 13) : null;
-    if (map) {
-      let safetyPin = null;
-      map.on('click', (e) => {
-        const lat = e.latlng.lat.toFixed(5);
-        const lng = e.latlng.lng.toFixed(5);
-        const gpsInput = document.getElementById('manualGps');
-        const coordsEl = document.getElementById('safety-map-coords');
-        if (gpsInput) gpsInput.value = lat + ', ' + lng;
-        if (coordsEl) coordsEl.textContent = lat + ', ' + lng;
-        if (safetyPin) safetyPin.setLatLng(e.latlng);
-        else safetyPin = L.marker(e.latlng).addTo(map);
-      });
-    }
-    if (map) L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-      maxZoom: 19,
-      attribution: '© OpenStreetMap'
-    }).addTo(map);
-
-    function switchView(viewName) {
-      document.querySelectorAll('.view-section').forEach(el => el.classList.remove('active-view'));
-      document.querySelectorAll('.cmd-tab').forEach(el => el.classList.remove('active'));
-      
-      document.getElementById('view-' + viewName).classList.add('active-view');
-      event.target.classList.add('active');
-
-      if (viewName === 'tactical') {
-        setTimeout(() => map.invalidateSize(), 200);
-      }
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
     }
 
-    let player; 
-    let volDownRotation = 0;
-    let volUpRotation = 0;
-
-    function onYouTubeIframeAPIReady() {
-      player = new YT.Player('player-visual', {
-        width: '100%',
-        height: '100%',
-        playerVars: { 
-          fs: 0, rel: 0, modestbranding: 1, iv_load_policy: 3, 
-          enablejsapi: 1, controls: 1, autoplay: 0,
-          listType: 'playlist', 
-          list: 'PLDbSUMbdHNlMrNSLZS4-KLIx0xtCAaqzO'
-        },
-        events: {
-          'onReady': (e) => e.target.setLoop(true),
-          'onStateChange': (e) => {
-            const led = document.getElementById('power-led');
-            if (e.data === YT.PlayerState.PLAYING) led.classList.add('led-on');
-            else led.classList.remove('led-on');
-          }
-        }
-      });
-    }
-
-    let audioCtx;
-    function playKnobClick() {
-      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-      if (audioCtx.state === 'suspended') audioCtx.resume();
-      const osc = audioCtx.createOscillator();
-      const gain = audioCtx.createGain();
-      osc.type = 'square';
-      osc.frequency.setValueAtTime(120, audioCtx.currentTime);
-      osc.frequency.exponentialRampToValueAtTime(40, audioCtx.currentTime + 0.1);
-      gain.gain.setValueAtTime(0.3, audioCtx.currentTime);
-      gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.1);
-      osc.connect(gain);
-      gain.connect(audioCtx.destination);
-      osc.start();
-      osc.stop(audioCtx.currentTime + 0.1);
-    }
-
-    function volumeDown() {
-      playKnobClick();
-      volDownRotation -= 45;
-      event.currentTarget.style.transform = `rotate(${volDownRotation}deg)`;
-      if (player && typeof player.getVolume === 'function') {
-        player.setVolume(Math.max(0, player.getVolume() - 10));
-      }
-    }
-
-    function volumeUp() {
-      playKnobClick();
-      volUpRotation += 45;
-      event.currentTarget.style.transform = `rotate(${volUpRotation}deg)`;
-      if (player && typeof player.getVolume === 'function') {
-        if (player.isMuted()) player.unMute();
-        player.setVolume(Math.min(100, player.getVolume() + 10));
-      }
-    }
-
-    const markerHtml = `<div style="background:var(--neon);width:12px;height:12px;border-radius:50%;box-shadow:0 0 10px var(--neon);"></div>`;
-    const tacticalIcon = L.divIcon({ html: markerHtml, className: '', iconSize: [12, 12] });
-    let marker = null; 
-
-    function updateStatus(msg, color) {
-      const statusEl = document.getElementById('status-msg');
-      statusEl.innerText = msg;
-      statusEl.style.color = color;
-      statusEl.style.textShadow = `0 0 8px ${color}`;
-    }
-
-    if ("geolocation" in navigator) {
-      navigator.geolocation.watchPosition(
-        (position) => {
-          const lat = position.coords.latitude;
-          const lng = position.coords.longitude;
-          currentGps = `${lat.toFixed(5)}, ${lng.toFixed(5)}`;
-          document.getElementById('gps-coords').innerText = currentGps;
-          
-          if (!isMapLocked) {
-             map.flyTo([lat, lng], 15, { duration: 1.5 });
-             marker = L.marker([lat, lng], { icon: tacticalIcon }).addTo(map);
-             isMapLocked = true;
-          } else {
-             marker.setLatLng([lat, lng]);
-          }
-          updateStatus("GPS LOCK ACQUIRED - MESH LIVE", "var(--neon)");
-        }, 
-        (error) => {
-          updateStatus("GPS SIGNAL LOST - SENSOR OFFLINE", "var(--warning)");
-        }, 
-        { enableHighAccuracy: true, maximumAge: 10000, timeout: 15000 }
-      );
-    } else {
-      updateStatus("GEOLOCATION NOT SUPPORTED", "var(--alert)");
-    }
-
-    function getFormData(actionType) {
-      const manualGpsInput = document.getElementById('manualGps').value.trim();
-      const finalGps = manualGpsInput ? `OVERRIDE: ${manualGpsInput}` : currentGps;
-
-      return {
-        action: actionType,
-        warriorName: document.getElementById('packName').value.trim(),
-        userEmail: document.getElementById('email').value.trim(),
-        userPhone: document.getElementById('phone').value.trim(),
-        emergencyPhone1: document.getElementById('emergencyPhone1').value.trim(),
-        emergencyPhone2: document.getElementById('emergencyPhone2').value.trim(),
-        blood: document.getElementById('bloodType').value.trim(),
-        meds: document.getElementById('meds').value.trim(),
-        allergies: document.getElementById('allergies').value.trim(),
-        dr: document.getElementById('doctor').value.trim(),
-        dnr: document.getElementById('dnr').value.trim(),
-        insurance: document.getElementById('insurance').value.trim(),
-        notes: document.getElementById('procedureTitle').value.trim() + " // " + document.getElementById('emergencyDetails').value.trim(),
-        gps: finalGps
-      };
-    }
-
-    function initiateSOS() {
-      if (confirm("CRITICAL WARNING: INITIATE SOS BEACON AND DISPATCH RESOURCES?")) {
-        transmitData('SOS');
-      }
-    }
-
-    function saveToOfflineQueue(actionType, payload) {
+    function sanitizeUrl(url) {
+      if (!url) return "";
       try {
-        const queue = JSON.parse(localStorage.getItem('telemetryQueue') || '[]');
-        queue.push({ actionType, payload, timestamp: Date.now() });
-        localStorage.setItem('telemetryQueue', JSON.stringify(queue));
-      } catch (e) {
-        console.error("Local storage error");
+        const parsed = new URL(url.trim(), window.location.href);
+        return (parsed.protocol === "https:" || parsed.protocol === "http:") ? parsed.href : "";
+      } catch {
+        return "";
       }
     }
 
-    function transmitData(actionType) {
-      const payload = getFormData(actionType);
-      
-      if (!payload.warriorName) {
-        updateStatus("ERROR: PACK NAME / IDENTIFIER REQUIRED", "var(--alert)");
-        switchView('safety');
-        document.getElementById('packName').focus();
+    function sanitizeTel(phone) {
+      return String(phone ?? "").replace(/[^0-9+]/g, "");
+    }
+
+    function formatContactWithTel(raw) {
+      const safe = escapeHtml(raw || "Not listed");
+      return safe.replace(/(\+?1?[-.\s]?\(?\d{3}\)?[-.\s]?\d{3}[-.\s]?\d{4})/g, (match) => {
+        const digits = sanitizeTel(match);
+        return digits.length >= 7 ? `<a href="tel:${digits}">${match}</a>` : match;
+      });
+    }
+
+    let activeHouse = "public";
+    let activeCabinet = "chess";
+
+    const HOUSE_META = {
+      public: {
+        h: "Warriors of Light Foundation",
+        s: "Public Safety, Regional Resource Directory & Community Aid",
+        btn: "Dark Jester Studios ↗"
+      },
+      business: {
+        h: "Steel Daddies // Commercial & Field Operations",
+        s: "West Georgia Tree Rigging, Shoring, Cleaning, Logistics & Labor Exchange",
+        btn: "Dark Jester Studios ↗"
+      },
+      jester: {
+        h: "Dark Jester Studios",
+        s: "Dreams of Chaos v5.1 • 3D Chess Arena • Tactical Light-Grid",
+        btn: "← Public Safety Hub"
+      }
+    };
+
+    function switchHouse(house) {
+      activeHouse = house;
+      closeBayModal();
+      document.body.classList.toggle("jester-mode", house === "jester");
+
+      document.querySelectorAll(".house-view").forEach(v => v.classList.remove("active"));
+      document.getElementById(`view-${house}`).classList.add("active");
+
+      document.querySelectorAll(".house-tab").forEach(t => {
+        const isActive = t.dataset.house === house;
+        t.classList.toggle("active", isActive);
+        t.setAttribute("aria-selected", String(isActive));
+      });
+
+      const meta = HOUSE_META[house];
+      document.getElementById("shell-heading").textContent = meta.h;
+      document.getElementById("shell-subheading").textContent = meta.s;
+      document.getElementById("jester-switch-btn").textContent = meta.btn;
+
+      if (house === "public" && mapInstance) {
+        setTimeout(() => mapInstance.invalidateSize(), 60);
+      }
+
+      if (house === "jester") {
+        startCosmosLoop();
+      } else {
+        stopCosmosLoop();
+        stopLightGrid();
+      }
+
+      renderHouseToasts(house);
+    }
+
+    function toggleJesterQuick() {
+      switchHouse(activeHouse === "jester" ? "public" : "jester");
+    }
+
+    function toggleDrawer(id, triggerBtn) {
+      const el = document.getElementById(id);
+      const isOpen = el.classList.toggle("open");
+      if (triggerBtn) triggerBtn.setAttribute("aria-expanded", String(isOpen));
+    }
+
+    const GUIDE_CARDS = {
+      public: [
+        { id: "pub-1", title: "Find Local Help Fast", text: "Filter by state or category, tap 'Use My GPS' to sort by distance, or tap any pin to call or get directions." }
+      ],
+      business: [
+        { id: "biz-1", title: "Steel Daddies Sector Bays", text: "Tap any of the 6 bays to view division details, worker rights info, or prepare a direct quote inquiry." }
+      ],
+      jester: [
+        { id: "jes-1", title: "Dark Jester Studios", text: "Play Neon pieces in 3D Chess, toggle Orbit Spin, or swipe inside Tactical Light-Grid." }
+      ]
+    };
+
+    function renderHouseToasts(house) {
+      const stack = document.getElementById("toasty-stack");
+      stack.innerHTML = "";
+      const dismissed = JSON.parse(sessionStorage.getItem("wolf_dismissed_toasts") || "[]");
+      (GUIDE_CARDS[house] || []).forEach(card => {
+        if (dismissed.includes(card.id)) return;
+        const div = document.createElement("div");
+        div.className = "toasty-card";
+        div.innerHTML = `
+          <div class="toasty-head">
+            <span>${escapeHtml(card.title)}</span>
+            <button class="toasty-close" type="button" aria-label="Dismiss guide card">✕</button>
+          </div>
+          <p>${escapeHtml(card.text)}</p>
+        `;
+        div.querySelector(".toasty-close").addEventListener("click", () => {
+          dismissed.push(card.id);
+          sessionStorage.setItem("wolf_dismissed_toasts", JSON.stringify(dismissed));
+          div.remove();
+        });
+        stack.appendChild(div);
+      });
+    }
+
+    function resetToasts() {
+      sessionStorage.removeItem("wolf_dismissed_toasts");
+      renderHouseToasts(activeHouse);
+    }
+
+    /* TIER 1: VERIFIED REGIONAL RESOURCES */
+    const CAT_COLORS = {
+      "Food Assistance": "#22c55e",
+      "Child Safety": "#f59e0b",
+      "Government Assistance": "#38bdf8",
+      "Emergency & Safety": "#ef4444"
+    };
+
+    const RESOURCES = [
+      { id: "RES-243", state: "GA", county: "Douglas", org: "Warehouse of Hope", cat: "Food Assistance", phone: "(770) 489-0509", web: "https://warehouseofhope.squarespace.com", addr: "100 Hunter Rd, Douglasville, GA 30134", lat: 33.791407, lng: -84.75072 },
+      { id: "RES-244", state: "GA", county: "Paulding", org: "Helping Hands of Paulding County", cat: "Food Assistance", phone: "(770) 443-1230", web: "https://hhpcga.org", addr: "228 West Spring Street, Dallas, GA 30132", lat: 33.922469, lng: -84.842111 },
+      { id: "RES-199", state: "GA", county: "Cobb", org: "SafePath Children's Advocacy Center", cat: "Child Safety", phone: "(770) 801-3465", web: "https://safepath.org", addr: "736 Whitlock Ave NW Ste 600, Marietta, GA 30064", lat: 33.9518, lng: -84.5822 },
+      { id: "RES-208", state: "GA", county: "Cherokee", org: "Anna Crawford Children's Center", cat: "Child Safety", phone: "(678) 504-6388", web: "https://annacrawfordcac.org", addr: "9870 Highway 92 Ste 200, Woodstock, GA 30188", lat: 34.0892, lng: -84.5245 },
+      { id: "RES-214", state: "GA", county: "Bartow", org: "Advocates for Children", cat: "Child Safety", phone: "(770) 387-1143", web: "https://advochild.org", addr: "827 Joe Frank Harris Pkwy SE, Cartersville, GA 30120", lat: 34.1812, lng: -84.7925 },
+      { id: "RES-030", state: "GA", county: "Cobb", org: "MUST Ministries - Marietta", cat: "Food Assistance", phone: "(770) 427-9862", web: "https://mustministries.org", addr: "1407 Cobb Pkwy N, Marietta, GA 30062", lat: 33.9745, lng: -84.5361 },
+      { id: "RES-038", state: "GA", county: "Cobb", org: "Cobb County DFCS", cat: "Government Assistance", phone: "(770) 528-7683", web: "https://dfcs.georgia.gov", addr: "1090 Northchase Parkway SE, Suite 200, Marietta, GA", lat: 33.9526, lng: -84.5499 },
+      { id: "RES-040", state: "GA", county: "Fulton", org: "DHS State Office / DFCS Headquarters", cat: "Government Assistance", phone: "(877) 423-4746", web: "https://dfcs.georgia.gov", addr: "47 Trinity Ave. S.W., Atlanta, GA 30334", lat: 33.7490, lng: -84.3880 },
+      { id: "RES-016", state: "GA", county: "Fulton", org: "Atlanta Community Food Bank (ACFB)", cat: "Food Assistance", phone: "(404) 892-3333", web: "https://acfb.org", addr: "3400 North Desert Drive, Atlanta, GA 30344", lat: 33.6749, lng: -84.4552 },
+      { id: "RES-024", state: "GA", county: "Charlton", org: "Charlton County 911", cat: "Emergency & Safety", phone: "(912) 496-7321", web: "https://charltonso.org", addr: "1548 Third Street, Folkston, GA 31537", lat: 30.824144, lng: -82.013113 },
+      { id: "RES-256", state: "TN", county: "Hamilton", org: "Red Bank Community Food Pantry", cat: "Food Assistance", phone: "(423) 877-2881", web: "", addr: "3800 Dayton Blvd, Chattanooga, TN", lat: 35.1172966, lng: -85.289997 },
+      { id: "RES-257", state: "TN", county: "Hamilton", org: "Dept of Children's Services - Hamilton", cat: "Child Safety", phone: "(423) 697-6300", web: "https://www.tn.gov/dcs", addr: "5600 Brainerd Rd, Ste 600A, Chattanooga, TN", lat: 35.0073299, lng: -85.214863 },
+      { id: "RES-262", state: "TN", county: "Bradley", org: "The Hope Center (CAC) - Cleveland", cat: "Child Safety", phone: "(423) 790-5740", web: "https://thehopecenterinc.com", addr: "Cleveland, TN", lat: 35.1595182, lng: -84.8766115 },
+      { id: "RES-009", state: "FL", county: "Orange", org: "Advance Learning Academy (FL Campus)", cat: "Child Safety", phone: "(321) 316-4860", web: "https://advancelearningacademy.com", addr: "140 Advance Point, Maitland, FL 32751", lat: 28.6258, lng: -81.3533 },
+      { id: "RES-029", state: "NC", county: "Cumberland", org: "Manna Dream Center", cat: "Food Assistance", phone: "(910) 568-3897", web: "", addr: "128 S. King St, Fayetteville, NC 28301", lat: 35.0506, lng: -78.8778 }
+    ];
+
+    let activeCategory = "ALL";
+    let userCoords = null;
+    let mapInstance = null;
+    let markerLayer = null;
+    let markersById = {};
+
+    function initMap() {
+      const mapEl = document.getElementById("resource-map");
+      if (typeof L === "undefined") {
+        mapEl.innerHTML = `<div class="map-fallback">Map tiles unavailable offline — the searchable directory and tap-to-call numbers on the right remain active.</div>`;
+        filterResources();
         return;
       }
 
-      updateStatus(`TRANSMITTING ${actionType} PACKET TO HOST...`, "var(--cyan)");
+      mapInstance = L.map("resource-map").setView([33.95, -84.62], 8);
+      L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+        attribution: "&copy; OpenStreetMap contributors",
+        maxZoom: 18
+      }).addTo(mapInstance);
+      markerLayer = L.layerGroup().addTo(mapInstance);
+      filterResources();
+    }
 
-      fetch(SCRIPT_URL, {
-        method: 'POST',
-        mode: 'no-cors',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(payload)
-      })
-      .then(() => {
-        if (actionType === 'SOS') {
-          updateStatus("SOS BEACON BROADCASTED SUCCESSFULLY", "var(--alert)");
-        } else {
-          updateStatus("TELEMETRY AND TRIAGE LOGGED SECURELY", "var(--neon)");
-        }
-      })
-      .catch(err => {
-        updateStatus("NETWORK DROP - DATA SAVED TO OFFLINE QUEUE", "var(--warning)");
-        saveToOfflineQueue(actionType, payload);
+    function haversineMiles(lat1, lon1, lat2, lon2) {
+      const toRad = d => d * Math.PI / 180;
+      const R = 3958.8;
+      const dLat = toRad(lat2 - lat1);
+      const dLon = toRad(lon2 - lon1);
+      const a = Math.sin(dLat / 2) ** 2 + Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLon / 2) ** 2;
+      return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+    }
+
+    function setCategory(cat, btn) {
+      activeCategory = cat;
+      document.querySelectorAll(".cat-chip").forEach(c => {
+        const active = c === btn;
+        c.classList.toggle("active", active);
+        c.setAttribute("aria-pressed", String(active));
+      });
+      filterResources();
+    }
+
+    function locateUser() {
+      const label = document.getElementById("gps-status-label");
+      if (!navigator.geolocation) {
+        label.textContent = "GPS unavailable on browser";
+        return;
+      }
+      label.textContent = "Locating...";
+      navigator.geolocation.getCurrentPosition(
+        (pos) => {
+          userCoords = { lat: pos.coords.latitude, lng: pos.coords.longitude };
+          label.textContent = `GPS: ${userCoords.lat.toFixed(3)}, ${userCoords.lng.toFixed(3)}`;
+          document.getElementById("state-filter").value = "ALL";
+          filterResources();
+        },
+        () => {
+          label.textContent = "GPS denied — using state filter";
+        },
+        { timeout: 10000 }
+      );
+    }
+
+    function filterResources() {
+      const stateVal = document.getElementById("state-filter").value;
+      const q = document.getElementById("search-input").value.trim().toLowerCase();
+
+      let filtered = RESOURCES.filter(r => {
+        const matchState = stateVal === "ALL" || r.state === stateVal;
+        const matchCat = activeCategory === "ALL" || r.cat === activeCategory;
+        const hay = `${r.org} ${r.county} ${r.state} ${r.cat} ${r.addr}`.toLowerCase();
+        const matchQuery = !q || hay.includes(q);
+        return matchState && matchCat && matchQuery;
+      });
+
+      if (userCoords) {
+        filtered = filtered.map(r => ({
+          ...r,
+          dist: haversineMiles(userCoords.lat, userCoords.lng, r.lat, r.lng)
+        })).sort((a, b) => a.dist - b.dist);
+      }
+
+      renderResourceListAndPins(filtered);
+    }
+
+    function highlightResourceCard(id, scrollIntoView = false) {
+      document.querySelectorAll(".res-card").forEach(c => {
+        const match = c.dataset.id === id;
+        c.classList.toggle("highlighted", match);
+        if (match && scrollIntoView) c.scrollIntoView({ behavior: "smooth", block: "nearest" });
       });
     }
+
+    function renderResourceListAndPins(items) {
+      const listEl = document.getElementById("resource-list");
+      const countEl = document.getElementById("map-count-label");
+      listEl.innerHTML = "";
+      if (markerLayer) markerLayer.clearLayers();
+      markersById = {};
+
+      countEl.textContent = `${items.length} verified resource${items.length === 1 ? "" : "s"}`;
+
+      if (!items.length) {
+        listEl.innerHTML = `<div class="res-card"><h3>No matching resources in this filter</h3><p class="res-meta">Switch State to "All Listed States" or clear your search keyword.</p></div>`;
+        return;
+      }
+
+      const bounds = [];
+
+      if (userCoords && markerLayer && typeof L !== "undefined") {
+        L.circleMarker([userCoords.lat, userCoords.lng], {
+          radius: 7,
+          fillColor: "#39ff14",
+          color: "#0b1116",
+          weight: 2,
+          fillOpacity: 1
+        }).bindPopup("<strong>Your Location</strong>").addTo(markerLayer);
+      }
+
+      items.forEach(item => {
+        const pinColor = CAT_COLORS[item.cat] || "#38bdf8";
+        const safeWeb = sanitizeUrl(item.web);
+        const safeTel = sanitizeTel(item.phone);
+        const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(item.addr || `${item.lat},${item.lng}`)}`;
+        const distBadge = typeof item.dist === "number" ? ` &bull; ${item.dist.toFixed(1)} mi` : "";
+
+        if (markerLayer && typeof L !== "undefined" && Number.isFinite(item.lat) && Number.isFinite(item.lng)) {
+          const marker = L.circleMarker([item.lat, item.lng], {
+            radius: 8,
+            fillColor: pinColor,
+            color: "#0b1116",
+            weight: 2,
+            fillOpacity: 0.92
+          }).addTo(markerLayer);
+
+          marker.bindPopup(`
+            <div style="font-family:Inter,sans-serif;font-size:12.5px;min-width:180px;">
+              <strong>${escapeHtml(item.org)}</strong><br/>
+              <span style="color:#475569;">${escapeHtml(item.cat)} • ${escapeHtml(item.county)}, ${escapeHtml(item.state)}</span><br/>
+              <span>${escapeHtml(item.addr)}</span><br/>
+              ${safeTel ? `<a href="tel:${safeTel}" style="color:#0284c7;font-weight:700;">${escapeHtml(item.phone)}</a>` : ""}
+            </div>
+          `);
+
+          marker.on("click", () => highlightResourceCard(item.id, true));
+          markersById[item.id] = marker;
+          bounds.push([item.lat, item.lng]);
+        }
+
+        const card = document.createElement("article");
+        card.className = "res-card";
+        card.dataset.id = item.id;
+        card.tabIndex = 0;
+        card.innerHTML = `
+          <div class="res-top">
+            <h3>${escapeHtml(item.org)}</h3>
+            <span class="res-tag" style="border:1px solid ${pinColor}55; color:${pinColor}; background:${pinColor}18;">${escapeHtml(item.cat)}</span>
+          </div>
+          <p class="res-meta">${escapeHtml(item.county)} County, ${escapeHtml(item.state)}${distBadge}<br/>${escapeHtml(item.addr)}</p>
+          <div class="res-actions">
+            ${safeTel ? `<a class="res-link call" href="tel:${safeTel}" onclick="event.stopPropagation()">Call ${escapeHtml(item.phone)}</a>` : ""}
+            <a class="res-link" href="${mapsUrl}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">Directions ↗</a>
+            ${safeWeb ? `<a class="res-link" href="${safeWeb}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">Website ↗</a>` : ""}
+          </div>
+        `;
+
+        const focusPin = () => {
+          highlightResourceCard(item.id, false);
+          const m = markersById[item.id];
+          if (m && mapInstance) {
+            mapInstance.setView(m.getLatLng(), 12, { animate: true });
+            m.openPopup();
+          }
+        };
+        card.addEventListener("click", focusPin);
+        card.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            focusPin();
+          }
+        });
+
+        listEl.appendChild(card);
+      });
+
+      if (mapInstance && bounds.length) {
+        mapInstance.fitBounds(bounds, { padding: [30, 30], maxZoom: 12 });
+      }
+    }
+
+    /* MEDICAL & ICE CARD (DEVICE LOCAL STORAGE ONLY) */
+    const ICE_FIELDS = ["name", "blood", "meds", "allergies", "doctor", "dnr", "contact1", "contact2"];
+    const ICE_KEY = "wolf_ice_card_v1";
+
+    function loadIceCard() {
+      const saved = JSON.parse(localStorage.getItem(ICE_KEY) || "null");
+      if (!saved) return;
+      ICE_FIELDS.forEach(k => {
+        const el = document.getElementById(`ice-${k}`);
+        if (el) el.value = saved[k] || "";
+      });
+      updateIceSummary(saved);
+    }
+
+    function saveIceCard() {
+      const data = {};
+      ICE_FIELDS.forEach(k => {
+        data[k] = (document.getElementById(`ice-${k}`).value || "").trim();
+      });
+      localStorage.setItem(ICE_KEY, JSON.stringify(data));
+      updateIceSummary(data);
+      renderResponderView(data);
+    }
+
+    function clearIceCard() {
+      localStorage.removeItem(ICE_KEY);
+      ICE_FIELDS.forEach(k => {
+        document.getElementById(`ice-${k}`).value = "";
+      });
+      document.getElementById("ice-summary-line").textContent = "Card cleared — tap to enter emergency medical details";
+      document.getElementById("ice-responder-view").classList.remove("active");
+    }
+
+    function updateIceSummary(data) {
+      const parts = [];
+      if (data.name) parts.push(data.name);
+      if (data.blood) parts.push(`Blood: ${data.blood}`);
+      if (data.allergies) parts.push(`Allergies: ${data.allergies}`);
+      if (data.contact1) parts.push(`ICE: ${data.contact1}`);
+      document.getElementById("ice-summary-line").textContent =
+        parts.length ? parts.join(" • ") : "Saved locally — add blood type & ICE contact";
+    }
+
+    function renderResponderView(data) {
+      const box = document.getElementById("ice-responder-view");
+      box.innerHTML = `
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+          <strong style="color:#fca5a5;font-family:'Share Tech Mono',monospace;">EMERGENCY RESPONDER ICE SUMMARY</strong>
+          <button class="pill-btn" type="button" onclick="window.print()">Print</button>
+        </div>
+        <div class="ice-responder-grid">
+          <div class="ice-kv"><strong>Patient</strong><span>${escapeHtml(data.name || "Not listed")}</span></div>
+          <div class="ice-kv"><strong>Blood Type</strong><span>${escapeHtml(data.blood || "Unknown")}</span></div>
+          <div class="ice-kv"><strong>Allergies</strong><span>${escapeHtml(data.allergies || "None listed")}</span></div>
+          <div class="ice-kv"><strong>Medications</strong><span>${escapeHtml(data.meds || "None listed")}</span></div>
+          <div class="ice-kv"><strong>Primary ICE</strong><span>${formatContactWithTel(data.contact1)}</span></div>
+          <div class="ice-kv"><strong>Secondary ICE</strong><span>${formatContactWithTel(data.contact2)}</span></div>
+          <div class="ice-kv"><strong>Physician</strong><span>${formatContactWithTel(data.doctor)}</span></div>
+          <div class="ice-kv"><strong>Directives</strong><span>${escapeHtml(data.dnr || "Not specified")}</span></div>
+        </div>
+      `;
+    }
+
+    function toggleResponderView() {
+      const data = {};
+      ICE_FIELDS.forEach(k => { data[k] = (document.getElementById(`ice-${k}`).value || "").trim(); });
+      renderResponderView(data);
+      document.getElementById("ice-responder-view").classList.toggle("active");
+    }
+
+    /* TIER 2: 6 AUTHENTIC STEEL DADDIES SECTOR BAYS */
+    const BAYS = [
+      {
+        code: "BAY-01",
+        name: "Ian-Credible Tree & Rigging",
+        sector: "Arborist Tree Removal, Rigging & Pruning",
+        summary: "Controlled tree removals, multi-anchor rope rigging, hazard limb clearance, and storm recovery.",
+        tag: "TREE & RIGGING",
+        specs: "Service area: Acworth, Cartersville, Villa Rica, Temple, Carrollton, Douglasville & West Georgia."
+      },
+      {
+        code: "BAY-02",
+        name: "Shoring & Scaffolding",
+        sector: "Structural Shoring & Jobsite Staging",
+        summary: "Frame & brace shoring, ringlock/cuplock scaffolding support, and jobsite material staging.",
+        tag: "SHORING & SCAFFOLD",
+        specs: "Commercial and residential jobsite support, staging coordination, and safety-first setup."
+      },
+      {
+        code: "BAY-03",
+        name: "C&J Cleaning & Handy Services",
+        sector: "Commercial & Residential Cleaning / Maintenance",
+        summary: "Post-construction cleanup, turnover cleaning, and general property handy services.",
+        tag: "CLEANING & HANDY",
+        specs: "Scheduled commercial turnovers, move-out cleanups, and field maintenance across West Georgia."
+      },
+      {
+        code: "BAY-04",
+        name: "Temp Employment & Labor Exchange",
+        sector: "Open Peer-to-Peer Work & Crew Dispatch",
+        summary: "Connecting local skilled hands and day-shift crews directly with real physical jobs without middleman bloat.",
+        tag: "LABOR EXCHANGE",
+        specs: "Fair, direct-to-worker opportunities across tree care, site cleanup, loading, and logistics."
+      },
+      {
+        code: "BAY-05",
+        name: "Road Warrior Logistics & Fleet",
+        sector: "Commercial Haulage & Medical/Ambulance Transport Support",
+        summary: "Regional fleet transport, equipment hauling, and non-emergency medical/ambulance logistics support.",
+        tag: "FLEET & LOGISTICS",
+        specs: "Operating along the I-20, I-75, and I-575 West Georgia corridors. Direct dispatch: 678-748-0033."
+      },
+      {
+        code: "BAY-06",
+        name: "Break Room — Know Your Rights",
+        sector: "Worker Protections & Workplace Safety Reference",
+        summary: "Plain-language reference on OSHA safe-workplace rights, unpaid wage protections, and anti-retaliation rules.",
+        tag: "KNOW YOUR RIGHTS",
+        specs: "1. Right to a safe workplace free from recognized hazards (OSHA). 2. Right to be paid for all hours worked. 3. Protection against retaliation for reporting safety or wage violations."
+      }
+    ];
+
+    let currentBayIdx = 0;
+
+    function renderBayGrid() {
+      const grid = document.getElementById("bay-grid");
+      grid.innerHTML = "";
+      BAYS.forEach((bay, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "bay-door-card";
+        btn.innerHTML = `
+          <div class="hazard-stripe"></div>
+          <h4>${escapeHtml(bay.code)} // ${escapeHtml(bay.name)}</h4>
+          <p>${escapeHtml(bay.summary)}</p>
+          <div class="bay-cta-row">
+            <span class="bay-mini-pill">${escapeHtml(bay.tag)}</span>
+            <span class="bay-mini-pill">OPEN BAY →</span>
+          </div>
+        `;
+        btn.addEventListener("click", () => openBayModal(idx, "room"));
+        grid.appendChild(btn);
+      });
+    }
+
+    function openBayModal(idx, tab = "room") {
+      currentBayIdx = idx;
+      const bay = BAYS[idx];
+      document.getElementById("modal-bay-title").textContent = `${bay.code} // ${bay.name}`;
+      document.getElementById("modal-bay-sub").textContent = bay.sector;
+      document.getElementById("bay-modal").classList.add("open");
+      switchModalTab(tab);
+    }
+
+    function closeBayModal() {
+      document.getElementById("bay-modal").classList.remove("open");
+    }
+
+    function switchModalTab(tab) {
+      document.querySelectorAll(".modal-tab-btn").forEach(b => {
+        b.classList.toggle("active", b.dataset.mtab === tab);
+      });
+
+      const bay = BAYS[currentBayIdx];
+      const body = document.getElementById("modal-tab-body");
+
+      if (tab === "room") {
+        body.innerHTML = `
+          <p style="font-size:13px; color:#cbd5e1; margin-bottom:10px;">${escapeHtml(bay.summary)}</p>
+          <div class="ticket-item">
+            <strong>Division:</strong> ${escapeHtml(bay.name)}<br/>
+            <strong>Direct Dispatch Line:</strong> <a href="tel:6787480033" style="color:#fde68a;">678-748-0033</a>
+          </div>
+          <div style="margin-top:12px; display:flex; gap:8px; flex-wrap:wrap;">
+            <button class="action-btn amber" type="button" onclick="switchModalTab('dispatch')">Prepare Quote / Inquiry</button>
+            <button class="action-btn secondary" type="button" onclick="switchModalTab('notice')">View Details &amp; Rights</button>
+          </div>
+        `;
+      } else if (tab === "notice") {
+        body.innerHTML = `
+          <div class="ticket-item">${escapeHtml(bay.specs)}</div>
+        `;
+      } else {
+        body.innerHTML = `
+          <form onsubmit="prepareInquiry(event)">
+            <div class="form-grid">
+              <div class="field"><label for="dt-name">Your Name</label><input id="dt-name" required placeholder="Full name or company" /></div>
+              <div class="field"><label for="dt-phone">Callback Phone</label><input id="dt-phone" required placeholder="(678) 555-0199" /></div>
+              <div class="field"><label for="dt-loc">City / Jobsite</label><input id="dt-loc" required placeholder="Acworth, Villa Rica, Cartersville..." /></div>
+              <div class="field"><label for="dt-priority">Timeline</label>
+                <select id="dt-priority">
+                  <option value="Flexible / Quote">Flexible / Quote</option>
+                  <option value="Within 48 Hours">Within 48 Hours</option>
+                  <option value="Urgent / Storm Hazard">Urgent / Storm Hazard</option>
+                </select>
+              </div>
+            </div>
+            <div class="field" style="margin-top:8px;">
+              <label for="dt-notes">Job Scope / Details</label>
+              <textarea id="dt-notes" rows="3" required placeholder="Describe what you need done..."></textarea>
+            </div>
+            <div style="margin-top:10px; display:flex; gap:8px; flex-wrap:wrap;">
+              <button class="action-btn amber" type="submit">Format Inquiry &amp; Copy</button>
+              <a class="action-btn secondary" style="text-decoration:none;" href="tel:6787480033">Call 678-748-0033</a>
+            </div>
+          </form>
+          <div id="inquiry-preview"></div>
+        `;
+      }
+    }
+
+    function prepareInquiry(e) {
+      e.preventDefault();
+      const bay = BAYS[currentBayIdx];
+      const summary = [
+        `Steel Daddies Inquiry — ${bay.code} (${bay.name})`,
+        `Name: ${document.getElementById("dt-name").value.trim()}`,
+        `Phone: ${document.getElementById("dt-phone").value.trim()}`,
+        `Location: ${document.getElementById("dt-loc").value.trim()}`,
+        `Timeline: ${document.getElementById("dt-priority").value}`,
+        `Scope: ${document.getElementById("dt-notes").value.trim()}`
+      ].join("\n");
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(summary).catch(() => {});
+      }
+
+      const smsBody = encodeURIComponent(summary);
+      document.getElementById("inquiry-preview").innerHTML = `
+        <div class="ticket-item">
+          <strong style="color:#86efac;">Copied to clipboard — ready to text or call:</strong>
+          <pre style="white-space:pre-wrap; font-family:inherit; margin-top:6px; color:#cbd5e1;">${escapeHtml(summary)}</pre>
+          <div style="margin-top:8px; display:flex; gap:8px; flex-wrap:wrap;">
+            <a class="res-link call" href="sms:6787480033?&body=${smsBody}">Send via Text (678-748-0033)</a>
+            <a class="res-link" href="tel:6787480033">Call Now</a>
+          </div>
+        </div>
+      `;
+    }
+
+    /* TIER 3: DARK JESTER STUDIOS */
+    function switchCabinet(cab, btn) {
+      activeCabinet = cab;
+      document.querySelectorAll(".cabinet-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      document.querySelectorAll(".cabinet-panel").forEach(p => p.classList.remove("active"));
+      document.getElementById(`cab-${cab}`).classList.add("active");
+      if (cab !== "lightgrid") stopLightGrid();
+    }
+
+    const cosmosCanvas = document.getElementById("cosmos-canvas");
+    const cosmosCtx = cosmosCanvas.getContext("2d");
+    let cosmosRaf = null;
+    let stars = [];
+
+    function resizeCosmos() {
+      cosmosCanvas.width = window.innerWidth;
+      cosmosCanvas.height = window.innerHeight;
+      stars = Array.from({ length: 90 }, () => ({
+        x: Math.random() * cosmosCanvas.width,
+        y: Math.random() * cosmosCanvas.height,
+        r: Math.random() * 1.6 + 0.4,
+        vx: (Math.random() - 0.5) * 0.25,
+        vy: Math.random() * 0.3 + 0.08,
+        hue: Math.random() > 0.78 ? "#b59038" : (Math.random() > 0.85 ? "#8c1d24" : "#9bb0c1")
+      }));
+    }
+
+    function drawCosmos() {
+      cosmosCtx.clearRect(0, 0, cosmosCanvas.width, cosmosCanvas.height);
+      stars.forEach(s => {
+        s.x = (s.x + s.vx + cosmosCanvas.width) % cosmosCanvas.width;
+        s.y = (s.y + s.vy) % cosmosCanvas.height;
+        cosmosCtx.fillStyle = s.hue;
+        cosmosCtx.beginPath();
+        cosmosCtx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+        cosmosCtx.fill();
+      });
+      cosmosRaf = requestAnimationFrame(drawCosmos);
+    }
+
+    function startCosmosLoop() {
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      if (!cosmosRaf) {
+        resizeCosmos();
+        drawCosmos();
+      }
+    }
+
+    function stopCosmosLoop() {
+      if (cosmosRaf) {
+        cancelAnimationFrame(cosmosRaf);
+        cosmosRaf = null;
+      }
+    }
+    window.addEventListener("resize", () => { if (cosmosRaf) resizeCosmos(); });
+
+    let audioCtx = null;
+    let radioTimer = null;
+    let radioGain = null;
+    let radioPlaying = false;
+
+    function toggleRadio() {
+      const btn = document.getElementById("radio-btn");
+      const label = document.getElementById("radio-label");
+
+      if (radioPlaying) {
+        clearInterval(radioTimer);
+        radioTimer = null;
+        if (radioGain && audioCtx) {
+          radioGain.gain.setTargetAtTime(0.0001, audioCtx.currentTime, 0.08);
+        }
+        radioPlaying = false;
+        btn.classList.remove("radio-live");
+        btn.setAttribute("aria-pressed", "false");
+        label.textContent = "Chaos FM: Standby";
+        return;
+      }
+
+      const AudioContextCtor = window.AudioContext || window.webkitAudioContext;
+      if (!AudioContextCtor) {
+        label.textContent = "Audio Unsupported";
+        return;
+      }
+      if (!audioCtx) audioCtx = new AudioContextCtor();
+      if (audioCtx.state === "suspended") audioCtx.resume();
+
+      radioGain = audioCtx.createGain();
+      radioGain.gain.value = 0.06;
+      radioGain.connect(audioCtx.destination);
+
+      const scale = [110, 130.81, 146.83, 164.81, 196.0, 220.0, 261.63];
+      let step = 0;
+
+      const playPulse = () => {
+        if (!radioPlaying) return;
+        const osc = audioCtx.createOscillator();
+        const noteGain = audioCtx.createGain();
+        osc.type = step % 4 === 0 ? "triangle" : "sine";
+        osc.frequency.value = scale[step % scale.length] * (step % 8 === 7 ? 2 : 1);
+        noteGain.gain.setValueAtTime(0.001, audioCtx.currentTime);
+        noteGain.gain.exponentialRampToValueAtTime(0.4, audioCtx.currentTime + 0.05);
+        noteGain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.55);
+        osc.connect(noteGain);
+        noteGain.connect(radioGain);
+        osc.start();
+        osc.stop(audioCtx.currentTime + 0.58);
+        step++;
+      };
+
+      radioPlaying = true;
+      playPulse();
+      radioTimer = setInterval(playPulse, 600);
+      btn.classList.add("radio-live");
+      btn.setAttribute("aria-pressed", "true");
+      label.textContent = "Chaos FM: LIVE ●";
+    }
+
+    const PIECE_GLYPHS = {
+      K: "♔", Q: "♕", R: "♖", B: "♗", N: "♘", P: "♙",
+      k: "♚", q: "♛", r: "♜", b: "♝", n: "♞", p: "♟"
+    };
+    const PIECE_VALUE = { p: 1, n: 3, b: 3, r: 5, q: 9, k: 100 };
+
+    let boardState = [];
+    let selectedSq = null;
+    let legalTargets = [];
+    let isPlayerTurn = true;
+    let chessGameOver = false;
+
+    function isLightPiece(p) { return p && p === p.toUpperCase(); }
+    function isDarkPiece(p)  { return p && p === p.toLowerCase(); }
+
+    function resetChessBoard() {
+      boardState = [
+        ["r","n","b","q","k","b","n","r"],
+        ["p","p","p","p","p","p","p","p"],
+        ["","","","","","","",""],
+        ["","","","","","","",""],
+        ["","","","","","","",""],
+        ["","","","","","","",""],
+        ["P","P","P","P","P","P","P","P"],
+        ["R","N","B","Q","K","B","N","R"]
+      ];
+      selectedSq = null;
+      legalTargets = [];
+      isPlayerTurn = true;
+      chessGameOver = false;
+      document.getElementById("chess-turn-status").textContent = "Your Move (Neon)";
+      updatePolarity();
+      renderChessBoard();
+    }
+
+    function getMovesFor(r, c) {
+      const p = boardState[r][c];
+      if (!p) return [];
+      const light = isLightPiece(p);
+      const isEnemy = (t) => t && (light ? isDarkPiece(t) : isLightPiece(t));
+      const isFriend = (t) => t && (light ? isLightPiece(t) : isDarkPiece(t));
+      const inBounds = (nr, nc) => nr >= 0 && nr < 8 && nc >= 0 && nc < 8;
+      const moves = [];
+      const type = p.toLowerCase();
+
+      const slide = (dirs) => {
+        dirs.forEach(([dr, dc]) => {
+          let nr = r + dr, nc = c + dc;
+          while (inBounds(nr, nc)) {
+            const t = boardState[nr][nc];
+            if (isFriend(t)) break;
+            moves.push([nr, nc]);
+            if (isEnemy(t)) break;
+            nr += dr; nc += dc;
+          }
+        });
+      };
+
+      if (type === "p") {
+        const dir = light ? -1 : 1;
+        const startRow = light ? 6 : 1;
+        if (inBounds(r + dir, c) && !boardState[r + dir][c]) {
+          moves.push([r + dir, c]);
+          if (r === startRow && !boardState[r + dir * 2][c]) moves.push([r + dir * 2, c]);
+        }
+        [-1, 1].forEach(dc => {
+          if (inBounds(r + dir, c + dc) && isEnemy(boardState[r + dir][c + dc])) {
+            moves.push([r + dir, c + dc]);
+          }
+        });
+      } else if (type === "n") {
+        [[-2,-1],[-2,1],[-1,-2],[-1,2],[1,-2],[1,2],[2,-1],[2,1]].forEach(([dr, dc]) => {
+          const nr = r + dr, nc = c + dc;
+          if (inBounds(nr, nc) && !isFriend(boardState[nr][nc])) moves.push([nr, nc]);
+        });
+      } else if (type === "b") {
+        slide([[-1,-1],[-1,1],[1,-1],[1,1]]);
+      } else if (type === "r") {
+        slide([[-1,0],[1,0],[0,-1],[0,1]]);
+      } else if (type === "q") {
+        slide([[-1,-1],[-1,1],[1,-1],[1,1],[-1,0],[1,0],[0,-1],[0,1]]);
+      } else if (type === "k") {
+        [[-1,-1],[-1,0],[-1,1],[0,-1],[0,1],[1,-1],[1,0],[1,1]].forEach(([dr, dc]) => {
+          const nr = r + dr, nc = c + dc;
+          if (inBounds(nr, nc) && !isFriend(boardState[nr][nc])) moves.push([nr, nc]);
+        });
+      }
+      return moves;
+    }
+
+    function updatePolarity() {
+      let score = 0;
+      boardState.flat().forEach(p => {
+        if (!p) return;
+        const v = PIECE_VALUE[p.toLowerCase()] || 0;
+        score += isLightPiece(p) ? v : -v;
+      });
+      const el = document.getElementById("polarity-readout");
+      if (score >= 3) { el.textContent = "LIGHT SURGE"; el.style.color = "#39ff14"; }
+      else if (score <= -3) { el.textContent = "CHAOS RIFT"; el.style.color = "#ff4d5e"; }
+      else { el.textContent = "BALANCED"; el.style.color = "#fde68a"; }
+    }
+
+    function handleSquareClick(r, c) {
+      if (!isPlayerTurn || chessGameOver) return;
+      const clicked = boardState[r][c];
+
+      if (selectedSq && legalTargets.some(([tr, tc]) => tr === r && tc === c)) {
+        const [sr, sc] = selectedSq;
+        const captured = boardState[r][c];
+        let moving = boardState[sr][sc];
+        if (moving === "P" && r === 0) moving = "Q";
+        boardState[r][c] = moving;
+        boardState[sr][sc] = "";
+        selectedSq = null;
+        legalTargets = [];
+        updatePolarity();
+        renderChessBoard();
+
+        if (captured === "k") {
+          chessGameOver = true;
+          document.getElementById("chess-turn-status").textContent = "VICTORY! King Captured — Reset Board";
+          return;
+        }
+
+        isPlayerTurn = false;
+        document.getElementById("chess-turn-status").textContent = "Dimensional Joker thinking...";
+        setTimeout(jokerAiMove, 360);
+        return;
+      }
+
+      if (isLightPiece(clicked)) {
+        selectedSq = [r, c];
+        legalTargets = getMovesFor(r, c);
+      } else {
+        selectedSq = null;
+        legalTargets = [];
+      }
+      renderChessBoard();
+    }
+
+    function jokerAiMove() {
+      if (chessGameOver) return;
+      const candidates = [];
+      for (let r = 0; r < 8; r++) {
+        for (let c = 0; c < 8; c++) {
+          if (isDarkPiece(boardState[r][c])) {
+            getMovesFor(r, c).forEach(([tr, tc]) => {
+              const target = boardState[tr][tc];
+              const weight = (target ? (PIECE_VALUE[target.toLowerCase()] || 1) * 10 : 0) + (tr >= 2 && tr <= 5 && tc >= 2 && tc <= 5 ? 2 : 0) + Math.random();
+              candidates.push({ r, c, tr, tc, weight });
+            });
+          }
+        }
+      }
+      if (!candidates.length) {
+        chessGameOver = true;
+        document.getElementById("chess-turn-status").textContent = "Stalemate — Reset Board";
+        return;
+      }
+      candidates.sort((a, b) => b.weight - a.weight);
+      const best = candidates[0];
+      const captured = boardState[best.tr][best.tc];
+      let moving = boardState[best.r][best.c];
+      if (moving === "p" && best.tr === 7) moving = "q";
+      boardState[best.tr][best.tc] = moving;
+      boardState[best.r][best.c] = "";
+
+      updatePolarity();
+      renderChessBoard();
+
+      if (captured === "K") {
+        chessGameOver = true;
+        document.getElementById("chess-turn-status").textContent = "DEFEAT — King Captured";
+        return;
+      }
+
+      isPlayerTurn = true;
+      document.getElementById("chess-turn-status").textContent = "Your Move (Neon)";
+    }
+
+    function renderChessBoard() {
+      const el = document.getElementById("chess-board");
+      el.innerHTML = "";
+      for (let r = 0; r < 8; r++) {
+        for (let c = 0; c < 8; c++) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          const isLightSq = (r + c) % 2 === 0;
+          const isSel = selectedSq && selectedSq[0] === r && selectedSq[1] === c;
+          const isTarget = legalTargets.some(([tr, tc]) => tr === r && tc === c);
+          btn.className = `sq ${isLightSq ? "light" : "dark"}${isSel ? " selected" : ""}${isTarget ? " valid-target" : ""}`;
+          const p = boardState[r][c];
+          if (p) {
+            btn.innerHTML = `<span class="${isLightPiece(p) ? "piece-light" : "piece-dark"}">${PIECE_GLYPHS[p]}</span>`;
+          }
+          btn.setAttribute("aria-label", `Row ${8 - r} Col ${c + 1} ${p || "empty"}`);
+          btn.addEventListener("click", () => handleSquareClick(r, c));
+          el.appendChild(btn);
+        }
+      }
+    }
+
+    function toggleBoardTilt() {
+      const board = document.getElementById("chess-board");
+      const btn = document.getElementById("btn-3d-tilt");
+      const flat = board.classList.toggle("flat");
+      if (flat) {
+        board.classList.remove("spin");
+        document.getElementById("btn-orbit-spin").textContent = "Orbit Spin: Off";
+      }
+      btn.textContent = flat ? "3D Tilt: Off" : "3D Tilt: On";
+    }
+
+    function toggleBoardSpin() {
+      const board = document.getElementById("chess-board");
+      const btn = document.getElementById("btn-orbit-spin");
+      board.classList.remove("flat");
+      document.getElementById("btn-3d-tilt").textContent = "3D Tilt: On";
+      const spinning = board.classList.toggle("spin");
+      btn.textContent = spinning ? "Orbit Spin: On" : "Orbit Spin: Off";
+    }
+
+    /* TACTICAL LIGHT-GRID */
+    const GRID_CELL = 10;
+    const GRID_W = 52;
+    const GRID_H = 30;
+    let gridTimer = null;
+    let gridState = null;
+
+    function stopLightGrid() {
+      if (gridTimer) {
+        clearInterval(gridTimer);
+        gridTimer = null;
+      }
+    }
+
+    function startLightGrid() {
+      stopLightGrid();
+      const canvas = document.getElementById("lightgrid-canvas");
+      const ctx = canvas.getContext("2d");
+      ctx.fillStyle = "#04070a";
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      const occupied = new Set();
+      const p1 = { x: 10, y: 15, dx: 1, dy: 0, color: "#39ff14" };
+      const ai = { x: 42, y: 15, dx: -1, dy: 0, color: "#ff4d5e" };
+      occupied.add(`${p1.x},${p1.y}`);
+      occupied.add(`${ai.x},${ai.y}`);
+      gridState = { ctx, occupied, p1, ai, nextDir: { dx: 1, dy: 0 }, alive: true };
+      document.getElementById("lightgrid-status").textContent = "LIVE — Avoid the walls & trails!";
+      drawGridCell(p1);
+      drawGridCell(ai);
+
+      gridTimer = setInterval(stepLightGrid, 85);
+    }
+
+    function drawGridCell(runner) {
+      gridState.ctx.fillStyle = runner.color;
+      gridState.ctx.fillRect(runner.x * GRID_CELL + 1, runner.y * GRID_CELL + 1, GRID_CELL - 2, GRID_CELL - 2);
+    }
+
+    function setGridDir(dx, dy) {
+      if (!gridState || !gridState.alive) return;
+      if (dx === -gridState.p1.dx && dy === -gridState.p1.dy) return;
+      gridState.nextDir = { dx, dy };
+    }
+
+    function stepLightGrid() {
+      if (!gridState || !gridState.alive) return;
+      const { occupied, p1, ai } = gridState;
+      const blocked = (x, y) => x < 0 || x >= GRID_W || y < 0 || y >= GRID_H || occupied.has(`${x},${y}`);
+
+      p1.dx = gridState.nextDir.dx;
+      p1.dy = gridState.nextDir.dy;
+      p1.x += p1.dx;
+      p1.y += p1.dy;
+
+      const aiDirs = [
+        [ai.dx, ai.dy],
+        [-ai.dy, ai.dx],
+        [ai.dy, -ai.dx]
+      ];
+      const safeAiDir = aiDirs.find(([dx, dy]) => !blocked(ai.x + dx, ai.y + dy)) || aiDirs[0];
+      ai.dx = safeAiDir[0];
+      ai.dy = safeAiDir[1];
+      ai.x += ai.dx;
+      ai.y += ai.dy;
+
+      const p1Crash = blocked(p1.x, p1.y);
+      const aiCrash = blocked(ai.x, ai.y);
+
+      if (p1Crash || aiCrash) {
+        gridState.alive = false;
+        stopLightGrid();
+        const status = document.getElementById("lightgrid-status");
+        if (p1Crash && aiCrash) status.textContent = "DOUBLE COLLISION — Draw!";
+        else if (p1Crash) status.textContent = "Crimson Trail Wins — Try Again!";
+        else status.textContent = "VICTORY! Neon Trail Cleared the Grid!";
+        return;
+      }
+
+      occupied.add(`${p1.x},${p1.y}`);
+      occupied.add(`${ai.x},${ai.y}`);
+      drawGridCell(p1);
+      drawGridCell(ai);
+    }
+
+    (function bindGridTouchSwipe() {
+      const canvas = document.getElementById("lightgrid-canvas");
+      let startX = 0, startY = 0;
+      canvas.addEventListener("touchstart", (e) => {
+        if (!e.touches.length) return;
+        startX = e.touches[0].clientX;
+        startY = e.touches[0].clientY;
+      }, { passive: true });
+      canvas.addEventListener("touchend", (e) => {
+        if (!e.changedTouches.length) return;
+        const dx = e.changedTouches[0].clientX - startX;
+        const dy = e.changedTouches[0].clientY - startY;
+        if (Math.max(Math.abs(dx), Math.abs(dy)) < 18) return;
+        if (Math.abs(dx) > Math.abs(dy)) setGridDir(dx > 0 ? 1 : -1, 0);
+        else setGridDir(0, dy > 0 ? 1 : -1);
+      }, { passive: true });
+    })();
+
+    window.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        closeBayModal();
+        return;
+      }
+      if (activeHouse !== "jester" || activeCabinet !== "lightgrid") return;
+      const tag = document.activeElement?.tagName;
+      if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+
+      const map = {
+        ArrowUp: [0, -1], w: [0, -1], W: [0, -1],
+        ArrowDown: [0, 1], s: [0, 1], S: [0, 1],
+        ArrowLeft: [-1, 0], a: [-1, 0], A: [-1, 0],
+        ArrowRight: [1, 0], d: [1, 0], D: [1, 0]
+      };
+      if (map[e.key]) {
+        e.preventDefault();
+        setGridDir(...map[e.key]);
+      }
+    });
+
+    /* DREAMS OF CHAOS v5.1 — VERIFIED EXCERPTS */
+    const CHAPTERS = [
+      {
+        title: "Prologue: A Glimpse Behind the Dream",
+        subtitle: "Dreams of Chaos v5.1 — By Dimensional Joker (Anandaji Shaffer)",
+        body: "Dreams is the cousin of death. What if the very fabric of our existence is not just woven, but violently torn and re-stitched by the raw power of our most brutal dreams and harrowing nightmares? At the heart of this odyssey stands Anandaji Shaffer, the Dimensional Joker — a jester of paradox, a weaver of realities, and a man whose story is anchored in stark, undeniable real-world events."
+      },
+      {
+        title: "How Powers Work",
+        subtitle: "The Fire & The Crack in Reality",
+        body: "The fire cracked reality open. That crack is what let all the other origins happen. The fire did not give everyone the same power. It broke the rule that said powers had to make sense. After that, alien tech, experimental chemicals, ancient bloodlines, and grief itself could all become doors to the same multiverse."
+      },
+      {
+        title: "Anandaji Shaffer — The Dimensional Joker",
+        subtitle: "Warriors of the Light",
+        body: "In the silence that followed, he was not reborn. He was gutted. He chased answers through the embers of his existence, desperate to comprehend the 'why' of suffering — until nothing remained but raw truth, and in that exposed state, the universe cracked. His powers did not emerge. They erupted."
+      },
+      {
+        title: "Christine Shaffer — The Toymaker",
+        subtitle: "The Schism & The Twisted Toymaker",
+        body: "Before the inferno, Christine Shaffer was pure, unfiltered light — an inventor whose creations pulsed with innocent wonder. In the epicenter of that shared trauma, Christine grappled with newly manifested abilities to command technology, while from the deepest recesses of her psyche emerged a dark, fractured mirror: The Twisted Toymaker."
+      }
+    ];
+
+    function initComicReader() {
+      const pills = document.getElementById("chapter-pills");
+      pills.innerHTML = "";
+      CHAPTERS.forEach((ch, idx) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = `pill-btn${idx === 0 ? " radio-live" : ""}`;
+        b.textContent = ch.title;
+        b.addEventListener("click", () => selectChapter(idx, b));
+        pills.appendChild(b);
+      });
+      selectChapter(0, pills.firstChild);
+    }
+
+    function selectChapter(idx, btn) {
+      document.querySelectorAll("#chapter-pills .pill-btn").forEach(b => b.classList.remove("radio-live"));
+      if (btn) btn.classList.add("radio-live");
+      const ch = CHAPTERS[idx];
+      document.getElementById("chapter-content").innerHTML = `
+        <h3 style="font-family:'Cinzel',serif; color:#fde68a; margin-bottom:4px;">${escapeHtml(ch.title)}</h3>
+        <div class="lore-callout">${escapeHtml(ch.subtitle)}</div>
+        <p style="font-size:13.5px; color:#cbd5e1; line-height:1.65;">${escapeHtml(ch.body)}</p>
+      `;
+    }
+
+    /* 6-DICE CAUSE & EFFECT MATRIX */
+    const DICE_NAMES = ["FATE", "RIFT", "SPARK", "SHADOW", "WINGMAN", "CHAOS"];
+
+    function rollSixDice() {
+      const rolls = DICE_NAMES.map(name => ({ name, val: Math.floor(Math.random() * 6) + 1 }));
+      const total = rolls.reduce((sum, d) => sum + d.val, 0);
+      const pct = Math.round(((total - 6) / 30) * 100);
+
+      let modifier = "Balanced Field — Standard Operations";
+      if (total >= 28) modifier = "SPARK BEND OVERDRIVE — Maximum Light Rift Charge!";
+      else if (total >= 22) modifier = "WINGMAN ASSIST — Tactical Bonus Unlocked";
+      else if (total <= 12) modifier = "SHADOW SURGE — Counter-Move Incoming";
+
+      document.getElementById("rift-readout").textContent = `Total: ${total}/36 • ${modifier}`;
+      document.getElementById("rift-meter-fill").style.width = `${Math.max(8, pct)}%`;
+
+      document.getElementById("dice-results").innerHTML = rolls.map(d => `
+        <div class="die-card">
+          <div style="font-size:11px; color:var(--text-muted);">${d.name}</div>
+          <div class="die-val">${d.val}</div>
+        </div>
+      `).join("");
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      loadIceCard();
+      initMap();
+      renderBayGrid();
+      resetChessBoard();
+      initComicReader();
+      renderHouseToasts("public");
+    });
   </script>
-
-  <section id="view-arcade" class="view-section" style="padding:20px;max-width:1100px;margin:0 auto;">
-    <h2 style="color:var(--neon);letter-spacing:2px;text-align:center;margin-top:0;">W.O.L.F. SYSTEMS &amp; 3D CITADEL SUITE</h2>
-    <p style="text-align:center;color:#aaa;font-size:0.9rem;margin-bottom:22px;">Launch any live WebGL game, physics engine, or audio deck directly in full screen.</p>
-    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;">
-      <a href="./apps/citadel/" style="text-decoration:none;background:#07120a;border:1px solid #d4a64a;border-radius:10px;padding:18px;display:block;color:#fff;">
-        <div style="color:#ffd470;font-weight:bold;font-size:1.05rem;">W.O.L.F. CITADEL 3D</div>
-        <div style="color:#9db5a5;font-size:0.82rem;margin-top:6px;">Three.js WebGL Chess Arena, Volumetric God Bend Rifts, 6-Dice Clash &amp; 4D Tensor Engine.</div>
-        <div style="color:#39ff14;font-size:0.75rem;margin-top:12px;font-weight:bold;">LAUNCH FULLSCREEN &rarr;</div>
-      </a>
-      <a href="./apps/forge/" style="text-decoration:none;background:#07120a;border:1px solid #39ff14;border-radius:10px;padding:18px;display:block;color:#fff;">
-        <div style="color:#39ff14;font-weight:bold;font-size:1.05rem;">W.O.L.F. FORGE ENGINE</div>
-        <div style="color:#9db5a5;font-size:0.82rem;margin-top:6px;">Rapier 3D Physics + Three.js + Integrated DJ Studio Engine.</div>
-        <div style="color:#39ff14;font-size:0.75rem;margin-top:12px;font-weight:bold;">LAUNCH FULLSCREEN &rarr;</div>
-      </a>
-      <a href="./apps/dj/" style="text-decoration:none;background:#07120a;border:1px solid #00ffff;border-radius:10px;padding:18px;display:block;color:#fff;">
-        <div style="color:#00ffff;font-weight:bold;font-size:1.05rem;">CITADEL CHESS DJ DECK</div>
-        <div style="color:#9db5a5;font-size:0.82rem;margin-top:6px;">Interactive Dual-Deck Tactical Soundboard &amp; Chess Mixer.</div>
-        <div style="color:#00ffff;font-size:0.75rem;margin-top:12px;font-weight:bold;">LAUNCH FULLSCREEN &rarr;</div>
-      </a>
-      <a href="./apps/forge/vector-arena/" style="text-decoration:none;background:#07120a;border:1px solid #39ff14;border-radius:10px;padding:18px;display:block;color:#fff;">
-        <div style="color:#39ff14;font-weight:bold;font-size:1.05rem;">TRIAD VECTOR ARENA</div>
-        <div style="color:#9db5a5;font-size:0.82rem;margin-top:6px;">3-in-1 Combat Arcade: VIPER Light Cycle, BASTION Tank &amp; SKIMMER Glider.</div>
-        <div style="color:#39ff14;font-size:0.75rem;margin-top:12px;font-weight:bold;">LAUNCH ARENA &rarr;</div>
-      </a>
-      <a href="./apps/physics_lab/" style="text-decoration:none;background:#07120a;border:1px solid #b59038;border-radius:10px;padding:18px;display:block;color:#fff;">
-        <div style="color:#ebc570;font-weight:bold;font-size:1.05rem;">W.O.L.F. PHYSICS LAB (RK4)</div>
-        <div style="color:#9db5a5;font-size:0.82rem;margin-top:6px;">Interactive Classical Mechanics Sandbox: Multi-Anchor Rigging, Vectors &amp; Load Limits.</div>
-        <div style="color:#39ff14;font-size:0.75rem;margin-top:12px;font-weight:bold;">OPEN LAB &rarr;</div>
-      </a>
-            <a href="./apps/sky_sentinel/" style="text-decoration:none;background:#080b0e;border:1px solid #479c74;border-radius:10px;padding:18px;display:block;color:#fff;">
-        <div style="color:#479c74;font-weight:bold;font-size:1.05rem;">W.O.L.F. SKY SENTINEL (3D DOME)</div>
-        <div style="color:#9db5a5;font-size:0.82rem;margin-top:6px;">Three.js Celestial Dome, Cerberus F1-F8 Transient Triage &amp; VoI Slew Beam Scheduler.</div>
-        <div style="color:#b59038;font-size:0.75rem;margin-top:12px;font-weight:bold;">LAUNCH DOME &rarr;</div>
-      </a>
-      <a href="./apps/spin/" style="text-decoration:none;background:#07120a;border:1px solid #d8b4fe;border-radius:10px;padding:18px;display:block;color:#fff;">
-        <div style="color:#d8b4fe;font-weight:bold;font-size:1.05rem;">W.O.L.F. SPIN BOARD</div>
-        <div style="color:#9db5a5;font-size:0.82rem;margin-top:6px;">Dimensional Spin Deck &amp; Interactive Visualizer.</div>
-        <div style="color:#d8b4fe;font-size:0.75rem;margin-top:12px;font-weight:bold;">LAUNCH FULLSCREEN &rarr;</div>
-      </a>
-    </div>
-  </section>
-
-  <script src="./assets/wolf-toast-cards.js" defer></script>
 </body>
 </html>
