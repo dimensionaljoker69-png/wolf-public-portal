@@ -1178,6 +1178,7 @@ setupGuestbook();
 })();
 </script>
 
+<script src="/assets/wolf_human_loop.js" defer></script>
 </body>
 </html>
 """

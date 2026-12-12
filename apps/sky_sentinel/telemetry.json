@@ -1,7 +1,7 @@
 {
   "schema": "wolf.sky.dome.v1",
-  "generated_utc": "2026-12-12T21:09:44Z",
-  "now_mjd": 61386.881756,
+  "generated_utc": "2026-12-12T21:33:15Z",
+  "now_mjd": 61386.898094,
   "site": {
     "node_id": "WOLF-NODE-ALPHA",
     "lat_deg": 34.066,
@@ -10,8 +10,8 @@
     "min_alt_deg": 25.0
   },
   "moon": {
-    "ra_deg": 305.3954,
-    "dec_deg": -21.1292
+    "ra_deg": 305.5932,
+    "dec_deg": -21.0665
   },
   "analysis_summary": {
     "total_alerts": 15793,
@@ -31449,84 +31449,84 @@
   ],
   "schedule": [
     {
-      "slot_mjd": 61386.881756,
-      "target_id": "ZTF26aclgqdd",
-      "voi_utility": 1.3707,
-      "pred_mag": 19.185,
-      "site_lim_mag": 19.98,
-      "airmass": 2.225,
-      "slew_deg": 31.3,
-      "slew_overhead_sec": 40.4
+      "slot_mjd": 61386.898094,
+      "target_id": "ZTF26aclfwxq",
+      "voi_utility": 2.6998,
+      "pred_mag": -36.749,
+      "site_lim_mag": 19.996,
+      "airmass": 2.131,
+      "slew_deg": 27.06,
+      "slew_overhead_sec": 39.0
     },
     {
-      "slot_mjd": 61386.892173,
-      "target_id": "ZTF26aclfwxq",
-      "voi_utility": 2.7054,
-      "pred_mag": -36.561,
-      "site_lim_mag": 19.973,
-      "airmass": 2.261,
+      "slot_mjd": 61386.908511,
+      "target_id": "ZTF26aclgqdd",
+      "voi_utility": 1.4427,
+      "pred_mag": 19.185,
+      "site_lim_mag": 20.063,
+      "airmass": 1.76,
       "slew_deg": 4.37,
       "slew_overhead_sec": 31.5
     },
     {
-      "slot_mjd": 61386.90259,
+      "slot_mjd": 61386.918927,
       "target_id": "ZTF26aclgfkv",
-      "voi_utility": 2.7135,
-      "pred_mag": -125.012,
-      "site_lim_mag": 20.049,
-      "airmass": 1.386,
-      "slew_deg": 25.78,
-      "slew_overhead_sec": 38.6
+      "voi_utility": 2.698,
+      "pred_mag": -126.359,
+      "site_lim_mag": 20.066,
+      "airmass": 1.29,
+      "slew_deg": 21.45,
+      "slew_overhead_sec": 37.2
     },
     {
-      "slot_mjd": 61386.913006,
-      "target_id": "ZTF17aacnrtq",
-      "voi_utility": 1.6559,
-      "pred_mag": 18.078,
-      "site_lim_mag": 19.869,
-      "airmass": 1.99,
-      "slew_deg": 28.62,
-      "slew_overhead_sec": 39.5
-    },
-    {
-      "slot_mjd": 61386.923423,
+      "slot_mjd": 61386.929344,
       "target_id": "ZTF22abvdzod",
-      "voi_utility": 2.7416,
-      "pred_mag": 15.73,
-      "site_lim_mag": 19.961,
-      "airmass": 2.326,
-      "slew_deg": 39.86,
-      "slew_overhead_sec": 43.3
+      "voi_utility": 2.736,
+      "pred_mag": 15.731,
+      "site_lim_mag": 19.986,
+      "airmass": 2.187,
+      "slew_deg": 29.53,
+      "slew_overhead_sec": 39.8
     },
     {
-      "slot_mjd": 61386.93384,
+      "slot_mjd": 61386.939761,
       "target_id": "ZTF26acljkky",
-      "voi_utility": 2.9116,
-      "pred_mag": -392.0,
-      "site_lim_mag": 19.988,
-      "airmass": 2.175,
+      "voi_utility": 2.8962,
+      "pred_mag": -393.461,
+      "site_lim_mag": 20.01,
+      "airmass": 2.055,
       "slew_deg": 16.25,
       "slew_overhead_sec": 35.4
     },
     {
-      "slot_mjd": 61386.944256,
+      "slot_mjd": 61386.950177,
       "target_id": "ZTF18acbzkiy",
-      "voi_utility": 2.7517,
-      "pred_mag": 15.274,
-      "site_lim_mag": 19.996,
-      "airmass": 2.135,
+      "voi_utility": 2.7371,
+      "pred_mag": 15.275,
+      "site_lim_mag": 20.015,
+      "airmass": 2.025,
       "slew_deg": 10.57,
       "slew_overhead_sec": 33.5
     },
     {
-      "slot_mjd": 61386.954673,
+      "slot_mjd": 61386.960594,
       "target_id": "ZTF18aabfsrg",
-      "voi_utility": 2.6877,
-      "pred_mag": 16.302,
-      "site_lim_mag": 20.027,
-      "airmass": 1.96,
+      "voi_utility": 2.6823,
+      "pred_mag": 16.299,
+      "site_lim_mag": 20.044,
+      "airmass": 1.869,
       "slew_deg": 0.44,
       "slew_overhead_sec": 30.1
+    },
+    {
+      "slot_mjd": 61386.971011,
+      "target_id": "ZTF19abxyjwk",
+      "voi_utility": 2.6427,
+      "pred_mag": 17.719,
+      "site_lim_mag": 20.068,
+      "airmass": 1.735,
+      "slew_deg": 5.14,
+      "slew_overhead_sec": 31.7
     }
   ]
 }

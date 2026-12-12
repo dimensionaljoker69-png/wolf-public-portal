@@ -352,6 +352,32 @@ def main():
         except Exception as exc:
             log_warn("F2", f"Could not parse inline FAMILY_DATA sync check: {exc}")
 
+    # Human-in-the-loop & 911 emergency reachability check
+    hl_path = os.path.join(REPO_DIR, "assets", "wolf_human_loop.js")
+    if not os.path.isfile(hl_path):
+        log_fail("F2", "Missing universal human-contact module: assets/wolf_human_loop.js")
+    else:
+        hl_txt = open(hl_path, encoding="utf-8").read().lower()
+        if "if this is an emergency, call 911" not in hl_txt or "tel:911" not in hl_txt:
+            log_fail("F2", "assets/wolf_human_loop.js missing required 'If this is an emergency, call 911' / tel:911 safeguard")
+        elif "google meet" not in hl_txt:
+            log_fail("F2", "assets/wolf_human_loop.js missing face-to-face Google Meet hook")
+        else:
+            log_pass("F2", "Verified 911 emergency safeguard, direct human line & Google Meet dock (assets/wolf_human_loop.js)")
+    hl_missing = []
+    for rel in audit_targets:
+        if not rel.endswith(".html"):
+            continue
+        html_txt = open(os.path.join(REPO_DIR, rel), encoding="utf-8").read()
+        if re.search(r'http-equiv\s*=\s*["\']refresh["\']', html_txt, re.I):
+            continue
+        if "/assets/wolf_human_loop.js" not in html_txt:
+            hl_missing.append(rel)
+    if hl_missing:
+        log_fail("F2", f"Pages missing human-contact/911 dock: {', '.join(hl_missing)}")
+    else:
+        log_pass("F2", "100% of non-redirect HTML pages carry the direct human, Google Meet & 911 dock")
+
     log_pass("F2", f"Verified {refs_checked} local asset/link reference(s)")
 
     print(">> F3 [3]: Security, PQC Posture, Identity, Throttle & Logic Audit")
