@@ -1259,6 +1259,7 @@
   <div class="toasty-stack" id="toasty-stack" aria-live="polite"></div>
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <script src="./resources_data.js"></script>
   <script>
     function escapeHtml(str) {
       return String(str ?? "")
@@ -1404,23 +1405,7 @@
       "Emergency & Safety": "#ef4444"
     };
 
-    const RESOURCES = [
-      { id: "RES-243", state: "GA", county: "Douglas", org: "Warehouse of Hope", cat: "Food Assistance", phone: "(770) 489-0509", web: "https://warehouseofhope.squarespace.com", addr: "100 Hunter Rd, Douglasville, GA 30134", lat: 33.791407, lng: -84.75072 },
-      { id: "RES-244", state: "GA", county: "Paulding", org: "Helping Hands of Paulding County", cat: "Food Assistance", phone: "(770) 443-1230", web: "https://hhpcga.org", addr: "228 West Spring Street, Dallas, GA 30132", lat: 33.922469, lng: -84.842111 },
-      { id: "RES-199", state: "GA", county: "Cobb", org: "SafePath Children's Advocacy Center", cat: "Child Safety", phone: "(770) 801-3465", web: "https://safepath.org", addr: "736 Whitlock Ave NW Ste 600, Marietta, GA 30064", lat: 33.9518, lng: -84.5822 },
-      { id: "RES-208", state: "GA", county: "Cherokee", org: "Anna Crawford Children's Center", cat: "Child Safety", phone: "(678) 504-6388", web: "https://annacrawfordcac.org", addr: "9870 Highway 92 Ste 200, Woodstock, GA 30188", lat: 34.0892, lng: -84.5245 },
-      { id: "RES-214", state: "GA", county: "Bartow", org: "Advocates for Children", cat: "Child Safety", phone: "(770) 387-1143", web: "https://advochild.org", addr: "827 Joe Frank Harris Pkwy SE, Cartersville, GA 30120", lat: 34.1812, lng: -84.7925 },
-      { id: "RES-030", state: "GA", county: "Cobb", org: "MUST Ministries - Marietta", cat: "Food Assistance", phone: "(770) 427-9862", web: "https://mustministries.org", addr: "1407 Cobb Pkwy N, Marietta, GA 30062", lat: 33.9745, lng: -84.5361 },
-      { id: "RES-038", state: "GA", county: "Cobb", org: "Cobb County DFCS", cat: "Government Assistance", phone: "(770) 528-7683", web: "https://dfcs.georgia.gov", addr: "1090 Northchase Parkway SE, Suite 200, Marietta, GA", lat: 33.9526, lng: -84.5499 },
-      { id: "RES-040", state: "GA", county: "Fulton", org: "DHS State Office / DFCS Headquarters", cat: "Government Assistance", phone: "(877) 423-4746", web: "https://dfcs.georgia.gov", addr: "47 Trinity Ave. S.W., Atlanta, GA 30334", lat: 33.7490, lng: -84.3880 },
-      { id: "RES-016", state: "GA", county: "Fulton", org: "Atlanta Community Food Bank (ACFB)", cat: "Food Assistance", phone: "(404) 892-3333", web: "https://acfb.org", addr: "3400 North Desert Drive, Atlanta, GA 30344", lat: 33.6749, lng: -84.4552 },
-      { id: "RES-024", state: "GA", county: "Charlton", org: "Charlton County 911", cat: "Emergency & Safety", phone: "(912) 496-7321", web: "https://charltonso.org", addr: "1548 Third Street, Folkston, GA 31537", lat: 30.824144, lng: -82.013113 },
-      { id: "RES-256", state: "TN", county: "Hamilton", org: "Red Bank Community Food Pantry", cat: "Food Assistance", phone: "(423) 877-2881", web: "", addr: "3800 Dayton Blvd, Chattanooga, TN", lat: 35.1172966, lng: -85.289997 },
-      { id: "RES-257", state: "TN", county: "Hamilton", org: "Dept of Children's Services - Hamilton", cat: "Child Safety", phone: "(423) 697-6300", web: "https://www.tn.gov/dcs", addr: "5600 Brainerd Rd, Ste 600A, Chattanooga, TN", lat: 35.0073299, lng: -85.214863 },
-      { id: "RES-262", state: "TN", county: "Bradley", org: "The Hope Center (CAC) - Cleveland", cat: "Child Safety", phone: "(423) 790-5740", web: "https://thehopecenterinc.com", addr: "Cleveland, TN", lat: 35.1595182, lng: -84.8766115 },
-      { id: "RES-009", state: "FL", county: "Orange", org: "Advance Learning Academy (FL Campus)", cat: "Child Safety", phone: "(321) 316-4860", web: "https://advancelearningacademy.com", addr: "140 Advance Point, Maitland, FL 32751", lat: 28.6258, lng: -81.3533 },
-      { id: "RES-029", state: "NC", county: "Cumberland", org: "Manna Dream Center", cat: "Food Assistance", phone: "(910) 568-3897", web: "", addr: "128 S. King St, Fayetteville, NC 28301", lat: 35.0506, lng: -78.8778 }
-    ];
+    const RESOURCES = Array.isArray(window.WOLF_RESOURCES) ? window.WOLF_RESOURCES : [];
 
     let activeCategory = "ALL";
     let userCoords = null;
