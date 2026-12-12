@@ -1,7 +1,7 @@
 {
   "architecture": "3-pillar",
-  "base_sha": "7c8c6e9",
-  "built_utc": "2026-12-12T22:51:09Z",
+  "base_sha": "0766be2",
+  "built_utc": "2026-12-12T22:57:31Z",
   "files": {
     "apps/dj/index.html": "0c065b87b76cc745e6bc34c19c7d8ed7fe0eb5f5bddb301abdc1d977020c5c04",
     "assets/wolf_human_loop.js": "d903dfb84662689358de33ebeab50b0c641e779091925c812f7d2e7123f0cfd9",

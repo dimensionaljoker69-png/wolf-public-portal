@@ -1,7 +1,7 @@
 {
   "schema": "wolf.sky.dome.v1",
-  "generated_utc": "2026-12-12T22:10:32Z",
-  "now_mjd": 61386.923982,
+  "generated_utc": "2026-12-12T22:54:38Z",
+  "now_mjd": 61386.954601,
   "site": {
     "node_id": "WOLF-NODE-ALPHA",
     "lat_deg": 34.066,
@@ -10,8 +10,8 @@
     "min_alt_deg": 25.0
   },
   "moon": {
-    "ra_deg": 305.9065,
-    "dec_deg": -20.9666
+    "ra_deg": 306.2766,
+    "dec_deg": -20.8477
   },
   "analysis_summary": {
     "total_alerts": 15793,
@@ -23338,7 +23338,7 @@
       "effective_priority": 5.0,
       "detection_count": 25,
       "upper_limit_count": 10,
-      "lease_node": null,
+      "lease_node": "WOLF-NODE-ALPHA",
       "discovered_by": null,
       "discovered_utc": null,
       "observer_note": "",
@@ -31449,82 +31449,82 @@
   ],
   "schedule": [
     {
-      "slot_mjd": 61386.923982,
-      "target_id": "ZTF26aclfwxq",
-      "voi_utility": 2.6754,
-      "pred_mag": -37.568,
-      "site_lim_mag": 20.071,
-      "airmass": 1.716,
-      "slew_deg": 27.06,
-      "slew_overhead_sec": 39.0
+      "slot_mjd": 61386.954601,
+      "target_id": "ZTF19abxyjwk",
+      "voi_utility": 2.6526,
+      "pred_mag": 17.719,
+      "site_lim_mag": 20.028,
+      "airmass": 1.958,
+      "slew_deg": 7.18,
+      "slew_overhead_sec": 32.4
     },
     {
-      "slot_mjd": 61386.934398,
-      "target_id": "ZTF26acljkky",
-      "voi_utility": 2.9102,
-      "pred_mag": -392.138,
-      "site_lim_mag": 19.991,
-      "airmass": 2.163,
-      "slew_deg": 12.67,
-      "slew_overhead_sec": 34.2
-    },
-    {
-      "slot_mjd": 61386.944815,
+      "slot_mjd": 61386.965018,
       "target_id": "ZTF18acbzkiy",
-      "voi_utility": 2.7504,
-      "pred_mag": 15.274,
-      "site_lim_mag": 19.998,
-      "airmass": 2.124,
-      "slew_deg": 10.57,
-      "slew_overhead_sec": 33.5
+      "voi_utility": 2.7009,
+      "pred_mag": 15.279,
+      "site_lim_mag": 20.056,
+      "airmass": 1.798,
+      "slew_deg": 5.53,
+      "slew_overhead_sec": 31.8
     },
     {
-      "slot_mjd": 61386.955232,
+      "slot_mjd": 61386.975435,
       "target_id": "ZTF18aabfsrg",
-      "voi_utility": 2.6872,
-      "pred_mag": 16.302,
-      "site_lim_mag": 20.029,
-      "airmass": 1.951,
+      "voi_utility": 2.6687,
+      "pred_mag": 16.293,
+      "site_lim_mag": 20.078,
+      "airmass": 1.678,
       "slew_deg": 0.44,
       "slew_overhead_sec": 30.1
     },
     {
-      "slot_mjd": 61386.965648,
-      "target_id": "ZTF19abxyjwk",
-      "voi_utility": 2.6462,
-      "pred_mag": 17.719,
-      "site_lim_mag": 20.056,
-      "airmass": 1.802,
-      "slew_deg": 5.14,
-      "slew_overhead_sec": 31.7
+      "slot_mjd": 61386.985851,
+      "target_id": "ZTF26acljkky",
+      "voi_utility": 2.7785,
+      "pred_mag": -404.831,
+      "site_lim_mag": 20.115,
+      "airmass": 1.472,
+      "slew_deg": 11.01,
+      "slew_overhead_sec": 33.7
     },
     {
-      "slot_mjd": 61386.976065,
+      "slot_mjd": 61386.996268,
+      "target_id": "ZTF26aclfwxq",
+      "voi_utility": 2.6086,
+      "pred_mag": -39.855,
+      "site_lim_mag": 20.166,
+      "airmass": 1.19,
+      "slew_deg": 12.67,
+      "slew_overhead_sec": 34.2
+    },
+    {
+      "slot_mjd": 61387.006685,
       "target_id": "ZTF22abvdzod",
-      "voi_utility": 2.6919,
-      "pred_mag": 15.743,
-      "site_lim_mag": 20.104,
-      "airmass": 1.531,
-      "slew_deg": 32.15,
-      "slew_overhead_sec": 40.7
+      "voi_utility": 2.6633,
+      "pred_mag": 15.75,
+      "site_lim_mag": 20.142,
+      "airmass": 1.322,
+      "slew_deg": 13.79,
+      "slew_overhead_sec": 34.6
     },
     {
-      "slot_mjd": 61386.986482,
+      "slot_mjd": 61387.017101,
       "target_id": "ZTF26aclgpai",
-      "voi_utility": 2.9444,
-      "pred_mag": 13.347,
-      "site_lim_mag": 19.99,
-      "airmass": 1.832,
+      "voi_utility": 2.8953,
+      "pred_mag": 13.245,
+      "site_lim_mag": 20.028,
+      "airmass": 1.619,
       "slew_deg": 24.66,
       "slew_overhead_sec": 38.2
     },
     {
-      "slot_mjd": 61386.996898,
+      "slot_mjd": 61387.027518,
       "target_id": "ZTF26aclgfkv",
-      "voi_utility": 2.6254,
-      "pred_mag": -132.79,
-      "site_lim_mag": 20.101,
-      "airmass": 1.076,
+      "voi_utility": 2.5974,
+      "pred_mag": -135.316,
+      "site_lim_mag": 20.102,
+      "airmass": 1.064,
       "slew_deg": 33.97,
       "slew_overhead_sec": 41.3
     }
