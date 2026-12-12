@@ -1065,6 +1065,26 @@
         <a class="action-btn secondary" style="text-decoration:none; border-color:#b59038; color:#f3d78a;" href="./memorial.html">Enter Memorial Hall →</a>
       </div>
 
+      
+      <!-- W.O.L.F. CUSTOMIZED GOOGLE SEARCH BAR -->
+      <section id="wolf-google-search-bar" aria-label="W.O.L.F. Custom Google Search" style="background:#0f151b;border:1px solid #24323f;border-left:3px solid #4a6f8a;border-radius:12px;padding:12px 14px;margin-bottom:14px;">
+        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;">
+          <strong style="font-size:13px;color:#eef3f7;letter-spacing:0.4px;">W.O.L.F. Custom Google Search</strong>
+          <span style="font-size:11px;color:#9bb0c1;">Search the open web or W.O.L.F. portal resources</span>
+        </div>
+        <form id="wolf-gsearch-form" style="display:grid;grid-template-columns:130px 1fr auto;gap:8px;">
+          <select id="wolf-gsearch-scope" aria-label="Search Scope" style="background:#080b0e;border:1px solid #24323f;border-radius:8px;padding:9px 10px;color:#eef3f7;font-size:12.5px;">
+            <option value="web">Web Search</option>
+            <option value="site">W.O.L.F. Site</option>
+          </select>
+          <input id="wolf-gsearch-input" type="search" required maxlength="200" placeholder="Search Google for aid, shelters, tools, or info..." style="background:#080b0e;border:1px solid #24323f;border-radius:8px;padding:9px 12px;color:#eef3f7;font-size:13px;" />
+          <button type="submit" style="background:#2f6f52;color:#eef3f7;border:1px solid #479c74;border-radius:8px;padding:9px 16px;font-size:13px;font-weight:700;cursor:pointer;">Search</button>
+        </form>
+        <div id="wolf-gcse-drawer" style="display:none;margin-top:10px;background:#080b0e;border:1px solid #24323f;border-radius:8px;padding:8px;">
+          <div class="gcse-searchresults-only" data-gname="wolf-cse"></div>
+        </div>
+      </section>
+
       <div id="drawer-portals" class="tucked-drawer">
         <button class="drawer-trigger" type="button" aria-expanded="false" aria-controls="drawer-portals-body" onclick="toggleDrawer('drawer-portals', this)">
           <div>
