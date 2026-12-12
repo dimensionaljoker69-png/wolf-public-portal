@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>W.O.L.F. Memorial Hall | The Eternal Flame (#weare6)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Inter:wght@400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-slate: #080b0e;
+      --surface-card: #0f151b;
+      --surface-elevated: #151e26;
+      --border-subtle: #24323f;
+      --text-main: #eef3f7;
+      --text-muted: #9bb0c1;
+      --gold: #b59038;
+      --gold-soft: #f3d78a;
+      --forest: #2f6f52;
+      --forest-bright: #479c74;
+      --steel: #4a6f8a;
+      --crimson: #8c1d24;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at 50% 0%, #131b24 0%, var(--bg-slate) 68%);
+      color: var(--text-main);
+      min-height: 100vh;
+      line-height: 1.6;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--gold);
+      outline-offset: 2px;
+    }
+
+    .top-bar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(8, 11, 14, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(181, 144, 56, 0.35);
+    }
+
+    .top-inner {
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 12px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .hall-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .flame-badge {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, var(--gold), var(--crimson));
+      display: grid;
+      place-items: center;
+      font-family: 'Cinzel', serif;
+      font-weight: 800;
+      color: #fff;
+      font-size: 15px;
+    }
+
+    .hall-brand h1 {
+      font-family: 'Cinzel', serif;
+      font-size: 16px;
+      color: var(--gold-soft);
+      letter-spacing: 0.6px;
+    }
+    .hall-brand span {
+      display: block;
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .nav-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .pill-btn {
+      background: var(--surface-card);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-main);
+      border-radius: 999px;
+      padding: 7px 13px;
+      font-size: 12px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .pill-btn:hover { border-color: var(--gold); }
+    .pill-btn.active-chime {
+      border-color: var(--forest-bright);
+      color: #a7f3d0;
+    }
+
+    .wrap {
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 20px 16px 72px;
+    }
+
+    .dedication-hero {
+      background: linear-gradient(135deg, rgba(181, 144, 56, 0.14), rgba(140, 29, 36, 0.18));
+      border: 1px solid rgba(181, 144, 56, 0.5);
+      border-radius: 16px;
+      padding: 22px 20px;
+      margin-bottom: 22px;
+      text-align: center;
+    }
+
+    .mantra-tag {
+      display: inline-block;
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 11.5px;
+      letter-spacing: 1px;
+      color: var(--gold-soft);
+      background: rgba(8, 11, 14, 0.75);
+      border: 1px solid rgba(181, 144, 56, 0.45);
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .dedication-hero h2 {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(20px, 4vw, 28px);
+      color: #fff;
+      margin-bottom: 8px;
+    }
+
+    .dedication-hero p {
+      max-width: 720px;
+      margin: 0 auto;
+      font-size: 14px;
+      color: #d6e0e8;
+    }
+
+    .plaque-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 16px;
+      margin-bottom: 26px;
+    }
+
+    .plaque-card {
+      background: var(--surface-card);
+      border: 1px solid var(--border-subtle);
+      border-top: 3px solid var(--gold);
+      border-radius: 14px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.55);
+    }
+
+    .plaque-card.featured {
+      border-color: rgba(181, 144, 56, 0.65);
+      background: linear-gradient(180deg, #141c24 0%, var(--surface-card) 100%);
+    }
+
+    .portrait-frame {
+      width: 100%;
+      height: 190px;
+      border-radius: 10px;
+      background: radial-gradient(circle at 50% 42%, rgba(181, 144, 56, 0.22), rgba(74, 111, 138, 0.14), #080b0e);
+      border: 1px solid rgba(181, 144, 56, 0.35);
+      overflow: hidden;
+      position: relative;
+      display: grid;
+      place-items: center;
+    }
+
+    .portrait-frame video,
+    .portrait-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .flame-emblem {
+      text-align: center;
+      padding: 12px;
+    }
+
+    .candle-glow {
+      width: 16px;
+      height: 26px;
+      margin: 0 auto 10px;
+      border-radius: 50% 50% 45% 45%;
+      background: radial-gradient(circle at 50% 65%, #fff7d6 0%, #f59e0b 55%, #8c1d24 100%);
+      box-shadow: 0 0 22px rgba(245, 158, 11, 0.75), 0 0 44px rgba(181, 144, 56, 0.4);
+      animation: gentleFlicker 3.2s ease-in-out infinite;
+    }
+
+    @keyframes gentleFlicker {
+      0%, 100% { transform: scale(1) rotate(-1deg); opacity: 0.95; }
+      50% { transform: scale(1.06) rotate(1.5deg); opacity: 1; }
+    }
+
+    .flame-emblem span {
+      display: block;
+      font-family: 'Cinzel', serif;
+      font-size: 12px;
+      color: var(--gold-soft);
+      letter-spacing: 0.6px;
+    }
+
+    .plaque-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .plaque-num {
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 11px;
+      color: var(--gold-soft);
+    }
+
+    .plaque-dates {
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 11.5px;
+      color: #a7f3d0;
+      background: rgba(47, 111, 82, 0.22);
+      border: 1px solid rgba(71, 156, 116, 0.45);
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .plaque-card h3 {
+      font-family: 'Cinzel', serif;
+      font-size: 19px;
+      color: #fff;
+    }
+
+    .plaque-role {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--gold-soft);
+      margin-top: -6px;
+    }
+
+    .plaque-section {
+      background: rgba(8, 11, 14, 0.65);
+      border: 1px solid var(--border-subtle);
+      border-radius: 8px;
+      padding: 9px 11px;
+      font-size: 13px;
+      color: #d3dde6;
+    }
+
+    .plaque-section strong {
+      display: block;
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 10.5px;
+      letter-spacing: 0.8px;
+      color: var(--steel);
+      margin-bottom: 2px;
+    }
+    .tribute-wall {
+      background: var(--surface-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 18px;
+    }
+
+    .tribute-wall h3 {
+      font-family: 'Cinzel', serif;
+      font-size: 17px;
+      color: var(--gold-soft);
+      margin-bottom: 4px;
+    }
+
+    .tribute-wall p {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+    }
+
+    .tribute-form {
+      display: grid;
+      grid-template-columns: 180px 1fr auto;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    @media (max-width: 680px) {
+      .tribute-form { grid-template-columns: 1fr; }
+    }
+
+    .tribute-form select,
+    .tribute-form input {
+      background: #080b0e;
+      border: 1px solid var(--border-subtle);
+      border-radius: 8px;
+      padding: 10px 12px;
+      color: var(--text-main);
+      font-size: 13px;
+      font-family: inherit;
+    }
+
+    .gold-btn {
+      background: var(--gold);
+      color: #080b0e;
+      border: none;
+      border-radius: 8px;
+      padding: 10px 16px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .gold-btn:hover { filter: brightness(1.08); }
+
+    .candle-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 10px;
+    }
+
+    .candle-note {
+      background: #090d11;
+      border: 1px solid rgba(181, 144, 56, 0.35);
+      border-radius: 10px;
+      padding: 11px 13px;
+      font-size: 13px;
+    }
+
+    .candle-note-head {
+      display: flex;
+      justify-content: space-between;
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 11px;
+      color: var(--gold-soft);
+      margin-bottom: 4px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .candle-glow { animation: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="top-bar">
+    <div class="top-inner">
+      <div class="hall-brand">
+        <div class="flame-badge" aria-hidden="true">W</div>
+        <div>
+          <h1>W.O.L.F. Memorial Hall</h1>
+          <span>Living Wall Registry &bull; The Eternal Flame (#weare6)</span>
+        </div>
+      </div>
+
+      <div class="nav-actions">
+        <button id="chime-btn" class="pill-btn" type="button" aria-pressed="false" onclick="toggleSanctuaryChime()">
+          <span id="chime-label">432Hz Sanctuary Chime: Off</span>
+        </button>
+        <a class="pill-btn" href="./index.html">← Safety &amp; Resource Hub</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="dedication-hero">
+      <div class="mantra-tag">DECEMBER 12 BIRTHDAY &amp; REMEMBRANCE // #weare6</div>
+      <h2>Happy Birthday, Christi &bull; Ride Forever, Hoshkay</h2>
+      <p>
+        Honoring Christine &ldquo;Christi&rdquo; Shaffer on her birthday, December 12, and carrying the eternal light of our forever young warrior, Hoshkay Lowell Shaffer. What is forged in love never goes out.
+      </p>
+    </section>
+
+    <section class="plaque-grid" aria-label="Memorial Hall Founding Plaques">
+      <!-- PLAQUE 01: CHRISTI -->
+      <article class="plaque-card featured">
+        <div class="portrait-frame">
+          <video autoplay loop muted playsinline poster="" onerror="this.remove()">
+            <source src="./media/memorial/christi.mp4" type="video/mp4" />
+          </video>
+          <div class="flame-emblem">
+            <div class="candle-glow" aria-hidden="true"></div>
+            <span>HEART OF THE SANCTUARY</span>
+          </div>
+        </div>
+
+        <div class="plaque-meta">
+          <span class="plaque-num">PLAQUE 01 // BIRTHDAY TRIBUTE</span>
+          <span class="plaque-dates">Dec 12, 1981 – Apr 8, 2026</span>
+        </div>
+
+        <h3>Christine &ldquo;Christi&rdquo; Shaffer</h3>
+        <div class="plaque-role">Heart of the Sanctuary &bull; The Toymaker</div>
+
+        <div class="plaque-section">
+          <strong>WHO</strong>
+          Beloved wife, partner, anchor, and the purest light within the storm.
+        </div>
+        <div class="plaque-section">
+          <strong>WHAT</strong>
+          The warmth at the center of the home, the spirit behind our dream of traveling across the country to help people in need, and the heart woven into every shelter this foundation builds.
+        </div>
+        <div class="plaque-section">
+          <strong>WHY</strong>
+          Mounted permanently in Memorial Hall so her smile, her songs, and her love remain visibly present across every realm—reminding everyone who enters that what is forged in love does not go out.
+        </div>
+      </article>
+
+      <!-- PLAQUE 02: HOSHKAY -->
+      <article class="plaque-card featured">
+        <div class="portrait-frame">
+          <video autoplay loop muted playsinline onerror="this.remove()">
+            <source src="./media/memorial/hoshkay.mp4" type="video/mp4" />
+          </video>
+          <div class="flame-emblem">
+            <div class="candle-glow" aria-hidden="true"></div>
+            <span>FOREVER YOUNG WARRIOR</span>
+          </div>
+        </div>
+
+        <div class="plaque-meta">
+          <span class="plaque-num">PLAQUE 02 // ETERNAL PACK</span>
+          <span class="plaque-dates">2008 – Nov 23, 2011</span>
+        </div>
+
+        <h3>Hoshkay Lowell Shaffer</h3>
+        <div class="plaque-role">Forever Young Warrior &bull; #weare6</div>
+
+        <div class="plaque-section">
+          <strong>WHO</strong>
+          Forever young warrior, never forgotten, always counted among us (#weare6).
+        </div>
+        <div class="plaque-section">
+          <strong>WHAT</strong>
+          A bright, fearless soul whose brief time left an eternal mark on our family, our story, and the heartbeat of this entire mission.
+        </div>
+        <div class="plaque-section">
+          <strong>WHY</strong>
+          His spirit rides at the front of the pack and stands as the living reminder of why every single life is sacred and worth protecting.
+        </div>
+      </article>
+
+      <!-- PLAQUE 03: RICHARD LOWEL SHAFFER -->
+      <article class="plaque-card">
+        <div class="portrait-frame">
+          <video autoplay loop muted playsinline onerror="this.remove()">
+            <source src="./media/memorial/richard_lowel_shaffer.mp4" type="video/mp4" />
+          </video>
+          <div class="flame-emblem">
+            <div class="candle-glow" aria-hidden="true"></div>
+            <span>FOUNDING PILLAR</span>
+          </div>
+        </div>
+
+        <div class="plaque-meta">
+          <span class="plaque-num">PLAQUE 03 // ROOTS</span>
+          <span class="plaque-dates">Founding Pillar</span>
+        </div>
+
+        <h3>Richard Lowel Shaffer</h3>
+        <div class="plaque-role">Father &amp; Founding Pillar of Memorial Hall</div>
+
+        <div class="plaque-section">
+          <strong>WHO</strong>
+          Father, bloodline anchor, and the quiet strength behind the foundation.
+        </div>
+        <div class="plaque-section">
+          <strong>WHAT</strong>
+          The steady roots, hard-earned grit, and enduring family legacy that laid the groundwork for everything built here.
+        </div>
+        <div class="plaque-section">
+          <strong>WHY</strong>
+          Placed at the foundation of Memorial Hall so his strength greets everyone who walks this corridor, honoring the roots that forged the path forward.
+        </div>
+      </article>
+    </section>
+
+    <section class="tribute-wall">
+      <h3>Light a Candle on This Device</h3>
+      <p>Write a birthday wish for Christi, a remembrance note for Hoshkay, or a prayer for loved ones carried in the Eternal Flame.</p>
+      <form class="tribute-form" onsubmit="addCandleNote(event)">
+        <select id="candle-honoree" aria-label="Honoree">
+          <option value="Christi (Happy Birthday)">For Christi (Birthday)</option>
+          <option value="Hoshkay (#weare6)">For Hoshkay (#weare6)</option>
+          <option value="Richard Lowel Shaffer">For Richard Lowel Shaffer</option>
+          <option value="All Loved Ones">All Loved Ones</option>
+        </select>
+        <input id="candle-msg" required maxlength="240" placeholder="Write a remembrance note or birthday wish..." />
+        <button class="gold-btn" type="submit">Light Candle</button>
+      </form>
+      <div class="candle-list" id="candle-list" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <script>
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    const CANDLE_KEY = "wolf_memorial_candles_v1";
+    const DEFAULT_CANDLES = [
+      {
+        honoree: "Christi (Happy Birthday)",
+        date: "Dec 12, 2026",
+        msg: "Happy birthday, Christi. Your light, your music, and your heart guide every step of this sanctuary. #weare6"
+      },
+      {
+        honoree: "Hoshkay (#weare6)",
+        date: "Dec 12, 2026",
+        msg: "Always counted, never forgotten. Riding with us every single day, son."
+      }
+    ];
+
+    function renderCandles() {
+      const saved = JSON.parse(localStorage.getItem(CANDLE_KEY) || "[]");
+      const all = [...saved, ...DEFAULT_CANDLES];
+      const list = document.getElementById("candle-list");
+      list.innerHTML = all.map(c => `
+        <div class="candle-note">
+          <div class="candle-note-head">
+            <span>🕯️ ${escapeHtml(c.honoree)}</span>
+            <span>${escapeHtml(c.date)}</span>
+          </div>
+          <div>${escapeHtml(c.msg)}</div>
+        </div>
+      `).join("");
+    }
+
+    function addCandleNote(e) {
+      e.preventDefault();
+      const honoree = document.getElementById("candle-honoree").value;
+      const input = document.getElementById("candle-msg");
+      const msg = input.value.trim();
+      if (!msg) return;
+      const saved = JSON.parse(localStorage.getItem(CANDLE_KEY) || "[]");
+      saved.unshift({
+        honoree,
+        date: new Date().toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" }),
+        msg
+      });
+      localStorage.setItem(CANDLE_KEY, JSON.stringify(saved.slice(0, 50)));
+      input.value = "";
+      renderCandles();
+    }
+
+    let chimeCtx = null;
+    let chimeTimer = null;
+    let chimeOn = false;
+
+    function toggleSanctuaryChime() {
+      const btn = document.getElementById("chime-btn");
+      const label = document.getElementById("chime-label");
+      if (chimeOn) {
+        clearInterval(chimeTimer);
+        chimeTimer = null;
+        chimeOn = false;
+        btn.classList.remove("active-chime");
+        btn.setAttribute("aria-pressed", "false");
+        label.textContent = "432Hz Sanctuary Chime: Off";
+        return;
+      }
+
+      const Ctor = window.AudioContext || window.webkitAudioContext;
+      if (!Ctor) return;
+      if (!chimeCtx) chimeCtx = new Ctor();
+      if (chimeCtx.state === "suspended") chimeCtx.resume();
+
+      const freqs = [216, 272.54, 324, 432, 545.08];
+      let idx = 0;
+      const ring = () => {
+        if (!chimeOn) return;
+        const osc = chimeCtx.createOscillator();
+        const g = chimeCtx.createGain();
+        osc.type = "sine";
+        osc.frequency.value = freqs[idx % freqs.length];
+        g.gain.setValueAtTime(0.0008, chimeCtx.currentTime);
+        g.gain.exponentialRampToValueAtTime(0.045, chimeCtx.currentTime + 0.25);
+        g.gain.exponentialRampToValueAtTime(0.0005, chimeCtx.currentTime + 3.4);
+        osc.connect(g);
+        g.connect(chimeCtx.destination);
+        osc.start();
+        osc.stop(chimeCtx.currentTime + 3.5);
+        idx++;
+      };
+
+      chimeOn = true;
+      ring();
+      chimeTimer = setInterval(ring, 3600);
+      btn.classList.add("active-chime");
+      btn.setAttribute("aria-pressed", "true");
+      label.textContent = "432Hz Sanctuary Chime: On";
+    }
+
+    document.addEventListener("DOMContentLoaded", renderCandles);
+  </script>
+</body>
+</html>
