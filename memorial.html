@@ -303,7 +303,7 @@
 </nav>
 
 <header>
-  <div class="sigil-banner">🌀🧬🙃☯️🫠🧬🌀#I8A🍎 • REAVIS &amp; SHAFFER LINEAGE • ETERNAL FLAME</div>
+  <div class="sigil-banner">🌀🧬🙃☯️🫠🧬🌀#I8A🍎 • REVIS &amp; SHAFFER LINEAGE • ETERNAL FLAME</div>
   <h1>W.O.L.F. Hall of Family &amp; Roots</h1>
   <p class="creed">All life is paramount. Four generations of roots, living torches, and eternal stars—who we are, where we come from, and the love that binds our family.</p>
   <div class="legend-bar">
@@ -316,7 +316,7 @@
   <h2 class="section-title">Four-Generation Family Tree</h2>
   <p class="tree-hint">Tap any family member on the tree to highlight their bloodline and jump straight to their tribute plaque.</p>
   <div class="tree-wrap">
-    <svg id="familyTreeSvg" viewBox="0 0 980 470" aria-label="Four-Generation Reavis and Shaffer Family Tree"></svg>
+    <svg id="familyTreeSvg" viewBox="0 0 980 470" aria-label="Four-Generation Revis and Shaffer Family Tree"></svg>
   </div>
 
   <h2 class="section-title">Living Torches &amp; Eternal Tributes</h2>
@@ -351,15 +351,15 @@
 </footer>
 
 <script>
-const FAMILY_DATA = {"signature": "🌀🧬🙃☯️🫠🧬🌀#I8A🍎", "updated_utc": "2026-12-12T18:15:08Z", "hall_title": "W.O.L.F. Hall of Family Lineage & Eternal Flame", "family_creed": "All life is paramount. Four generations of roots, living torches, and eternal stars.", "members": [{"id": "paternal-grandfather", "name": "Shaffer Grandfather", "title": "Paternal Root • Shaffer Bloodline", "relation": "Grandfather", "generation": 1, "gen_roman": "GEN I", "status": "eternal", "dates": "Paternal Roots", "media": "assets/family/paternal_grandfather.jpg", "fallback_initials": "SG", "motto": "Deep roots hold the ridge when the wind turns fierce.", "tribute": "Patriarchal root of the Shaffer line whose endurance, work ethic, and spirit carry forward through his children and grandchildren.", "parents": []}, {"id": "paternal-grandmother", "name": "Shaffer Grandmother", "title": "Paternal Root • Heart of the Old Line", "relation": "Grandmother", "generation": 1, "gen_roman": "GEN I", "status": "eternal", "dates": "Paternal Roots", "media": "assets/family/paternal_grandmother.jpg", "fallback_initials": "SM", "motto": "Kindness and grit woven into every generation.", "tribute": "Matriarchal anchor of the Shaffer branch, remembered with gratitude and honor in the Hall of Roots.", "parents": []}, {"id": "ethan-reavis", "name": "Ethan Reavis", "title": "Maternal Grandfather • Reavis Bloodline", "relation": "Grandfather", "generation": 1, "gen_roman": "GEN I", "status": "eternal", "dates": "Reavis Roots", "media": "assets/family/ethan_reavis.jpg", "fallback_initials": "ER", "motto": "A steady hand and an honest name outlast steel.", "tribute": "Cornerstone of the Reavis line, honoring the strength, stories, and grit passed down to his daughter and grandsons.", "parents": []}, {"id": "ayla-reavis", "name": "Ayla Reavis", "title": "Maternal Grandmother • Keeper of the Reavis Line", "relation": "Grandmother", "generation": 1, "gen_roman": "GEN I", "status": "eternal", "dates": "Reavis Roots", "media": "assets/family/ayla_reavis.jpg", "fallback_initials": "AR", "motto": "Love remembered is love that never leaves the house.", "tribute": "Beloved maternal grandmother whose warmth, family memory, and resilience live on through every generation of her family.", "parents": []}, {"id": "richard-lowel-shaffer", "name": "Richard Lowel Shaffer", "title": "Patriarch & Foundation Stone", "relation": "Father", "generation": 2, "gen_roman": "GEN II", "status": "eternal", "dates": "In Eternal Memory", "media": "assets/family/richard_lowel_shaffer.gif", "fallback_initials": "RLS", "motto": "Stand solid, work with your hands, and leave the ground stronger than you found it.", "tribute": "The inaugural pillar of the W.O.L.F. Hall. His grit, humor, and quiet strength laid the bedrock for every branch that followed.", "parents": ["paternal-grandfather", "paternal-grandmother"]}, {"id": "mother-shaffer", "name": "Mom • Reavis-Shaffer Matriarch", "title": "Mother & Heart of the Family", "relation": "Mother", "generation": 2, "gen_roman": "GEN II", "status": "living", "dates": "Georgia • Living Torch", "media": "assets/family/mother_shaffer.jpg", "fallback_initials": "MOM", "motto": "Family stays anchored no matter how loud the storm gets.", "tribute": "Daughter of Ethan and Ayla Reavis, keeper of our family roots, and the steady heart binding the generations together across Georgia.", "parents": ["ethan-reavis", "ayla-reavis"]}, {"id": "ian-shaffer", "name": "Ian Shaffer", "title": "Brother-in-Arms & High-Canopy Climber", "relation": "Brother", "generation": 3, "gen_roman": "GEN III", "status": "living", "dates": "Living Torch", "media": "assets/family/ian_shaffer.jpg", "fallback_initials": "IS", "motto": "Trust the rope, trust your brother, finish the cut.", "tribute": "From running fiber optics lines to high-rigging commercial tree work side by side, Ian represents brotherhood tested in real steel and timber.", "parents": ["richard-lowel-shaffer", "mother-shaffer"]}, {"id": "anandaji-shaffer", "name": "Anandaji Shaffer", "title": "Dimensional Joker • W.O.L.F. Architect & Father", "relation": "Self / Father", "generation": 3, "gen_roman": "GEN III", "status": "living", "dates": "Born April 22, 1977", "media": "assets/family/anandaji_shaffer.gif", "fallback_initials": "AS", "motto": "All life is paramount. Build open tools, protect the pack, and never quit.", "tribute": "Climber, systems architect, builder of the W.O.L.F. Citadel, and father dedicated to leaving his sons a living blueprint of resilience and love.", "parents": ["richard-lowel-shaffer", "mother-shaffer"]}, {"id": "christine-l-shaffer", "name": "Christine L. 'Christi' Shaffer", "title": "Beloved Wife, Mother & Guiding Sparrow", "relation": "Wife & Mother", "generation": 3, "gen_roman": "GEN III", "status": "eternal", "dates": "Passed April 8, 2026 • #weare6", "media": "assets/family/christi_shaffer.gif", "fallback_initials": "CLS", "motto": "Two sparrows in a hurricane—never flying alone.", "tribute": "Soulmate, mother, and heart of our dream to travel and help people in need. Her love, music, and fierce loyalty live on in every branch of this tree.", "parents": []}, {"id": "hoshkay-lowell-shaffer", "name": "Hoshkay Lowell Shaffer", "title": "Firstborn Star & Eternal Spark", "relation": "Son", "generation": 4, "gen_roman": "GEN IV", "status": "eternal", "dates": "Passed November 23, 2011 • #weare6", "media": "assets/family/hoshkay_shaffer.gif", "fallback_initials": "HLS", "motto": "Forever part of the six, forever lighting the path forward.", "tribute": "Our firstborn son whose memory ignites the W.O.L.F. code and reminds us every single day why every life carries infinite worth.", "parents": ["anandaji-shaffer", "christine-l-shaffer"]}, {"id": "huemito-shaffer", "name": "Huemito", "title": "Son & Vanguard of the Pack", "relation": "Son", "generation": 4, "gen_roman": "GEN IV", "status": "living", "dates": "Living Torch", "media": "assets/family/huemito.jpg", "fallback_initials": "HM", "motto": "Carry the name forward with courage and clarity.", "tribute": "Part of the living brotherhood carrying the Shaffer and Reavis spirit, curiosity, and strength into the next era.", "parents": ["anandaji-shaffer", "christine-l-shaffer"]}, {"id": "kaedyn-shaffer", "name": "Kaedyn", "title": "Son, Tactician & Arena Challenger", "relation": "Son", "generation": 4, "gen_roman": "GEN IV", "status": "living", "dates": "Living Torch", "media": "assets/family/kaedyn.jpg", "fallback_initials": "KD", "motto": "Think three moves ahead on the board and in life.", "tribute": "Chess strategist, first tester of the Citadel worlds, and sharp mind keeping the whole family on its toes.", "parents": ["anandaji-shaffer", "christine-l-shaffer"]}, {"id": "kyler-shaffer", "name": "Kyler", "title": "Son & Rising Flame", "relation": "Son", "generation": 4, "gen_roman": "GEN IV", "status": "living", "dates": "Living Torch", "media": "assets/family/kyler.jpg", "fallback_initials": "KL", "motto": "Stay true, stay strong, stand by your brothers.", "tribute": "A vital branch of the brotherhood, growing with heart, grit, and loyalty.", "parents": ["anandaji-shaffer", "christine-l-shaffer"]}, {"id": "hendrix-shaffer", "name": "Hendrix", "title": "Son & Youngest Torchbearer", "relation": "Son", "generation": 4, "gen_roman": "GEN IV", "status": "living", "dates": "Living Torch", "media": "assets/family/hendrix.jpg", "fallback_initials": "HX", "motto": "Bright spirit, fearless curiosity.", "tribute": "The youngest spark of the brotherhood, surrounded by the love of his brothers, his father, and the eternal light watching over him.", "parents": ["anandaji-shaffer", "christine-l-shaffer"]}], "gedcom_archive": []};
+const FAMILY_DATA = {"signature": "🌀🧬🙃☯️🫠🧬🌀#I8A🍎", "updated_utc": "2026-12-12T21:06:19Z", "hall_title": "W.O.L.F. Hall of Family Lineage & Eternal Flame", "family_creed": "All life is paramount. Four generations of roots, living torches, and eternal stars.", "members": [{"id": "paternal-grandfather", "name": "Shaffer Grandfather", "title": "Paternal Root • Shaffer Bloodline", "relation": "Grandfather", "generation": 1, "gen_roman": "GEN I", "status": "eternal", "dates": "Paternal Roots", "media": "", "fallback_initials": "SG", "motto": "Deep roots hold the ridge when the wind turns fierce.", "tribute": "Patriarchal root of the Shaffer line whose endurance, work ethic, and spirit carry forward through his children and grandchildren.", "parents": []}, {"id": "paternal-grandmother", "name": "Shaffer Grandmother", "title": "Paternal Root • Heart of the Old Line", "relation": "Grandmother", "generation": 1, "gen_roman": "GEN I", "status": "eternal", "dates": "Paternal Roots", "media": "", "fallback_initials": "SM", "motto": "Kindness and grit woven into every generation.", "tribute": "Matriarchal anchor of the Shaffer branch, remembered with gratitude and honor in the Hall of Roots.", "parents": []}, {"id": "grady-bryant-cox", "name": "Grady Bryant Cox", "title": "Maternal Grandfather - Cox Bloodline", "relation": "Maternal Grandfather", "generation": 1, "gen_roman": "GEN I", "status": "eternal", "dates": "Maternal Roots", "media": "", "fallback_initials": "GBC", "motto": "Steady hands and quiet devotion anchor the generations.", "tribute": "Maternal grandfather and husband of Wilma Pearl Cox, honored with an Eternal Flame at the foundation of Melissa Shaffer's family line.", "parents": []}, {"id": "wilma-pearl-cox", "name": "Wilma Pearl Cox (née Thrasher)", "title": "Maternal Grandmother - Thrasher-Cox Roots", "relation": "Maternal Grandmother", "generation": 1, "gen_roman": "GEN I", "status": "eternal", "dates": "Maternal Roots", "media": "", "fallback_initials": "WPC", "motto": "Love and grace carried from one generation to the next.", "tribute": "Maternal grandmother (née Thrasher) and wife of Grady Bryant Cox, honored with an Eternal Flame as the guiding heart of Melissa Shaffer's line.", "parents": []}, {"id": "richard-lowel-shaffer", "name": "Richard Lowel Shaffer", "title": "Patriarch & Foundation Stone", "relation": "Father", "generation": 2, "gen_roman": "GEN II", "status": "eternal", "dates": "In Eternal Memory", "media": "", "fallback_initials": "RLS", "motto": "Stand solid, work with your hands, and leave the ground stronger than you found it.", "tribute": "The inaugural pillar of the W.O.L.F. Hall. His grit, humor, and quiet strength laid the bedrock for every branch that followed.", "parents": ["paternal-grandfather", "paternal-grandmother"]}, {"id": "melissa-shaffer", "name": "Melissa Shaffer", "title": "Mother & Heart of the Family", "relation": "Mother", "generation": 2, "gen_roman": "GEN II", "status": "living", "dates": "Georgia - Living Torch", "media": "", "fallback_initials": "MS", "motto": "Family stays anchored no matter how loud the storm gets.", "tribute": "Daughter of Grady Bryant Cox and Wilma Pearl Cox (née Thrasher), wife of Richard Lowel Shaffer, and the steady heart binding the generations together.", "parents": ["grady-bryant-cox", "wilma-pearl-cox"]}, {"id": "ian-shaffer", "name": "Ian Shaffer", "title": "Brother-in-Arms & High-Canopy Climber", "relation": "Brother", "generation": 3, "gen_roman": "GEN III", "status": "living", "dates": "Living Torch", "media": "", "fallback_initials": "IS", "motto": "Trust the rope, trust your brother, finish the cut.", "tribute": "From running fiber optics lines to high-rigging commercial tree work side by side, Ian represents brotherhood tested in real steel and timber.", "parents": ["richard-lowel-shaffer", "melissa-shaffer"]}, {"id": "anandaji-shaffer", "name": "Anandaji Shaffer", "title": "Dimensional Joker • W.O.L.F. Architect & Father", "relation": "Self / Father", "generation": 3, "gen_roman": "GEN III", "status": "living", "dates": "Born April 22, 1977", "media": "", "fallback_initials": "AS", "motto": "All life is paramount. Build open tools, protect the pack, and never quit.", "tribute": "Climber, systems architect, builder of the W.O.L.F. Citadel, and father dedicated to leaving his sons a living blueprint of resilience and love.", "parents": ["richard-lowel-shaffer", "melissa-shaffer"]}, {"id": "christine-l-shaffer", "name": "Christine L. 'Christi' Shaffer", "title": "Beloved Wife, Mother & Guiding Sparrow", "relation": "Wife & Mother", "generation": 3, "gen_roman": "GEN III", "status": "eternal", "dates": "Passed April 8, 2026 • #weare6", "media": "", "fallback_initials": "CLS", "motto": "Two sparrows in a hurricane—never flying alone.", "tribute": "Soulmate, mother, and heart of our dream to travel and help people in need. Her love, music, and fierce loyalty live on in every branch of this tree.", "parents": []}, {"id": "hoshkay-lowell-shaffer", "name": "Hoshkay Lowell Shaffer", "title": "Firstborn Star & Eternal Spark", "relation": "Son", "generation": 4, "gen_roman": "GEN IV", "status": "eternal", "dates": "Passed November 23, 2011 • #weare6", "media": "", "fallback_initials": "HLS", "motto": "Forever part of the six, forever lighting the path forward.", "tribute": "Our firstborn son whose memory ignites the W.O.L.F. code and reminds us every single day why every life carries infinite worth.", "parents": ["anandaji-shaffer", "christine-l-shaffer"]}, {"id": "huemito-shaffer", "name": "Huemito", "title": "Son & Vanguard of the Pack", "relation": "Son", "generation": 4, "gen_roman": "GEN IV", "status": "living", "dates": "Living Torch", "media": "", "fallback_initials": "HM", "motto": "Carry the name forward with courage and clarity.", "tribute": "Part of the living brotherhood carrying the Shaffer and Revis spirit, curiosity, and strength into the next era.", "parents": ["anandaji-shaffer", "christine-l-shaffer"]}, {"id": "kaedyn-shaffer", "name": "Kaedyn", "title": "Son, Tactician & Arena Challenger", "relation": "Son", "generation": 4, "gen_roman": "GEN IV", "status": "living", "dates": "Living Torch", "media": "", "fallback_initials": "KD", "motto": "Think three moves ahead on the board and in life.", "tribute": "Chess strategist, first tester of the Citadel worlds, and sharp mind keeping the whole family on its toes.", "parents": ["anandaji-shaffer", "christine-l-shaffer"]}, {"id": "kyler-shaffer", "name": "Kyler", "title": "Son & Rising Flame", "relation": "Son", "generation": 4, "gen_roman": "GEN IV", "status": "living", "dates": "Living Torch", "media": "", "fallback_initials": "KL", "motto": "Stay true, stay strong, stand by your brothers.", "tribute": "A vital branch of the brotherhood, growing with heart, grit, and loyalty.", "parents": ["anandaji-shaffer", "christine-l-shaffer"]}, {"id": "hendrix-shaffer", "name": "Hendrix", "title": "Son & Youngest Torchbearer", "relation": "Son", "generation": 4, "gen_roman": "GEN IV", "status": "living", "dates": "Living Torch", "media": "", "fallback_initials": "HX", "motto": "Bright spirit, fearless curiosity.", "tribute": "The youngest spark of the brotherhood, surrounded by the love of his brothers, his father, and the eternal light watching over him.", "parents": ["anandaji-shaffer", "christine-l-shaffer"]}, {"id": "aila-revis", "name": "Aila Revis", "title": "Niece - Next Generation", "relation": "Niece", "generation": 4, "gen_roman": "GEN IV", "status": "living", "dates": "Next Generation", "media": "", "fallback_initials": "AR", "motto": "Light of the next generation.", "tribute": "Beloved niece and part of the next generation carrying our family bond and light forward.", "parents": []}, {"id": "ethan-revis", "name": "Ethan Revis", "title": "Nephew - Next Generation", "relation": "Nephew", "generation": 4, "gen_roman": "GEN IV", "status": "living", "dates": "Next Generation", "media": "", "fallback_initials": "ER", "motto": "Carrying the family fire forward.", "tribute": "Beloved nephew and part of the next generation carrying our family bond and strength forward.", "parents": []}], "gedcom_archive": []};
 
 const COORDS = {
   "paternal-grandfather": { x: 140, y: 55 },
   "paternal-grandmother": { x: 340, y: 55 },
-  "ethan-reavis": { x: 640, y: 55 },
-  "ayla-reavis": { x: 840, y: 55 },
+  "ethan-revis": { x: 640, y: 55 },
+  "aila-revis": { x: 840, y: 55 },
   "richard-lowel-shaffer": { x: 240, y: 170 },
-  "mother-shaffer": { x: 740, y: 170 },
+  "melissa-shaffer": { x: 740, y: 170 },
   "ian-shaffer": { x: 150, y: 290 },
   "anandaji-shaffer": { x: 420, y: 290 },
   "christine-l-shaffer": { x: 660, y: 290 },
@@ -373,12 +373,12 @@ const COORDS = {
 const LINK_PAIRS = [
   ["paternal-grandfather", "richard-lowel-shaffer"],
   ["paternal-grandmother", "richard-lowel-shaffer"],
-  ["ethan-reavis", "mother-shaffer"],
-  ["ayla-reavis", "mother-shaffer"],
+  ["ethan-revis", "melissa-shaffer"],
+  ["aila-revis", "melissa-shaffer"],
   ["richard-lowel-shaffer", "ian-shaffer"],
-  ["mother-shaffer", "ian-shaffer"],
+  ["melissa-shaffer", "ian-shaffer"],
   ["richard-lowel-shaffer", "anandaji-shaffer"],
-  ["mother-shaffer", "anandaji-shaffer"],
+  ["melissa-shaffer", "anandaji-shaffer"],
   ["anandaji-shaffer", "christine-l-shaffer"],
   ["anandaji-shaffer", "hoshkay-lowell-shaffer"],
   ["christine-l-shaffer", "hoshkay-lowell-shaffer"],
@@ -409,7 +409,7 @@ function buildCrestSVG(member) {
 function renderTree(highlightId = null) {
   const svg = document.getElementById("familyTreeSvg");
   const genLabels = [
-    { y: 20, text: "GEN I • GRANDPARENTS (SHAFFER & REAVIS ROOTS)" },
+    { y: 20, text: "GEN I • GRANDPARENTS (SHAFFER & REVIS ROOTS)" },
     { y: 135, text: "GEN II • PARENTS (PILLARS)" },
     { y: 255, text: "GEN III • VANGUARD" },
     { y: 380, text: "GEN IV • THE SONS" }
@@ -437,7 +437,7 @@ function renderTree(highlightId = null) {
     if (!pt) return;
     const isSelected = m.id === highlightId;
     const stroke = isSelected ? "#d8e1e8" : (m.status === "eternal" ? "#b59038" : "#479c74");
-    const label = m.name.replace(" • Reavis-Shaffer Matriarch", "").split(" ").slice(0, 2).join(" ");
+    const label = m.name.replace(" • Revis-Shaffer Matriarch", "").split(" ").slice(0, 2).join(" ");
     nodes += `
       <g style="cursor:pointer" onclick="focusMember('${m.id}')">
         <rect x="${pt.x - 76}" y="${pt.y - 23}" width="152" height="46" rx="8" fill="#131b23" stroke="${stroke}" stroke-width="${isSelected ? 2.6 : 1.8}" />
@@ -540,7 +540,7 @@ function renderCards(filter = "all") {
 
 function setupGuestbook() {
   const select = document.getElementById("gbTarget");
-  select.innerHTML = `<option value="Whole Family">To: The Entire Reavis &amp; Shaffer Family</option>` +
+  select.innerHTML = `<option value="Whole Family">To: The Entire Revis &amp; Shaffer Family</option>` +
     FAMILY_DATA.members.map(m => `<option value="${m.name}">To: ${m.name}</option>`).join("");
 
   const renderEntries = () => {
@@ -593,5 +593,221 @@ renderTree();
 renderCards("all");
 setupGuestbook();
 </script>
+
+
+<style>
+  .eternal-flame-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.6px;
+    color: #f3d78a;
+    background: rgba(140, 29, 36, 0.28);
+    border: 1px solid rgba(181, 144, 56, 0.6);
+  }
+  .eternal-flame-wick {
+    width: 9px;
+    height: 14px;
+    border-radius: 50% 50% 45% 45%;
+    background: radial-gradient(circle at 50% 65%, #fff7d6 0%, #f59e0b 55%, #8c1d24 100%);
+    box-shadow: 0 0 12px rgba(245, 158, 11, 0.85);
+    animation: wolfEternalFlicker 2.8s ease-in-out infinite;
+  }
+  @keyframes wolfEternalFlicker {
+    0%, 100% { transform: scale(1) rotate(-2deg); opacity: 0.94; }
+    50% { transform: scale(1.12) rotate(2deg); opacity: 1; }
+  }
+  .visitor-candle-dock {
+    max-width: 1080px;
+    margin: 28px auto 48px;
+    padding: 20px;
+    background: #0f151b;
+    border: 1px solid rgba(181, 144, 56, 0.45);
+    border-radius: 14px;
+    color: #eef3f7;
+  }
+  .visitor-candle-dock h3 {
+    color: #f3d78a;
+    margin: 0 0 6px;
+    font-size: 18px;
+  }
+  .visitor-candle-sub {
+    color: #9bb0c1;
+    font-size: 13px;
+    margin: 0 0 14px;
+  }
+  .visitor-candle-form {
+    display: grid;
+    grid-template-columns: 235px 1fr auto;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  @media (max-width: 680px) {
+    .visitor-candle-form { grid-template-columns: 1fr; }
+  }
+  .visitor-candle-form select,
+  .visitor-candle-form input {
+    background: #080b0e;
+    border: 1px solid #24323f;
+    border-radius: 8px;
+    padding: 10px 12px;
+    color: #eef3f7;
+    font-size: 13px;
+  }
+  .visitor-candle-btn {
+    background: #b59038;
+    color: #080b0e;
+    border: none;
+    border-radius: 8px;
+    padding: 10px 16px;
+    font-weight: 700;
+    font-size: 13px;
+    cursor: pointer;
+  }
+  .visitor-candle-btn:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+  .visitor-candle-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 10px;
+  }
+  .visitor-candle-item {
+    background: #080b0e;
+    border: 1px solid rgba(181, 144, 56, 0.35);
+    border-radius: 10px;
+    padding: 11px 13px;
+    font-size: 13px;
+  }
+  .visitor-candle-meta {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 11px;
+    color: #f3d78a;
+    margin-bottom: 5px;
+  }
+  .visitor-candle-ttl {
+    color: #479c74;
+    font-weight: 600;
+  }
+</style>
+
+<section class="visitor-candle-dock" aria-label="36-Hour Visitor Remembrance Candles">
+  <h3>Light a 36-Hour Visitor Candle (1 Per Visit)</h3>
+  <p class="visitor-candle-sub">
+    Eternal Flames burn permanently for passed loved ones. Visitors may light one personal remembrance candle per visit, which stays lit for a 36-hour window before gently fading.
+  </p>
+  <form id="wolf-visit-candle-form" class="visitor-candle-form">
+    <select id="wolf-candle-target" aria-label="Honoree">
+      <option value="Christine L. &quot;Christi&quot; Shaffer">Christine L. &ldquo;Christi&rdquo; Shaffer</option>
+      <option value="Hoshkay Lowell Shaffer">Hoshkay Lowell Shaffer (#weare6)</option>
+      <option value="Richard Lowel Shaffer">Richard Lowel Shaffer</option>
+      <option value="Grady Bryant Cox &amp; Wilma Pearl Cox">Grady Bryant &amp; Wilma Pearl Cox</option>
+      <option value="All Passed Loved Ones">All Passed Loved Ones</option>
+    </select>
+    <input id="wolf-candle-note" maxlength="220" required placeholder="Leave a remembrance wish (stays lit for 36 hours)..." />
+    <button id="wolf-candle-submit" class="visitor-candle-btn" type="submit">Light 36h Candle</button>
+  </form>
+  <div id="wolf-visit-status" class="visitor-candle-sub" aria-live="polite"></div>
+  <div id="wolf-visitor-candles" class="visitor-candle-grid"></div>
+</section>
+
+<script>
+(function () {
+  const STORAGE_KEY = "wolf_memorial_36h_candles_v1";
+  const VISIT_KEY = "wolf_memorial_visit_candle_lit_v1";
+  const WINDOW_MS = 36 * 60 * 60 * 1000;
+
+  function esc(v) {
+    return String(v ?? "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  function loadActiveCandles() {
+    const now = Date.now();
+    let raw = [];
+    try { raw = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]"); } catch (_) { raw = []; }
+    const active = raw.filter(c => c && typeof c.expiresAt === "number" && c.expiresAt > now);
+    if (active.length !== raw.length) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(active));
+    }
+    return active;
+  }
+
+  function formatRemaining(ms) {
+    const totalMins = Math.max(1, Math.floor(ms / 60000));
+    const hrs = Math.floor(totalMins / 60);
+    const mins = totalMins % 60;
+    return hrs + "h " + mins + "m left";
+  }
+
+  function syncVisitLock() {
+    const btn = document.getElementById("wolf-candle-submit");
+    const status = document.getElementById("wolf-visit-status");
+    const litThisVisit = sessionStorage.getItem(VISIT_KEY) === "1";
+    if (btn) btn.disabled = litThisVisit;
+    if (status) {
+      status.textContent = litThisVisit
+        ? "Your candle for this visit is lit and will burn for 36 hours."
+        : "1 visitor candle available for this visit (36-hour burn window).";
+    }
+  }
+
+  function renderVisitorCandles() {
+    const container = document.getElementById("wolf-visitor-candles");
+    if (!container) return;
+    const now = Date.now();
+    const active = loadActiveCandles();
+    if (!active.length) {
+      container.innerHTML = '<div class="visitor-candle-item">No temporary 36-hour visitor candles lit right now. Eternal Flames remain lit above.</div>';
+      return;
+    }
+    container.innerHTML = active.map(c => `
+      <div class="visitor-candle-item">
+        <div class="visitor-candle-meta">
+          <span><span class="eternal-flame-wick" style="display:inline-block;vertical-align:middle;margin-right:5px;"></span>${esc(c.target)}</span>
+          <span class="visitor-candle-ttl">${esc(formatRemaining(c.expiresAt - now))}</span>
+        </div>
+        <div>${esc(c.note)}</div>
+      </div>
+    `).join("");
+  }
+
+  document.addEventListener("DOMContentLoaded", function () {
+    const form = document.getElementById("wolf-visit-candle-form");
+    if (form) {
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+        if (sessionStorage.getItem(VISIT_KEY) === "1") return;
+        const target = document.getElementById("wolf-candle-target").value;
+        const noteEl = document.getElementById("wolf-candle-note");
+        const note = noteEl.value.trim();
+        if (!note) return;
+        const now = Date.now();
+        const active = loadActiveCandles();
+        active.unshift({ target, note, litAt: now, expiresAt: now + WINDOW_MS });
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(active.slice(0, 60)));
+        sessionStorage.setItem(VISIT_KEY, "1");
+        noteEl.value = "";
+        syncVisitLock();
+        renderVisitorCandles();
+      });
+    }
+    syncVisitLock();
+    renderVisitorCandles();
+  });
+})();
+</script>
+
 </body>
 </html>

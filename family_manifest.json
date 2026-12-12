@@ -1,6 +1,6 @@
 {
   "signature": "🌀🧬🙃☯️🫠🧬🌀#I8A🍎",
-  "updated_utc": "2026-12-12T18:15:08Z",
+  "updated_utc": "2026-12-12T21:06:19Z",
   "hall_title": "W.O.L.F. Hall of Family Lineage & Eternal Flame",
   "family_creed": "All life is paramount. Four generations of roots, living torches, and eternal stars.",
   "members": [
@@ -13,7 +13,7 @@
       "gen_roman": "GEN I",
       "status": "eternal",
       "dates": "Paternal Roots",
-      "media": "assets/family/paternal_grandfather.jpg",
+      "media": "",
       "fallback_initials": "SG",
       "motto": "Deep roots hold the ridge when the wind turns fierce.",
       "tribute": "Patriarchal root of the Shaffer line whose endurance, work ethic, and spirit carry forward through his children and grandchildren.",
@@ -28,40 +28,40 @@
       "gen_roman": "GEN I",
       "status": "eternal",
       "dates": "Paternal Roots",
-      "media": "assets/family/paternal_grandmother.jpg",
+      "media": "",
       "fallback_initials": "SM",
       "motto": "Kindness and grit woven into every generation.",
       "tribute": "Matriarchal anchor of the Shaffer branch, remembered with gratitude and honor in the Hall of Roots.",
       "parents": []
     },
     {
-      "id": "ethan-reavis",
-      "name": "Ethan Reavis",
-      "title": "Maternal Grandfather • Reavis Bloodline",
-      "relation": "Grandfather",
+      "id": "grady-bryant-cox",
+      "name": "Grady Bryant Cox",
+      "title": "Maternal Grandfather - Cox Bloodline",
+      "relation": "Maternal Grandfather",
       "generation": 1,
       "gen_roman": "GEN I",
       "status": "eternal",
-      "dates": "Reavis Roots",
-      "media": "assets/family/ethan_reavis.jpg",
-      "fallback_initials": "ER",
-      "motto": "A steady hand and an honest name outlast steel.",
-      "tribute": "Cornerstone of the Reavis line, honoring the strength, stories, and grit passed down to his daughter and grandsons.",
+      "dates": "Maternal Roots",
+      "media": "",
+      "fallback_initials": "GBC",
+      "motto": "Steady hands and quiet devotion anchor the generations.",
+      "tribute": "Maternal grandfather and husband of Wilma Pearl Cox, honored with an Eternal Flame at the foundation of Melissa Shaffer's family line.",
       "parents": []
     },
     {
-      "id": "ayla-reavis",
-      "name": "Ayla Reavis",
-      "title": "Maternal Grandmother • Keeper of the Reavis Line",
-      "relation": "Grandmother",
+      "id": "wilma-pearl-cox",
+      "name": "Wilma Pearl Cox (née Thrasher)",
+      "title": "Maternal Grandmother - Thrasher-Cox Roots",
+      "relation": "Maternal Grandmother",
       "generation": 1,
       "gen_roman": "GEN I",
       "status": "eternal",
-      "dates": "Reavis Roots",
-      "media": "assets/family/ayla_reavis.jpg",
-      "fallback_initials": "AR",
-      "motto": "Love remembered is love that never leaves the house.",
-      "tribute": "Beloved maternal grandmother whose warmth, family memory, and resilience live on through every generation of her family.",
+      "dates": "Maternal Roots",
+      "media": "",
+      "fallback_initials": "WPC",
+      "motto": "Love and grace carried from one generation to the next.",
+      "tribute": "Maternal grandmother (née Thrasher) and wife of Grady Bryant Cox, honored with an Eternal Flame as the guiding heart of Melissa Shaffer's line.",
       "parents": []
     },
     {
@@ -73,7 +73,7 @@
       "gen_roman": "GEN II",
       "status": "eternal",
       "dates": "In Eternal Memory",
-      "media": "assets/family/richard_lowel_shaffer.gif",
+      "media": "",
       "fallback_initials": "RLS",
       "motto": "Stand solid, work with your hands, and leave the ground stronger than you found it.",
       "tribute": "The inaugural pillar of the W.O.L.F. Hall. His grit, humor, and quiet strength laid the bedrock for every branch that followed.",
@@ -83,21 +83,21 @@
       ]
     },
     {
-      "id": "mother-shaffer",
-      "name": "Mom • Reavis-Shaffer Matriarch",
+      "id": "melissa-shaffer",
+      "name": "Melissa Shaffer",
       "title": "Mother & Heart of the Family",
       "relation": "Mother",
       "generation": 2,
       "gen_roman": "GEN II",
       "status": "living",
-      "dates": "Georgia • Living Torch",
-      "media": "assets/family/mother_shaffer.jpg",
-      "fallback_initials": "MOM",
+      "dates": "Georgia - Living Torch",
+      "media": "",
+      "fallback_initials": "MS",
       "motto": "Family stays anchored no matter how loud the storm gets.",
-      "tribute": "Daughter of Ethan and Ayla Reavis, keeper of our family roots, and the steady heart binding the generations together across Georgia.",
+      "tribute": "Daughter of Grady Bryant Cox and Wilma Pearl Cox (née Thrasher), wife of Richard Lowel Shaffer, and the steady heart binding the generations together.",
       "parents": [
-        "ethan-reavis",
-        "ayla-reavis"
+        "grady-bryant-cox",
+        "wilma-pearl-cox"
       ]
     },
     {
@@ -109,13 +109,13 @@
       "gen_roman": "GEN III",
       "status": "living",
       "dates": "Living Torch",
-      "media": "assets/family/ian_shaffer.jpg",
+      "media": "",
       "fallback_initials": "IS",
       "motto": "Trust the rope, trust your brother, finish the cut.",
       "tribute": "From running fiber optics lines to high-rigging commercial tree work side by side, Ian represents brotherhood tested in real steel and timber.",
       "parents": [
         "richard-lowel-shaffer",
-        "mother-shaffer"
+        "melissa-shaffer"
       ]
     },
     {
@@ -127,13 +127,13 @@
       "gen_roman": "GEN III",
       "status": "living",
       "dates": "Born April 22, 1977",
-      "media": "assets/family/anandaji_shaffer.gif",
+      "media": "",
       "fallback_initials": "AS",
       "motto": "All life is paramount. Build open tools, protect the pack, and never quit.",
       "tribute": "Climber, systems architect, builder of the W.O.L.F. Citadel, and father dedicated to leaving his sons a living blueprint of resilience and love.",
       "parents": [
         "richard-lowel-shaffer",
-        "mother-shaffer"
+        "melissa-shaffer"
       ]
     },
     {
@@ -145,7 +145,7 @@
       "gen_roman": "GEN III",
       "status": "eternal",
       "dates": "Passed April 8, 2026 • #weare6",
-      "media": "assets/family/christi_shaffer.gif",
+      "media": "",
       "fallback_initials": "CLS",
       "motto": "Two sparrows in a hurricane—never flying alone.",
       "tribute": "Soulmate, mother, and heart of our dream to travel and help people in need. Her love, music, and fierce loyalty live on in every branch of this tree.",
@@ -160,7 +160,7 @@
       "gen_roman": "GEN IV",
       "status": "eternal",
       "dates": "Passed November 23, 2011 • #weare6",
-      "media": "assets/family/hoshkay_shaffer.gif",
+      "media": "",
       "fallback_initials": "HLS",
       "motto": "Forever part of the six, forever lighting the path forward.",
       "tribute": "Our firstborn son whose memory ignites the W.O.L.F. code and reminds us every single day why every life carries infinite worth.",
@@ -178,10 +178,10 @@
       "gen_roman": "GEN IV",
       "status": "living",
       "dates": "Living Torch",
-      "media": "assets/family/huemito.jpg",
+      "media": "",
       "fallback_initials": "HM",
       "motto": "Carry the name forward with courage and clarity.",
-      "tribute": "Part of the living brotherhood carrying the Shaffer and Reavis spirit, curiosity, and strength into the next era.",
+      "tribute": "Part of the living brotherhood carrying the Shaffer and Revis spirit, curiosity, and strength into the next era.",
       "parents": [
         "anandaji-shaffer",
         "christine-l-shaffer"
@@ -196,7 +196,7 @@
       "gen_roman": "GEN IV",
       "status": "living",
       "dates": "Living Torch",
-      "media": "assets/family/kaedyn.jpg",
+      "media": "",
       "fallback_initials": "KD",
       "motto": "Think three moves ahead on the board and in life.",
       "tribute": "Chess strategist, first tester of the Citadel worlds, and sharp mind keeping the whole family on its toes.",
@@ -214,7 +214,7 @@
       "gen_roman": "GEN IV",
       "status": "living",
       "dates": "Living Torch",
-      "media": "assets/family/kyler.jpg",
+      "media": "",
       "fallback_initials": "KL",
       "motto": "Stay true, stay strong, stand by your brothers.",
       "tribute": "A vital branch of the brotherhood, growing with heart, grit, and loyalty.",
@@ -232,7 +232,7 @@
       "gen_roman": "GEN IV",
       "status": "living",
       "dates": "Living Torch",
-      "media": "assets/family/hendrix.jpg",
+      "media": "",
       "fallback_initials": "HX",
       "motto": "Bright spirit, fearless curiosity.",
       "tribute": "The youngest spark of the brotherhood, surrounded by the love of his brothers, his father, and the eternal light watching over him.",
@@ -240,6 +240,36 @@
         "anandaji-shaffer",
         "christine-l-shaffer"
       ]
+    },
+    {
+      "id": "aila-revis",
+      "name": "Aila Revis",
+      "title": "Niece - Next Generation",
+      "relation": "Niece",
+      "generation": 4,
+      "gen_roman": "GEN IV",
+      "status": "living",
+      "dates": "Next Generation",
+      "media": "",
+      "fallback_initials": "AR",
+      "motto": "Light of the next generation.",
+      "tribute": "Beloved niece and part of the next generation carrying our family bond and light forward.",
+      "parents": []
+    },
+    {
+      "id": "ethan-revis",
+      "name": "Ethan Revis",
+      "title": "Nephew - Next Generation",
+      "relation": "Nephew",
+      "generation": 4,
+      "gen_roman": "GEN IV",
+      "status": "living",
+      "dates": "Next Generation",
+      "media": "",
+      "fallback_initials": "ER",
+      "motto": "Carrying the family fire forward.",
+      "tribute": "Beloved nephew and part of the next generation carrying our family bond and strength forward.",
+      "parents": []
     }
   ],
   "gedcom_archive": []
