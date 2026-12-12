@@ -1,22 +1,38 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>404 | W.O.L.F. Perimeter</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Route Recovery | Warriors of Light Foundation (W.O.L.F.)</title>
   <style>
-    body { background:#080b0e; color:#479c74; font-family:monospace; display:flex; align-items:center; justify-content:center; height:100vh; margin:0; }
-    .box { border:1px solid #2f6f52; padding:2rem; max-width:480px; background:#0d1217; }
-    h1 { color:#8c1d24; margin-top:0; }
-    a { color:#b59038; text-decoration:none; }
+    :root { --bg:#0b110d; --card:#121c15; --gold:#d4af37; --green:#2e7d32; --text:#e8efe9; --muted:#9fb3a4; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:system-ui,-apple-system,sans-serif; background:var(--bg); color:var(--text); min-height:100vh; display:flex; align-items:center; justify-content:center; padding:20px; }
+    .box { max-width:560px; width:100%; background:var(--card); border:1px solid rgba(212,175,55,.35); border-radius:14px; padding:28px 24px; box-shadow:0 12px 32px rgba(0,0,0,.5); }
+    .tag { color:var(--gold); font-size:12px; letter-spacing:2px; text-transform:uppercase; font-weight:700; }
+    h1 { margin:8px 0 10px; font-size:24px; color:#fff; }
+    p { margin:0 0 20px; color:var(--muted); line-height:1.5; }
+    .grid { display:grid; gap:10px; }
+    a.btn { display:block; text-decoration:none; padding:14px 16px; border-radius:10px; font-weight:700; text-align:center; border:1px solid rgba(212,175,55,.4); background:#18261c; color:var(--text); }
+    a.btn.primary { background:var(--green); border-color:#4caf50; color:#fff; }
+    a.btn.gold { border-color:var(--gold); color:var(--gold); }
+    .sos { margin-top:18px; padding-top:14px; border-top:1px solid rgba(255,255,255,.1); font-size:13px; color:var(--muted); text-align:center; }
+    .sos a { color:#ff7961; font-weight:700; text-decoration:none; }
   </style>
 </head>
 <body>
-  <div class="box">
-    <h1>404 // ROUTE UNMAPPED</h1>
-    <p>Requested resource is restricted or does not exist on this perimeter.</p>
-    <p><a href="/">Return to Safety Hub</a></p>
-  </div>
-<script src="/assets/wolf_human_loop.js" defer></script>
+  <main class="box">
+    <div class="tag">W.O.L.F. Route Recovery // 404</div>
+    <h1>That page moved — no dead ends here.</h1>
+    <p>Jump straight to the active Three-Pillar portals below, or tap <strong>Reach a Human</strong> anytime.</p>
+    <nav class="grid" aria-label="Three-Pillar Navigation">
+      <a class="btn primary" href="/">Pillar 1: W.O.L.F. Resource &amp; Safety Portal</a>
+      <a class="btn gold" href="/memorial.html">Hall of Family Lineage &amp; Eternal Flame</a>
+      <a class="btn" href="/marketplace.html">Pillar 2: Steel Daddies Marketplace</a>
+      <a class="btn" href="/apps/dj/">Pillar 3: Dark Jester Studios (Gaming &amp; Audio)</a>
+    </nav>
+    <div class="sos">Immediate crisis? Call <a href="tel:911">911</a> or <a href="tel:988">988</a> &bull; Direct human line: <a href="tel:6787480033">678-748-0033</a></div>
+  </main>
+  <script src="/assets/wolf_human_loop.js" defer></script>
 </body>
 </html>

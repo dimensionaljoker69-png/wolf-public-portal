@@ -1,12 +1,12 @@
 {
   "architecture": "3-pillar",
-  "base_sha": "5e4ddcb",
-  "built_utc": "2026-12-12T22:13:05Z",
+  "base_sha": "7c8c6e9",
+  "built_utc": "2026-12-12T22:51:09Z",
   "files": {
-    "apps/dj/index.html": "80b59ad081dda6d4603a610a86ef60a3e2d4b72fce0d11015e9dae4b22a6ca4f",
+    "apps/dj/index.html": "0c065b87b76cc745e6bc34c19c7d8ed7fe0eb5f5bddb301abdc1d977020c5c04",
     "assets/wolf_human_loop.js": "d903dfb84662689358de33ebeab50b0c641e779091925c812f7d2e7123f0cfd9",
     "help.html": "3fb264cb422238dcdcd44cf9971e19f971f2b0fb3392623065aaa8a501e43f7e",
-    "index.html": "fb8baffab1f2c86b78c1cf8a39f994a12bf0266683ed46df9d3be55569440d28",
+    "index.html": "ba3891c10abc64753039ec43c1db2c080d328c742621ed0a49decf84d4b8e124",
     "marketplace.html": "c480986ba9264f4039315e60c2006d4d642172e186c82969712033023dd795d2",
     "memorial.html": "0d11e5ae2027ea1244eb5659bb0d0dd43e21f1a84d6f2d9c75a3f61520b060d9"
   },
@@ -27,5 +27,5 @@
     ]
   },
   "schema": "wolf-f21-three-pillar-v3",
-  "tree_fingerprint": "513766eac176370f"
+  "tree_fingerprint": "a9eb967338139aff"
 }

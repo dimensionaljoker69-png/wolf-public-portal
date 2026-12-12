@@ -923,6 +923,31 @@
       .chess-board-3d.spin, .chess-board-3d.spin .sq span { animation: none; }
       * { transition-duration: 0.01ms !important; }
     }
+  
+    /* WOLF_ERGO_V1 */
+    .field select {
+      width: 100%;
+      min-height: 44px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid rgba(181, 144, 56, 0.35);
+      background: #0d1510;
+      color: #eef5f0;
+      font-size: 14px;
+      font-family: inherit;
+    }
+    .field select.ice-quick-pick {
+      margin-bottom: 6px;
+      border-style: dashed;
+      color: #d4e3d8;
+    }
+    .house-nav { gap: 8px; }
+    .house-nav button, .house-nav a {
+      min-height: 44px;
+      padding: 10px 14px;
+      font-weight: 700;
+    }
+    
   </style>
 </head>
 <body>
@@ -994,11 +1019,11 @@
 
           <div class="form-grid" id="ice-form-grid">
             <div class="field"><label for="ice-name">Full Name</label><input id="ice-name" placeholder="Full legal or preferred name" /></div>
-            <div class="field"><label for="ice-blood">Blood Type</label><input id="ice-blood" placeholder="e.g. O+, A-, B+" /></div>
-            <div class="field"><label for="ice-meds">Active Medications</label><input id="ice-meds" placeholder="List current medications" /></div>
-            <div class="field"><label for="ice-allergies">Known Allergies</label><input id="ice-allergies" placeholder="e.g. Penicillin, Peanuts" /></div>
+            <div class="field"><label for="ice-blood">Blood Type</label><select id="ice-blood" onchange="this.dispatchEvent(new Event('input',{bubbles:true}))"><option value="">Select Blood Type...</option><option value="O+">O+ (O Positive)</option><option value="O-">O- (O Negative — Universal Donor)</option><option value="A+">A+ (A Positive)</option><option value="A-">A- (A Negative)</option><option value="B+">B+ (B Positive)</option><option value="B-">B- (B Negative)</option><option value="AB+">AB+ (AB Positive)</option><option value="AB-">AB- (AB Negative)</option><option value="Unknown">Unknown / Not Sure</option></select></div>
+            <div class="field"><label for="ice-meds">Active Medications</label><select id="ice-meds-pick" class="ice-quick-pick" aria-label="Quick-add medication category" onchange="if(this.value){const el=document.getElementById('ice-meds');if(this.value==='None'){el.value='None';}else if(!el.value.includes(this.value)){el.value=el.value&&el.value!=='None'?el.value+', '+this.value:this.value;}el.dispatchEvent(new Event('input',{bubbles:true}));this.selectedIndex=0;}"><option value="">+ Quick-add medication...</option><option value="None">None</option><option value="Blood Thinners / Anticoagulants">Blood Thinners / Anticoagulants</option><option value="Insulin / Diabetes Meds">Insulin / Diabetes Meds</option><option value="Blood Pressure / Heart Meds">Blood Pressure / Heart Meds</option><option value="Rescue Inhaler / Asthma">Rescue Inhaler / Asthma</option><option value="Seizure Medication">Seizure Medication</option><option value="EpiPen / Auto-Injector">EpiPen / Auto-Injector</option></select><input id="ice-meds" placeholder="List current medications" /></div>
+            <div class="field"><label for="ice-allergies">Known Allergies</label><select id="ice-allergies-pick" class="ice-quick-pick" aria-label="Quick-add common allergy" onchange="if(this.value){const el=document.getElementById('ice-allergies');if(this.value==='None Known (NKDA)'){el.value='None Known (NKDA)';}else if(!el.value.includes(this.value)){el.value=el.value&&el.value!=='None Known (NKDA)'?el.value+', '+this.value:this.value;}el.dispatchEvent(new Event('input',{bubbles:true}));this.selectedIndex=0;}"><option value="">+ Quick-add allergy...</option><option value="None Known (NKDA)">None Known (NKDA)</option><option value="Penicillin / Antibiotics">Penicillin / Antibiotics</option><option value="Sulfa Drugs">Sulfa Drugs</option><option value="Aspirin / NSAIDs">Aspirin / NSAIDs</option><option value="Latex">Latex</option><option value="Peanuts / Tree Nuts">Peanuts / Tree Nuts</option><option value="Shellfish">Shellfish</option><option value="Bee / Insect Stings">Bee / Insect Stings</option></select><input id="ice-allergies" placeholder="e.g. Penicillin, Peanuts" /></div>
             <div class="field"><label for="ice-doctor">Primary Physician</label><input id="ice-doctor" placeholder="Dr. Name &amp; Phone" /></div>
-            <div class="field"><label for="ice-dnr">DNR / Special Instructions</label><input id="ice-dnr" placeholder="Full Code, DNR, Medical Alert" /></div>
+            <div class="field"><label for="ice-dnr">DNR / Special Instructions</label><select id="ice-dnr" onchange="this.dispatchEvent(new Event('input',{bubbles:true}))"><option value="">Select Directive / Status...</option><option value="Full Code (Resuscitate)">Full Code (Resuscitate)</option><option value="DNR — Do Not Resuscitate">DNR — Do Not Resuscitate</option><option value="DNI — Do Not Intubate">DNI — Do Not Intubate</option><option value="DNR / DNI — Comfort Care Only">DNR / DNI — Comfort Care Only</option><option value="Advance Directive / Living Will on File">Advance Directive / Living Will on File</option><option value="Contact Emergency Proxy First">Contact Emergency Proxy First</option></select></div>
             <div class="field"><label for="ice-contact1">Primary Emergency Contact</label><input id="ice-contact1" placeholder="Name &amp; Phone" /></div>
             <div class="field"><label for="ice-contact2">Secondary Emergency Contact</label><input id="ice-contact2" placeholder="Name &amp; Phone" /></div>
           </div>

@@ -131,11 +131,65 @@
     .hint { font-size: 11px; color: var(--muted); }
     @media (max-width: 900px) { body { grid-template-columns: 1fr; } }
     /* 🌀🧬🙃☯️🫠🧬🌀#I8A🍎 */
+  
+    /* WOLF_SPIN_DROPDOWN_V1 */
+    body {
+      display: block !important;
+      max-width: 1040px;
+      margin: 0 auto !important;
+      padding: 14px !important;
+    }
+    .spin-top-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .spin-top-nav a {
+      text-decoration: none;
+      color: #f3d78a;
+      background: #141c17;
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      border-radius: 8px;
+      padding: 9px 13px;
+      font-size: 13px;
+      font-weight: 700;
+      min-height: 40px;
+      display: inline-flex;
+      align-items: center;
+    }
+    details.video-dropdown {
+      background: #10161c;
+      border: 1px solid rgba(212, 175, 55, 0.4);
+      border-radius: 12px;
+      margin-bottom: 14px;
+      overflow: hidden;
+    }
+    details.video-dropdown > summary.video-summary {
+      cursor: pointer;
+      list-style: none;
+      padding: 13px 16px;
+      font-weight: 800;
+      font-size: 14px;
+      color: #f3d78a;
+      background: #151e26;
+      user-select: none;
+    }
+    details.video-dropdown[open] > summary.video-summary {
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+    .video-dropdown-body {
+      padding: 12px;
+    }
+    
   </style>
 </head>
 <body>
-  <section class="panel">
-    <h1>MUTED SYNCED VIDEO STAGE</h1>
+  <nav class="spin-top-nav" aria-label="Dark Jester Studios Navigation"><a href="/apps/dj/">&larr; Dark Jester Studios</a><a href="/apps/citadel/">3D Galaxy Chess</a><a href="/apps/vector-arena/">Vector Arena</a><a href="/">W.O.L.F. Resources</a></nav>
+<details id="videoStageDrawer" class="video-dropdown">
+  <summary class="video-summary">&#127916; Muted Synced Video Stage &amp; Video Edits (Tap to Expand / Hide)</summary>
+  <div class="video-dropdown-body">
+<section class="panel">
     <div class="stage">
       <video id="bgVideo" muted playsinline loop></video>
       <div class="hud">
@@ -161,8 +215,9 @@
     </div>
     <p class="hint">All background videos stay locked to <code>muted = true</code> and <code>volume = 0</code> so your live mix and instrument taps stay front and center while video tempo and scratch nudges follow your keys.</p>
   </section>
-
-  <section class="panel">
+  </div>
+</details>
+<section class="panel">
     <h1>ONE-KEY SPIN BOARD (SCRATCHES, 808S, GUITARS, HORNS, SYNTHS)</h1>
     <div class="grid" id="padGrid"></div>
 
