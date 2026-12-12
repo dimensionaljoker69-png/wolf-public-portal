@@ -174,6 +174,7 @@ def main():
     parser.add_argument("--mode", choices=["all", "staged", "push", "ci"], default="all")
     parser.add_argument("--strict-assets", action="store_true", help="Fail even when missing family portraits have fallback_initials")
     parser.add_argument("--strict-hygiene", action="store_true", help="Fail on stray backup clutter in working tree")
+    parser.add_argument("--live-url", default="", help="Run F21 Live Production Truth Gate against base URL")
     args = parser.parse_args()
 
     t0 = time.perf_counter()
@@ -480,6 +481,15 @@ def main():
             log_warn("F8", msg)
     else:
         log_pass("F8", "Zero stray backup/dump artifacts in working tree or index")
+
+    # F21 Live Production Truth Gate hook
+    if getattr(args, "live_url", ""):
+        import wolf_f21_live_gate
+        rc_f21 = wolf_f21_live_gate.run_live_audit(args.live_url)
+        if rc_f21 == 0:
+            log_pass("F21", f"Live edge verified GREEN at {args.live_url}")
+        else:
+            log_fail("F21", f"Live edge FAILED truth gate at {args.live_url}")
 
     elapsed_ms = (time.perf_counter() - t0) * 1000.0
     status = "RED" if failures else "GREEN"

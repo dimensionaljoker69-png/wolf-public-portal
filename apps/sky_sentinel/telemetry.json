@@ -1,7 +1,7 @@
 {
   "schema": "wolf.sky.dome.v1",
-  "generated_utc": "2026-12-12T21:33:15Z",
-  "now_mjd": 61386.898094,
+  "generated_utc": "2026-12-12T22:10:32Z",
+  "now_mjd": 61386.923982,
   "site": {
     "node_id": "WOLF-NODE-ALPHA",
     "lat_deg": 34.066,
@@ -10,8 +10,8 @@
     "min_alt_deg": 25.0
   },
   "moon": {
-    "ra_deg": 305.5932,
-    "dec_deg": -21.0665
+    "ra_deg": 305.9065,
+    "dec_deg": -20.9666
   },
   "analysis_summary": {
     "total_alerts": 15793,
@@ -31449,84 +31449,84 @@
   ],
   "schedule": [
     {
-      "slot_mjd": 61386.898094,
+      "slot_mjd": 61386.923982,
       "target_id": "ZTF26aclfwxq",
-      "voi_utility": 2.6998,
-      "pred_mag": -36.749,
-      "site_lim_mag": 19.996,
-      "airmass": 2.131,
+      "voi_utility": 2.6754,
+      "pred_mag": -37.568,
+      "site_lim_mag": 20.071,
+      "airmass": 1.716,
       "slew_deg": 27.06,
       "slew_overhead_sec": 39.0
     },
     {
-      "slot_mjd": 61386.908511,
-      "target_id": "ZTF26aclgqdd",
-      "voi_utility": 1.4427,
-      "pred_mag": 19.185,
-      "site_lim_mag": 20.063,
-      "airmass": 1.76,
-      "slew_deg": 4.37,
-      "slew_overhead_sec": 31.5
-    },
-    {
-      "slot_mjd": 61386.918927,
-      "target_id": "ZTF26aclgfkv",
-      "voi_utility": 2.698,
-      "pred_mag": -126.359,
-      "site_lim_mag": 20.066,
-      "airmass": 1.29,
-      "slew_deg": 21.45,
-      "slew_overhead_sec": 37.2
-    },
-    {
-      "slot_mjd": 61386.929344,
-      "target_id": "ZTF22abvdzod",
-      "voi_utility": 2.736,
-      "pred_mag": 15.731,
-      "site_lim_mag": 19.986,
-      "airmass": 2.187,
-      "slew_deg": 29.53,
-      "slew_overhead_sec": 39.8
-    },
-    {
-      "slot_mjd": 61386.939761,
+      "slot_mjd": 61386.934398,
       "target_id": "ZTF26acljkky",
-      "voi_utility": 2.8962,
-      "pred_mag": -393.461,
-      "site_lim_mag": 20.01,
-      "airmass": 2.055,
-      "slew_deg": 16.25,
-      "slew_overhead_sec": 35.4
+      "voi_utility": 2.9102,
+      "pred_mag": -392.138,
+      "site_lim_mag": 19.991,
+      "airmass": 2.163,
+      "slew_deg": 12.67,
+      "slew_overhead_sec": 34.2
     },
     {
-      "slot_mjd": 61386.950177,
+      "slot_mjd": 61386.944815,
       "target_id": "ZTF18acbzkiy",
-      "voi_utility": 2.7371,
-      "pred_mag": 15.275,
-      "site_lim_mag": 20.015,
-      "airmass": 2.025,
+      "voi_utility": 2.7504,
+      "pred_mag": 15.274,
+      "site_lim_mag": 19.998,
+      "airmass": 2.124,
       "slew_deg": 10.57,
       "slew_overhead_sec": 33.5
     },
     {
-      "slot_mjd": 61386.960594,
+      "slot_mjd": 61386.955232,
       "target_id": "ZTF18aabfsrg",
-      "voi_utility": 2.6823,
-      "pred_mag": 16.299,
-      "site_lim_mag": 20.044,
-      "airmass": 1.869,
+      "voi_utility": 2.6872,
+      "pred_mag": 16.302,
+      "site_lim_mag": 20.029,
+      "airmass": 1.951,
       "slew_deg": 0.44,
       "slew_overhead_sec": 30.1
     },
     {
-      "slot_mjd": 61386.971011,
+      "slot_mjd": 61386.965648,
       "target_id": "ZTF19abxyjwk",
-      "voi_utility": 2.6427,
+      "voi_utility": 2.6462,
       "pred_mag": 17.719,
-      "site_lim_mag": 20.068,
-      "airmass": 1.735,
+      "site_lim_mag": 20.056,
+      "airmass": 1.802,
       "slew_deg": 5.14,
       "slew_overhead_sec": 31.7
+    },
+    {
+      "slot_mjd": 61386.976065,
+      "target_id": "ZTF22abvdzod",
+      "voi_utility": 2.6919,
+      "pred_mag": 15.743,
+      "site_lim_mag": 20.104,
+      "airmass": 1.531,
+      "slew_deg": 32.15,
+      "slew_overhead_sec": 40.7
+    },
+    {
+      "slot_mjd": 61386.986482,
+      "target_id": "ZTF26aclgpai",
+      "voi_utility": 2.9444,
+      "pred_mag": 13.347,
+      "site_lim_mag": 19.99,
+      "airmass": 1.832,
+      "slew_deg": 24.66,
+      "slew_overhead_sec": 38.2
+    },
+    {
+      "slot_mjd": 61386.996898,
+      "target_id": "ZTF26aclgfkv",
+      "voi_utility": 2.6254,
+      "pred_mag": -132.79,
+      "site_lim_mag": 20.101,
+      "airmass": 1.076,
+      "slew_deg": 33.97,
+      "slew_overhead_sec": 41.3
     }
   ]
 }

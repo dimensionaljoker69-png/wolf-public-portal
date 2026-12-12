@@ -5,7 +5,7 @@ const path = require("path");
 const ROOT = "/data/data/com.termux/files/home/git_prod/Zeus";
 const TARGETS = [
   path.join(ROOT, "apps/citadel/index.html"),
-  path.join(ROOT, "apps/forge/citadel/index.html")
+  path.join(ROOT, "apps/citadel/index.html")
 ];
 
 const V6_RUNTIME = `

@@ -4,7 +4,7 @@ const path = require("path");
 
 const targets = [
   path.join(__dirname, "apps/citadel/index.html"),
-  path.join(__dirname, "apps/forge/citadel/index.html")
+  path.join(__dirname, "apps/citadel/index.html")
 ];
 
 const CSS_OVERRIDE = `
