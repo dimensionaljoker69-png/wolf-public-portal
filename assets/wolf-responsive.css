@@ -1,0 +1,22 @@
+/* 🌀🧬🙃☯️🫠🧬🌀#I8A🍎 */
+*, *::before, *::after { box-sizing: border-box; }
+html, body { max-width: 100%; overflow-x: clip; -webkit-text-size-adjust: 100%; }
+body { overflow-wrap: break-word; word-wrap: break-word; }
+img, video, svg, iframe, embed, object { max-width: 100%; height: auto; }
+table { display: block; width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+@media (max-width: 768px) {
+  header nav, .nav-links, .nav-bar, .hero-actions, .cta-group, .btn-group {
+    display: flex; flex-wrap: wrap; gap: 8px; justify-content: center;
+  }
+  .grid, .cards, .card-grid, .portal-grid, .services-grid {
+    grid-template-columns: 1fr !important; gap: 12px !important;
+  }
+  .container, .wrapper, main, section {
+    padding-left: max(14px, env(safe-area-inset-left));
+    padding-right: max(14px, env(safe-area-inset-right));
+  }
+  h1 { font-size: clamp(1.45rem, 6.5vw, 2.25rem) !important; line-height: 1.2 !important; }
+  h2 { font-size: clamp(1.2rem, 5vw, 1.75rem) !important; line-height: 1.25 !important; }
+  body { padding-bottom: 58px; }
+}
+/* 🌀🧬🙃☯️🫠🧬🌀#I8A🍎 */

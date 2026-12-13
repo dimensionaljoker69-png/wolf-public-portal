@@ -441,6 +441,12 @@
   }
 </style>
 
+  <link rel="stylesheet" href="/assets/wolf-feedback.css">
+  <meta property="og:site_name" content="Warriors of Light // W.O.L.F.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="W.O.L.F. Citadel v4.5 — Pro Studio &amp; Galaxy Arena">
+  <meta property="og:url" content="https://warriorsoflightbeastmode.com/apps/citadel/">
+  <meta name="twitter:card" content="summary_large_image">
 </head>
 <body>
 <div id="live-region" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
@@ -1824,7 +1830,7 @@
 
 
 /* WOLF_BIG_BRAIN_CORTEX_BRIDGE */
-const BIG_BRAIN_CORTEX_URL = 'https://script.google.com/macros/s/AKfycbzIiMBnzJbD0S6zpOvLe55BzzBGY7Kt4i_ITtxi1ak33Qf9oBbKN_aqaw-bKJAXHzPzpg/exec';
+const BIG_BRAIN_CORTEX_URL = 'https://script.google.com/macros/s/AKfycbxntmY2p6dzEwL-_Spt8f7Gwuq5ojaGdLvtTJEe3vdQTaI3zpmMO99ZQrDO3fOXC9GV/exec';
 function postMatchToBigBrain(matchPayload) {
   try {
     const env = {
@@ -2838,5 +2844,6 @@ function evaluateEndgameState(board, activeColor, hasLegalMoves, kingCapturedCol
 })();
 </script>
 <script src="/assets/wolf_human_loop.js" defer></script>
+  <script src="/assets/wolf-feedback.js" defer></script>
 </body>
 </html>
