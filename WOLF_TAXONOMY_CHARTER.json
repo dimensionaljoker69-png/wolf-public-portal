@@ -1,0 +1,490 @@
+{
+  "charter_id": "WOLF-TAXONOMY-CHARTER",
+  "version": "1.0.0",
+  "effective_date": "2026-12-13",
+  "canonical_repo": "~/git_prod/Zeus",
+  "git_branch_policy": {
+    "active_work_branch": "testing-ground",
+    "protected_branches": [
+      "main",
+      "master"
+    ],
+    "rule": "Never write or commit directly to main or master during development or testing. Always verify git branch --show-current before modifying files."
+  },
+  "immutable_history_policy": {
+    "rule": "Cryptographic ledger entries committed prior to Charter v1.0.0 are immutable historical proofs and must never be rewritten.",
+    "grandfathered_chain_anchor": {
+      "legacy_service_label": "WOLF-ARES-CORE",
+      "entries_locked": 6,
+      "head_hash": "0821ab2f16f42d6172491a670d5ec230e2d6ea9bdd88fde19c6446b1b17f1a6f",
+      "migration_rule": "All active code, runtime headers, tmux sessions, and chain entries 7+ must use WOLF-Z01-ARIES-CORE."
+    }
+  },
+  "naming_layers": [
+    {
+      "layer_id": "L1-SOVEREIGN-ROOT",
+      "name": "Sovereign Root Namespace",
+      "vocabulary": "W.O.L.F. / wolf_ / wolf-",
+      "scope": "Global namespace prefix for all repos, CLI wrappers, daemons, scripts, environment hooks, and telemetry payloads.",
+      "why": "Cleanly isolates sovereign W.O.L.F. infrastructure from Android, Termux, and upstream packages so any wolf* query scopes strictly to internal systems.",
+      "patterns": {
+        "file": "wolf_<component>.<ext>",
+        "cli": "wolf-<command>",
+        "service": "WOLF-<LAYER>-<NAME>-<ROLE>"
+      },
+      "canonical_examples": [
+        "wolf_fib_gate.mjs",
+        "wolf_federation_gate.py",
+        "wolf_arch_scan.sh",
+        "wolf_sheet_sync.py",
+        "wolf-gate"
+      ],
+      "boundary_rule": "Every executable script or service owned by W.O.L.F. carries the wolf prefix unless it is a root Zodiac gate module (z01_-z12_) or public web route."
+    },
+    {
+      "layer_id": "L2-CORE-ENGINE",
+      "name": "Core Engines & Repositories",
+      "vocabulary": "Greek Pantheon & Mythic Guardians",
+      "scope": "Top-level repositories, persistent AI inference engines, and master orchestration daemons.",
+      "why": "Assigns unmistakable functional archetypes to long-lived autonomous systems (Zeus = master command sky; Cerberus = three-headed guardian at the local LLM gate).",
+      "patterns": {
+        "repo": "<PantheonName>",
+        "file": "wolf_<engine>_<role>.<ext>",
+        "service": "WOLF-ENG-<ENGINE>-<ROLE>",
+        "tmux": "wolf_<engine>"
+      },
+      "canonical_examples": [
+        "Zeus (~/git_prod/Zeus master repo)",
+        "Cerberus (loopback inference engine -> WOLF-ENG-CERBERUS-LLM)",
+        "wolf_cerberus"
+      ],
+      "boundary_rule": "Greek war-god name ARES is permanently retired from L2 to prevent collision with L3 Zodiac Gate Z01-FIRE-ARIES."
+    },
+    {
+      "layer_id": "L3-ZODIAC-GATE",
+      "name": "Zodiac x Fibonacci Check Gates & Filing Order",
+      "vocabulary": "Z01-Z12 + Element (FIRE/EARTH/AIR/WATER) + Zodiac Sign",
+      "scope": "Sequential verification gates, audit modules, oracle checks, permanence seals, and ordered system filing directories.",
+      "why": "Zero-padded Z01-Z12 forces ls, Git, and file browsers into exact Fibonacci execution order; the element immediately encodes what class of check the gate performs.",
+      "patterns": {
+        "slot_id": "Z<01-12>-<ELEMENT>-<SIGN>",
+        "file": "z<01-12>_<element>_<sign>_<check>.<ext>",
+        "service": "WOLF-Z<01-12>-<SIGN>-<ROLE>",
+        "tmux": "wolf_z<01-12>_<sign>"
+      },
+      "canonical_examples": [
+        "Z01-FIRE-ARIES",
+        "z01_fire_aries_core.py",
+        "WOLF-Z01-ARIES-CORE",
+        "wolf_z01_aries",
+        "z06_earth_virgo_audit.py"
+      ],
+      "boundary_rule": "Spell Z01 strictly as ARIES (never insert an E after A). Never assign Zodiac names to hardware nodes or commercial portals."
+    },
+    {
+      "layer_id": "L4-SECURITY-SPACE",
+      "name": "Fortress Spaces, Isolation Zones & Storage Hubs",
+      "vocabulary": "Physical Fortress & Containment Architecture",
+      "scope": "Trust boundaries, runtime sandboxes, cold storage, staging warehouses, and cloud telemetry databases.",
+      "why": "Maps abstract security boundaries onto concrete physical spaces so operators never mix public assets, staging experiments, and cryptographic vaults.",
+      "patterns": {
+        "directory": "~/wolf_<space>/",
+        "archive": "<scope>_archive_<YYYYMMDDTHHMMSSZ>",
+        "service": "WOLF-SPACE-<ZONE>-<ROLE>"
+      },
+      "canonical_examples": [
+        "Citadel (primary operational hub & arena)",
+        "Airlock / Lobby / Vault (~/.wolf-airlock.sh 3-room isolation)",
+        "Deep-Cave / Staging Warehouse (~/wolf_staging_warehouse/)",
+        "Cabinet (~/wolf_cabinet/ registry & media pipelines)",
+        "Big Brain Cortex (9-sheet Google Apps Script telemetry matrix)"
+      ],
+      "boundary_rule": "Vault secrets and PQC private keys never leave L4 Vault containment or enter tracked Git worktrees."
+    },
+    {
+      "layer_id": "L5-HARDWARE-ROUTING",
+      "name": "Hardware Nodes, Staging Bays, RF Sensors & PQC Keys",
+      "vocabulary": "Strict NATO Phonetic Call Signs + Model / Hardware IDs",
+      "scope": "Physical compute nodes, staging bay ports, ESP32-S3 Wi-Fi CSI sensor arrays, and cryptographic key presets.",
+      "why": "Decouples logical node roles from volatile LAN IPs and replaceable hardware; if a device is swapped, the call sign survives intact without rewriting configs.",
+      "patterns": {
+        "node_id": "WOLF-NODE-<CALLSIGN>-<MODEL>",
+        "bay_id": "WOLF-CAVE-<NATO>-<PORT>",
+        "csi_node": "WOLF-CSI-S3-<01-99>",
+        "pqc_key": "wolf_pqc_<scope>_<algo>_<YYYYMMDD>"
+      },
+      "canonical_examples": [
+        "WOLF-NODE-ALPHA-STYLUS (192.168.1.92)",
+        "WOLF-NODE-BRAVO-POWER (192.168.1.94)",
+        "WOLF-NODE-BASE-XT2575-4 (192.168.1.104 / .109)",
+        "WOLF-NODE-ANTINODE (192.168.1.106)",
+        "WOLF-CSI-S3-01..03 (UDP 5005)",
+        "WOLF-CAVE-ALPHA-8091 through WOLF-CAVE-ECHO-8101",
+        "wolf_pqc_mesh_mlkem768x25519_20261213"
+      ],
+      "boundary_rule": "Use strict NATO phonetic (Alpha, Bravo, Charlie, Delta, Echo) for all new bays and nodes; do not mix Greek letters (Beta, Gamma) into L5."
+    },
+    {
+      "layer_id": "L6-COMMERCIAL-IP",
+      "name": "Public Brands, Commercial Portals & Creative Works",
+      "vocabulary": "External Brand & Creative IP Names",
+      "scope": "Customer-facing websites, mobile apps, business divisions, music, video, and literary projects.",
+      "why": "Separates external brand identity from internal operational layers so public clients see cohesive brands while operators navigate deterministic infrastructure.",
+      "patterns": {
+        "web_route": "/<slug>",
+        "app_dir": "apps/<brand_slug>/"
+      },
+      "canonical_examples": [
+        "Steel Daddies Marketplace / Breakroom / FieldOps",
+        "Steel Daddies Arbor & Precision (Ian-Credible Tree Service)",
+        "Dark Jester Studios",
+        "Dreams of Chaos",
+        "warriorsoflightwolf.org / warriorsoflightbeastmode.com"
+      ],
+      "boundary_rule": "Internal daemon names, port numbers, and vault paths must never leak into public-facing L6 copy or metadata."
+    }
+  ],
+  "elemental_cycle": {
+    "FIRE": {
+      "slots": [
+        "Z01",
+        "Z05",
+        "Z09"
+      ],
+      "function": "Ignition, active execution, drift verification triggers, and live cluster reachability."
+    },
+    "EARTH": {
+      "slots": [
+        "Z02",
+        "Z06",
+        "Z10"
+      ],
+      "function": "Grounding, structural hygiene, schema compliance, naming audits, and Git branch boundaries."
+    },
+    "AIR": {
+      "slots": [
+        "Z03",
+        "Z07",
+        "Z11"
+      ],
+      "function": "Logic paths, dual-state engine tests, AI oracle inference, routing, and edge tunnel delivery."
+    },
+    "WATER": {
+      "slots": [
+        "Z04",
+        "Z08",
+        "Z12"
+      ],
+      "function": "Continuity, link flow, cryptographic secret containment, and immutable SHA-256 permanence sealing."
+    }
+  },
+  "zodiac_fibonacci_gates": [
+    {
+      "gate_index": 1,
+      "fib_step": 1,
+      "canonical_id": "Z01-FIRE-ARIES",
+      "element": "FIRE",
+      "sign": "ARIES",
+      "item_type": "Ignition, Syntax Baseline & Core Oracle Runner",
+      "scope": "Opens every verification run with syntax parsing, baseline SHA-256 snapshotting, and Port 8098 core orchestration.",
+      "why": "Aries is the first spark of the Zodiac cycle (F1=1): nothing downstream executes until syntax and core runtime ignite cleanly.",
+      "service_id": "WOLF-Z01-ARIES-CORE",
+      "tmux_session": "wolf_z01_aries",
+      "primary_artifacts": [
+        "wolf_fib_gate.mjs (F1)",
+        "z01_fire_aries_core.py"
+      ]
+    },
+    {
+      "gate_index": 2,
+      "fib_step": 1,
+      "canonical_id": "Z02-EARTH-TAURUS",
+      "element": "EARTH",
+      "sign": "TAURUS",
+      "item_type": "Zero-Placeholder Structural Hygiene",
+      "scope": "Scans active source and portal files for stubs, TODOs, placeholders, and incomplete scaffolds.",
+      "why": "Taurus grounds the build in solid rock (F2=1): enforces the strict zero-placeholder coding standard before logic tests run.",
+      "service_id": "WOLF-Z02-TAURUS-HYGIENE",
+      "tmux_session": "wolf_z02_taurus",
+      "primary_artifacts": [
+        "wolf_fib_gate.mjs (F2)"
+      ]
+    },
+    {
+      "gate_index": 3,
+      "fib_step": 2,
+      "canonical_id": "Z03-AIR-GEMINI",
+      "element": "AIR",
+      "sign": "GEMINI",
+      "item_type": "Dual-Path Logic & Engine Unit Tests",
+      "scope": "Executes deterministic engine tests (PURE_CHESS, d100 reverse-tap GOD_MODE, HLC UNDO_EVENT, ESM/CJS interop).",
+      "why": "Gemini represents duality and branching paths (F3=2): verifies both normal and edge/undo execution branches behave deterministically.",
+      "service_id": "WOLF-Z03-GEMINI-LOGIC",
+      "tmux_session": "wolf_z03_gemini",
+      "primary_artifacts": [
+        "wolf_fib_gate.mjs (F3)",
+        "clash_engine.js"
+      ]
+    },
+    {
+      "gate_index": 4,
+      "fib_step": 3,
+      "canonical_id": "Z04-WATER-CANCER",
+      "element": "WATER",
+      "sign": "CANCER",
+      "item_type": "Asset, Route & Link Continuity",
+      "scope": "Validates internal HTML links, sms:/tel: handlers, static manifests, _redirects, and asset references.",
+      "why": "Cancer guards the shell and internal flow (F4=3): ensures user navigation flows smoothly with zero dead ends or broken paths.",
+      "service_id": "WOLF-Z04-CANCER-ROUTES",
+      "tmux_session": "wolf_z04_cancer",
+      "primary_artifacts": [
+        "wolf_fib_gate.mjs (F4)",
+        "wolf_federation_gate.py"
+      ]
+    },
+    {
+      "gate_index": 5,
+      "fib_step": 5,
+      "canonical_id": "Z05-FIRE-LEO",
+      "element": "FIRE",
+      "sign": "LEO",
+      "item_type": "Mid-Run SHA-256 Drift Backcheck",
+      "scope": "Re-hashes all core files tested in F1-F4 and verifies zero unexpected mutation during test execution.",
+      "why": "Leo enforces sovereign integrity at the midpoint (F5=5): proves the verification run itself did not silently alter source files.",
+      "service_id": "WOLF-Z05-LEO-BACKCHECK",
+      "tmux_session": "wolf_z05_leo",
+      "primary_artifacts": [
+        "wolf_fib_gate.mjs (F5)"
+      ]
+    },
+    {
+      "gate_index": 6,
+      "fib_step": 8,
+      "canonical_id": "Z06-EARTH-VIRGO",
+      "element": "EARTH",
+      "sign": "VIRGO",
+      "item_type": "Taxonomy, Spelling & Filing Audit",
+      "scope": "Enforces WOLF_TAXONOMY_CHARTER.json across filenames, headers, tmux sessions, and forbidden spellings (blocks ARES/A-E-R-I-E-S drift).",
+      "why": "Virgo governs precision, classification, and order (F6=8): prevents naming drift before code reaches local AI or Git commits.",
+      "service_id": "WOLF-Z06-VIRGO-AUDIT",
+      "tmux_session": "wolf_z06_virgo",
+      "primary_artifacts": [
+        "zodiac_filing_audit.py",
+        "WOLF_TAXONOMY_CHARTER.json"
+      ]
+    },
+    {
+      "gate_index": 7,
+      "fib_step": 13,
+      "canonical_id": "Z07-AIR-LIBRA",
+      "element": "AIR",
+      "sign": "LIBRA",
+      "item_type": "Local AI Auth & Blind Oracle Trial",
+      "scope": "Verifies proc:keyfile authentication against Cerberus (loopback inference engine) and executes reflex oracle judgment trials.",
+      "why": "Libra weighs truth against proof (F7=13): balances local model output against blind deterministic verification.",
+      "service_id": "WOLF-Z07-LIBRA-ORACLE",
+      "tmux_session": "wolf_z07_libra",
+      "primary_artifacts": [
+        "z07_air_libra_reflex_trial.py"
+      ]
+    },
+    {
+      "gate_index": 8,
+      "fib_step": 21,
+      "canonical_id": "Z08-WATER-SCORPIO",
+      "element": "WATER",
+      "sign": "SCORPIO",
+      "item_type": "PQC, Secret & Key Containment Gate",
+      "scope": "Verifies zero tracked private keys, audits .gitignore (.bak, backups), and validates PQC toolchains (OpenSSH mlkem768x25519-sha256, OpenSSL, age, sops, gpg).",
+      "why": "Scorpio guards hidden vaults and secrets (F8=21): ensures cryptographic material stays sealed inside L4 Vaults.",
+      "service_id": "WOLF-Z08-SCORPIO-VAULT",
+      "tmux_session": "wolf_z08_scorpio",
+      "primary_artifacts": [
+        "wolf_arch_scan.sh",
+        ".gitignore"
+      ]
+    },
+    {
+      "gate_index": 9,
+      "fib_step": 34,
+      "canonical_id": "Z09-FIRE-SAGITTARIUS",
+      "element": "FIRE",
+      "sign": "SAGITTARIUS",
+      "item_type": "Multi-Node Mesh & Sensor Reachability",
+      "scope": "Checks LAN reachability, SSH/SQLite WAL+HLC sync readiness, tmux daemon liveness, and ESP32-S3 CSI UDP 5005 ingestion.",
+      "why": "Sagittarius aims across distance (F9=34): validates signal reach across Android cluster nodes and RF edge sensors.",
+      "service_id": "WOLF-Z09-SAGITTARIUS-MESH",
+      "tmux_session": "wolf_z09_sagittarius",
+      "primary_artifacts": [
+        "wolf_arch_scan.sh",
+        "~/wolf_csi/csi_ingest.py"
+      ]
+    },
+    {
+      "gate_index": 10,
+      "fib_step": 55,
+      "canonical_id": "Z10-EARTH-CAPRICORN",
+      "element": "EARTH",
+      "sign": "CAPRICORN",
+      "item_type": "Git Branch Isolation & Pre-Commit Guard",
+      "scope": "Enforces testing-ground isolation, blocks unverified commits to main/master, and validates clean worktree boundaries.",
+      "why": "Capricorn enforces institutional discipline and law (F10=55): protects production branches from untested changes.",
+      "service_id": "WOLF-Z10-CAPRICORN-GIT",
+      "tmux_session": "wolf_z10_capricorn",
+      "primary_artifacts": [
+        ".git/hooks/pre-commit",
+        "wolf-gate"
+      ]
+    },
+    {
+      "gate_index": 11,
+      "fib_step": 89,
+      "canonical_id": "Z11-AIR-AQUARIUS",
+      "element": "AIR",
+      "sign": "AQUARIUS",
+      "item_type": "Edge Mirror, Tunnel & Public Route Check",
+      "scope": "Verifies HTTP 200/302 responses on Cloudflare Pages, Workers KV, named tunnels, and public domains.",
+      "why": "Aquarius broadcasts outward to the community network (F11=89): confirms live external availability before final sealing.",
+      "service_id": "WOLF-Z11-AQUARIUS-EDGE",
+      "tmux_session": "wolf_z11_aquarius",
+      "primary_artifacts": [
+        "wolf_federation_gate.py"
+      ]
+    },
+    {
+      "gate_index": 12,
+      "fib_step": 144,
+      "canonical_id": "Z12-WATER-PISCES",
+      "element": "WATER",
+      "sign": "PISCES",
+      "item_type": "Permanence Chain Seal & Archive Commit",
+      "scope": "Validates full SHA-256 chain continuity, commits verified head_hash, and snapshots immutable UTC archives to staging warehouse.",
+      "why": "Pisces closes the 12-gate circle (F12=144): seals verified state into permanent, tamper-evident history.",
+      "service_id": "WOLF-Z12-PISCES-SEAL",
+      "tmux_session": "wolf_z12_pisces",
+      "primary_artifacts": [
+        "wolf_staging_warehouse/",
+        "WOLF-Z01-ARIES-CORE chain"
+      ]
+    }
+  ],
+  "file_header_stamp": {
+    "required_on_extensions": [
+      ".py",
+      ".sh",
+      ".js",
+      ".mjs"
+    ],
+    "required_keys": [
+      "WOLF-TAXONOMY",
+      "LAYER",
+      "CANONICAL-ID",
+      "ROLE",
+      "WHY-NAMED"
+    ],
+    "templates": {
+      "python_or_bash": [
+        "# WOLF-TAXONOMY: v1.0.0",
+        "# LAYER:         L3-ZODIAC-GATE",
+        "# CANONICAL-ID:  Z01-FIRE-ARIES",
+        "# ROLE:          Core oracle verification & SHA-256 chain ignition (Port 8098)",
+        "# WHY-NAMED:     Gate 1 (F1, Fire) - first spark of every verification cycle; never spelled ARES or with an E after A."
+      ],
+      "javascript_or_mjs": [
+        "// WOLF-TAXONOMY: v1.0.0",
+        "// LAYER:         L3-ZODIAC-GATE",
+        "// CANONICAL-ID:  Z01-FIRE-ARIES",
+        "// ROLE:          W.O.L.F. Fibonacci Check-and-Backcheck Gate runner",
+        "// WHY-NAMED:     Executes deterministic F1-F5 verification anchored to Zodiac sequence."
+      ]
+    },
+    "runtime_json_identity_schema": {
+      "required_fields": [
+        "service",
+        "layer",
+        "zodiac_slot",
+        "fib_step",
+        "why"
+      ],
+      "example": {
+        "service": "WOLF-Z01-ARIES-CORE",
+        "layer": "L3-ZODIAC-GATE",
+        "zodiac_slot": "Z01-FIRE-ARIES",
+        "fib_step": 1,
+        "why": "Gate 1 (F1, Fire): ignites reflex oracle verification and SHA-256 permanence commits."
+      }
+    }
+  },
+  "forbidden_rules": [
+    {
+      "rule_id": "FORBID-001",
+      "severity": "ERROR",
+      "pattern_regex": "\\ba[e]ries\\b",
+      "case_insensitive": true,
+      "reason": "Misspelling of Zodiac Gate Z01-FIRE-ARIES.",
+      "replacement": "aries (or wolf_z01_aries for tmux sessions)",
+      "exempt_globs": [
+        "*.db",
+        "*.sqlite*",
+        ".git/*",
+        "*archive*",
+        "WOLF_TAXONOMY_CHARTER.*"
+      ]
+    },
+    {
+      "rule_id": "FORBID-002",
+      "severity": "ERROR",
+      "pattern_regex": "(wolf[-_]ares|ares[-_](core|reflex|oracle|trial))",
+      "case_insensitive": true,
+      "reason": "Greek war god ARES collides with Zodiac Gate Z01-FIRE-ARIES. Retired from active code.",
+      "replacement": "WOLF-Z01-ARIES-CORE / z01_fire_aries_*",
+      "exempt_globs": [
+        "*.db",
+        "*.sqlite*",
+        ".git/*",
+        "*archive*",
+        "WOLF_TAXONOMY_CHARTER.*",
+        "zodiac_filing_audit.py"
+      ]
+    },
+    {
+      "rule_id": "FORBID-003",
+      "severity": "WARN",
+      "pattern_regex": "bay[-_\\s]+(beta|gamma)",
+      "case_insensitive": true,
+      "reason": "Mixes Greek letters (Beta/Gamma) into L5 NATO phonetic bay labels.",
+      "replacement": "Bay Bravo / Bay Charlie (strict NATO phonetic: Alpha, Bravo, Charlie, Delta, Echo)",
+      "exempt_globs": [
+        ".git/*",
+        "*archive*",
+        "WOLF_TAXONOMY_CHARTER.*"
+      ]
+    },
+    {
+      "rule_id": "FORBID-004",
+      "severity": "ERROR",
+      "pattern_regex": "(\\.bak$|_backup\\.html$)",
+      "case_insensitive": true,
+      "reason": "Ad-hoc backup files pollute live repos; immutable snapshots belong in ~/wolf_staging_warehouse/ with UTC ISO-8601 timestamps.",
+      "replacement": "~/wolf_staging_warehouse/<scope>_archive_<YYYYMMDDTHHMMSSZ>",
+      "exempt_globs": [
+        ".git/*",
+        ".gitignore",
+        "WOLF_TAXONOMY_CHARTER.*"
+      ]
+    },
+    {
+      "rule_id": "FORBID-005",
+      "severity": "ERROR",
+      "pattern_regex": "BEGIN (RSA |OPENSSH |EC |PGP )?PRIVATE KEY",
+      "case_insensitive": false,
+      "reason": "Raw private keys are strictly forbidden in tracked repos (Z08-WATER-SCORPIO security gate).",
+      "replacement": "Store sealed inside L4 Vault via age/sops/PQC keyfile outside Git.",
+      "exempt_globs": [
+        ".git/*",
+        "WOLF_TAXONOMY_CHARTER.*"
+      ]
+    }
+  ],
+  "agent_prompt_anchor": "W.O.L.F. TAXONOMY v1.0.0: L1=wolf_ sovereign root; L2=Greek engines (Zeus, Cerberus \u2014 ARES retired); L3=Zodiac x Fibonacci gates Z01-FIRE-ARIES through Z12-WATER-PISCES; L4=Fortress spaces (Citadel, Airlock, Vault, Cave, Cortex); L5=NATO hardware/bays/CSI/PQC; L6=Commercial IP (Steel Daddies, Dark Jester Studios). Never emit ARES or A-E-R-I-E-S for Z01. Never rewrite grandfathered chain entries 1-6."
+}
