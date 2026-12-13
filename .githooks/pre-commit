@@ -1,4 +1,8 @@
 #!/usr/bin/env bash
 set -euo pipefail
 REPO_ROOT="$(git rev-parse --show-toplevel)"
+ZODIAC_AUDIT="$(find "$HOME" -maxdepth 2 -name "zodiac_filing_audit.py" 2>/dev/null | head -n 1)"
+if [ -n "$ZODIAC_AUDIT" ] && [ -f "$ZODIAC_AUDIT" ]; then
+  python3 "$ZODIAC_AUDIT" --audit-only
+fi
 exec python3 "$REPO_ROOT/wolf_federation_gate.py" --mode staged
