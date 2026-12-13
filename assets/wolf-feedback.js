@@ -3,7 +3,7 @@
   "use strict";
 
   const INGRESS_URL =
-    "https://script.google.com/macros/s/AKfycbxntmY2p6dzEwL-_Spt8f7Gwuq5ojaGdLvtTJEe3vdQTa13zpmMO99ZQrD03fOXC9GV/exec";
+    "https://script.google.com/macros/s/AKfycbzq22Umx3ZfbYHN_tZHP6of1dY5oLG5Av_ZwB8J8qgNZt3ZNuwQ4bbBm74ZTG1zMq3-Gw/exec";
   const QUEUE_KEY = "wolf_feedback_queue_v1";
   const COOLDOWN_KEY = "wolf_feedback_last_ts";
   const LANG_KEY = "wolf_lang_v1";
