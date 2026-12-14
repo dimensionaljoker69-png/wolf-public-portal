@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <!-- 🌀🧬🙃☯️🫠🧬🌀#I8A🍎 -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>W.O.L.F. Global Sanctuary — Save All Life First</title>
+  <style>
+    :root {
+      --bg: #080b0e;
+      --panel: #0d1319;
+      --green: #479c74;
+      --green-deep: #2f6f52;
+      --teal: #4a6f8a;
+      --gold: #b59038;
+      --crimson: #8c1d24;
+      --text: #e2ebf2;
+      --muted: #93a6b7;
+      --border: rgba(74, 111, 138, 0.35);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; padding: 0;
+      background: var(--bg); color: var(--text);
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      line-height: 1.55;
+    }
+    .topbar {
+      position: sticky; top: 0; z-index: 50;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 10px; padding: 12px 16px;
+      background: rgba(8, 11, 14, 0.95); border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(8px);
+    }
+    .brand { font-weight: 800; color: var(--gold); letter-spacing: 0.05em; font-size: 0.95rem; }
+    .top-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+    .btn {
+      min-height: 44px; padding: 9px 15px; border-radius: 8px;
+      border: 1px solid var(--border); background: #111820; color: var(--text);
+      font-weight: 700; font-size: 0.85rem; text-decoration: none; cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center;
+    }
+    .btn-green { background: #13281f; border-color: var(--green); color: #dcf5e8; }
+    .btn-gold { background: #261e0f; border-color: var(--gold); color: #f6e6be; }
+    .btn-exit { background: #2b0d10; border-color: var(--crimson); color: #ffd4d7; }
+
+    .container { max-width: 1080px; margin: 0 auto; padding: 18px 16px 48px 16px; }
+    .hero-creed {
+      padding: 22px; border-radius: 14px;
+      background: linear-gradient(135deg, #171012 0%, #0b1613 100%);
+      border: 1px solid var(--gold); margin-bottom: 20px;
+    }
+    .pill {
+      display: inline-block; padding: 4px 11px; border-radius: 999px;
+      background: rgba(47, 111, 82, 0.28); border: 1px solid var(--green);
+      color: #d6f3e4; font-size: 0.74rem; font-weight: 800; letter-spacing: 0.06em;
+    }
+    h1 { margin: 10px 0 8px 0; font-size: 1.65rem; color: var(--gold); }
+    h2 { margin: 0 0 10px 0; font-size: 1.2rem; color: var(--green); }
+    .grid-3 {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 14px; margin-bottom: 20px;
+    }
+    .card {
+      background: var(--panel); border: 1px solid var(--border);
+      border-radius: 12px; padding: 16px;
+    }
+    .card.urgent { border-color: var(--crimson); background: #130c0e; }
+    .hotline-num {
+      display: inline-block; margin-top: 8px; padding: 8px 12px;
+      border-radius: 8px; background: #1b1214; border: 1px solid var(--crimson);
+      color: #ffd7da; font-weight: 800; text-decoration: none; font-size: 0.95rem;
+    }
+    .hotline-num.safe { background: #11221b; border-color: var(--green); color: #d8f5e6; }
+    .filter-bar { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
+    .filter-bar input, .filter-bar select {
+      flex: 1 1 220px; min-height: 46px; padding: 10px 14px;
+      border-radius: 8px; border: 1px solid var(--teal);
+      background: #080b0e; color: var(--text); font-size: 16px;
+    }
+    .entry {
+      padding: 12px 14px; border-radius: 10px; background: #090e13;
+      border: 1px solid rgba(74, 111, 138, 0.28); margin-bottom: 10px;
+    }
+    .entry-head {
+      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px;
+      margin-bottom: 4px;
+    }
+    .entry-title { font-weight: 800; color: var(--gold); }
+    .entry-cat {
+      font-size: 0.72rem; font-weight: 700; padding: 2px 8px; border-radius: 999px;
+      background: rgba(74, 111, 138, 0.22); border: 1px solid var(--teal);
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="brand">W.O.L.F. GLOBAL SANCTUARY // SAVE ALL LIFE</div>
+    <div class="top-actions">
+      <a class="btn btn-exit" href="tel:911">Emergency: 911</a>
+      <a class="btn btn-green" href="offline-ark/WOLF_Offline_Life_Saving_Ark.html" download="WOLF_Offline_Life_Saving_Ark.html">Download Offline Ark</a>
+      <a class="btn btn-gold" href="index.html">Portal Home</a>
+      <button class="btn btn-exit" id="btn-quick-exit" type="button" title="Immediately leave this page">Quick Exit</button>
+    </div>
+  </div>
+
+  <div class="container">
+    <section class="hero-creed">
+      <span class="pill">PRIORITY ONE // ZERO LOCATION TRACKING // FREE &amp; CONFIDENTIAL</span>
+      <h1>Save All Life First — No One Walks Through the Dark Alone</h1>
+      <p style="margin:0 0 10px 0;font-size:1rem;">
+        Every human life is sacred. Every child and every adult—anywhere in the world, at any hour—deserves immediate protection, mental health support, shelter, and life-saving knowledge. This sanctuary collects zero location data and asks zero permissions on arrival.
+      </p>
+      <p style="margin:0;font-size:0.86rem;color:var(--muted);">
+        Safety Note: If someone unsafe is nearby, tap <strong>Quick Exit</strong> in the top corner at any moment to switch immediately to a neutral weather forecast page.
+      </p>
+    </section>
+
+    <section class="grid-3" aria-label="Immediate Lifelines">
+      <div class="card urgent">
+        <h2>Child Safety &amp; Youth Protection</h2>
+        <p style="margin:0;font-size:0.9rem;color:var(--muted);">
+          Confidential 24/7 help for children, teens, and anyone protecting a child from abuse, neglect, or danger.
+        </p>
+        <a class="hotline-num" href="tel:18004224453">US/CA Childhelp: 1-800-422-4453</a>
+        <div style="margin-top:6px;font-size:0.82rem;color:var(--muted);">EU Child Helpline: <strong>116 111</strong> | UK Childline: <strong>0800 1111</strong> | India: <strong>1098</strong></div>
+      </div>
+
+      <div class="card urgent">
+        <h2>Mental Health &amp; Crisis Support</h2>
+        <p style="margin:0;font-size:0.9rem;color:var(--muted);">
+          Free, judgment-free support if you are overwhelmed, grieving, or thinking about ending your life.
+        </p>
+        <a class="hotline-num" href="tel:988">Call or Text 988 (US &amp; Canada)</a>
+        <div style="margin-top:6px;font-size:0.82rem;color:var(--muted);">Text <strong>HOME</strong> to <strong>741741</strong> | UK: <strong>116 123</strong> | AU: <strong>13 11 14</strong></div>
+      </div>
+
+      <div class="card">
+        <h2>Offline Life-Saving Ark &amp; Wiki</h2>
+        <p style="margin:0;font-size:0.9rem;color:var(--muted);">
+          Save our standalone medical, first-aid, overdose, and worldwide crisis manual directly to your device for offline emergencies.
+        </p>
+        <a class="hotline-num safe" href="offline-ark/WOLF_Offline_Life_Saving_Ark.html" download="WOLF_Offline_Life_Saving_Ark.html">Save Offline Survival HTML</a>
+        <div style="margin-top:6px;font-size:0.82rem;color:var(--muted);">Also compatible with <strong>Kiwix</strong> offline WikiMed &amp; Wikipedia ZIM packs.</div>
+      </div>
+    </section>
+
+    <section class="card" style="margin-bottom:20px;">
+      <h2>Worldwide Crisis, Child Protection &amp; Aid Directory</h2>
+      <p style="margin:0 0 12px 0;font-size:0.9rem;color:var(--muted);">
+        Search by country, state, or need. Universal emergency number <strong>112</strong> (or <strong>911</strong> / <strong>999</strong>) works on mobile phones across most countries even without active service.
+      </p>
+      <div class="filter-bar">
+        <input id="dir-search" type="text" placeholder="Search country, state, or helpline (e.g. Georgia, Child, UK, Mexico, India)..." />
+        <select id="dir-cat">
+          <option value="ALL">All Categories</option>
+          <option value="CHILD">Child &amp; Youth Safety</option>
+          <option value="MENTAL">Mental Health &amp; Crisis</option>
+          <option value="SHELTER">Domestic Violence &amp; Shelter</option>
+          <option value="GLOBAL">Emergency &amp; International</option>
+        </select>
+      </div>
+      <div id="dir-results"></div>
+    </section>
+
+    <section class="card">
+      <h2>Offline Knowledge Vault (Kiwix &amp; ZIM Field Packs)</h2>
+      <p style="margin:0 0 10px 0;font-size:0.9rem;color:var(--muted);">
+        When storms, blackouts, or network outages hit, offline knowledge saves lives. Pair the downloadable W.O.L.F. Offline Ark above with free open-source Kiwix archives:
+      </p>
+      <div class="grid-3" style="margin-bottom:0;">
+        <div class="entry">
+          <div class="entry-title">1. W.O.L.F. Offline Ark (HTML)</div>
+          <div style="font-size:0.85rem;color:var(--muted);">Instant single-file first aid, CPR, bleeding control, Naloxone guide, and global numbers. Opens in any browser offline.</div>
+        </div>
+        <div class="entry">
+          <div class="entry-title">2. WikiMed Offline Encyclopedia</div>
+          <div style="font-size:0.85rem;color:var(--muted);">Full offline medical reference via <a href="https://library.kiwix.org" target="_blank" rel="noopener noreferrer" style="color:var(--green);">library.kiwix.org</a> for Android, iOS, Windows, and Linux.</div>
+        </div>
+        <div class="entry">
+          <div class="entry-title">3. Disaster &amp; Survival ZIM Packs</div>
+          <div style="font-size:0.85rem;color:var(--muted);">Download Ready.gov emergency preparedness and Wikipedia offline packs onto a spare SD card or phone.</div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    (function () {
+      document.getElementById("btn-quick-exit").addEventListener("click", function () {
+        window.location.replace("https://www.weather.gov");
+      });
+
+      const ENTRIES = [
+        { title: "United States — Childhelp National Child Abuse Hotline", cat: "CHILD", detail: "Call or text 1-800-422-4453 (24/7, free, confidential, 170+ languages) or visit childhelphotline.org." },
+        { title: "United States & Canada — 988 Suicide & Crisis Lifeline", cat: "MENTAL", detail: "Call or text 988 (24/7, free, confidential) or chat at 988lifeline.org." },
+        { title: "United States — National Domestic Violence & Shelter Hotline", cat: "SHELTER", detail: "Call 1-800-799-7233 or text START to 88788 for confidential shelter and safety planning." },
+        { title: "United States — National Runaway Safeline (Youth)", cat: "CHILD", detail: "Call or text 1-800-786-2929 (24/7 confidential support and safe transport resources for youth)." },
+        { title: "Georgia (USA) — Regional Crisis & Community Aid Anchor", cat: "SHELTER", detail: "Georgia Crisis & Access Line (GCAL): 1-800-715-4225 | Statewide Shelter & Community Aid: Dial 211 (United Way Georgia)." },
+        { title: "Canada — Kids Help Phone", cat: "CHILD", detail: "Call 1-800-668-6868 or text CONNECT to 686868 (24/7 bilingual youth support)." },
+        { title: "United Kingdom — Childline & NSPCC", cat: "CHILD", detail: "Under 19: Call 0800 1111 | Adults concerned about a child: Call 0808 800 5000 | Emergency: 999 / 112." },
+        { title: "United Kingdom & Ireland — Samaritans", cat: "MENTAL", detail: "Call 116 123 (24/7 free emotional support across UK and Republic of Ireland)." },
+        { title: "European Union — Pan-European Child & Emergency Lines", cat: "GLOBAL", detail: "Emergency: 112 | Child Helpline across EU states: 116 111 | Missing Children: 116 000 | Emotional Support: 116 123." },
+        { title: "Australia — Kids Helpline & Lifeline", cat: "CHILD", detail: "Kids Helpline (ages 5-25): 1800 55 1800 | Lifeline Crisis: 13 11 14 | Emergency: 000." },
+        { title: "New Zealand — What's Up & 1737", cat: "CHILD", detail: "What's Up Youth Helpline: 0800 942 8787 | Need to Talk: Call or text 1737 | Emergency: 111." },
+        { title: "Mexico — Línea de la Vida & Emergency", cat: "MENTAL", detail: "Emergency: 911 | Línea de la Vida: 800 911 2000 | Consejo Ciudadano: 55 5533 5533." },
+        { title: "Brazil — Disque 100 & CVV", cat: "CHILD", detail: "Disque 100 (Child & Human Rights Protection): Dial 100 | CVV Crisis Support: Dial 188 | Emergency: 190 / 192." },
+        { title: "India — Childline 1098 & Tele-MANAS", cat: "CHILD", detail: "Childline India: 1098 | Tele-MANAS Mental Health: 14416 | Emergency: 112." },
+        { title: "Japan — Child Guidance 189 & TELL Lifeline", cat: "CHILD", detail: "Child Abuse Consultation: 189 | TELL English Lifeline: 03-5774-0992 | Emergency: 110 / 119." },
+        { title: "South Africa — Childline 116 & SADAG", cat: "CHILD", detail: "Childline South Africa: 116 | SADAG Suicide Crisis: 0800 567 567 | Emergency: 10111 / 112." },
+        { title: "Kenya — Childline Kenya 116", cat: "CHILD", detail: "Toll-free 24/7 child protection and counseling: Dial 116 | Emergency: 999 / 112." },
+        { title: "Worldwide Directory — Find A Helpline & Child Helpline International", cat: "GLOBAL", detail: "Verified local crisis lines in 130+ countries at findahelpline.com and childhelplineinternational.org." }
+      ];
+
+      const resultsEl = document.getElementById("dir-results");
+      const searchEl = document.getElementById("dir-search");
+      const catEl = document.getElementById("dir-cat");
+
+      function render() {
+        const q = (searchEl.value || "").trim().toLowerCase();
+        const cat = catEl.value;
+        resultsEl.innerHTML = "";
+        ENTRIES.filter(item => {
+          const catOk = cat === "ALL" || item.cat === cat;
+          const textOk = !q || item.title.toLowerCase().includes(q) || item.detail.toLowerCase().includes(q);
+          return catOk && textOk;
+        }).forEach(item => {
+          const div = document.createElement("div");
+          div.className = "entry";
+          div.innerHTML =
+            '<div class="entry-head"><span class="entry-title">' + item.title + '</span><span class="entry-cat">' + item.cat + '</span></div>' +
+            '<div style="font-size:0.88rem;color:#dce6ee;">' + item.detail + '</div>';
+          resultsEl.appendChild(div);
+        });
+      }
+
+      searchEl.addEventListener("input", render);
+      catEl.addEventListener("change", render);
+      render();
+    })();
+  </script>
+  <script src="assets/wolf_human_loop.js"></script>
+<script src="/assets/wolf_human_loop.js" defer></script>
+</body>
+</html>
