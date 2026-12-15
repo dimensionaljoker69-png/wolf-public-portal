@@ -1,0 +1,18 @@
+{
+  "ledger": "W.O.L.F. Sky Sentinel Discovery Credits",
+  "steward": "Dimensional Joker",
+  "updated_at": "2026-12-15T07:45:15Z",
+  "entries": [
+    {
+      "id": "DISC-2026-0001",
+      "title": "3+1 Interior Dome Horizon Calibration",
+      "finder": "Dimensional Joker",
+      "co_credit": "W.O.L.F. Sky Sentinel",
+      "category": "CALIBRATION",
+      "azimuth_deg": 180.0,
+      "elevation_deg": 45.0,
+      "observed_utc": "2026-12-15T07:45:15Z",
+      "notes": "Baseline interior dome optical & telemetry alignment."
+    }
+  ]
+}
