@@ -192,3 +192,128 @@
     mount();
   }
 })();
+
+/* WOLF_UNIVERSAL_LIFELINE_FAILOVER_V1 */
+(() => {
+  if (window.__wolfLifelineFailoverLoaded) return;
+  window.__wolfLifelineFailoverLoaded = true;
+
+  const inAppsSubdir = window.location.pathname.includes("/apps/");
+  const rootPrefix = inAppsSubdir ? "../../" : "";
+
+  const LIFELINES = [
+    { cat: "IMMEDIATE EMERGENCY", label: "Call 911 (US/CA Emergency)", href: "tel:911", detail: "Police, Fire, Ambulance — 24/7 Immediate Dispatch" },
+    { cat: "IMMEDIATE EMERGENCY", label: "Call 112 (Global Emergency)", href: "tel:112", detail: "International Emergency Services — 24/7" },
+    { cat: "CRISIS & MENTAL HEALTH", label: "Call 988 Suicide & Crisis Lifeline", href: "tel:988", detail: "Free, confidential 24/7 voice support (Press 1 for Veterans)" },
+    { cat: "CRISIS & MENTAL HEALTH", label: "Text 988 Lifeline (SMS)", href: "sms:988", detail: "24/7 confidential text crisis support" },
+    { cat: "CRISIS & MENTAL HEALTH", label: "Text HOME to 741741", href: "sms:741741", detail: "Crisis Text Line — 24/7 free SMS counselor" },
+    { cat: "ESSENTIAL NEEDS & SHELTER", label: "Call 211 Community & Shelter Line", href: "tel:211", detail: "24/7 housing, food, utilities, healthcare & local relief" },
+    { cat: "ESSENTIAL NEEDS & SHELTER", label: "211.org Online Resource Finder", href: "https://www.211.org/", detail: "Search local shelter, food banks, and emergency aid" },
+    { cat: "SAFETY & DOMESTIC ABUSE", label: "Call 1-800-799-7233 (Domestic Violence)", href: "tel:18007997233", detail: "24/7 confidential safety planning & safe shelter routing" },
+    { cat: "SUBSTANCE & RECOVERY", label: "Call 1-800-662-4357 (SAMHSA)", href: "tel:18006624357", detail: "24/7 treatment referral & mental health support" },
+    { cat: "MEDICAL & POISON", label: "Call 1-800-222-1222 (Poison Control)", href: "tel:18002221222", detail: "24/7 emergency toxicology & exposure guidance" },
+    { cat: "DISASTER RELIEF", label: "Call 1-800-985-5990 (Disaster Distress)", href: "tel:18009855990", detail: "24/7 crisis counseling for natural or human disasters" },
+    { cat: "WORLDWIDE DIRECTORY", label: "Find A Helpline (130+ Countries)", href: "https://findahelpline.com/", detail: "Free, confidential local crisis lines worldwide" },
+    { cat: "OFFLINE & NODE SANCTUARY", label: "Priority One Sanctuary Hub", href: rootPrefix + "sanctuary.html", detail: "Direct local protection & sanctuary protocols" },
+    { cat: "OFFLINE & NODE SANCTUARY", label: "Offline Life-Saving Ark", href: rootPrefix + "WOLF_Offline_Life_Saving_Ark.html", detail: "Self-contained offline emergency & medical reference" },
+    { cat: "OFFLINE & NODE SANCTUARY", label: "Guardian Beacon Mesh", href: rootPrefix + "apps/guardian_beacon/index.html", detail: "Local node beacon status & emergency routing" }
+  ];
+
+  function hardenLinks(scope) {
+    (scope || document).querySelectorAll('a[href^="http"]').forEach((a) => {
+      a.setAttribute("rel", "noopener noreferrer");
+      if (!a.getAttribute("target")) a.setAttribute("target", "_blank");
+    });
+  }
+
+  function mountFailoverDrawer() {
+    if (document.getElementById("wolf-lifeline-failover-wrap")) return;
+
+    const wrap = document.createElement("div");
+    wrap.id = "wolf-lifeline-failover-wrap";
+    wrap.style.cssText = "position:fixed;bottom:14px;right:14px;z-index:2147483646;font-family:system-ui,-apple-system,sans-serif;max-width:calc(100vw - 28px);";
+
+    const toggleBtn = document.createElement("button");
+    toggleBtn.type = "button";
+    toggleBtn.id = "wolf-lifeline-toggle";
+    toggleBtn.textContent = "24/7 Help & Failover Lines";
+    toggleBtn.setAttribute("aria-expanded", "false");
+    toggleBtn.style.cssText = "padding:10px 14px;border-radius:999px;border:2px solid #38bdf8;background:#09111e;color:#f8fafc;font-weight:700;font-size:0.9rem;cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,0.55);";
+
+    const panel = document.createElement("aside");
+    panel.id = "wolf-lifeline-panel";
+    panel.setAttribute("aria-label", "24/7 Universal Help and Failover Directory");
+    panel.style.cssText = "display:none;margin-bottom:10px;width:360px;max-width:calc(100vw - 28px);max-height:72vh;overflow-y:auto;padding:14px;border-radius:12px;border:1px solid #38bdf8;background:#070d17;color:#e2e8f0;box-shadow:0 12px 32px rgba(0,0,0,0.75);";
+
+    const header = document.createElement("div");
+    header.style.cssText = "display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;border-bottom:1px solid #1e293b;padding-bottom:8px;";
+
+    const title = document.createElement("strong");
+    title.textContent = "Immediate Help & Failover Lines";
+    title.style.cssText = "color:#38bdf8;font-size:1rem;";
+
+    const closeBtn = document.createElement("button");
+    closeBtn.type = "button";
+    closeBtn.textContent = "Close";
+    closeBtn.style.cssText = "padding:4px 10px;border-radius:6px;border:1px solid #334155;background:#0f172a;color:#cbd5e1;cursor:pointer;font-size:0.8rem;";
+
+    header.appendChild(title);
+    header.appendChild(closeBtn);
+    panel.appendChild(header);
+
+    const notice = document.createElement("p");
+    notice.textContent = "Zero tracking or logging. If the direct operator line or Meet room is busy or offline, use any 24/7 line below immediately:";
+    notice.style.cssText = "margin:0 0 10px 0;font-size:0.82rem;color:#94a3b8;line-height:1.35;";
+    panel.appendChild(notice);
+
+    const list = document.createElement("div");
+    list.style.cssText = "display:grid;gap:8px;";
+
+    LIFELINES.forEach((item) => {
+      const card = document.createElement("a");
+      card.href = item.href;
+      if (item.href.startsWith("http")) {
+        card.target = "_blank";
+        card.rel = "noopener noreferrer";
+      }
+      card.style.cssText = "display:block;padding:9px 11px;border-radius:8px;border:1px solid #1e293b;background:#0f172a;text-decoration:none;color:#f8fafc;";
+
+      const badge = document.createElement("div");
+      badge.textContent = item.cat;
+      badge.style.cssText = "font-size:0.7rem;font-weight:700;letter-spacing:0.04em;color:#38bdf8;margin-bottom:2px;";
+
+      const lbl = document.createElement("div");
+      lbl.textContent = item.label;
+      lbl.style.cssText = "font-weight:700;font-size:0.9rem;color:#f8fafc;";
+
+      const det = document.createElement("div");
+      det.textContent = item.detail;
+      det.style.cssText = "font-size:0.78rem;color:#cbd5e1;margin-top:2px;";
+
+      card.appendChild(badge);
+      card.appendChild(lbl);
+      card.appendChild(det);
+      list.appendChild(card);
+    });
+
+    panel.appendChild(list);
+    wrap.appendChild(panel);
+    wrap.appendChild(toggleBtn);
+    document.body.appendChild(wrap);
+
+    function setOpen(open) {
+      panel.style.display = open ? "block" : "none";
+      toggleBtn.setAttribute("aria-expanded", open ? "true" : "false");
+    }
+
+    toggleBtn.addEventListener("click", () => setOpen(panel.style.display === "none"));
+    closeBtn.addEventListener("click", () => setOpen(false));
+    hardenLinks(document);
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", mountFailoverDrawer);
+  } else {
+    mountFailoverDrawer();
+  }
+})();
