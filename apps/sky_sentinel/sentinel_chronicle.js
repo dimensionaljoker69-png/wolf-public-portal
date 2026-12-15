@@ -206,9 +206,9 @@
     const cardsHtml = state.discoveries.map((d) => `
       <div class="wolf-disc-card">
         <div><strong>${d.title}</strong> [${d.category || "SKY"}]</div>
-        <div>Finder: <strong>${d.finder}</strong> | Co-Credit: ${d.co_credit || "Dimensional Joker"}</div>
-        <div>AZ ${d.azimuth_deg ?? 0}° • EL ${d.elevation_deg ?? 0}° • ${d.observed_utc || ""}</div>
-        <div style="color:#94a3b8;margin-top:3px;">${d.notes || ""}</div>
+        <div>Discovered by: <strong>${d.finder}</strong></div>
+        <div style="color:#94a3b8;font-size:11px;">Instrument: ${d.instrument || "W.O.L.F. Sky Sentinel"} • AZ ${d.azimuth_deg ?? 0}° • EL ${d.elevation_deg ?? 0}° • ${d.observed_utc || ""}</div>
+        <div style="color:#cbd5e1;margin-top:3px;">${d.notes || ""}</div>
       </div>
     `).join("");
 
@@ -219,7 +219,7 @@
       </div>
       ${cardsHtml}
       <form class="wolf-disc-form" id="wolf-disc-form">
-        <strong>Log New Discovery Credit</strong>
+        <strong>Log Discovery (100% Finder Credit)</strong>
         <label>Object / Event Title
           <input type="text" name="title" required value="" />
         </label>
@@ -261,7 +261,7 @@
         id: `DISC-${new Date().getUTCFullYear()}-${String(state.discoveries.length + 1).padStart(4, "0")}`,
         title: String(fd.get("title") || "").trim(),
         finder: String(fd.get("finder") || "").trim(),
-        co_credit: "Dimensional Joker (W.O.L.F. Sky Sentinel)",
+        instrument: "W.O.L.F. Sky Sentinel",
         category: String(fd.get("category") || "SKY"),
         azimuth_deg: Number(fd.get("azimuth") || 0),
         elevation_deg: Number(fd.get("elevation") || 0),
@@ -276,9 +276,9 @@
       const serialized = JSON.stringify(entry, null, 2);
       try {
         await navigator.clipboard.writeText(serialized);
-        fb.textContent = `Staged ${entry.id} and copied JSON to clipboard for discoveries.json.`;
+        fb.textContent = `Staged ${entry.id} for ${entry.finder} and copied JSON to clipboard.`;
       } catch (_) {
-        fb.textContent = `Staged ${entry.id} in session ledger.`;
+        fb.textContent = `Staged ${entry.id} for ${entry.finder} in session ledger.`;
       }
     };
   }
