@@ -1,0 +1,34 @@
+{
+  "hub": "W.O.L.F. Global Logistics & Multi-Sector Exchange",
+  "operator": "Steel Daddies & More / W.O.L.F. OS",
+  "updated_utc": "2026-12-15T18:55:15Z",
+  "total_open": 1,
+  "corridors": [
+    "WORLDWIDE",
+    "NATIONWIDE",
+    "NW-GA"
+  ],
+  "sectors": [
+    "LOGISTICS",
+    "SUPPLY",
+    "TREE-ARBORIST",
+    "SHORING",
+    "CLEANING",
+    "CONSTRUCTION",
+    "OPEN-EXCHANGE"
+  ],
+  "listings": [
+    {
+      "id": 1,
+      "status": "OPEN",
+      "title": "Framing & Site Prep Crew",
+      "company": "Steel Daddies & More",
+      "role": "open-exchange",
+      "location": "Acworth, GA",
+      "corridor": "NW-GA / NATIONWIDE",
+      "pay": "Direct rate",
+      "scope": "NATIONWIDE",
+      "sector": "CONSTRUCTION"
+    }
+  ]
+}
