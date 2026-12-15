@@ -9,5 +9,4 @@ node_modules/
 old_site_dump/
 *.db
 .bak/
-*.bak
-*_backup.html
+OPERATION_TORCH*
