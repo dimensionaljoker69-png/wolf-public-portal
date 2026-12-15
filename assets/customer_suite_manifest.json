@@ -1,0 +1,100 @@
+{
+  "hub": "W.O.L.F. Multi-Business HTTPS Customer Suite",
+  "primary_domain": "https://warriorsoflightbeastmode.com",
+  "operator": "Anandaji Shaffer (Dimensional Joker) \u2014 Steel Daddies & More / W.O.L.F. OS",
+  "prime_directive": "All life is paramount \u2014 every commercial and technical lane reinforces human safety.",
+  "updated_utc": "2026-12-15T19:27:24Z",
+  "services": [
+    {
+      "id": "zeus",
+      "name": "Zeus",
+      "repo": "Zeus",
+      "legacy": "wolf-public-portal",
+      "role": "Primary HTTPS Customer Gateway & Global Exchange",
+      "route": "index.html",
+      "tier": "PUBLIC_HUB",
+      "present": true,
+      "stale_refs": [
+        "WOLF_TAXONOMY_CHARTER.json",
+        "telemetry/wolf_cbom_20261211T040644Z.json"
+      ]
+    },
+    {
+      "id": "hephaestus",
+      "name": "Hephaestus",
+      "repo": "Hephaestus",
+      "legacy": "MACH8-WOLF-BIM-Engine",
+      "role": "Industrial BIM, Structural Shoring & Heavy Piping Engine",
+      "route": "logistics.html",
+      "tier": "CUSTOMER_PORTAL",
+      "present": true,
+      "stale_refs": []
+    },
+    {
+      "id": "hermes",
+      "name": "Hermes",
+      "repo": "Hermes",
+      "legacy": "Profile",
+      "role": "Verified Credentials, Executive Portfolio & Identity",
+      "route": "executive_portfolio.html",
+      "tier": "CUSTOMER_PORTAL",
+      "present": true,
+      "stale_refs": []
+    },
+    {
+      "id": "athena",
+      "name": "Athena",
+      "repo": "Athena",
+      "legacy": "wolf-ide",
+      "role": "Cloud Browser IDE & Customer-Approved App Builder",
+      "route": "https://ide.warriorsoflightbeastmode.com",
+      "tier": "CUSTOMER_PORTAL",
+      "present": true,
+      "stale_refs": []
+    },
+    {
+      "id": "argus",
+      "name": "Argus",
+      "repo": "Argus",
+      "legacy": "wolf-overwatch",
+      "role": "Public Telemetry, Environmental & Uptime Monitor",
+      "route": "apps/sky_sentinel/index.html",
+      "tier": "CUSTOMER_PORTAL",
+      "present": true,
+      "stale_refs": []
+    },
+    {
+      "id": "apollo",
+      "name": "Apollo",
+      "repo": "Apollo",
+      "legacy": "wolf-tactical-grid",
+      "role": "Nationwide & Worldwide Logistics and Geofenced Dispatch",
+      "route": "logistics.html",
+      "tier": "CUSTOMER_PORTAL",
+      "present": true,
+      "stale_refs": []
+    },
+    {
+      "id": "hestia",
+      "name": "Hestia",
+      "repo": "Hestia",
+      "legacy": "simple-calculator",
+      "role": "Instant Job Costing, Material & Quote Estimator",
+      "route": "marketplace.html",
+      "tier": "CUSTOMER_PORTAL",
+      "present": true,
+      "stale_refs": []
+    },
+    {
+      "id": "overwatch",
+      "name": "Overwatch",
+      "repo": "Overwatch",
+      "legacy": "wolf-overwatch-admin",
+      "role": "Admin-Only Command & Security Operations",
+      "route": "ADMIN_RESTRICTED",
+      "tier": "ADMIN_ONLY",
+      "present": true,
+      "stale_refs": []
+    }
+  ]
+}
