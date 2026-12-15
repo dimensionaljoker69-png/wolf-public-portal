@@ -1,0 +1,122 @@
+{
+  "entity": "W.O.L.F. Guardian Beacon",
+  "domain_isolation": "STANDALONE_PUBLIC_SAFETY_ENTITY",
+  "updated_utc": "2026-12-15T05:54:48Z",
+  "hotlines": [
+    {
+      "name": "National Human Trafficking Hotline (24/7)",
+      "phone": "1-888-373-7888",
+      "tel": "tel:+18883737888",
+      "sms": "sms:233733?body=BEFREE",
+      "sms_label": "Text BEFREE to 233733",
+      "url": "https://humantraffickinghotline.org/en/chat"
+    },
+    {
+      "name": "NCMEC 24-Hour Missing & Exploited Children Hotline",
+      "phone": "1-800-843-5678",
+      "tel": "tel:+18008435678",
+      "sms": "",
+      "sms_label": "CyberTipline Online Report",
+      "url": "https://report.cybertip.org/"
+    },
+    {
+      "name": "Childhelp National Child Abuse Hotline",
+      "phone": "1-800-422-4453",
+      "tel": "tel:+18004224453",
+      "sms": "sms:+18004224453",
+      "sms_label": "Call or Text 1-800-422-4453",
+      "url": "https://www.childhelphotline.org/"
+    },
+    {
+      "name": "FBI Tips & Immediate Danger Dispatch",
+      "phone": "1-800-225-5324",
+      "tel": "tel:+18002255324",
+      "sms": "",
+      "sms_label": "Submit Tip to FBI",
+      "url": "https://tips.fbi.gov/"
+    }
+  ],
+  "alerts": [
+    {
+      "source": "NCMEC_GA",
+      "source_label": "NCMEC Georgia Missing Children",
+      "corridor": "GA / I-20 / I-75 / I-85",
+      "title": ": Ransom Ruffcorn (AZ)",
+      "summary": "Ransom Ruffcorn, Age Now: 5, Missing: 11/18/2024. Missing From Laveen, AZ. ANYONE HAVING INFORMATION SHOULD CONTACT: Maricopa County Sheriff's Office (Arizona) 1-602-876-1011 .",
+      "official_url": "http://www.missingkids.org/poster/NCMC/2037692/2",
+      "published": "Tue, 29 Sep 2026 12:00:00 EDT"
+    },
+    {
+      "source": "NCMEC_GA",
+      "source_label": "NCMEC Georgia Missing Children",
+      "corridor": "GA / I-20 / I-75 / I-85",
+      "title": ": Jepsen Ruffcorn (AZ)",
+      "summary": "Jepsen Ruffcorn, Age Now: 3, Missing: 11/18/2024. Missing From Laveen, AZ. ANYONE HAVING INFORMATION SHOULD CONTACT: Maricopa County Sheriff's Office (Arizona) 1-602-876-1011 .",
+      "official_url": "http://www.missingkids.org/poster/NCMC/2037692/1",
+      "published": "Tue, 29 Sep 2026 12:00:00 EDT"
+    },
+    {
+      "source": "NCMEC_GA",
+      "source_label": "NCMEC Georgia Missing Children",
+      "corridor": "GA / I-20 / I-75 / I-85",
+      "title": ": Jacob Pritchett (NY)",
+      "summary": "Jacob Pritchett, Age Now: 12, Missing: 06/01/2025. Missing From BROOKLYN, NY. ANYONE HAVING INFORMATION SHOULD CONTACT: New York City Police Department (New York) 1-718-495-5425.",
+      "official_url": "http://www.missingkids.org/poster/NCMC/2063428/1",
+      "published": "Tue, 28 Jul 2026 12:00:00 EDT"
+    },
+    {
+      "source": "NCMEC_GA",
+      "source_label": "NCMEC Georgia Missing Children",
+      "corridor": "GA / I-20 / I-75 / I-85",
+      "title": ": Genesis Reid (AL)",
+      "summary": "Genesis Reid, Age Now: 3, Missing: 02/16/2026. Missing From ENTERPRISE, AL. ANYONE HAVING INFORMATION SHOULD CONTACT: Enterprise Police Department (Alabama) 1-334-347-2222.",
+      "official_url": "http://www.missingkids.org/poster/NCMC/2079098/1",
+      "published": "Wed, 04 Mar 2026 12:00:00 EST"
+    },
+    {
+      "source": "NCMEC_GA",
+      "source_label": "NCMEC Georgia Missing Children",
+      "corridor": "GA / I-20 / I-75 / I-85",
+      "title": ": Jonathan Lyman (FL)",
+      "summary": "Jonathan Lyman, Age Now: 18, Missing: 07/05/2025. Missing From Defuniak Springs, FL. ANYONE HAVING INFORMATION SHOULD CONTACT: Covington County Sheriff's Office (Alabama) 1-334-428-2641 .",
+      "official_url": "http://www.missingkids.org/poster/NCMC/2055448/1",
+      "published": "Thu, 26 Feb 2026 12:00:00 EST"
+    },
+    {
+      "source": "NCMEC_GA",
+      "source_label": "NCMEC Georgia Missing Children",
+      "corridor": "GA / I-20 / I-75 / I-85",
+      "title": ": Maryuri Gomez Marquez (TX)",
+      "summary": "Maryuri Gomez Marquez, Age Now: 16, Missing: 12/27/2025. Missing From PLAINS, TX. ANYONE HAVING INFORMATION SHOULD CONTACT: Yoakum County Sheriff's Office (Texas) 1-806-456-2377.",
+      "official_url": "http://www.missingkids.org/poster/NCMC/2072921/1",
+      "published": "Tue, 03 Feb 2026 12:00:00 EST"
+    },
+    {
+      "source": "NCMEC_GA",
+      "source_label": "NCMEC Georgia Missing Children",
+      "corridor": "GA / I-20 / I-75 / I-85",
+      "title": ": Rachelle Fischer (ID)",
+      "summary": "Rachelle Fischer, Age Now: 17, Missing: 06/22/2025. Missing From MONTEVIEW, ID. ANYONE HAVING INFORMATION SHOULD CONTACT: Jefferson County Sherriff's Office (Idaho) 1-208-745-9210.",
+      "official_url": "http://www.missingkids.org/poster/NCMC/2054387/2",
+      "published": "Mon, 23 Jun 2025 12:00:00 EDT"
+    },
+    {
+      "source": "NCMEC_GA",
+      "source_label": "NCMEC Georgia Missing Children",
+      "corridor": "GA / I-20 / I-75 / I-85",
+      "title": ": Allen Fischer (ID)",
+      "summary": "Allen Fischer, Age Now: 14, Missing: 06/22/2025. Missing From MONTEVIEW, ID. ANYONE HAVING INFORMATION SHOULD CONTACT: Jefferson County Sherriff's Office (Idaho) 1-208-745-9210.",
+      "official_url": "http://www.missingkids.org/poster/NCMC/2054387/1",
+      "published": "Mon, 23 Jun 2025 12:00:00 EDT"
+    },
+    {
+      "source": "NCMEC_GA",
+      "source_label": "NCMEC Georgia Missing Children",
+      "corridor": "GA / I-20 / I-75 / I-85",
+      "title": ": Samantha Chun (HI)",
+      "summary": "Samantha Chun, Age Now: 19, Missing: 01/17/2025. Missing From Haleiwa, HI. ANYONE HAVING INFORMATION SHOULD CONTACT: Honolulu Police Department (Hawaii) 1-808-529-3111.",
+      "official_url": "http://www.missingkids.org/poster/NCMC/2042451/1",
+      "published": "Mon, 03 Feb 2025 12:00:00 EST"
+    }
+  ]
+}

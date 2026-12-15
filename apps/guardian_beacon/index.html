@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>W.O.L.F. Guardian Beacon — Child Protection &amp; Anti-Trafficking Hub</title>
+  <style>
+    :root {
+      --bg: #0b0f17;
+      --panel: #131a29;
+      --border: #26324d;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --amber: #f59e0b;
+      --crimson: #ef4444;
+      --emerald: #10b981;
+      --sky: #38bdf8;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    .quick-exit-bar {
+      position: sticky;
+      top: 0;
+      z-index: 9999;
+      background: #991b1b;
+      color: #fff;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.6rem 1rem;
+      border-bottom: 2px solid var(--crimson);
+      gap: 0.75rem;
+    }
+    .quick-exit-btn {
+      background: #fff;
+      color: #7f1d1d;
+      border: none;
+      border-radius: 6px;
+      padding: 0.45rem 0.9rem;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .container {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 1.25rem 1rem 3rem;
+    }
+    header {
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 1rem;
+      margin-bottom: 1.5rem;
+    }
+    .badge {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 0.25rem 0.6rem;
+      border-radius: 999px;
+      background: rgba(245, 158, 11, 0.16);
+      color: var(--amber);
+      border: 1px solid rgba(245, 158, 11, 0.4);
+    }
+    h1 { margin: 0.5rem 0 0.35rem; font-size: 1.65rem; }
+    h2 { margin: 0 0 0.75rem; font-size: 1.2rem; color: var(--amber); }
+    .sub { color: var(--muted); margin: 0; font-size: 0.95rem; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.75rem;
+    }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1rem;
+    }
+    .card h3 { margin: 0 0 0.4rem; font-size: 1.05rem; }
+    .actions { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.75rem; }
+    .btn {
+      display: inline-block;
+      text-decoration: none;
+      padding: 0.45rem 0.75rem;
+      border-radius: 6px;
+      font-weight: 700;
+      font-size: 0.85rem;
+      border: 1px solid var(--border);
+      color: var(--text);
+      background: #1e293b;
+      cursor: pointer;
+    }
+    .btn-primary { background: var(--emerald); color: #052e16; border-color: var(--emerald); }
+    .btn-warn { background: var(--amber); color: #451a03; border-color: var(--amber); }
+    .alert-item {
+      border-left: 4px solid var(--amber);
+      padding: 0.75rem 1rem;
+      background: rgba(15, 23, 42, 0.8);
+      border-radius: 0 8px 8px 0;
+      margin-bottom: 0.75rem;
+    }
+    .alert-meta { font-size: 0.8rem; color: var(--sky); margin-bottom: 0.25rem; }
+    label { display: block; font-size: 0.85rem; color: var(--muted); margin: 0.6rem 0 0.25rem; }
+    input, textarea, select {
+      width: 100%;
+      background: #090d16;
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 0.55rem;
+      font-family: inherit;
+      font-size: 0.9rem;
+    }
+    pre {
+      background: #070a11;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.85rem;
+      white-space: pre-wrap;
+      font-size: 0.85rem;
+      color: #e2e8f0;
+    }
+    .guardrail {
+      border: 1px solid rgba(239, 68, 68, 0.45);
+      background: rgba(127, 29, 29, 0.18);
+      border-radius: 8px;
+      padding: 0.85rem 1rem;
+      font-size: 0.88rem;
+      margin-top: 1.5rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="quick-exit-bar">
+    <span><strong>Safety Shield:</strong> Press <strong>ESC</strong> or tap Quick Exit to clear session &amp; leave immediately.</span>
+    <button type="button" class="quick-exit-btn" id="quickExitBtn">QUICK EXIT (ESC)</button>
+  </div>
+
+  <div class="container">
+    <header>
+      <span class="badge">W.O.L.F. Public Safety &amp; Resource Entity</span>
+      <h1>W.O.L.F. Guardian Beacon</h1>
+      <p class="sub">Standalone child-protection, anti-trafficking lifeline, and certified corridor alert hub. Isolated from Sky Sentinel &amp; Overwatch.</p>
+    </header>
+
+    <section>
+      <h2>Tier 1 — Immediate Survivor Extraction &amp; 24/7 Lifelines</h2>
+      <div class="grid" id="hotlineGrid">
+        <div class="card">
+          <h3>National Human Trafficking Hotline</h3>
+          <p class="sub">24/7 confidential rescue, shelter routing, and safety planning in 200+ languages.</p>
+          <div class="actions">
+            <a class="btn btn-primary" href="tel:+18883737888">Call 1-888-373-7888</a>
+            <a class="btn btn-warn" href="sms:233733?body=BEFREE">Text BEFREE to 233733</a>
+            <a class="btn" href="https://humantraffickinghotline.org/en/chat" target="_blank" rel="noopener noreferrer">Live Chat</a>
+          </div>
+        </div>
+        <div class="card">
+          <h3>NCMEC 24-Hour Missing &amp; Exploited Children</h3>
+          <p class="sub">Immediate reporting for missing children, abductions, and online child exploitation.</p>
+          <div class="actions">
+            <a class="btn btn-primary" href="tel:+18008435678">Call 1-800-843-5678</a>
+            <a class="btn btn-warn" href="https://report.cybertip.org/" target="_blank" rel="noopener noreferrer">CyberTipline Report</a>
+          </div>
+        </div>
+        <div class="card">
+          <h3>Childhelp &amp; Federal Law Enforcement</h3>
+          <p class="sub">24/7 crisis intervention and direct federal tip intake. Call 911 for active danger.</p>
+          <div class="actions">
+            <a class="btn btn-primary" href="tel:+18004224453">Childhelp 1-800-422-4453</a>
+            <a class="btn" href="https://tips.fbi.gov/" target="_blank" rel="noopener noreferrer">FBI Tips Portal</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Tier 2 — Certified Missing-Child &amp; Corridor Watch</h2>
+      <p class="sub" id="beaconTimestamp">Loading verified public beacon feed...</p>
+      <div id="alertsContainer" style="margin-top:0.75rem;"></div>
+    </section>
+
+    <section style="margin-top:1.75rem;">
+      <h2>Tier 3 — Local Law-Enforcement Tipline Packet Formatter</h2>
+      <p class="sub">Formats public observations strictly inside your browser (never uploaded to W.O.L.F. servers) for direct submission to NCMEC CyberTipline, FBI Tips, or local dispatch.</p>
+      <div class="card" style="margin-top:0.75rem;">
+        <div class="grid" style="margin-bottom:0.5rem;">
+          <div>
+            <label for="corridorInput">Corridor / Location / Milepost</label>
+            <input id="corridorInput" type="text" placeholder="e.g., I-20 Westbound near Villa Rica Exit 24 / Acworth I-75" />
+          </div>
+          <div>
+            <label for="timeInput">Observed Date &amp; Time (Local)</label>
+            <input id="timeInput" type="text" placeholder="e.g., 2026-12-15 01:15 EST" />
+          </div>
+        </div>
+        <label for="urlInput">Public Listing URL or Official Case Reference (Optional)</label>
+        <input id="urlInput" type="url" placeholder="https://..." />
+        <label for="detailsInput">Factual Observation Details (Vehicle, Plate, Behavior, Indicators)</label>
+        <textarea id="detailsInput" rows="4" placeholder="Record objective, factual observations only. Do not download or attach media files."></textarea>
+        <div class="actions">
+          <button type="button" class="btn btn-primary" id="buildPacketBtn">Generate Tipline Packet</button>
+          <button type="button" class="btn" id="copyPacketBtn">Copy Packet</button>
+          <a class="btn btn-warn" href="https://report.cybertip.org/" target="_blank" rel="noopener noreferrer">Open NCMEC CyberTipline</a>
+          <a class="btn" href="https://tips.fbi.gov/" target="_blank" rel="noopener noreferrer">Open FBI Tips</a>
+        </div>
+        <pre id="packetOutput" style="margin-top:0.85rem;">Packet output will appear here for direct handoff to accredited authorities.</pre>
+      </div>
+    </section>
+
+    <div class="guardrail">
+      <strong>Operational &amp; Legal Guardrails:</strong> This hub amplifies only certified public agency alerts and formats user observations locally for accredited law enforcement. Never download, cache, or transmit suspected child sexual abuse material; never publish unverified suspect identities publicly; in immediate life-threatening emergencies, call <strong>911</strong>.
+    </div>
+  </div>
+
+  <script>
+    function triggerQuickExit() {
+      try {
+        sessionStorage.clear();
+        localStorage.clear();
+      } catch (e) {}
+      document.body.innerHTML = "";
+      window.location.replace("https://www.weather.gov/");
+    }
+
+    document.getElementById("quickExitBtn").addEventListener("click", triggerQuickExit);
+    document.addEventListener("keydown", function (ev) {
+      if (ev.key === "Escape") triggerQuickExit();
+    });
+
+    async function loadBeacons() {
+      const container = document.getElementById("alertsContainer");
+      const tsEl = document.getElementById("beaconTimestamp");
+      try {
+        const res = await fetch("./beacons.json", { cache: "no-store" });
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        const data = await res.json();
+        tsEl.textContent = "Last synced (UTC): " + (data.updated_utc || "Offline cache");
+        const alerts = Array.isArray(data.alerts) ? data.alerts : [];
+        if (!alerts.length) {
+          container.innerHTML = '<div class="card">No active feed items cached. Use the official NCMEC search portal directly.</div>';
+          return;
+        }
+        container.innerHTML = alerts.map(function (a) {
+          const safeTitle = String(a.title || "").replace(/</g, "&lt;");
+          const safeSummary = String(a.summary || "").replace(/</g, "&lt;");
+          const safeCorridor = String(a.corridor || "").replace(/</g, "&lt;");
+          const safeSource = String(a.source_label || "").replace(/</g, "&lt;");
+          const safeUrl = String(a.official_url || "https://www.missingkids.org/gethelpnow/search");
+          return (
+            '<div class="alert-item">' +
+              '<div class="alert-meta">' + safeSource + ' &bull; ' + safeCorridor + '</div>' +
+              '<strong>' + safeTitle + '</strong>' +
+              '<p class="sub" style="margin:0.35rem 0 0.5rem;">' + safeSummary + '</p>' +
+              '<a class="btn btn-warn" href="' + safeUrl + '" target="_blank" rel="noopener noreferrer">View Official Poster / Verify</a>' +
+            '</div>'
+          );
+        }).join("");
+      } catch (err) {
+        tsEl.textContent = "Offline mode active — direct hotlines and CyberTipline links remain operational.";
+        container.innerHTML = '<div class="card"><a class="btn btn-warn" href="https://www.missingkids.org/gethelpnow/search" target="_blank" rel="noopener noreferrer">Search Official NCMEC Missing Children Database</a></div>';
+      }
+    }
+
+    document.getElementById("buildPacketBtn").addEventListener("click", function () {
+      const corridor = document.getElementById("corridorInput").value.trim() || "Not specified";
+      const obsTime = document.getElementById("timeInput").value.trim() || new Date().toISOString();
+      const pubUrl = document.getElementById("urlInput").value.trim() || "None provided";
+      const details = document.getElementById("detailsInput").value.trim() || "No narrative entered.";
+      const packet = [
+        "=== W.O.L.F. GUARDIAN BEACON — LAW ENFORCEMENT TIP PACKET ===",
+        "Generated (UTC): " + new Date().toISOString(),
+        "Corridor / Location: " + corridor,
+        "Observed Timestamp: " + obsTime,
+        "Public Reference URL: " + pubUrl,
+        "------------------------------------------------------------",
+        "Objective Observations:",
+        details,
+        "------------------------------------------------------------",
+        "Submission Targets: NCMEC CyberTipline (report.cybertip.org) | FBI Tips (tips.fbi.gov) | NHTH (1-888-373-7888)"
+      ].join("\n");
+      document.getElementById("packetOutput").textContent = packet;
+    });
+
+    document.getElementById("copyPacketBtn").addEventListener("click", async function () {
+      const text = document.getElementById("packetOutput").textContent;
+      try {
+        await navigator.clipboard.writeText(text);
+        this.textContent = "Copied";
+        setTimeout(() => { this.textContent = "Copy Packet"; }, 1800);
+      } catch (e) {}
+    });
+
+    loadBeacons();
+  </script>
+  <script src="../../assets/wolf_human_loop.js" defer></script>
+</body>
+</html>
