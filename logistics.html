@@ -63,7 +63,7 @@
     <section class="plate">
       <div class="badge">Steel Daddies Logistics</div>
       <h1>Steel Daddies Logistics & Material Runs</h1>
-      <p class="lead">Regional material hauling, jobsite supply drops, equipment staging, and point-to-point dispatch across West Georgia.</p>
+      <p class="lead">West Georgia HQ dispatch, Nationwide freight &amp; supply corridors, and Worldwide sovereign logistics routing &mdash; zero middleman lockouts.</p>
       <div class="cta-row">
         <a class="btn btn-primary" href="tel:678-748-0033">Call Dispatch: 678-748-0033</a>
         <a class="btn btn-hazard" href="./marketplace.html">Return to Marketplace</a>
@@ -71,14 +71,14 @@
     </section>
     <section class="plate">
       <h2 style="margin:0 0 8px;color:var(--orange);font-size:1.05rem;text-transform:uppercase;letter-spacing:1px;">Fleet & Dispatch Capabilities</h2>
-      <div class="grid"><div class="card"><h3>Jobsite Material Runs</h3><p>On-time lumber, hardware, and supply drops so crews stay working instead of driving.</p></div><div class="card"><h3>Debris & Equipment Hauling</h3><p>Scheduled site clear-outs, trailer pulls, and multi-stop staging support.</p></div><div class="card"><h3>Priority Regional Dispatch</h3><p>Direct phone and SMS coordination covering Villa Rica, Douglasville, Acworth, and surrounding corridors.</p></div></div>
+      <div class="grid"><div class="card"><h3>West Georgia &amp; Regional Runs</h3><p>On-time lumber, hardware, debris clear-outs, and trailer pulls across Acworth, Villa Rica, Douglasville, and I-20 corridors.</p></div><div class="card"><h3>Nationwide Freight &amp; Hotshot</h3><p>Interstate equipment transport, multi-stop supply staging, and direct-client fleet dispatch across all 50 states.</p></div><div class="card"><h3>Worldwide Supply &amp; Ledger Routing</h3><p>International freight coordination, humanitarian supply drops, and open-corridor manifest tracking without corporate gatekeepers.</p></div></div>
     </section>
     <section class="plate">
   <h2 style="margin:0 0 6px;color:var(--hazard);font-size:1.05rem;text-transform:uppercase;letter-spacing:1px;">Rapid Dispatch Ticket</h2>
-  <p class="lead" style="margin-bottom:10px;">Build a clean scope summary to text straight to Steel Daddies dispatch (West Georgia / Villa Rica / Douglasville / Acworth).</p>
+  <p class="lead" style="margin-bottom:10px;">Build a clean scope summary to text straight to Steel Daddies dispatch (West Georgia HQ / Nationwide / Worldwide Corridors).</p>
   <label for="d_name">Your Name or Crew</label><input id="d_name" type="text" placeholder="Full name or site contact" />
-  <label for="d_area">City / Jobsite Location</label><input id="d_area" type="text" placeholder="Villa Rica, Douglasville, Acworth, West GA..." />
-  <label for="d_job">Job Type</label><select id="d_job"><option>Material Pickup & Delivery</option><option>Jobsite Debris / Haul-Off</option><option>Equipment / Trailer Staging</option><option>Multi-Stop Fleet Dispatch</option></select>
+  <label for="d_area">City / Jobsite Location</label><input id="d_area" type="text" placeholder="Acworth, GA / Nationwide Corridor / International Port..." />
+  <label for="d_job">Job Type</label><select id="d_job"><option>Material Pickup & Delivery</option><option>Jobsite Debris / Haul-Off</option><option>Equipment / Trailer Staging</option><option>Multi-Stop Fleet Dispatch</option><option>Nationwide Hotshot / Freight</option><option>Worldwide Supply / Container Routing</option></select>
   <label for="d_notes">Scope, Access &amp; Timing Notes</label><textarea id="d_notes" placeholder="Describe access, hazards, timeline, or equipment needed..."></textarea>
   <div class="cta-row" style="margin-top:14px;">
     <button type="button" class="btn btn-primary" onclick="sendSmsTicket()">Text Ticket to 678-748-0033</button>
@@ -86,7 +86,38 @@
   </div>
   <div id="d_status" class="status-msg"></div>
 </section>
-    <section class="plate" style="padding:16px 22px;">
+    <section class="plate" id="live-corridor-ledger">
+  <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;">
+    <h2 style="margin:0;color:#479c74;font-size:1.05rem;text-transform:uppercase;letter-spacing:1px;">Live Corridor &amp; Supply Manifest</h2>
+    <span style="font-size:0.75rem;padding:3px 9px;border-radius:999px;border:1px solid #479c74;color:#479c74;">REGIONAL &bull; NATIONWIDE &bull; WORLDWIDE</span>
+  </div>
+  <div id="corridor-feed" style="display:grid;gap:8px;font-size:0.88rem;">Loading verified corridor manifest...</div>
+</section>
+<script>
+(function(){
+  fetch('./assets/corridor_ledger.json', {cache: 'no-store'})
+    .then(r => r.ok ? r.json() : null)
+    .then(data => {
+      const box = document.getElementById('corridor-feed');
+      if (!box) return;
+      if (!data || !Array.isArray(data.entries) || !data.entries.length) {
+        box.innerHTML = '<div style="padding:10px;border:1px solid #2f6f52;border-radius:6px;background:#080b0e;">All corridors open &mdash; call or text 678-748-0033 to post regional, nationwide, or worldwide freight &amp; supply runs.</div>';
+        return;
+      }
+      box.innerHTML = data.entries.map(e =>
+        '<div style="padding:10px 12px;border:1px solid #2f6f52;border-radius:6px;background:#080b0e;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;">' +
+          '<div><strong style="color:#479c74;">[' + e.scope + ' / ' + e.supply_type + ']</strong> ' + e.title + ' <span style="opacity:0.8;">(' + e.corridor + ' &mdash; ' + e.location + ')</span></div>' +
+          '<div style="color:#b59038;font-weight:700;">' + e.hiring_company + ' &bull; ' + e.status + '</div>' +
+        '</div>'
+      ).join('');
+    })
+    .catch(() => {
+      const box = document.getElementById('corridor-feed');
+      if (box) box.textContent = 'Offline mode — call or text 678-748-0033 for direct corridor dispatch.';
+    });
+})();
+</script>
+<section class="plate" style="padding:16px 22px;">
       <div style="font-size:.8rem;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:1px;">Switch Sector Door</div>
       <div class="door-strip"><a href="./tree.html" class="">Tree & Rigging</a><a href="./shoring.html" class="">Shoring & Framing</a><a href="./cleaning.html" class="">C&J Cleaning</a><a href="./employment.html" class="">Employment</a><a href="./logistics.html" class="active">Logistics</a><a href="./breakroom.html" class="">Break Room</a></div>
     </section>

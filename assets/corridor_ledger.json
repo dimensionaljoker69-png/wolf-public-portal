@@ -1,0 +1,26 @@
+{
+  "signature": "\ud83c\udf00\ud83e\uddec\ud83d\ude43\u262f\ufe0f\ud83e\udee0\ud83e\uddec\ud83c\udf00#I8A\ud83c\udf4e",
+  "generated_utc": 1797397903,
+  "scopes": [
+    "REGIONAL",
+    "NATIONWIDE",
+    "WORLDWIDE"
+  ],
+  "count": 1,
+  "entries": [
+    {
+      "id": 1,
+      "title": "Framing & Site Prep Crew",
+      "role_fit": "carpentry-framing",
+      "location": "Acworth, GA",
+      "corridor": "NW-GA / NATIONWIDE",
+      "scope": "NATIONWIDE",
+      "supply_type": "LABOR",
+      "hiring_company": "Steel Daddies & More",
+      "pay_note": "/hr direct",
+      "accountability_rule": "HIRING_COMPANY_ACCOUNTABLE",
+      "status": "OPEN",
+      "created_utc": 1797358989
+    }
+  ]
+}
