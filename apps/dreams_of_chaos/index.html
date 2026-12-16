@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Dreams of Chaos — Part II: Lucid Dreams | W.O.L.F.</title>
+  <title>Dreams of Chaos — Complete Saga, Warrior Radio & Citadel Bridge | W.O.L.F.</title>
   <style>
     :root {
       --bg: #080b0e;
@@ -23,10 +23,10 @@
       background: var(--bg);
       color: var(--text);
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      line-height: 1.6;
+      line-height: 1.62;
       padding: 1rem;
     }
-    .shell { max-width: 860px; margin: 0 auto; }
+    .shell { max-width: 920px; margin: 0 auto; }
     header {
       border: 1px solid var(--border);
       background: var(--panel);
@@ -35,40 +35,73 @@
       margin-bottom: 1rem;
     }
     h1 { margin: 0 0 0.25rem 0; font-size: 1.35rem; color: var(--amber); letter-spacing: 0.04em; }
-    .sub { color: var(--muted); font-size: 0.85rem; }
-    .toolbar {
-      display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1rem;
+    .sub { color: var(--muted); font-size: 0.84rem; }
+    .radio-deck {
+      border: 1px solid var(--steel);
+      background: var(--panel);
+      padding: 0.9rem 1rem;
+      margin-bottom: 1rem;
     }
-    button, select {
+    .radio-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+    .radio-frame {
+      margin-top: 0.75rem;
+      display: none;
+      border: 1px solid var(--border);
+      background: #050709;
+    }
+    .radio-frame.open { display: block; }
+    .radio-frame iframe { width: 100%; height: 220px; border: none; display: block; }
+    .toolbar {
+      display: flex; flex-wrap: wrap; gap: 0.45rem; margin-bottom: 1rem;
+    }
+    button, select, a.btn-link {
       background: var(--panel);
       color: var(--text);
       border: 1px solid var(--border);
-      padding: 0.55rem 0.9rem;
+      padding: 0.5rem 0.85rem;
       font-family: inherit;
-      font-size: 0.85rem;
+      font-size: 0.82rem;
       cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
     }
     button.active {
       border-color: var(--emerald-hi);
       background: #12211b;
       color: var(--emerald-hi);
     }
+    a.btn-link.game-launch {
+      border-color: var(--amber);
+      color: var(--amber);
+    }
+    .chapter-divider {
+      border-left: 3px solid var(--emerald-hi);
+      padding: 0.6rem 1rem;
+      margin: 1.75rem 0 1rem;
+      background: rgba(47, 111, 82, 0.1);
+    }
     .panel-card {
       border: 1px solid var(--border);
       background: var(--panel);
-      margin-bottom: 1.25rem;
+      margin-bottom: 1.15rem;
       overflow: hidden;
     }
     .stage {
       position: relative;
       width: 100%;
-      min-height: 220px;
+      min-height: 190px;
       background: #050709;
       border-bottom: 1px solid var(--border);
       display: flex;
       align-items: center;
       justify-content: center;
-      overflow: hidden;
     }
     .stage video, .stage img {
       width: 100%;
@@ -78,29 +111,31 @@
     }
     .procedural-stage {
       width: 100%;
-      padding: 2.25rem 1.25rem;
+      padding: 2rem 1.2rem;
       text-align: center;
       background: radial-gradient(circle at center, rgba(74,111,138,0.18), rgba(8,11,14,0.96));
     }
     .panel-meta {
-      padding: 0.65rem 1rem;
+      padding: 0.6rem 1rem;
       font-size: 0.78rem;
       color: var(--steel);
       border-bottom: 1px solid var(--border);
       display: flex;
       justify-content: space-between;
+      flex-wrap: wrap;
     }
     .dialogue {
-      padding: 1rem;
+      padding: 0.9rem 1rem;
       border-left: 3px solid var(--amber);
-      margin: 0.75rem 1rem;
+      margin: 0.7rem 1rem;
       background: rgba(181, 144, 56, 0.06);
     }
     .speaker { color: var(--amber); font-weight: bold; font-size: 0.82rem; }
     .guide-box {
       border: 1px solid var(--steel);
       background: var(--panel);
-      padding: 1.25rem;
+      padding: 1.2rem;
+      margin-bottom: 1.25rem;
       display: none;
     }
     .guide-box.visible { display: block; }
@@ -109,7 +144,7 @@
       border: 1px solid var(--emerald);
       color: var(--emerald-hi);
       padding: 0.15rem 0.5rem;
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       margin: 0.2rem 0.25rem 0 0;
     }
     footer {
@@ -123,59 +158,84 @@
       flex-wrap: wrap;
       gap: 0.5rem;
     }
-    a { color: var(--emerald-hi); text-decoration: none; }
+    footer a { color: var(--emerald-hi); text-decoration: none; }
   </style>
 </head>
 <body>
   <div class="shell">
     <header>
       <h1 id="ch-title">DREAMS OF CHAOS</h1>
-      <div class="sub" id="ch-sub">Loading chapter packet...</div>
+      <div class="sub" id="ch-sub">Loading multiverse codex...</div>
     </header>
+
+    <section class="radio-deck">
+      <div class="radio-head">
+        <div>
+          <strong style="color:var(--emerald-hi);">WARRIOR RADIO // 432Hz HARMONIC DECK</strong>
+          <div class="sub" id="radio-status">YouTube 2,000+ Song Vault · 432Hz Ratio: 0.981818x</div>
+        </div>
+        <div style="display:flex;gap:0.4rem;flex-wrap:wrap;">
+          <button onclick="toggleRadio()">Toggle YouTube Vault</button>
+          <a id="yt-direct-link" class="btn-link" href="https://www.youtube.com/playlist?list=PLDbSUMbdHNlMrNSLZS4-KLIx0xtCAaqzO" target="_blank" rel="noopener">Open Full Playlist</a>
+        </div>
+      </div>
+      <div id="radio-frame" class="radio-frame">
+        <iframe id="yt-embed" title="Warrior Radio YouTube Vault" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+      </div>
+    </section>
 
     <div class="toolbar">
       <select id="chapter-select" aria-label="Select Chapter"></select>
-      <button id="btn-story" class="active" onclick="setMode('story')">Live Motion Comic</button>
-      <button id="btn-guide" onclick="setMode('guide')">Architect's Field Guide</button>
+      <button id="btn-story" class="active" onclick="setMode('story')">Chapter Comic</button>
+      <button id="btn-whole" onclick="setMode('whole')">Read Whole Book</button>
+      <button id="btn-guide" onclick="setMode('guide')">Field Guide</button>
       <button id="btn-both" onclick="setMode('both')">Split View</button>
+      <a id="game-bridge-btn" class="btn-link game-launch" href="../citadel/index.html">Launch in Citadel 3D</a>
+      <a class="btn-link" href="awakening_forge.html">Hero & Side-Story Forge</a>
     </div>
 
     <div id="story-container"></div>
     <div id="guide-container" class="guide-box"></div>
 
     <footer>
-      <span>🌀🧬🙃☯️🫠🧬🌀#I8A🍎 | W.O.L.F. Citadel Archive</span>
+      <span>🌀🧬🙃☯️🫠🧬🌀#I8A🍎 | W.O.L.F. Triad Stack (Book · Radio · Citadel)</span>
       <span><a href="../../index.html">Portal Home</a> · <a href="../../memorial.html">Memorial Hall</a></span>
     </footer>
   </div>
 
   <script src="../../assets/wolf_human_loop.js"></script>
   <script>
-    let currentPacket = null;
+    let allPackets = [];
+    let currentIndex = 0;
     let viewMode = 'story';
+    let radioLoaded = false;
+
+    function toggleRadio() {
+      const box = document.getElementById('radio-frame');
+      box.classList.toggle('open');
+      if (!radioLoaded) {
+        document.getElementById('yt-embed').src =
+          'https://www.youtube.com/embed/videoseries?list=PLDbSUMbdHNlMrNSLZS4-KLIx0xtCAaqzO';
+        radioLoaded = true;
+      }
+    }
 
     function setMode(mode) {
       viewMode = mode;
-      document.getElementById('btn-story').classList.toggle('active', mode === 'story');
-      document.getElementById('btn-guide').classList.toggle('active', mode === 'guide');
-      document.getElementById('btn-both').classList.toggle('active', mode === 'both');
+      ['story', 'whole', 'guide', 'both'].forEach(m => {
+        document.getElementById('btn-' + m).classList.toggle('active', mode === m);
+      });
+      if (mode === 'whole') {
+        renderWholeBook();
+        return;
+      }
+      renderSingleChapter(allPackets[currentIndex]);
       document.getElementById('story-container').style.display = (mode === 'guide') ? 'none' : 'block';
       document.getElementById('guide-container').classList.toggle('visible', mode !== 'story');
     }
 
-    function renderPacket(pkt) {
-      currentPacket = pkt;
-      document.getElementById('ch-title').textContent = pkt.title;
-      document.getElementById('ch-sub').textContent =
-        `Part ${pkt.part}: ${pkt.part_title} · ${pkt.timeline_anchor} · Track: ${pkt.audio_cue.track_ref} (${pkt.audio_cue.bpm} BPM)`;
-
-      const storyEl = document.getElementById('story-container');
-      storyEl.innerHTML = '';
-
-      pkt.panels.forEach((p, idx) => {
-        const card = document.createElement('section');
-        card.className = 'panel-card';
-
+    function buildPanelsHtml(pkt) {
+      return pkt.panels.map((p, idx) => {
         let stageHtml = '';
         if (p.media_mode === 'video_loop' && p.media_loop) {
           stageHtml = `
@@ -192,52 +252,105 @@
               </div>
             </div>`;
         }
-
         const lines = (p.dialogue_overlay || []).map(d => `
           <div class="dialogue">
             <div class="speaker">${d.speaker}</div>
             <div>${d.text}</div>
           </div>
         `).join('');
+        return `
+          <section class="panel-card">
+            ${stageHtml}
+            <div class="panel-meta">
+              <span>${p.panel_id.toUpperCase()} · ${p.title}</span>
+              <span>MOTION: ${p.camera_motion}</span>
+            </div>
+            ${lines}
+          </section>`;
+      }).join('');
+    }
 
-        card.innerHTML = `
-          ${stageHtml}
-          <div class="panel-meta">
-            <span>${p.panel_id.toUpperCase()} · ${p.title}</span>
-            <span>MOTION: ${p.camera_motion}</span>
-          </div>
-          ${lines}
-        `;
-        storyEl.appendChild(card);
-      });
-
+    function buildGuideHtml(pkt) {
       const fg = pkt.field_guide;
-      const guideEl = document.getElementById('guide-container');
-      guideEl.innerHTML = `
-        <h2 style="margin-top:0;color:var(--emerald-hi);font-size:1.1rem;">${fg.topic}</h2>
+      return `
+        <h2 style="margin-top:0;color:var(--emerald-hi);font-size:1.05rem;">${fg.topic}</h2>
         <p style="color:var(--muted);">${fg.summary}</p>
         <ol>${fg.how_to_steps.map(s => `<li>${s}</li>`).join('')}</ol>
-        <div>${fg.public_concepts.map(c => `<span class="tag">${c}</span>`).join('')}</div>
-      `;
+        <div>${fg.public_concepts.map(c => `<span class="tag">${c}</span>`).join('')}</div>`;
+    }
+
+    function syncGameBridge(pkt) {
+      const payload = {
+        chapter: pkt.chapter,
+        title: pkt.title,
+        bpm: pkt.audio_cue.bpm,
+        track_ref: pkt.audio_cue.track_ref,
+        citadel_hook: pkt.citadel_hook,
+        characters: pkt.cross_refs.characters
+      };
+      localStorage.setItem('wolf_active_lore_context', JSON.stringify(payload));
+      document.getElementById('game-bridge-btn').href =
+        `../citadel/index.html?ch=${pkt.chapter}&bpm=${pkt.audio_cue.bpm}&node=${encodeURIComponent(pkt.citadel_hook.unlock_node)}`;
+    }
+
+    function renderSingleChapter(pkt) {
+      document.getElementById('ch-title').textContent = pkt.title;
+      document.getElementById('ch-sub').textContent =
+        `Part ${pkt.part}: ${pkt.part_title} · ${pkt.timeline_anchor} · Cue: ${pkt.audio_cue.track_ref} (${pkt.audio_cue.bpm} BPM @ 432Hz)`;
+      document.getElementById('story-container').innerHTML = buildPanelsHtml(pkt);
+      document.getElementById('guide-container').innerHTML = buildGuideHtml(pkt);
+      syncGameBridge(pkt);
+    }
+
+    function renderWholeBook() {
+      document.getElementById('ch-title').textContent = 'DREAMS OF CHAOS — FULL CONTINUOUS EDITION';
+      document.getElementById('ch-sub').textContent =
+        `Reading all ${allPackets.length} compiled chapters continuously with integrated Field Guides`;
+      document.getElementById('story-container').style.display = 'block';
+      document.getElementById('guide-container').classList.remove('visible');
+
+      document.getElementById('story-container').innerHTML = allPackets.map(pkt => `
+        <div class="chapter-divider">
+          <strong style="color:var(--amber);">${pkt.title}</strong>
+          <div class="sub">${pkt.timeline_anchor} · Cue: ${pkt.audio_cue.track_ref} (${pkt.audio_cue.bpm} BPM)</div>
+        </div>
+        ${buildPanelsHtml(pkt)}
+        <div class="guide-box visible">${buildGuideHtml(pkt)}</div>
+      `).join('');
     }
 
     async function init() {
-      const res = await fetch('../../books/dreams_of_chaos/chapters_manifest.json');
-      const manifest = await res.json();
+      const [mRes, rRes] = await Promise.all([
+        fetch('../../books/dreams_of_chaos/chapters_manifest.json'),
+        fetch('../../books/dreams_of_chaos/roster_manifest.json')
+      ]);
+      const manifest = await mRes.json();
+      const roster = await rRes.json();
+      localStorage.setItem('wolf_canonical_roster', JSON.stringify(roster.characters));
+
       const sel = document.getElementById('chapter-select');
-      manifest.chapters.forEach(ch => {
-        const opt = document.createElement('option');
-        opt.value = ch.packet_path;
-        opt.textContent = ch.title;
-        sel.appendChild(opt);
+      allPackets = await Promise.all(
+        manifest.chapters.map(async (ch, idx) => {
+          const opt = document.createElement('option');
+          opt.value = idx;
+          opt.textContent = ch.title;
+          sel.appendChild(opt);
+          const r = await fetch('../../' + ch.packet_path);
+          return r.json();
+        })
+      );
+
+      sel.addEventListener('change', (e) => {
+        currentIndex = Number(e.target.value);
+        if (viewMode === 'whole') {
+          setMode('story');
+        } else {
+          renderSingleChapter(allPackets[currentIndex]);
+        }
       });
-      sel.addEventListener('change', async (e) => {
-        const r = await fetch('../../' + e.target.value);
-        renderPacket(await r.json());
-      });
-      if (manifest.chapters.length > 0) {
-        const first = await fetch('../../' + manifest.chapters[0].packet_path);
-        renderPacket(await first.json());
+
+      if (allPackets.length > 0) {
+        renderSingleChapter(allPackets[0]);
       }
     }
     init();

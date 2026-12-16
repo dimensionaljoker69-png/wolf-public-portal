@@ -290,7 +290,7 @@ def main():
         full = os.path.join(REPO_DIR, rel)
         if not rel.endswith((".html", ".json")):
             continue
-        content = open(full, encoding="utf-8").read()
+        content = open(full, encoding="utf-8", errors="ignore").read()
         base_dir = os.path.dirname(full)
 
         if rel == "family_manifest.json":
@@ -386,7 +386,10 @@ def main():
         full = os.path.join(REPO_DIR, rel)
         if rel in SELF_SKIP_FILES or rel.startswith(INTERNAL_SKIP_PREFIXES):
             continue
-        content = open(full, encoding="utf-8").read()
+        with open(full, "rb") as _bf:
+            if b"\x00" in _bf.read(1024):
+                continue
+        content = open(full, encoding="utf-8", errors="ignore").read()
 
         # Private key / secret material scan across ALL audited files
         pk = PRIVATE_KEY_RE.search(content)

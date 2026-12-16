@@ -1,0 +1,1052 @@
+{
+  "signature": "\ud83c\udf00\ud83e\uddec\ud83d\ude43\u262f\ufe0f\ud83e\udee0\ud83e\uddec\ud83c\udf00#I8A\ud83c\udf4e",
+  "schema_version": "wolf-warrior-radio-v2",
+  "source_of_truth": "YouTube Music / YouTube Playlist (Migrated 2,000+ Vault)",
+  "playlist_id": "PLDbSUMbdHNlMrNSLZS4-KLIx0xtCAaqzO",
+  "playlist_url": "https://www.youtube.com/playlist?list=PLDbSUMbdHNlMrNSLZS4-KLIx0xtCAaqzO",
+  "embed_url": "https://www.youtube.com/embed/videoseries?list=PLDbSUMbdHNlMrNSLZS4-KLIx0xtCAaqzO",
+  "tuning_lock": {
+    "reference_hz": 432,
+    "standard_hz": 440,
+    "playback_rate_ratio": 0.981818
+  },
+  "rhythm_chess_sync": {
+    "deck_a_bpm": 128,
+    "deck_b_bpm": 140,
+    "beat_windows_ms": [
+      160,
+      125,
+      95
+    ]
+  },
+  "signature_tracks": [
+    {
+      "id": "sig_01",
+      "title": "The Other Side of the Static",
+      "artist": "Dimensional Joker & The Toymaker",
+      "bpm": 140,
+      "chapter_link": 28,
+      "vibe": "sub_bass_bluegrass_duet"
+    },
+    {
+      "id": "sig_02",
+      "title": "The Architecture of the Echo",
+      "artist": "Dimensional Joker & Enigma",
+      "bpm": 128,
+      "chapter_link": 29,
+      "vibe": "432hz_cymatic_pulse"
+    },
+    {
+      "id": "sig_03",
+      "title": "Quantum Light & Tachyons",
+      "artist": "W.O.L.F. Citadel Audio",
+      "bpm": 135,
+      "chapter_link": 30,
+      "vibe": "cosmic_sub_sweep"
+    },
+    {
+      "id": "sig_04",
+      "title": "The Architects (Extended Chopper Edition)",
+      "artist": "Dimensional, Enigma & The Toymaker",
+      "bpm": 140,
+      "chapter_link": 31,
+      "vibe": "industrial_chopper"
+    },
+    {
+      "id": "sig_05",
+      "title": "Shell & File Reflex",
+      "artist": "Dimensional Joker",
+      "bpm": 140,
+      "chapter_link": 32,
+      "vibe": "termux_command_cadence"
+    },
+    {
+      "id": "sig_06",
+      "title": "Process, Ports & Node Hygiene",
+      "artist": "Dimensional Joker",
+      "bpm": 138,
+      "chapter_link": 33,
+      "vibe": "daemon_discipline"
+    },
+    {
+      "id": "sig_07",
+      "title": "What's in This Dream? (Vibrant Mix)",
+      "artist": "Dimensional Joker",
+      "bpm": 140,
+      "chapter_link": 34,
+      "vibe": "liquid_gold_trap"
+    },
+    {
+      "id": "sig_08",
+      "title": "Clear Ground (Factory Anvil Mix)",
+      "artist": "Dimensional Joker",
+      "bpm": 124,
+      "chapter_link": 35,
+      "vibe": "industrial_anvil"
+    },
+    {
+      "id": "sig_09",
+      "title": "Coming Around the Mountain (Pendulum Swing)",
+      "artist": "Dimensional Joker & Christi",
+      "bpm": 145,
+      "chapter_link": 36,
+      "vibe": "banjo_bassnectar_swing"
+    }
+  ],
+  "curated_vault_seeds": [
+    {
+      "title": "Yelawolf \u2014 Till It's Gone / Box Chevy Series",
+      "genre": "Southern Underground",
+      "bpm": 128
+    },
+    {
+      "title": "Tech N9ne \u2014 Don't Nobody Want None",
+      "genre": "Chopper Rap",
+      "bpm": 140
+    },
+    {
+      "title": "Run the Jewels \u2014 Close Your Eyes (And Count to Fuck)",
+      "genre": "Industrial Hip-Hop",
+      "bpm": 132
+    },
+    {
+      "title": "8Ball & MJG \u2014 Space Age Pimpin'",
+      "genre": "Southern Classic",
+      "bpm": 96
+    },
+    {
+      "title": "Spark Master Tape \u2014 Syrup Splash / KK All Day",
+      "genre": "Pitched Bass Underground",
+      "bpm": 130
+    },
+    {
+      "title": "Slim Thug \u2014 Like a Boss",
+      "genre": "Houston Slab Bass",
+      "bpm": 92
+    },
+    {
+      "title": "Marvel Years \u2014 Live Glitch-Funk Mix",
+      "genre": "Electro-Soul / Funk",
+      "bpm": 110
+    },
+    {
+      "title": "Jimi Hendrix \u2014 If 6 Was 9",
+      "genre": "Psychedelic Rock",
+      "bpm": 118
+    },
+    {
+      "title": "Fleetwood Mac \u2014 The Chain / Two Sparrows Tribute",
+      "genre": "Timeless Soul",
+      "bpm": 125
+    }
+  ],
+  "indexed_youtube_count": 151,
+  "indexed_youtube_tracks": [
+    {
+      "index": 1,
+      "video_id": "CVvJp3d8xGQ",
+      "title": "ZHU - Faded (Official Music Video)",
+      "uploader": "Spinnin' Records"
+    },
+    {
+      "index": 2,
+      "video_id": "GjTTB6yII4o",
+      "title": "Short Change Hero",
+      "uploader": "The Heavy"
+    },
+    {
+      "index": 3,
+      "video_id": "aYDfwUJzYQg",
+      "title": "Primus - Wynonna's Big Brown Beaver",
+      "uploader": "officialprimus"
+    },
+    {
+      "index": 4,
+      "video_id": "FkABKFcgqNM",
+      "title": "I Feel Like I'm Drowning",
+      "uploader": "TwoFeet"
+    },
+    {
+      "index": 5,
+      "video_id": "8HBcV0MtAQg",
+      "title": "No Role Modelz",
+      "uploader": "J. Cole"
+    },
+    {
+      "index": 6,
+      "video_id": "1dlBW8pUcj8",
+      "title": "Dew Drops",
+      "uploader": "JJ Grey"
+    },
+    {
+      "index": 7,
+      "video_id": "9OzmlCmTvc4",
+      "title": "DOPE LEMON - Dope & Smoke (Official Visualiser)",
+      "uploader": "Dope Lemon"
+    },
+    {
+      "index": 8,
+      "video_id": "zxKxs2Om1VA",
+      "title": "World War Me",
+      "uploader": "King Iso"
+    },
+    {
+      "index": 10,
+      "video_id": "s_nc1IVoMxc",
+      "title": "Ren - Hi Ren (Official Music Video)",
+      "uploader": "Ren"
+    },
+    {
+      "index": 11,
+      "video_id": "7oP2thM2aBg",
+      "title": "Rittz - Violate 'Em ft. OT the Real (Official Lyric Video)",
+      "uploader": "Rittz"
+    },
+    {
+      "index": 12,
+      "video_id": "okOnzw4l5Xg",
+      "title": "Carpetman \u2013 Feel so cold",
+      "uploader": "Carpetman"
+    },
+    {
+      "index": 13,
+      "video_id": "aUTDjiGnsho",
+      "title": "Survivin' the Game",
+      "uploader": "Too $hort"
+    },
+    {
+      "index": 14,
+      "video_id": "Ndpryp2OlUQ",
+      "title": "Yelawolf - Till It\u2019s Gone",
+      "uploader": "Yelawolf"
+    },
+    {
+      "index": 15,
+      "video_id": "Ec5G06i61ug",
+      "title": "Carpetman \u2013 Call Me Insane",
+      "uploader": "Carpetman"
+    },
+    {
+      "index": 16,
+      "video_id": "7PfwcEvpCSU",
+      "title": "Eastern Sun - Days Gone By",
+      "uploader": "Eastern Sun"
+    },
+    {
+      "index": 17,
+      "video_id": "13bHgZPtJ7Q",
+      "title": "One Better",
+      "uploader": "Les Claypool And The Holy Mackerel - Topic"
+    },
+    {
+      "index": 18,
+      "video_id": "Cpe5aynWqU0",
+      "title": "99 Neighbors - Ripstick (Official Music Video)",
+      "uploader": "99 Neighbors"
+    },
+    {
+      "index": 19,
+      "video_id": "y1_TIHOtlgY",
+      "title": "Renegade",
+      "uploader": "Vandelux"
+    },
+    {
+      "index": 20,
+      "video_id": "pg0byaqVaXo",
+      "title": "Run The Jewels - A Report To The Shareholders / Kill Your Masters | From The RTJ3 Album",
+      "uploader": "RunTheJewels"
+    },
+    {
+      "index": 21,
+      "video_id": "AfuCLp8VEng",
+      "title": "Run The Jewels - Run The Jewels [OFFICIAL VIDEO]",
+      "uploader": "Fool's Gold Records"
+    },
+    {
+      "index": 22,
+      "video_id": "5AFlyPZnavw",
+      "title": "Mr. Big",
+      "uploader": "8Ball & MJG - Topic"
+    },
+    {
+      "index": 23,
+      "video_id": "rQARsGUzjfo",
+      "title": "Killer Mike - Burn",
+      "uploader": "ronmehico711"
+    },
+    {
+      "index": 24,
+      "video_id": "YrU3bChth98",
+      "title": "COME AS YOU ARE",
+      "uploader": "YOOKiE"
+    },
+    {
+      "index": 25,
+      "video_id": "UepCyqzX5ko",
+      "title": "\u00a1MAYDAY! - Strange March (Feat. Brotha Lynch Hung & CES Cru) - Official Music Video",
+      "uploader": "Strange Music Inc"
+    },
+    {
+      "index": 26,
+      "video_id": "O1ob1WNW9J0",
+      "title": "Yelawolf - Opie Taylor (Official Video)",
+      "uploader": "Yelawolf"
+    },
+    {
+      "index": 27,
+      "video_id": "Qp74fzWbCVc",
+      "title": "\u00a1MAYDAY! - On That Jack - Official Music Video",
+      "uploader": "Strange Music Inc"
+    },
+    {
+      "index": 28,
+      "video_id": "l4m0cgD5woM",
+      "title": "Rittz - Like I Am - Official Music Video",
+      "uploader": "Strange Music Inc"
+    },
+    {
+      "index": 29,
+      "video_id": "0vgBqe0WDDo",
+      "title": "CES Cru - Seven Chakras - Official Music Video",
+      "uploader": "Strange Music Inc"
+    },
+    {
+      "index": 30,
+      "video_id": "oQW5QTOlx_I",
+      "title": "Rittz - White Rapper - Official Music Video",
+      "uploader": "Strange Music Inc"
+    },
+    {
+      "index": 31,
+      "video_id": "4lzF4KKrbPQ",
+      "title": "CES Cru - When Worlds Collide - Official Music Video",
+      "uploader": "Strange Music Inc"
+    },
+    {
+      "index": 32,
+      "video_id": "5M_4Dj38ISw",
+      "title": "CES Cru - Smoke (Feat Liz Suwandi) - Official Music Video",
+      "uploader": "Strange Music Inc"
+    },
+    {
+      "index": 33,
+      "video_id": "h5vu5HnjkVg",
+      "title": "Blame Me- Destiny's song",
+      "uploader": "Kristi Deese"
+    },
+    {
+      "index": 34,
+      "video_id": "i_WTHkBuqbg",
+      "title": "Two Feet - I Feel Like I'm Drowning",
+      "uploader": "TwoFeet"
+    },
+    {
+      "index": 35,
+      "video_id": "yGl7errjHWk",
+      "title": "Two Feet - Love is a Bitch",
+      "uploader": "TwoFeet"
+    },
+    {
+      "index": 36,
+      "video_id": "hN89Zc1RckQ",
+      "title": "Too Good to Be True",
+      "uploader": "ORGAVSM"
+    },
+    {
+      "index": 37,
+      "video_id": "qXTI9FEv1zY",
+      "title": "Your Kind of Love",
+      "uploader": "ORGAVSM"
+    },
+    {
+      "index": 38,
+      "video_id": "WiYKww-Ppv4",
+      "title": "Feel My Love (slowed)",
+      "uploader": "ORGAVSM"
+    },
+    {
+      "index": 39,
+      "video_id": "6pDTxii0a2Y",
+      "title": "Two Feet - Back Of My Mind (Audio)",
+      "uploader": "TwoFeet"
+    },
+    {
+      "index": 40,
+      "video_id": "-sNWKbnaFkg",
+      "title": "Axel Thesleff - Bad Karma (Official Music Video)",
+      "uploader": "Axel Thesleff"
+    },
+    {
+      "index": 41,
+      "video_id": "vRtXAtzItZM",
+      "title": "Allan Rayman - Verona\u2019s Obsession (Vol. 01)",
+      "uploader": "Allan Rayman"
+    },
+    {
+      "index": 42,
+      "video_id": "sMZSV6LkqJg",
+      "title": "\u0421arpetman - Anyway, I Love It",
+      "uploader": "Carpetman"
+    },
+    {
+      "index": 43,
+      "video_id": "fS9m0Ac8PCU",
+      "title": "6LACK - PRBLMS [Official Music Video]",
+      "uploader": "6LACK"
+    },
+    {
+      "index": 44,
+      "video_id": "Iv_FDjMm8V0",
+      "title": "Carpetman \u2013 You Will Never Know it",
+      "uploader": "Carpetman"
+    },
+    {
+      "index": 45,
+      "video_id": "KHLVe7F7BKU",
+      "title": "Carpetman \u2013 Smoking Cherry",
+      "uploader": "Carpetman"
+    },
+    {
+      "index": 46,
+      "video_id": "5FSHSfSnjXk",
+      "title": "Carpetman \u2013 What Does It Mean To You",
+      "uploader": "Carpetman"
+    },
+    {
+      "index": 47,
+      "video_id": "SNL1wv7Av04",
+      "title": "Two Feet - Winter (Lyrics)",
+      "uploader": "Wanderlust"
+    },
+    {
+      "index": 48,
+      "video_id": "FoGEcPFuek4",
+      "title": "Two Feet - Devil (Official Lyric Video)",
+      "uploader": "TwoFeet"
+    },
+    {
+      "index": 49,
+      "video_id": "sduDiIGqvfQ",
+      "title": "Carpetman \u2013 Make It Lower",
+      "uploader": "Carpetman"
+    },
+    {
+      "index": 50,
+      "video_id": "Hig451sGjYY",
+      "title": "Carpetman, Black Soil \u2013 Alleys of My Mind",
+      "uploader": "Carpetman"
+    },
+    {
+      "index": 51,
+      "video_id": "4TgnV17WjlA",
+      "title": "Carpetman \u2014 Live without a system",
+      "uploader": "Carpetman"
+    },
+    {
+      "index": 52,
+      "video_id": "YEduuX9LqJo",
+      "title": "Carpetman \u2013 Endless fight",
+      "uploader": "Carpetman"
+    },
+    {
+      "index": 53,
+      "video_id": "V1-zWtiyUmI",
+      "title": "@JayfkBeats - Bad",
+      "uploader": "Jay.f.k Beats"
+    },
+    {
+      "index": 54,
+      "video_id": "7bnW68xHtfA",
+      "title": "Two Feet - Don\u2019t Bring Me Down",
+      "uploader": "TwoFeet"
+    },
+    {
+      "index": 55,
+      "video_id": "HValT9coeps",
+      "title": "Vandelux - Free Dive",
+      "uploader": "Vandelux"
+    },
+    {
+      "index": 56,
+      "video_id": "Hl_CkXnHjCE",
+      "title": "Two Feet - Grey (Audio)",
+      "uploader": "TwoFeet"
+    },
+    {
+      "index": 57,
+      "video_id": "LE24UTH3pmQ",
+      "title": "Avi Kaplan - When I'm A Fool (Live at Sunset Sound)",
+      "uploader": "Avi Kaplan"
+    },
+    {
+      "index": 58,
+      "video_id": "NiQlO0xY6-c",
+      "title": "Avi Kaplan - Peace Somehow (Official Music Video)",
+      "uploader": "Avi Kaplan"
+    },
+    {
+      "index": 59,
+      "video_id": "cFNKTu1fbGg",
+      "title": "Two Feet - BBY",
+      "uploader": "TwoFeet"
+    },
+    {
+      "index": 60,
+      "video_id": "fqQEji68EHk",
+      "title": "$UICIDEBOY$ - CARROLLTON (MUSIC VIDEO)",
+      "uploader": "IDLEGLANCE"
+    },
+    {
+      "index": 61,
+      "video_id": "SYM-RJwSGQ8",
+      "title": "Tove Lo - Habits (Stay High) - Hippie Sabotage Remix",
+      "uploader": "Tove Lo"
+    },
+    {
+      "index": 62,
+      "video_id": "_1hGPikXAaA",
+      "title": "27 By Allan Rayman",
+      "uploader": "Allan Rayman"
+    },
+    {
+      "index": 63,
+      "video_id": "gsIQjyeBC_c",
+      "title": "Fyripu - Nocturnus \u30ca\u30a4\u30c8 [Atmospheric Space Phonk]",
+      "uploader": "Fyripu"
+    },
+    {
+      "index": 64,
+      "video_id": "IsThWQdnMy0",
+      "title": "Two Feet - Felt Like Playing Guitar And Not Singing (Audio)",
+      "uploader": "TwoFeet"
+    },
+    {
+      "index": 65,
+      "video_id": "FFmG1mspESw",
+      "title": "Hippie Sabotage - \"Whiskey\" [Official Audio]",
+      "uploader": "iHipHopDistribution"
+    },
+    {
+      "index": 66,
+      "video_id": "TVchRv5xUlg",
+      "title": "Yelawolf - \"Dope\" [MUSIC VIDEO]",
+      "uploader": "Yelawolf"
+    },
+    {
+      "index": 67,
+      "video_id": "9W3A34TTxFU",
+      "title": "Alabama 3 - Woke Up This Morning",
+      "uploader": "Seven7Lives"
+    },
+    {
+      "index": 68,
+      "video_id": "RKMI_bQLYO8",
+      "title": "DOPE LEMON - Hey You (Official Music Video)",
+      "uploader": "Dope Lemon"
+    },
+    {
+      "index": 69,
+      "video_id": "iX-QaNzd-0Y",
+      "title": "Milky Chance - Stolen Dance (Official 4K Music Video)",
+      "uploader": "Milky Chance Official"
+    },
+    {
+      "index": 70,
+      "video_id": "hqwU7nv3hTM",
+      "title": "The Avener, Phoebe Killdeer - Fade Out Lines (Official Music Video)",
+      "uploader": "The Avener"
+    },
+    {
+      "index": 71,
+      "video_id": "zKYrTC2UsUw",
+      "title": "\u00a1MAYDAY! x MURS - Tabletops - Official Music Video",
+      "uploader": "Strange Music Inc"
+    },
+    {
+      "index": 72,
+      "video_id": "nfBcBs2iqgM",
+      "title": "\u00a1MAYDAY! - Believers - Official Music Video",
+      "uploader": "Strange Music Inc"
+    },
+    {
+      "index": 73,
+      "video_id": "zNC_uO6c6E8",
+      "title": "It Serve You Right To Suffer (The Avener Rework)",
+      "uploader": "John Lee Hooker Official"
+    },
+    {
+      "index": 74,
+      "video_id": "My9dmBZeNRs",
+      "title": "Carpetman x Scott Rill - Shades Of Gray",
+      "uploader": "Carpetman"
+    },
+    {
+      "index": 75,
+      "video_id": "LAxCqlU-OAo",
+      "title": "Blue Foundation - Eyes On Fire (Official Music Video)",
+      "uploader": "TOPSIFY Danmark"
+    },
+    {
+      "index": 76,
+      "video_id": "rxbCaiyYSXM",
+      "title": "You Wish",
+      "uploader": "Nightmares On Wax"
+    },
+    {
+      "index": 77,
+      "video_id": "0HR3CgN2Nw8",
+      "title": "Argha Noah",
+      "uploader": "Nightmares On Wax"
+    },
+    {
+      "index": 78,
+      "video_id": "Ts4AV1XPTq8",
+      "title": "Lebanese Blonde (Remastered 2022)",
+      "uploader": "Thievery Corporation"
+    },
+    {
+      "index": 79,
+      "video_id": "6bp2J9ZdBnI",
+      "title": "I Feel Like Slapping A Nigga Today",
+      "uploader": "Nick Hustles - Topic"
+    },
+    {
+      "index": 80,
+      "video_id": "nZGzGKrtqFc",
+      "title": "Why U Niggas Gotta Hate",
+      "uploader": "Nick Hustles - Topic"
+    },
+    {
+      "index": 81,
+      "video_id": "4qhvUJi01ng",
+      "title": "Minding My Goddamn Business",
+      "uploader": "Nick Hustles - Topic"
+    },
+    {
+      "index": 82,
+      "video_id": "bVDRTYeGw6Q",
+      "title": "Vieux Farka Tour\u00e9 et Khruangbin - Tongo Barra (Official Visualizer)",
+      "uploader": "Khruangbin"
+    },
+    {
+      "index": 83,
+      "video_id": "gm2bM89I7YE",
+      "title": "The Record Company - \"Rita Mae Young\" (OFFICIAL MUSIC VIDEO)",
+      "uploader": "The Record Company"
+    },
+    {
+      "index": 84,
+      "video_id": "hi4pzKvuEQM",
+      "title": "Chet Faker - Gold (Official Music Video)",
+      "uploader": "Chet Faker"
+    },
+    {
+      "index": 85,
+      "video_id": "7-W92xs0iMY",
+      "title": "7Horse - Meth Lab Zoso Sticker - OFFICIAL VIDEO",
+      "uploader": "7Horse"
+    },
+    {
+      "index": 86,
+      "video_id": "4Q_Uq6Gwyt4",
+      "title": "Caskey \"Never Slow Down\" (WSHH Exclusive - Official Music Video)",
+      "uploader": "WORLDSTARHIPHOP"
+    },
+    {
+      "index": 87,
+      "video_id": "Usmz89P4YFw",
+      "title": "Run Honey Run (feat. Bradley Burgess)",
+      "uploader": "Morcheeba"
+    },
+    {
+      "index": 88,
+      "video_id": "nXeEdxP65w0",
+      "title": "Stop Light Observations - 2young",
+      "uploader": "theXchange"
+    },
+    {
+      "index": 89,
+      "video_id": "VYOjWnS4cMY",
+      "title": "Childish Gambino - This Is America (Official Video)",
+      "uploader": "Donald Glover"
+    },
+    {
+      "index": 90,
+      "video_id": "5WZQXtjKyns",
+      "title": "That Bird",
+      "uploader": "The Teskey Brothers"
+    },
+    {
+      "index": 91,
+      "video_id": "aeFE7vaSRZc",
+      "title": "JJ Grey & Mofro - I Believe (In Everything)",
+      "uploader": "KanubiKaluMul"
+    },
+    {
+      "index": 92,
+      "video_id": "NUC2EQvdzmY",
+      "title": "DJ Shadow - Nobody Speak feat. Run The Jewels (Official Video)",
+      "uploader": "Mass Appeal"
+    },
+    {
+      "index": 93,
+      "video_id": "vHU6ZRQJ50Q",
+      "title": "J. Cole - G.O.M.D",
+      "uploader": "J. Cole"
+    },
+    {
+      "index": 94,
+      "video_id": "VyRxTTegjXM",
+      "title": "Morcheeba - Blood Like Lemonade (official)",
+      "uploader": "piasrecordings"
+    },
+    {
+      "index": 95,
+      "video_id": "E6_CZUbi-CM",
+      "title": "Trigger Hippie",
+      "uploader": "Morcheeba"
+    },
+    {
+      "index": 96,
+      "video_id": "-W12A9p8r3Y",
+      "title": "Slow Down",
+      "uploader": "Morcheeba"
+    },
+    {
+      "index": 97,
+      "video_id": "cw9CvcSKHGE",
+      "title": "Mezcal Dream",
+      "uploader": "Morcheeba"
+    },
+    {
+      "index": 98,
+      "video_id": "PUdyuKaGQd4",
+      "title": "Alice Merton - No Roots",
+      "uploader": "Alice Merton"
+    },
+    {
+      "index": 99,
+      "video_id": "WtVrDud1gZM",
+      "title": "Tyler Childers - Whitehouse Road (Live)",
+      "uploader": "Tyler Childers"
+    },
+    {
+      "index": 100,
+      "video_id": "8JjDHqZpdCg",
+      "title": "Brothers Osborne - Weed, Whiskey And Willie (Terrapin Care Station Sessions)",
+      "uploader": "Brothers Osborne"
+    },
+    {
+      "index": 101,
+      "video_id": "2MMqEZ2BrMo",
+      "title": "Rabbitology - Butcheress (Official Lyric Video)",
+      "uploader": "Rabbitology"
+    },
+    {
+      "index": 102,
+      "video_id": "spGYSHrBWzA",
+      "title": "Yelawolf \u2013 \"New Me\" (Official Music Video)",
+      "uploader": "Yelawolf"
+    },
+    {
+      "index": 103,
+      "video_id": "VFrkZ88ngXY",
+      "title": "T.I. - Hypno (Official Video) ft. Rahky",
+      "uploader": "T.I."
+    },
+    {
+      "index": 104,
+      "video_id": "zI1eLwVuSeI",
+      "title": "J. Cole - Can't Get Enough ft. Trey Songz",
+      "uploader": "J. Cole"
+    },
+    {
+      "index": 105,
+      "video_id": "X_IWlPHMziU",
+      "title": "AC/DC - Rock And Roll Ain't Noise Pollution (Official Video)",
+      "uploader": "AC/DC"
+    },
+    {
+      "index": 106,
+      "video_id": "uhf3cV9hkhQ",
+      "title": "Vin Jay - Drop (Official Music Video)",
+      "uploader": "Vin Jay"
+    },
+    {
+      "index": 107,
+      "video_id": "d1M3_EEP2u4",
+      "title": "Houston",
+      "uploader": "Soul Coughing - Topic"
+    },
+    {
+      "index": 108,
+      "video_id": "ZMfWVpTnZ88",
+      "title": "Gimme the Beat",
+      "uploader": "Little Stranger"
+    },
+    {
+      "index": 109,
+      "video_id": "WSVvMdfcp7I",
+      "title": "T.I.B.W.F.",
+      "uploader": "The Budos Band - Topic"
+    },
+    {
+      "index": 110,
+      "video_id": "lZ_PiG5mC30",
+      "title": "Multilateral Nuclear Disarmament",
+      "uploader": "BeastieBoys"
+    },
+    {
+      "index": 111,
+      "video_id": "gVvAmOdVL3k",
+      "title": "\"Hypothermic\" - Goodnight, Texas // Official Video",
+      "uploader": "Goodnight, Texas"
+    },
+    {
+      "index": 112,
+      "video_id": "tA2J-GNtVlI",
+      "title": "Little Stranger - Nightmare (2025 Version) [Official Music Video]",
+      "uploader": "Little Stranger"
+    },
+    {
+      "index": 113,
+      "video_id": "0y6gvSuwOzE",
+      "title": "Little Stranger - Sing It High (Official Video)",
+      "uploader": "Little Stranger"
+    },
+    {
+      "index": 114,
+      "video_id": "r-8hNmuZ-80",
+      "title": "The Black Keys \"Sinister Kid\" Remastered 10th Anniversary Edition [Official Audio]",
+      "uploader": "The Black Keys"
+    },
+    {
+      "index": 115,
+      "video_id": "yBErcXYgiVE",
+      "title": "Sons of Legion - Real Thang",
+      "uploader": "Sons of Legion"
+    },
+    {
+      "index": 116,
+      "video_id": "-gtSvYPiTMM",
+      "title": "13 The New Mastersounds - L.A. Root Down (Dub Side of the Pier) [ONE NOTE RECORDS]",
+      "uploader": "newmastersounds"
+    },
+    {
+      "index": 117,
+      "video_id": "CwGh1fvY9M4",
+      "title": "Too Many Zooz - Pep Talk (Audio) | Brasshouse Volume 1",
+      "uploader": "Too Many Zooz"
+    },
+    {
+      "index": 118,
+      "video_id": "lWtlEcWYQzo",
+      "title": "Church",
+      "uploader": "Galactic"
+    },
+    {
+      "index": 119,
+      "video_id": "K3oJFbgoFtM",
+      "title": "Breakdown Brass - \"Mary Jane\" OFFICIAL VIDEO (Rick James cover)",
+      "uploader": "Breakdown Brass"
+    },
+    {
+      "index": 120,
+      "video_id": "tiE2gd0fkrE",
+      "title": "Backatown",
+      "uploader": "Trombone Shorty"
+    },
+    {
+      "index": 121,
+      "video_id": "fvR-NDp4goE",
+      "title": "Cane Dangler",
+      "uploader": "Too Many Zooz"
+    },
+    {
+      "index": 122,
+      "video_id": "jcVbo-Nf9MU",
+      "title": "Mercamon by Galactic - Ruckus",
+      "uploader": "Galactic"
+    },
+    {
+      "index": 123,
+      "video_id": "aYvzV2T94qU",
+      "title": "Piece",
+      "uploader": "Too Many Zooz"
+    },
+    {
+      "index": 124,
+      "video_id": "OlH9d1X390k",
+      "title": "Junior Kimbrough - Most Things Haven't Worked Out (Official Audio)",
+      "uploader": "Fat Possum Records"
+    },
+    {
+      "index": 125,
+      "video_id": "0Mmv28qrObA",
+      "title": "2 Chainz, Lil Wayne - Presha (Lyric Video)",
+      "uploader": "2 Chainz"
+    },
+    {
+      "index": 126,
+      "video_id": "Xi6tuX5w-aM",
+      "title": "Kurt Vile - Fo Sho (Audio)",
+      "uploader": "Kurt Vile"
+    },
+    {
+      "index": 127,
+      "video_id": "ucSPgUEhOxQ",
+      "title": "ALL BLACK COFFIN - Common Tribe X Elijah Scott (Official Lyric Video)",
+      "uploader": "Common Tribe Official"
+    },
+    {
+      "index": 128,
+      "video_id": "eztL6ePJhjc",
+      "title": "Stop Light Observations - Aquarius Apocalyptic (audio)",
+      "uploader": "Stop Light Observations"
+    },
+    {
+      "index": 129,
+      "video_id": "ZQuiVZA50JI",
+      "title": "Never an Easy Way",
+      "uploader": "Morcheeba"
+    },
+    {
+      "index": 130,
+      "video_id": "_CqL4Xzw2TY",
+      "title": "Every Day & Every Night",
+      "uploader": "Tosca - Topic"
+    },
+    {
+      "index": 131,
+      "video_id": "pkCKMccbHZY",
+      "title": "Vandelux - Baka",
+      "uploader": "Vandelux"
+    },
+    {
+      "index": 132,
+      "video_id": "lQRj4n9jqEw",
+      "title": "Allan Rayman - Crush",
+      "uploader": "Allan Rayman"
+    },
+    {
+      "index": 133,
+      "video_id": "N1PcYXAJVjk",
+      "title": "Its About That Time",
+      "uploader": "Alabama3akaA3"
+    },
+    {
+      "index": 134,
+      "video_id": "HPazrM28gSs",
+      "title": "Little Things",
+      "uploader": "The Bad Tenants - Topic"
+    },
+    {
+      "index": 135,
+      "video_id": "Dpr9j_Hj7B0",
+      "title": "City Girls Ft. Fivio Foreign - Top Notch (Official Video)",
+      "uploader": "City Girls"
+    },
+    {
+      "index": 136,
+      "video_id": "02FMWKt06iI",
+      "title": "2 Chainz - Feds Watching ft. Pharrell Williams (Clean) (Official Music Video)",
+      "uploader": "2 Chainz"
+    },
+    {
+      "index": 137,
+      "video_id": "J8WVNwdi46o",
+      "title": "Western Bronco",
+      "uploader": "Hermanos Guti\u00e9rrez"
+    },
+    {
+      "index": 138,
+      "video_id": "oCI5OLw7w2o",
+      "title": "Tucumcari",
+      "uploader": "Goodnight, Texas"
+    },
+    {
+      "index": 139,
+      "video_id": "i5_asj1BGFs",
+      "title": "Sweet Dreams (Are Made of This)",
+      "uploader": "Eurythmics"
+    },
+    {
+      "index": 140,
+      "video_id": "3_Oz503ST3k",
+      "title": "The Black Keys\" The Go Getter\" Remastered 10th Anniversary Edition [Official Audio]",
+      "uploader": "The Black Keys"
+    },
+    {
+      "index": 141,
+      "video_id": "Crhgeap_o5k",
+      "title": "Morcheeba - Blaze Away (Lyric Video) ft. Roots Manuva",
+      "uploader": "Morcheeba"
+    },
+    {
+      "index": 142,
+      "video_id": "w44dlsnJ1no",
+      "title": "Love & Hate",
+      "uploader": "Michael Kiwanuka"
+    },
+    {
+      "index": 143,
+      "video_id": "05bWNyw7ZJY",
+      "title": "SonReal - Go Play (AUDIO)",
+      "uploader": "SonReal"
+    },
+    {
+      "index": 144,
+      "video_id": "9-gceZaI2f8",
+      "title": "Spark Master Tape -  Kkorn Flexxin",
+      "uploader": "DatPiff"
+    },
+    {
+      "index": 145,
+      "video_id": "qN8wILxis6I",
+      "title": "Hooverphonic - Inhaler",
+      "uploader": "HooverphonicMusic"
+    },
+    {
+      "index": 146,
+      "video_id": "SVOuYquXuuc",
+      "title": "YES - Owner of a Lonely Heart (Official Music Video)",
+      "uploader": "yesofficial"
+    },
+    {
+      "index": 147,
+      "video_id": "LfqaJcZXaPQ",
+      "title": "Glass watches ",
+      "uploader": "Dimensional Joker"
+    },
+    {
+      "index": 148,
+      "video_id": "X6TJO6yPmrQ",
+      "title": "Is it too late",
+      "uploader": "Dimensional Joker"
+    },
+    {
+      "index": 149,
+      "video_id": "4RPSAEJOSEo",
+      "title": "April 6, 2026",
+      "uploader": "Dimensional Joker"
+    },
+    {
+      "index": 150,
+      "video_id": "uJS1QtsxgVo",
+      "title": "June 18, 2026",
+      "uploader": "Dimensional Joker"
+    },
+    {
+      "index": 151,
+      "video_id": "M-46GdCOWtI",
+      "title": "Love and loss",
+      "uploader": "Dimensional Joker"
+    },
+    {
+      "index": 152,
+      "video_id": "O7B-HBqmasg",
+      "title": "96 Tears",
+      "uploader": "stranglersofficial"
+    }
+  ]
+}

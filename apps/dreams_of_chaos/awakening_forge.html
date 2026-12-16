@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hall of Heroes — Awakening & Side-Story Forge | W.O.L.F.</title>
+  <style>
+    :root {
+      --bg: #080b0e;
+      --panel: #0e1318;
+      --border: #1e2933;
+      --emerald: #2f6f52;
+      --emerald-hi: #479c74;
+      --steel: #4a6f8a;
+      --crimson: #8c1d24;
+      --amber: #b59038;
+      --text: #d6dde3;
+      --muted: #8292a0;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      line-height: 1.55;
+      padding: 1rem;
+    }
+    .shell { max-width: 900px; margin: 0 auto; }
+    header {
+      border: 1px solid var(--border);
+      background: var(--panel);
+      padding: 1.2rem;
+      border-left: 4px solid var(--amber);
+      margin-bottom: 1rem;
+    }
+    h1 { margin: 0 0 0.25rem 0; font-size: 1.3rem; color: var(--amber); }
+    .sub { color: var(--muted); font-size: 0.84rem; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem; }
+    .card {
+      border: 1px solid var(--border);
+      background: var(--panel);
+      padding: 1rem;
+    }
+    label { display: block; font-size: 0.78rem; color: var(--steel); margin: 0.6rem 0 0.25rem; }
+    input, select, textarea {
+      width: 100%;
+      background: #050709;
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 0.55rem;
+      font-family: inherit;
+      font-size: 0.85rem;
+    }
+    textarea { min-height: 110px; resize: vertical; }
+    button {
+      margin-top: 0.85rem;
+      background: #12211b;
+      color: var(--emerald-hi);
+      border: 1px solid var(--emerald-hi);
+      padding: 0.6rem 1rem;
+      font-family: inherit;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+    pre {
+      background: #050709;
+      border: 1px solid var(--border);
+      padding: 0.75rem;
+      font-size: 0.76rem;
+      overflow-x: auto;
+      color: var(--emerald-hi);
+    }
+    .roster-item {
+      border-bottom: 1px solid var(--border);
+      padding: 0.65rem 0;
+    }
+    .badge {
+      display: inline-block;
+      padding: 0.1rem 0.45rem;
+      font-size: 0.72rem;
+      border: 1px solid var(--steel);
+      color: var(--amber);
+    }
+    footer {
+      margin-top: 2rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border);
+      font-size: 0.78rem;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+    }
+    a { color: var(--emerald-hi); text-decoration: none; }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header>
+      <h1>HALL OF HEROES // AWAKENING & SIDE-STORY FORGE</h1>
+      <div class="sub">Create your Soul-Branded Character, bind Citadel 6-Dice stats, and write Side Stories into the Multiverse.</div>
+    </header>
+
+    <div class="grid">
+      <section class="card">
+        <h2 style="margin-top:0;font-size:1rem;color:var(--emerald-hi);">1. Forge Character & Side Story</h2>
+        <label for="hero-name">Hero / Villain Name</label>
+        <input id="hero-name" placeholder="e.g., Iron Warden" />
+
+        <label for="faction">Faction</label>
+        <select id="faction">
+          <option value="Light">Warriors of Light</option>
+          <option value="Dark">Warriors of Dark</option>
+          <option value="Neutral">Lucid Wanderer</option>
+        </select>
+
+        <label for="dice-affinity">Citadel 6-Dice Affinity</label>
+        <select id="dice-affinity">
+          <option value="d6_spark">d6 — Kinetic / Pack Vanguard</option>
+          <option value="d12_resonance">d12 — Elemental / Sonic Channeler</option>
+          <option value="d20_bastion">d20 — Reality / Titan Guardian</option>
+          <option value="d4_flux">d4 — Cyber / Phase Disruptor</option>
+        </select>
+
+        <label for="rift-skill">Signature Rift Power</label>
+        <input id="rift-skill" placeholder="e.g., Kinetic Barrier / Shadow Step" />
+
+        <label for="story-title">Side Story / Origin Chapter Title</label>
+        <input id="story-title" placeholder="e.g., Midnight on Highway 78" />
+
+        <label for="story-body">Origin & Side-Story Narrative</label>
+        <textarea id="story-body" placeholder="Write how your powers awakened or a side mission alongside the Warriors of Light..."></textarea>
+
+        <button onclick="forgeEntry()">Compile Chronicle Packet</button>
+      </section>
+
+      <section class="card">
+        <h2 style="margin-top:0;font-size:1rem;color:var(--amber);">2. Live Chronicle Packet & Game Hook</h2>
+        <p class="sub">Copy this verified JSON packet into <code>community_chronicles.json</code> or your Citadel player profile to unlock your hero in-game and in the reader.</p>
+        <pre id="packet-preview">{ "status": "Ready to forge..." }</pre>
+        <button onclick="copyPacket()">Copy Packet JSON</button>
+        <div id="copy-status" class="sub" style="margin-top:0.4rem;"></div>
+      </section>
+    </div>
+
+    <section class="card" style="margin-top:1rem;">
+      <h2 style="margin-top:0;font-size:1rem;color:var(--emerald-hi);">3. Canonical Roster & Citadel Stat Bridge</h2>
+      <div id="roster-list" class="sub">Loading canonical roster...</div>
+    </section>
+
+    <footer>
+      <span>🌀🧬🙃☯️🫠🧬🌀#I8A🍎 | W.O.L.F. Multiverse Ledger</span>
+      <span><a href="index.html">Motion Comic Reader</a> · <a href="../citadel/index.html">Citadel 3D Arena</a> · <a href="../../index.html">Portal Home</a></span>
+    </footer>
+  </div>
+
+  <script src="../../assets/wolf_human_loop.js"></script>
+  <script>
+    let latestJson = "";
+
+    function forgeEntry() {
+      const hero = document.getElementById('hero-name').value.trim() || "Unnamed Awakening";
+      const faction = document.getElementById('faction').value;
+      const dice = document.getElementById('dice-affinity').value;
+      const skill = document.getElementById('rift-skill').value.trim() || "First_Light_Guard";
+      const title = document.getElementById('story-title').value.trim() || "Untitled Side Chronicle";
+      const body = document.getElementById('story-body').value.trim() || "Awakened inside the Lucid Dreamscape.";
+
+      const packet = {
+        entry_id: "CHRON-" + Date.now().toString(36).toUpperCase(),
+        hero_name: hero,
+        faction: faction,
+        archetype: "Player_Created",
+        origin_title: title,
+        story_excerpt: body,
+        game_loadout: {
+          dice_affinity: dice,
+          rift_skill: skill,
+          base_power: 7
+        }
+      };
+
+      const saved = JSON.parse(localStorage.getItem('wolf_custom_heroes') || '[]');
+      saved.push(packet);
+      localStorage.setItem('wolf_custom_heroes', JSON.stringify(saved));
+
+      latestJson = JSON.stringify(packet, null, 2);
+      document.getElementById('packet-preview').textContent = latestJson;
+    }
+
+    function copyPacket() {
+      if (!latestJson) return;
+      navigator.clipboard.writeText(latestJson);
+      document.getElementById('copy-status').textContent = "Copied JSON packet to clipboard.";
+    }
+
+    async function loadRoster() {
+      const res = await fetch('../../books/dreams_of_chaos/roster_manifest.json');
+      const data = await res.json();
+      const box = document.getElementById('roster-list');
+      box.innerHTML = data.characters.map(c => `
+        <div class="roster-item">
+          <div><strong style="color:#d6dde3;">${c.hero_name}</strong> (${c.real_name}) <span class="badge">${c.faction}</span> <span class="badge">${c.game_stats.dice_affinity}</span></div>
+          <div style="font-size:0.8rem;margin-top:0.2rem;">${c.origin_summary}</div>
+        </div>
+      `).join('');
+    }
+    loadRoster();
+  </script>
+</body>
+</html>

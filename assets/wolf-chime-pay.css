@@ -1,0 +1,91 @@
+/* 🌀🧬🙃☯️🫠🧬🌀#I8A🍎 */
+.wolf-chime-box {
+  max-width: 540px;
+  margin: 1.5rem auto;
+  padding: 1.25rem;
+  background: #080b0e;
+  border: 1px solid #2f6f52;
+  border-radius: 10px;
+  color: #e6edf3;
+  font-family: 'JetBrains Mono', 'Courier New', monospace;
+  text-align: center;
+}
+.wolf-chime-kicker {
+  color: #b59038;
+  font-size: 0.74rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.wolf-chime-title {
+  margin: 0.35rem 0;
+  color: #479c74;
+  font-size: 1.15rem;
+}
+.wolf-chime-sub {
+  margin: 0 0 0.9rem;
+  color: #9fb1c1;
+  font-size: 0.82rem;
+}
+.wolf-chime-qr {
+  max-width: 220px;
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+  border: 3px solid #479c74;
+  background: #ffffff;
+  padding: 6px;
+}
+.wolf-chime-actions {
+  margin-top: 0.8rem;
+  display: flex;
+  gap: 0.5rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+.wolf-chime-btn {
+  background: #2f6f52;
+  color: #e6edf3;
+  border: 1px solid #479c74;
+  border-radius: 6px;
+  padding: 0.42rem 0.8rem;
+  font-family: inherit;
+  font-size: 0.78rem;
+  text-decoration: none;
+  cursor: pointer;
+}
+.wolf-chime-btn-alt {
+  background: #0d1318;
+  color: #4a6f8a;
+  border-color: #4a6f8a;
+}
+.wolf-chime-memo-row {
+  margin-top: 0.8rem;
+  display: flex;
+  gap: 0.4rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+.wolf-chime-chip {
+  background: #0d1318;
+  color: #b59038;
+  border: 1px solid #2f6f52;
+  border-radius: 4px;
+  padding: 0.25rem 0.55rem;
+  font-family: inherit;
+  font-size: 0.74rem;
+  cursor: pointer;
+}
+.wolf-chime-rules {
+  margin-top: 0.9rem;
+  padding: 0.7rem;
+  background: #0d1318;
+  border-left: 4px solid #b59038;
+  text-align: left;
+  font-size: 0.78rem;
+  line-height: 1.55;
+  color: #cde7da;
+}
+@media (max-width: 400px) {
+  .wolf-chime-box { margin: 1rem 0.5rem; padding: 0.95rem; }
+  .wolf-chime-qr { max-width: 185px; }
+}
