@@ -1,0 +1,19 @@
+{
+  "signature": "\ud83c\udf00\ud83e\uddec\ud83d\ude43\u262f\ufe0f\ud83e\udee0\ud83e\uddec\ud83c\udf00#I8A\ud83c\udf4e",
+  "schema_version": "wolf-community-chronicles-v1",
+  "open_hall_enabled": true,
+  "entries": [
+    {
+      "entry_id": "CHRON-0001",
+      "hero_name": "Open Plaque \u2014 Awaiting Your Awakening",
+      "faction": "Light",
+      "archetype": "Player_Created",
+      "origin_title": "The Next Thread in the Tapestry",
+      "story_excerpt": "Every Warrior of Light starts with a real scar and a choice to protect others. Forge your hero and append your side story to the Hall of Heroes.",
+      "game_loadout": {
+        "dice_affinity": "d6_spark",
+        "rift_skill": "First_Light_Guard"
+      }
+    }
+  ]
+}
