@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dreams of Chaos — Part II: Lucid Dreams | W.O.L.F.</title>
+  <style>
+    :root {
+      --bg: #080b0e;
+      --panel: #0e1318;
+      --border: #1e2933;
+      --emerald: #2f6f52;
+      --emerald-hi: #479c74;
+      --steel: #4a6f8a;
+      --crimson: #8c1d24;
+      --amber: #b59038;
+      --text: #d6dde3;
+      --muted: #8292a0;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      line-height: 1.6;
+      padding: 1rem;
+    }
+    .shell { max-width: 860px; margin: 0 auto; }
+    header {
+      border: 1px solid var(--border);
+      background: var(--panel);
+      padding: 1.25rem;
+      border-left: 4px solid var(--emerald-hi);
+      margin-bottom: 1rem;
+    }
+    h1 { margin: 0 0 0.25rem 0; font-size: 1.35rem; color: var(--amber); letter-spacing: 0.04em; }
+    .sub { color: var(--muted); font-size: 0.85rem; }
+    .toolbar {
+      display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1rem;
+    }
+    button, select {
+      background: var(--panel);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 0.55rem 0.9rem;
+      font-family: inherit;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+    button.active {
+      border-color: var(--emerald-hi);
+      background: #12211b;
+      color: var(--emerald-hi);
+    }
+    .panel-card {
+      border: 1px solid var(--border);
+      background: var(--panel);
+      margin-bottom: 1.25rem;
+      overflow: hidden;
+    }
+    .stage {
+      position: relative;
+      width: 100%;
+      min-height: 220px;
+      background: #050709;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .stage video, .stage img {
+      width: 100%;
+      max-height: 420px;
+      object-fit: cover;
+      display: block;
+    }
+    .procedural-stage {
+      width: 100%;
+      padding: 2.25rem 1.25rem;
+      text-align: center;
+      background: radial-gradient(circle at center, rgba(74,111,138,0.18), rgba(8,11,14,0.96));
+    }
+    .panel-meta {
+      padding: 0.65rem 1rem;
+      font-size: 0.78rem;
+      color: var(--steel);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+    }
+    .dialogue {
+      padding: 1rem;
+      border-left: 3px solid var(--amber);
+      margin: 0.75rem 1rem;
+      background: rgba(181, 144, 56, 0.06);
+    }
+    .speaker { color: var(--amber); font-weight: bold; font-size: 0.82rem; }
+    .guide-box {
+      border: 1px solid var(--steel);
+      background: var(--panel);
+      padding: 1.25rem;
+      display: none;
+    }
+    .guide-box.visible { display: block; }
+    .tag {
+      display: inline-block;
+      border: 1px solid var(--emerald);
+      color: var(--emerald-hi);
+      padding: 0.15rem 0.5rem;
+      font-size: 0.75rem;
+      margin: 0.2rem 0.25rem 0 0;
+    }
+    footer {
+      margin-top: 2rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border);
+      font-size: 0.78rem;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+    a { color: var(--emerald-hi); text-decoration: none; }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header>
+      <h1 id="ch-title">DREAMS OF CHAOS</h1>
+      <div class="sub" id="ch-sub">Loading chapter packet...</div>
+    </header>
+
+    <div class="toolbar">
+      <select id="chapter-select" aria-label="Select Chapter"></select>
+      <button id="btn-story" class="active" onclick="setMode('story')">Live Motion Comic</button>
+      <button id="btn-guide" onclick="setMode('guide')">Architect's Field Guide</button>
+      <button id="btn-both" onclick="setMode('both')">Split View</button>
+    </div>
+
+    <div id="story-container"></div>
+    <div id="guide-container" class="guide-box"></div>
+
+    <footer>
+      <span>🌀🧬🙃☯️🫠🧬🌀#I8A🍎 | W.O.L.F. Citadel Archive</span>
+      <span><a href="../../index.html">Portal Home</a> · <a href="../../memorial.html">Memorial Hall</a></span>
+    </footer>
+  </div>
+
+  <script src="../../assets/wolf_human_loop.js"></script>
+  <script>
+    let currentPacket = null;
+    let viewMode = 'story';
+
+    function setMode(mode) {
+      viewMode = mode;
+      document.getElementById('btn-story').classList.toggle('active', mode === 'story');
+      document.getElementById('btn-guide').classList.toggle('active', mode === 'guide');
+      document.getElementById('btn-both').classList.toggle('active', mode === 'both');
+      document.getElementById('story-container').style.display = (mode === 'guide') ? 'none' : 'block';
+      document.getElementById('guide-container').classList.toggle('visible', mode !== 'story');
+    }
+
+    function renderPacket(pkt) {
+      currentPacket = pkt;
+      document.getElementById('ch-title').textContent = pkt.title;
+      document.getElementById('ch-sub').textContent =
+        `Part ${pkt.part}: ${pkt.part_title} · ${pkt.timeline_anchor} · Track: ${pkt.audio_cue.track_ref} (${pkt.audio_cue.bpm} BPM)`;
+
+      const storyEl = document.getElementById('story-container');
+      storyEl.innerHTML = '';
+
+      pkt.panels.forEach((p, idx) => {
+        const card = document.createElement('section');
+        card.className = 'panel-card';
+
+        let stageHtml = '';
+        if (p.media_mode === 'video_loop' && p.media_loop) {
+          stageHtml = `
+            <div class="stage">
+              <video src="../../${p.media_loop}" poster="../../${p.anchor_frame}" autoplay muted playsinline
+                onended="this.outerHTML='<img src=\\'../../${p.anchor_frame}\\' alt=\\'${p.title}\\' />'"></video>
+            </div>`;
+        } else {
+          stageHtml = `
+            <div class="stage">
+              <div class="procedural-stage" style="border-top: 2px solid ${p.palette || '#4a6f8a'}">
+                <div style="color:${p.palette || '#b59038'};font-size:0.8rem;">[PANEL 0${idx + 1} // ${p.camera_motion.toUpperCase()}]</div>
+                <div style="margin-top:0.4rem;color:#d6dde3;">${p.beat}</div>
+              </div>
+            </div>`;
+        }
+
+        const lines = (p.dialogue_overlay || []).map(d => `
+          <div class="dialogue">
+            <div class="speaker">${d.speaker}</div>
+            <div>${d.text}</div>
+          </div>
+        `).join('');
+
+        card.innerHTML = `
+          ${stageHtml}
+          <div class="panel-meta">
+            <span>${p.panel_id.toUpperCase()} · ${p.title}</span>
+            <span>MOTION: ${p.camera_motion}</span>
+          </div>
+          ${lines}
+        `;
+        storyEl.appendChild(card);
+      });
+
+      const fg = pkt.field_guide;
+      const guideEl = document.getElementById('guide-container');
+      guideEl.innerHTML = `
+        <h2 style="margin-top:0;color:var(--emerald-hi);font-size:1.1rem;">${fg.topic}</h2>
+        <p style="color:var(--muted);">${fg.summary}</p>
+        <ol>${fg.how_to_steps.map(s => `<li>${s}</li>`).join('')}</ol>
+        <div>${fg.public_concepts.map(c => `<span class="tag">${c}</span>`).join('')}</div>
+      `;
+    }
+
+    async function init() {
+      const res = await fetch('../../books/dreams_of_chaos/chapters_manifest.json');
+      const manifest = await res.json();
+      const sel = document.getElementById('chapter-select');
+      manifest.chapters.forEach(ch => {
+        const opt = document.createElement('option');
+        opt.value = ch.packet_path;
+        opt.textContent = ch.title;
+        sel.appendChild(opt);
+      });
+      sel.addEventListener('change', async (e) => {
+        const r = await fetch('../../' + e.target.value);
+        renderPacket(await r.json());
+      });
+      if (manifest.chapters.length > 0) {
+        const first = await fetch('../../' + manifest.chapters[0].packet_path);
+        renderPacket(await first.json());
+      }
+    }
+    init();
+  </script>
+</body>
+</html>

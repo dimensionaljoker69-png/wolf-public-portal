@@ -1,0 +1,101 @@
+{
+  "schema_version": "doc-comic-v2",
+  "book": "Dreams of Chaos",
+  "part": 2,
+  "part_title": "Lucid Dreams",
+  "chapter": 30,
+  "slug": "ch-30-shadows-slow-light-and-tachyons",
+  "title": "Chapter 30: Shadows, Slow Light & Tachyons",
+  "timeline_anchor": "Lucid Layer II // Observer Horizon",
+  "markdown_source": "books/dreams_of_chaos/chapters/ch-30.md",
+  "panels": [
+    {
+      "panel_id": "ch30_p01",
+      "title": "The Shadow Sweep",
+      "beat": "Darkness sweeps across the horizon faster than light\u2014not because mass breaks the barrier, but because a shadow carries no matter.",
+      "camera_motion": "pan_horizon",
+      "palette": "#4a6f8a",
+      "dialogue_overlay": [
+        {
+          "speaker": "Enigma",
+          "text": "Fear moves like a shadow across a wall: faster than the beam, yet completely hollow."
+        }
+      ],
+      "media_mode": "procedural_stage",
+      "media_loop": "",
+      "anchor_frame": ""
+    },
+    {
+      "panel_id": "ch30_p02",
+      "title": "Slow Light & The Andromeda Split",
+      "beat": "Slow-mo bends local time around the observatory dome as two observers walking past each other experience conflicting moments of the same distant event.",
+      "camera_motion": "time_dilate",
+      "palette": "#b59038",
+      "dialogue_overlay": [
+        {
+          "speaker": "Dimensional Joker",
+          "text": "Two steps apart on the same sidewalk, and the sky shows two different wars."
+        }
+      ],
+      "media_mode": "procedural_stage",
+      "media_loop": "",
+      "anchor_frame": ""
+    },
+    {
+      "panel_id": "ch30_p03",
+      "title": "Scanning the Transient Sky",
+      "beat": "Dimensional Joker aligns the celestial dome to separate real astronomical transients from optical ghosts.",
+      "camera_motion": "dome_rotate",
+      "palette": "#2f6f52",
+      "dialogue_overlay": [
+        {
+          "speaker": "Moonbeam",
+          "text": "Look past the glare. The real signal always leaves coordinates."
+        }
+      ],
+      "media_mode": "procedural_stage",
+      "media_loop": "",
+      "anchor_frame": ""
+    }
+  ],
+  "field_guide": {
+    "pack_id": "research-pack-03-physics-astronomy",
+    "topic": "Shadow-Sweep Velocity, Slow Light, Andromeda Paradox & Transient Astronomy",
+    "summary": "Relativistic perspective effects, refractive light slowing, and citizen-science astronomical anomaly verification.",
+    "how_to_steps": [
+      "Distinguish phase/shadow velocity from information transfer: a projected shadow can sweep faster than c without violating relativity.",
+      "Understand slow light: high-dispersion media and Bose-Einstein condensates reduce group velocity without altering vacuum c.",
+      "Apply the Andromeda Paradox: observers in relative motion slice simultaneity planes differently across cosmic distances.",
+      "Verify astronomical transients using multi-epoch sky surveys (e.g., ZTF alert streams) to rule out sensor artifacts or satellites."
+    ],
+    "public_concepts": [
+      "Relativity of Simultaneity",
+      "Slow-Light Dispersion",
+      "Shadow-Sweep Kinematics",
+      "Transient Survey Verification"
+    ]
+  },
+  "audio_cue": {
+    "track_ref": "Quantum Light & Tachyons",
+    "stem_mode": "sub_bass_sweep_stem",
+    "bpm": 135
+  },
+  "citadel_hook": {
+    "unlock_node": "sky_sentinel_observatory",
+    "faction_shift": "Temporal_Parallax"
+  },
+  "cross_refs": {
+    "characters": [
+      "dimensional_joker",
+      "enigma",
+      "slow_mo",
+      "moonbeam"
+    ],
+    "locations": [
+      "observer_horizon",
+      "sky_sentinel_dome"
+    ],
+    "previous_chapter": 29,
+    "next_chapter": 31
+  }
+}

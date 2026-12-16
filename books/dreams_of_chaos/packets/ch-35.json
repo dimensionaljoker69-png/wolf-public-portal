@@ -1,0 +1,100 @@
+{
+  "schema_version": "doc-comic-v2",
+  "book": "Dreams of Chaos",
+  "part": 2,
+  "part_title": "Lucid Dreams",
+  "chapter": 35,
+  "slug": "ch-35-vectors-of-weight-and-survival",
+  "title": "Chapter 35: Vectors of Weight & Survival",
+  "timeline_anchor": "Lucid Layer VII // Ground Truth",
+  "markdown_source": "books/dreams_of_chaos/chapters/ch-35.md",
+  "panels": [
+    {
+      "panel_id": "ch35_p01",
+      "title": "High in the Canopy",
+      "beat": "Sixty feet up in a storm-damaged oak, Dimensional Joker and Cringer set multi-anchor rigging lines where a wrong angle doubles the load on the spar.",
+      "camera_motion": "vertical_climb",
+      "palette": "#2f6f52",
+      "dialogue_overlay": [
+        {
+          "speaker": "Cringer",
+          "text": "Wide angles kill anchors. Keep the vector tight and let the math carry the weight."
+        }
+      ],
+      "media_mode": "procedural_stage",
+      "media_loop": "",
+      "anchor_frame": ""
+    },
+    {
+      "panel_id": "ch35_p02",
+      "title": "The Offline Ark",
+      "beat": "Boomer and Techtonic secure an offline library of medical, mechanical, and agricultural knowledge inside a ruggedized sanctuary drive.",
+      "camera_motion": "vault_close",
+      "palette": "#b59038",
+      "dialogue_overlay": [
+        {
+          "speaker": "Boomer",
+          "text": "If the internet vanishes tomorrow, every blueprint to rebuild civilization stays right here in local storage."
+        }
+      ],
+      "media_mode": "procedural_stage",
+      "media_loop": "",
+      "anchor_frame": ""
+    },
+    {
+      "panel_id": "ch35_p03",
+      "title": "No Broken Tools",
+      "beat": "Dimensional Joker tests the line, locks his carabiner, and steps forward into the final threshold.",
+      "camera_motion": "steady_hold",
+      "palette": "#479c74",
+      "dialogue_overlay": [
+        {
+          "speaker": "Dimensional Joker",
+          "text": "There is no such thing as a broken tool\u2014only the wrong job."
+        }
+      ],
+      "media_mode": "procedural_stage",
+      "media_loop": "",
+      "anchor_frame": ""
+    }
+  ],
+  "field_guide": {
+    "pack_id": "research-pack-08-rigging-offline-ark",
+    "topic": "Multi-Anchor Rigging Vector Math & Offline Kiwix Knowledge Archives",
+    "summary": "Physical force-multiplier geometry in high-angle rigging and offline survival knowledge preservation.",
+    "how_to_steps": [
+      "Calculate bridle anchor tension using T = W / (2 * cos(theta/2)): at a 120-degree internal angle, each leg carries 100% of the load; above 120 degrees, tension exceeds the load itself.",
+      "Maintain redundant, load-sharing anchor points and inspect dynamic/static line bend ratios before shock loading.",
+      "Download compressed offline ZIM archives (Wikipedia, medical guides, repair manuals) readable via Kiwix with zero internet connectivity."
+    ],
+    "public_concepts": [
+      "Anchor Vector Force Multipliers",
+      "Critical 120-Degree Bridle Rule",
+      "Kiwix .ZIM Offline Archives",
+      "Grid-Down Knowledge Preservation"
+    ]
+  },
+  "audio_cue": {
+    "track_ref": "Clear Ground",
+    "stem_mode": "anvil_industrial_stem",
+    "bpm": 124
+  },
+  "citadel_hook": {
+    "unlock_node": "offline_survival_ark",
+    "faction_shift": "Physical_Readiness"
+  },
+  "cross_refs": {
+    "characters": [
+      "dimensional_joker",
+      "cringer",
+      "boomer",
+      "techtonic"
+    ],
+    "locations": [
+      "north_georgia_canopy",
+      "sanctuary_ark"
+    ],
+    "previous_chapter": 34,
+    "next_chapter": 36
+  }
+}

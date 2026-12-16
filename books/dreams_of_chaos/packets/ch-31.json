@@ -1,0 +1,99 @@
+{
+  "schema_version": "doc-comic-v2",
+  "book": "Dreams of Chaos",
+  "part": 2,
+  "part_title": "Lucid Dreams",
+  "chapter": 31,
+  "slug": "ch-31-spiral-and-unbreakable-sequence",
+  "title": "Chapter 31: The Spiral & The Unbreakable Sequence",
+  "timeline_anchor": "Lucid Layer III // Fibonacci Gate",
+  "markdown_source": "books/dreams_of_chaos/chapters/ch-31.md",
+  "panels": [
+    {
+      "panel_id": "ch31_p01",
+      "title": "The Infinite Stream of Pi",
+      "beat": "Inside the Spiral Vault, Turbo Tinker and Enigma trace an endless non-repeating sequence of digits encoding every possible state.",
+      "camera_motion": "spiral_zoom",
+      "palette": "#b59038",
+      "dialogue_overlay": [
+        {
+          "speaker": "Turbo Tinker",
+          "text": "No pattern repeats, yet every structure in the build is hiding inside the digits."
+        }
+      ],
+      "media_mode": "procedural_stage",
+      "media_loop": "",
+      "anchor_frame": ""
+    },
+    {
+      "panel_id": "ch31_p02",
+      "title": "Thirteen Gates of Verification",
+      "beat": "Dimensional Joker seals the timeline behind thirteen sequential Fibonacci locks\u2014each step verifying the integrity of every step before it.",
+      "camera_motion": "gate_lock",
+      "palette": "#2f6f52",
+      "dialogue_overlay": [
+        {
+          "speaker": "Dimensional Joker",
+          "text": "If a single byte drifts or a single lie sneaks in, the whole chain halts before it ships."
+        }
+      ],
+      "media_mode": "procedural_stage",
+      "media_loop": "",
+      "anchor_frame": ""
+    },
+    {
+      "panel_id": "ch31_p03",
+      "title": "The Permanent Receipt",
+      "beat": "A cryptographic fingerprint stamps the ledger\u2014proving the truth survived the fire intact.",
+      "camera_motion": "stamp_flash",
+      "palette": "#479c74",
+      "dialogue_overlay": [
+        {
+          "speaker": "Enigma",
+          "text": "One-way math. You cannot forge the past once the receipt is chained."
+        }
+      ],
+      "media_mode": "procedural_stage",
+      "media_loop": "",
+      "anchor_frame": ""
+    }
+  ],
+  "field_guide": {
+    "pack_id": "research-pack-04-math-cryptography",
+    "topic": "Pi Normality, Bailey-Crandall Hypothesis, Fibonacci Gates & SHA-256 Chains",
+    "summary": "Deterministic math, sequential state-machine validation, and tamper-evident cryptographic hash chains.",
+    "how_to_steps": [
+      "Explore Pi normality & the Bailey-Crandall hypothesis: investigating whether irrational constants distribute every finite digit sequence uniformly.",
+      "Use Fibonacci progression (1, 1, 2, 3, 5, 8, 13) to stage validation checks from fast syntax scans up to full-tree back-checks.",
+      "Chain SHA-256 digests into append-only JSONL logs so any unauthorized modification immediately breaks downstream verification."
+    ],
+    "public_concepts": [
+      "Pi Normality",
+      "Bailey-Crandall Hypothesis",
+      "Fibonacci State Gates",
+      "SHA-256 Append-Only Ledgers"
+    ]
+  },
+  "audio_cue": {
+    "track_ref": "The Pi-Equation",
+    "stem_mode": "chopper_grid_stem",
+    "bpm": 145
+  },
+  "citadel_hook": {
+    "unlock_node": "fibonacci_gate_ledger",
+    "faction_shift": "Hash_Verified"
+  },
+  "cross_refs": {
+    "characters": [
+      "dimensional_joker",
+      "enigma",
+      "turbo_tinker"
+    ],
+    "locations": [
+      "spiral_vault",
+      "dreamscape_grid"
+    ],
+    "previous_chapter": 30,
+    "next_chapter": 32
+  }
+}

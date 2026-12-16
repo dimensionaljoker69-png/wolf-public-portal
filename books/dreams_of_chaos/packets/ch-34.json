@@ -1,0 +1,100 @@
+{
+  "schema_version": "doc-comic-v2",
+  "book": "Dreams of Chaos",
+  "part": 2,
+  "part_title": "Lucid Dreams",
+  "chapter": 34,
+  "slug": "ch-34-eyes-in-the-static",
+  "title": "Chapter 34: Eyes in the Static",
+  "timeline_anchor": "Lucid Layer VI // Perimeter Awareness",
+  "markdown_source": "books/dreams_of_chaos/chapters/ch-34.md",
+  "panels": [
+    {
+      "panel_id": "ch34_p01",
+      "title": "Reading the Ripples in Invisible Waves",
+      "beat": "Inside a pitch-black warehouse, Absolute and Dragon Wisp sense shadow figures moving behind concrete walls by reading subtle distortions in ambient radio waves.",
+      "camera_motion": "wave_scan",
+      "palette": "#479c74",
+      "dialogue_overlay": [
+        {
+          "speaker": "Absolute",
+          "text": "No cameras. No spotlights. Every step they take bends the invisible field."
+        }
+      ],
+      "media_mode": "procedural_stage",
+      "media_loop": "",
+      "anchor_frame": ""
+    },
+    {
+      "panel_id": "ch34_p02",
+      "title": "Filtering Noise from Signal",
+      "beat": "Enigma applies a Kalman filter across raw multipath reflections, stripping out static until clean movement vectors emerge.",
+      "camera_motion": "focus_lock",
+      "palette": "#4a6f8a",
+      "dialogue_overlay": [
+        {
+          "speaker": "Enigma",
+          "text": "Predict the state, measure the disturbance, update the truth."
+        }
+      ],
+      "media_mode": "procedural_stage",
+      "media_loop": "",
+      "anchor_frame": ""
+    },
+    {
+      "panel_id": "ch34_p03",
+      "title": "Autonomous Aerial Scouts",
+      "beat": "Open-source telemetry links guide compact aerial scouts over the perimeter using standard MAVLink flight controllers.",
+      "camera_motion": "ascend_track",
+      "palette": "#b59038",
+      "dialogue_overlay": [
+        {
+          "speaker": "Dimensional Joker",
+          "text": "Open firmware, open telemetry\u2014nobody owns the sky when the community builds the wings."
+        }
+      ],
+      "media_mode": "procedural_stage",
+      "media_loop": "",
+      "anchor_frame": ""
+    }
+  ],
+  "field_guide": {
+    "pack_id": "research-pack-07-csi-robotics",
+    "topic": "Wi-Fi Channel State Information (CSI), Kalman Filtering & Open-Source Flight Stacks",
+    "summary": "RF spatial presence detection with microcontrollers and open-source autonomous robotics telemetry.",
+    "how_to_steps": [
+      "Extract OFDM subcarrier amplitude and phase shifts via ESP32-S3 Wi-Fi CSI to detect motion without optical cameras.",
+      "Apply a 1D/2D Kalman filter to smooth noisy RF variance into reliable presence and velocity estimates.",
+      "Explore open-source flight control architectures (PX4 and ArduPilot) communicating over lightweight MAVLink binary telemetry."
+    ],
+    "public_concepts": [
+      "Wi-Fi CSI Subcarrier Analysis",
+      "Kalman State Estimation",
+      "ESP32-S3 Edge Sensing",
+      "MAVLink / PX4 / ArduPilot"
+    ]
+  },
+  "audio_cue": {
+    "track_ref": "The Other Side of the Static",
+    "stem_mode": "radar_ping_stem",
+    "bpm": 132
+  },
+  "citadel_hook": {
+    "unlock_node": "csi_spatial_sentinel",
+    "faction_shift": "Perimeter_Lock"
+  },
+  "cross_refs": {
+    "characters": [
+      "dimensional_joker",
+      "absolute",
+      "dragon_wisp",
+      "enigma"
+    ],
+    "locations": [
+      "abandoned_warehouse",
+      "rydal_perimeter"
+    ],
+    "previous_chapter": 33,
+    "next_chapter": 35
+  }
+}

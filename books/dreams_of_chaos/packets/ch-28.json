@@ -1,0 +1,118 @@
+{
+  "schema_version": "doc-comic-v2",
+  "book": "Dreams of Chaos",
+  "part": 2,
+  "part_title": "Lucid Dreams",
+  "chapter": 28,
+  "slug": "ch-28-shattering-of-the-glass-heart",
+  "title": "Chapter 28: The Shattering of the Glass Heart",
+  "timeline_anchor": "Post-Crucible / Lucid Transition",
+  "markdown_source": "books/dreams_of_chaos/chapters/ch-28.md",
+  "panels": [
+    {
+      "panel_id": "ch28_p01",
+      "title": "The Illusion of Peace",
+      "beat": "The fragile peace of the City of Dreams fractures.",
+      "camera_motion": "slow_push_in",
+      "palette": "#b59038",
+      "dialogue_overlay": [
+        {
+          "speaker": "Narrator",
+          "text": "Peace was never a wall. It was glass."
+        }
+      ],
+      "media_mode": "procedural_stage",
+      "media_loop": "",
+      "anchor_frame": ""
+    },
+    {
+      "panel_id": "ch28_p02",
+      "title": "The Schism Tears Free",
+      "beat": "The Twisted Toymaker tears free from Christine.",
+      "camera_motion": "shatter_shake",
+      "palette": "#8c1d24",
+      "dialogue_overlay": [
+        {
+          "speaker": "The Twisted Toymaker",
+          "text": "You cannot mend what was built to burn."
+        }
+      ],
+      "media_mode": "procedural_stage",
+      "media_loop": "",
+      "anchor_frame": ""
+    },
+    {
+      "panel_id": "ch28_p03",
+      "title": "The Glass Heart Shatters",
+      "beat": "Dimensional Joker and Saberwolf lunge too late; the fatal blow lands.",
+      "camera_motion": "slow_fade_void",
+      "palette": "#4a6f8a",
+      "dialogue_overlay": [
+        {
+          "speaker": "Christi",
+          "text": "Remember the song, Ananda..."
+        }
+      ],
+      "media_mode": "procedural_stage",
+      "media_loop": "",
+      "anchor_frame": ""
+    },
+    {
+      "panel_id": "ch28_p04",
+      "title": "Waking Inside the Dream",
+      "beat": "Enigma anchors the perimeter as Dimensional Joker enters lucid awareness.",
+      "camera_motion": "grid_stabilize",
+      "palette": "#2f6f52",
+      "dialogue_overlay": [
+        {
+          "speaker": "Enigma",
+          "text": "You cannot stop the arrow mid-flight, Dimensional. You can only wake up while it flies."
+        }
+      ],
+      "media_mode": "procedural_stage",
+      "media_loop": "",
+      "anchor_frame": ""
+    }
+  ],
+  "field_guide": {
+    "pack_id": "research-pack-01-lucid-entrainment",
+    "topic": "Lucid Awareness, Trauma Loops & 432Hz Frequency Entrainment",
+    "summary": "Public neuroscience and acoustic entrainment protocols for waking up inside dream states and breaking involuntary stress loops.",
+    "how_to_steps": [
+      "Pair two consistent daytime sensory cues with a five-second reality check to keep prefrontal awareness active in REM sleep.",
+      "Use stereo headphone binaural frequency differentials (4-8 Hz theta) alongside 432Hz harmonic tuning to bridge waking and dream states.",
+      "Use Wake-Back-to-Bed (WBTB) after 5-6 hours of sleep with brief note logging before returning to rest.",
+      "Capture dream coordinates immediately upon waking before neurochemical memory decay."
+    ],
+    "public_concepts": [
+      "Metacognitive State Testing",
+      "Binaural Theta Entrainment",
+      "432Hz Harmonic Tuning",
+      "WBTB REM Cycling"
+    ]
+  },
+  "audio_cue": {
+    "track_ref": "The Other Side of the Static",
+    "stem_mode": "432hz_ambient_stem",
+    "bpm": 140
+  },
+  "citadel_hook": {
+    "unlock_node": "memorial_hall_lucid_weaver",
+    "faction_shift": "Dark_Resurgence"
+  },
+  "cross_refs": {
+    "characters": [
+      "dimensional_joker",
+      "the_toymaker",
+      "twisted_toymaker",
+      "saberwolf",
+      "enigma"
+    ],
+    "locations": [
+      "city_of_dreams",
+      "villa_rica_nexus"
+    ],
+    "previous_chapter": 27,
+    "next_chapter": 29
+  }
+}

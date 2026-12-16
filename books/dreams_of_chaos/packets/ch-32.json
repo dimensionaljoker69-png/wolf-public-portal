@@ -1,0 +1,99 @@
+{
+  "schema_version": "doc-comic-v2",
+  "book": "Dreams of Chaos",
+  "part": 2,
+  "part_title": "Lucid Dreams",
+  "chapter": 32,
+  "slug": "ch-32-sovereign-nodes-in-closed-matrix",
+  "title": "Chapter 32: Sovereign Nodes in a Closed Matrix",
+  "timeline_anchor": "Lucid Layer IV // Edge Autonomy",
+  "markdown_source": "books/dreams_of_chaos/chapters/ch-32.md",
+  "panels": [
+    {
+      "panel_id": "ch32_p01",
+      "title": "When the Central Towers Go Dark",
+      "beat": "The Puppeteer's corporate grid severs external cloud links, expecting the Warriors of Light to go blind.",
+      "camera_motion": "blackout_flicker",
+      "palette": "#8c1d24",
+      "dialogue_overlay": [
+        {
+          "speaker": "Glitch",
+          "text": "They cut the main trunk line\u2014thinking we needed their servers to think."
+        }
+      ],
+      "media_mode": "procedural_stage",
+      "media_loop": "",
+      "anchor_frame": ""
+    },
+    {
+      "panel_id": "ch32_p02",
+      "title": "Intelligence in the Palm of Your Hand",
+      "beat": "Dimensional Joker boots sovereign edge nodes from pocket hardware\u2014running local inference and delay-tolerant mesh routing with zero corporate leash.",
+      "camera_motion": "node_ignite",
+      "palette": "#479c74",
+      "dialogue_overlay": [
+        {
+          "speaker": "Dimensional Joker",
+          "text": "No desktop tower. No rented throne. Everything we need fits in a backpack and runs on batteries."
+        }
+      ],
+      "media_mode": "procedural_stage",
+      "media_loop": "",
+      "anchor_frame": ""
+    },
+    {
+      "panel_id": "ch32_p03",
+      "title": "Post-Quantum Armor",
+      "beat": "Enigma wraps every peer-to-peer handshake in hybrid post-quantum encryption so future machines cannot retroactively crack today's truth.",
+      "camera_motion": "shield_lock",
+      "palette": "#4a6f8a",
+      "dialogue_overlay": [
+        {
+          "speaker": "Enigma",
+          "text": "Encrypt for tomorrow's adversary, not yesterday's."
+        }
+      ],
+      "media_mode": "procedural_stage",
+      "media_loop": "",
+      "anchor_frame": ""
+    }
+  ],
+  "field_guide": {
+    "pack_id": "research-pack-05-sovereign-edge-pqc",
+    "topic": "Sovereign Mobile Edge Compute, Mesh Networking & Post-Quantum Cryptography",
+    "summary": "Running local AI, delay-tolerant packet meshes, and quantum-resistant encryption on low-power ARM hardware.",
+    "how_to_steps": [
+      "Run quantized GGUF language models locally on ARM64 Linux/Termux environments via llama.cpp for offline reasoning.",
+      "Build resilient peer-to-peer topologies with Reticulum (RNS) over LoRa, packet radio, Wi-Fi, or local interfaces without central authorities.",
+      "Adopt hybrid post-quantum key exchange (X25519MLKEM768) and age/sops encrypted secret stores to protect data at rest and in transit."
+    ],
+    "public_concepts": [
+      "ARM64 Local Inference (llama.cpp)",
+      "Reticulum Mesh Stack",
+      "X25519MLKEM768 Hybrid PQC",
+      "Age Secrets Encryption"
+    ]
+  },
+  "audio_cue": {
+    "track_ref": "Shell & File Reflex",
+    "stem_mode": "industrial_808_stem",
+    "bpm": 140
+  },
+  "citadel_hook": {
+    "unlock_node": "sovereign_mesh_relay",
+    "faction_shift": "Off_Grid_Resilience"
+  },
+  "cross_refs": {
+    "characters": [
+      "dimensional_joker",
+      "glitch",
+      "enigma"
+    ],
+    "locations": [
+      "pocket_citadel",
+      "west_georgia_corridor"
+    ],
+    "previous_chapter": 31,
+    "next_chapter": 33
+  }
+}

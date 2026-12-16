@@ -1,0 +1,101 @@
+{
+  "schema_version": "doc-comic-v2",
+  "book": "Dreams of Chaos",
+  "part": 2,
+  "part_title": "Lucid Dreams",
+  "chapter": 29,
+  "slug": "ch-29-architecture-of-the-echo",
+  "title": "Chapter 29: The Architecture of the Echo",
+  "timeline_anchor": "Lucid Layer I // The Seven Pillars",
+  "markdown_source": "books/dreams_of_chaos/chapters/ch-29.md",
+  "panels": [
+    {
+      "panel_id": "ch29_p01",
+      "title": "The Silence Between the Notes",
+      "beat": "Enigma unfolds the Seven Pillars geometry across the fractured Dreamscape while Legion, Techtonic, and Glitch hold the waking perimeter.",
+      "camera_motion": "grid_expand",
+      "palette": "#479c74",
+      "dialogue_overlay": [
+        {
+          "speaker": "Enigma",
+          "text": "Matter is not a wall, Dimensional. It is a chord held in tension\u2014and any chord can be retuned."
+        }
+      ],
+      "media_mode": "procedural_stage",
+      "media_loop": "",
+      "anchor_frame": ""
+    },
+    {
+      "panel_id": "ch29_p02",
+      "title": "Cymatic Standing Waves",
+      "beat": "Dimensional Joker strikes the shattered ground; sand and starlight organize into geometric cymatic rings at a 3:2 Perfect Fifth ratio.",
+      "camera_motion": "harmonic_pulse",
+      "palette": "#b59038",
+      "dialogue_overlay": [
+        {
+          "speaker": "Dimensional Joker",
+          "text": "If the cage is built out of low-frequency noise, we change the frequency."
+        }
+      ],
+      "media_mode": "procedural_stage",
+      "media_loop": "",
+      "anchor_frame": ""
+    },
+    {
+      "panel_id": "ch29_p03",
+      "title": "The Two-Fold Key",
+      "beat": "The Joker's Paradox locks into the Dreamscape: Nothing is True (fixed suffering is an illusion); Everything is Permitted (you are the architect of your response).",
+      "camera_motion": "slow_push_in",
+      "palette": "#4a6f8a",
+      "dialogue_overlay": [
+        {
+          "speaker": "Narrator",
+          "text": "The bars of the cell were made of sound, and sound obeys the hand that tunes the wire."
+        }
+      ],
+      "media_mode": "procedural_stage",
+      "media_loop": "",
+      "anchor_frame": ""
+    }
+  ],
+  "field_guide": {
+    "pack_id": "research-pack-02-vibratory-physics",
+    "topic": "Sympathetic Vibratory Physics, Cymatics & Perfect Fifth (3:2) Acoustics",
+    "summary": "How standing waves, harmonic ratios, and acoustic resonance organize physical matter and nervous-system states.",
+    "how_to_steps": [
+      "Observe cymatic nodal patterns: when a plate or fluid vibrates at a resonant frequency, particles collect along zero-displacement nodes.",
+      "Apply the Perfect Fifth (3:2 frequency ratio) in audio design to create stable, low-dissonance harmonic anchors.",
+      "Use sympathetic resonance deliberately: external rhythmic stability entrains erratic internal breathing and heart-rate variability."
+    ],
+    "public_concepts": [
+      "Cymatics",
+      "Standing Wave Nodes",
+      "3:2 Perfect Fifth Ratio",
+      "Sympathetic Resonance"
+    ]
+  },
+  "audio_cue": {
+    "track_ref": "The Architecture of the Echo",
+    "stem_mode": "432hz_cymatic_stem",
+    "bpm": 128
+  },
+  "citadel_hook": {
+    "unlock_node": "seven_pillars_resonance",
+    "faction_shift": "Harmonic_Stabilization"
+  },
+  "cross_refs": {
+    "characters": [
+      "dimensional_joker",
+      "enigma",
+      "legion",
+      "techtonic",
+      "glitch"
+    ],
+    "locations": [
+      "dreamscape_grid",
+      "city_of_dreams"
+    ],
+    "previous_chapter": 28,
+    "next_chapter": 30
+  }
+}

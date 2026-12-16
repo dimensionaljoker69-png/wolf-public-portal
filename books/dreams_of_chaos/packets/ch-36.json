@@ -1,0 +1,103 @@
+{
+  "schema_version": "doc-comic-v2",
+  "book": "Dreams of Chaos",
+  "part": 2,
+  "part_title": "Lucid Dreams",
+  "chapter": 36,
+  "slug": "ch-36-the-lucid-weaver",
+  "title": "Chapter 36: The Lucid Weaver (Living Epilogue)",
+  "timeline_anchor": "The New Earth // Open Horizon",
+  "markdown_source": "books/dreams_of_chaos/chapters/ch-36.md",
+  "panels": [
+    {
+      "panel_id": "ch36_p01",
+      "title": "Across the Threshold",
+      "beat": "Having carried the grief without letting it turn to hatred, Dimensional Joker sees Christine's light woven into the very architecture of the Dreamscape\u2014not as a ghost trapped in the past, but as the Lucid Weaver guiding every traveler.",
+      "camera_motion": "starlight_rise",
+      "palette": "#b59038",
+      "dialogue_overlay": [
+        {
+          "speaker": "The Lucid Weaver",
+          "text": "You didn't lose the song, Ananda. You built a world loud enough for everyone to hear it."
+        }
+      ],
+      "media_mode": "procedural_stage",
+      "media_loop": "",
+      "anchor_frame": ""
+    },
+    {
+      "panel_id": "ch36_p02",
+      "title": "The Open Hall of Heroes",
+      "beat": "Inside the Hall of Heroes, every Warrior of Light stands beside blank golden plaques\u2014open invitations for the next generation to step up, claim their own powers, and write their own chapters.",
+      "camera_motion": "hall_sweep",
+      "palette": "#479c74",
+      "dialogue_overlay": [
+        {
+          "speaker": "Enigma",
+          "text": "The ledger is open. Every soul who answers the call adds a new thread to the tapestry."
+        }
+      ],
+      "media_mode": "procedural_stage",
+      "media_loop": "",
+      "anchor_frame": ""
+    },
+    {
+      "panel_id": "ch36_p03",
+      "title": "The Road Ahead",
+      "beat": "Dimensional Joker steps out onto the open road with a truck, a camper, and a portable sovereign node\u2014turning lived survival into free tools for every town along the way.",
+      "camera_motion": "horizon_fade",
+      "palette": "#2f6f52",
+      "dialogue_overlay": [
+        {
+          "speaker": "Dimensional Joker",
+          "text": "Save all life. Treat others how you want to be treated. The story isn't over\u2014we're just getting started."
+        }
+      ],
+      "media_mode": "procedural_stage",
+      "media_loop": "",
+      "anchor_frame": ""
+    }
+  ],
+  "field_guide": {
+    "pack_id": "research-pack-09-open-community-blueprint",
+    "topic": "Open-Source Community Replication & Public Resource Architecture",
+    "summary": "Turning personal survival, open code, and local mutual aid into free, replicable infrastructure for any community.",
+    "how_to_steps": [
+      "Keep core safety directories, offline survival archives, and educational tools static, lightweight, and free of paywalls.",
+      "Separate static public manifests from private operational endpoints so anyone can fork and host community mirrors safely.",
+      "Document real lessons openly: shared survival knowledge turns individual hardship into collective armor."
+    ],
+    "public_concepts": [
+      "Static-First Public Portals",
+      "Zero-Paywall Community Tools",
+      "Open Mutual-Aid Directories",
+      "Living Documentation"
+    ]
+  },
+  "audio_cue": {
+    "track_ref": "Coming Around the Mountain",
+    "stem_mode": "bluegrass_sub_finale",
+    "bpm": 145
+  },
+  "citadel_hook": {
+    "unlock_node": "hall_of_heroes_open_ledger",
+    "faction_shift": "New_Earth_Active"
+  },
+  "cross_refs": {
+    "characters": [
+      "dimensional_joker",
+      "the_toymaker",
+      "enigma",
+      "saberwolf",
+      "coffee_queen",
+      "hellscream"
+    ],
+    "locations": [
+      "hall_of_heroes",
+      "city_of_dreams",
+      "open_road"
+    ],
+    "previous_chapter": 35,
+    "next_chapter": 36
+  }
+}

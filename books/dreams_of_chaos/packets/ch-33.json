@@ -1,0 +1,100 @@
+{
+  "schema_version": "doc-comic-v2",
+  "book": "Dreams of Chaos",
+  "part": 2,
+  "part_title": "Lucid Dreams",
+  "chapter": 33,
+  "slug": "ch-33-the-cephalopod-grid",
+  "title": "Chapter 33: The Cephalopod Grid",
+  "timeline_anchor": "Lucid Layer V // Distributed Reflex",
+  "markdown_source": "books/dreams_of_chaos/chapters/ch-33.md",
+  "panels": [
+    {
+      "panel_id": "ch33_p01",
+      "title": "Nine Brains, Zero Bottlenecks",
+      "beat": "Deep in the Dreamscape ocean, Enigma reveals the octopus blueprint: two-thirds of its neurons live directly in its arms, reacting independently without waiting for central permission.",
+      "camera_motion": "fluid_drift",
+      "palette": "#4a6f8a",
+      "dialogue_overlay": [
+        {
+          "speaker": "Enigma",
+          "text": "A centralized brain is a single point of failure. Give every limb local reflex and the organism cannot be paralyzed."
+        }
+      ],
+      "media_mode": "procedural_stage",
+      "media_loop": "",
+      "anchor_frame": ""
+    },
+    {
+      "panel_id": "ch33_p02",
+      "title": "Autonomous Squads",
+      "beat": "Legion and Cringer coordinate detached units across separate sectors\u2014each node logging local truth even while disconnected.",
+      "camera_motion": "split_pan",
+      "palette": "#2f6f52",
+      "dialogue_overlay": [
+        {
+          "speaker": "Legion",
+          "text": "Every unit holds its own ledger until the bridge reconnects."
+        }
+      ],
+      "media_mode": "procedural_stage",
+      "media_loop": "",
+      "anchor_frame": ""
+    },
+    {
+      "panel_id": "ch33_p03",
+      "title": "Causal Reconciliation",
+      "beat": "When the disconnected nodes reunite, Hybrid Logical Clocks merge their histories cleanly without overwriting a single event.",
+      "camera_motion": "merge_wave",
+      "palette": "#b59038",
+      "dialogue_overlay": [
+        {
+          "speaker": "Dimensional Joker",
+          "text": "No lost frames. Every timeline stitches back in exact causal order."
+        }
+      ],
+      "media_mode": "procedural_stage",
+      "media_loop": "",
+      "anchor_frame": ""
+    }
+  ],
+  "field_guide": {
+    "pack_id": "research-pack-06-biomimetic-sync",
+    "topic": "Biomimetic Distributed Systems, SQLite WAL & Hybrid Logical Clocks",
+    "summary": "Designing edge-autonomous software modeled on cephalopod neurobiology with deterministic offline-first synchronization.",
+    "how_to_steps": [
+      "Decouple local execution from central servers so edge nodes continue operating autonomously during network partitions.",
+      "Configure SQLite in Write-Ahead Logging (WAL) mode for concurrent non-blocking local reads and atomic writes.",
+      "Order distributed events across offline nodes using Hybrid Logical Clocks (HLC) combining physical wall time with monotonic counters."
+    ],
+    "public_concepts": [
+      "Cephalopod Distributed Control",
+      "SQLite WAL Concurrency",
+      "Hybrid Logical Clocks (HLC)",
+      "Offline-First Sync"
+    ]
+  },
+  "audio_cue": {
+    "track_ref": "Process, Ports & Node Hygiene",
+    "stem_mode": "percussive_pulse_stem",
+    "bpm": 138
+  },
+  "citadel_hook": {
+    "unlock_node": "decentralized_arm_reflex",
+    "faction_shift": "Fault_Tolerant_Sync"
+  },
+  "cross_refs": {
+    "characters": [
+      "dimensional_joker",
+      "legion",
+      "cringer",
+      "enigma"
+    ],
+    "locations": [
+      "abyssal_trench",
+      "dreamscape_grid"
+    ],
+    "previous_chapter": 32,
+    "next_chapter": 34
+  }
+}

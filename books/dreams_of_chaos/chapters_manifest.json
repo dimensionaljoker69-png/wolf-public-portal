@@ -1,0 +1,88 @@
+{
+  "signature": "\ud83c\udf00\ud83e\uddec\ud83d\ude43\u262f\ufe0f\ud83e\udee0\ud83e\uddec\ud83c\udf00#I8A\ud83c\udf4e",
+  "book": "Dreams of Chaos",
+  "total_chapters_compiled": 9,
+  "chapters": [
+    {
+      "chapter": 28,
+      "part": 2,
+      "part_title": "Lucid Dreams",
+      "title": "Chapter 28: The Shattering of the Glass Heart",
+      "slug": "ch-28-shattering-of-the-glass-heart",
+      "packet_path": "books/dreams_of_chaos/packets/ch-28.json",
+      "markdown_path": "books/dreams_of_chaos/chapters/ch-28.md"
+    },
+    {
+      "chapter": 29,
+      "part": 2,
+      "part_title": "Lucid Dreams",
+      "title": "Chapter 29: The Architecture of the Echo",
+      "slug": "ch-29-architecture-of-the-echo",
+      "packet_path": "books/dreams_of_chaos/packets/ch-29.json",
+      "markdown_path": "books/dreams_of_chaos/chapters/ch-29.md"
+    },
+    {
+      "chapter": 30,
+      "part": 2,
+      "part_title": "Lucid Dreams",
+      "title": "Chapter 30: Shadows, Slow Light & Tachyons",
+      "slug": "ch-30-shadows-slow-light-and-tachyons",
+      "packet_path": "books/dreams_of_chaos/packets/ch-30.json",
+      "markdown_path": "books/dreams_of_chaos/chapters/ch-30.md"
+    },
+    {
+      "chapter": 31,
+      "part": 2,
+      "part_title": "Lucid Dreams",
+      "title": "Chapter 31: The Spiral & The Unbreakable Sequence",
+      "slug": "ch-31-spiral-and-unbreakable-sequence",
+      "packet_path": "books/dreams_of_chaos/packets/ch-31.json",
+      "markdown_path": "books/dreams_of_chaos/chapters/ch-31.md"
+    },
+    {
+      "chapter": 32,
+      "part": 2,
+      "part_title": "Lucid Dreams",
+      "title": "Chapter 32: Sovereign Nodes in a Closed Matrix",
+      "slug": "ch-32-sovereign-nodes-in-closed-matrix",
+      "packet_path": "books/dreams_of_chaos/packets/ch-32.json",
+      "markdown_path": "books/dreams_of_chaos/chapters/ch-32.md"
+    },
+    {
+      "chapter": 33,
+      "part": 2,
+      "part_title": "Lucid Dreams",
+      "title": "Chapter 33: The Cephalopod Grid",
+      "slug": "ch-33-the-cephalopod-grid",
+      "packet_path": "books/dreams_of_chaos/packets/ch-33.json",
+      "markdown_path": "books/dreams_of_chaos/chapters/ch-33.md"
+    },
+    {
+      "chapter": 34,
+      "part": 2,
+      "part_title": "Lucid Dreams",
+      "title": "Chapter 34: Eyes in the Static",
+      "slug": "ch-34-eyes-in-the-static",
+      "packet_path": "books/dreams_of_chaos/packets/ch-34.json",
+      "markdown_path": "books/dreams_of_chaos/chapters/ch-34.md"
+    },
+    {
+      "chapter": 35,
+      "part": 2,
+      "part_title": "Lucid Dreams",
+      "title": "Chapter 35: Vectors of Weight & Survival",
+      "slug": "ch-35-vectors-of-weight-and-survival",
+      "packet_path": "books/dreams_of_chaos/packets/ch-35.json",
+      "markdown_path": "books/dreams_of_chaos/chapters/ch-35.md"
+    },
+    {
+      "chapter": 36,
+      "part": 2,
+      "part_title": "Lucid Dreams",
+      "title": "Chapter 36: The Lucid Weaver (Living Epilogue)",
+      "slug": "ch-36-the-lucid-weaver",
+      "packet_path": "books/dreams_of_chaos/packets/ch-36.json",
+      "markdown_path": "books/dreams_of_chaos/chapters/ch-36.md"
+    }
+  ]
+}
