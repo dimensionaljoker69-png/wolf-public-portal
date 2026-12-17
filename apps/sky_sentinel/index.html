@@ -74,6 +74,7 @@
     (function () {
       const canvas = document.getElementById("dome-canvas");
       const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
       renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
       renderer.setSize(window.innerWidth, window.innerHeight);
       const scene = new THREE.Scene();
@@ -117,7 +118,53 @@
         stars[i*3] = sr * Math.sin(p) * Math.cos(u); stars[i*3+1] = sr * Math.cos(p); stars[i*3+2] = sr * Math.sin(p) * Math.sin(u);
       }
       const sg = new THREE.BufferGeometry(); sg.setAttribute("position", new THREE.BufferAttribute(stars, 3));
-      scene.add(new THREE.Points(sg, new THREE.PointsMaterial({ color: 0xdce6ee, size: 0.7, transparent: true, opacity: 0.72 })));
+      const starSizes = new Float32Array(stars.length / 3);
+  const starColors = new Float32Array(stars.length);
+  const palette = [new THREE.Color(0xdce6ee), new THREE.Color(0x4a6f8a), new THREE.Color(0xb59038), new THREE.Color(0x479c74)];
+  for (let i = 0; i < starSizes.length; i++) {
+    const r = Math.random();
+    starSizes[i] = 1.2 + Math.pow(r, 3.0) * 4.8;
+    const c = palette[r > 0.92 ? 2 : r > 0.80 ? 1 : r > 0.72 ? 3 : 0];
+    starColors[i * 3] = c.r; starColors[i * 3 + 1] = c.g; starColors[i * 3 + 2] = c.b;
+  }
+  sg.setAttribute("aSize", new THREE.BufferAttribute(starSizes, 1));
+  sg.setAttribute("aColor", new THREE.BufferAttribute(starColors, 3));
+  const starMat = new THREE.ShaderMaterial({
+    uniforms: { uTime: { value: 0 }, uPR: { value: Math.min(window.devicePixelRatio || 1, 2) } },
+    vertexShader: `
+      attribute float aSize;
+      attribute vec3 aColor;
+      varying vec3 vColor;
+      varying float vAlpha;
+      uniform float uTime;
+      uniform float uPR;
+      void main() {
+        vColor = aColor;
+        float twinkle = 0.78 + 0.22 * sin(uTime * 1.4 + position.x * 0.17 + position.y * 0.23);
+        vAlpha = twinkle;
+        vec4 mv = modelViewMatrix * vec4(position, 1.0);
+        gl_PointSize = aSize * uPR * (160.0 / max(-mv.z, 1.0));
+        gl_Position = projectionMatrix * mv;
+      }
+    `,
+    fragmentShader: `
+      varying vec3 vColor;
+      varying float vAlpha;
+      void main() {
+        vec2 uv = gl_PointCoord - vec2(0.5);
+        float d = length(uv);
+        if (d > 0.5) discard;
+        float core = exp(-d * d * 26.0);
+        float halo = exp(-d * 6.5) * 0.45;
+        float a = clamp((core + halo) * vAlpha, 0.0, 1.0);
+        gl_FragColor = vec4(vColor * (1.0 + core * 0.45), a);
+      }
+    `,
+    transparent: true,
+    depthWrite: false,
+    blending: THREE.AdditiveBlending
+  });
+  scene.add(new THREE.Points(sg, starMat));
       function skyToVec3(ra, dec, r) {
         const a = THREE.MathUtils.degToRad(ra || 0), d = THREE.MathUtils.degToRad(dec || 0);
         return new THREE.Vector3(r * Math.cos(d) * Math.cos(a), r * Math.sin(d), r * Math.cos(d) * Math.sin(a));
@@ -202,7 +249,7 @@
       });
       window.addEventListener("resize", () => { camera.aspect = window.innerWidth / window.innerHeight; camera.updateProjectionMatrix(); renderer.setSize(window.innerWidth, window.innerHeight); });
       let t = 0;
-      (function anim() { requestAnimationFrame(anim); t += 0.03; rings.forEach((r, i) => { const s = 1 + 0.14 * Math.sin(t + i); r.scale.set(s, s, 1); }); controls.update(); renderer.render(scene, camera); })();
+      (function anim() { requestAnimationFrame(anim); t += 0.03; if (typeof starMat !== "undefined") starMat.uniforms.uTime.value = t; rings.forEach((r, i) => { const s = 1 + 0.14 * Math.sin(t + i); r.scale.set(s, s, 1); }); controls.update(); renderer.render(scene, camera); })();
     })();
   </script>
   <script src="../../assets/wolf_human_loop.js"></script>
