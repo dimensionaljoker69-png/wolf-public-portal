@@ -213,7 +213,9 @@
           if (kind === "MOVING") g.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(-5,-2,0), new THREE.Vector3(0,0,0)]), new THREE.LineBasicMaterial({ color: 0x479c74 })));
           scene.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints([pos, new THREE.Vector3(pos.x, 0, pos.z)]), new THREE.LineBasicMaterial({ color: col, transparent: true, opacity: 0.25 })));
           hit.userData = {
-            id: it.id || it.object_id || ("WOLF-TR-" + (i + 1)), ra: ra.toFixed(4), dec: dec.toFixed(4), src: it.source || "ZTF / Sky Sentinel",
+            id: it.id || it.object_id || ("WOLF-TR-" + (i + 1)),
+          title: it.name || it.title || (kind === "MOVING" ? "Near-Earth Moving Object" : (kind === "FLARE" ? "Stellar Flare Detection" : "Unmatched Sky Anomaly")),
+          severity: kind === "MOVING" ? "Watch (Near-Earth)" : (kind === "FLARE" ? "Active Flare" : "Review / Triage"), ra: ra.toFixed(4), dec: dec.toFixed(4), src: it.source || "ZTF / Sky Sentinel",
             shape: kind === "MOVING" ? "Moving Object (Teal Trail)" : (kind === "FLARE" ? "Stellar Flare (Gold Halo)" : "Sky Sentinel Anomaly (Crimson Reticle)"),
             dist: it.distance || (kind === "MOVING" ? "~0.18 AU (Near-Earth)" : (kind === "FLARE" ? "~1,450 Light-Years (Milky Way)" : "~420M Light-Years (Deep Space)")),
             note: it.classification || it.triage_note || "Verified transient inside 3+1 dome perimeter.",
