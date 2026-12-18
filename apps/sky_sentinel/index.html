@@ -30,7 +30,20 @@
     .lc-bars { display:flex; align-items:flex-end; gap:5px; height:32px; min-width:104px; padding:3px 6px; border-radius:6px; background:#06090c; border:1px solid rgba(74,111,138,0.28); }
     .lc-bar { width:10px; border-radius:2px 2px 0 0; background:var(--green); transition:height 0.25s ease; }
     .lc-caption { font-size:0.74rem; color:var(--muted); line-height:1.35; }
-  </style>
+  
+/* 🌀🧬🙃☯️🫠🧬🌀#I8A🍎 */
+:focus-visible { outline: 3px solid #b59038 !important; outline-offset: 2px; }
+.hud-top, .hud-bottom { pointer-events: none; }
+.hud-top button, .hud-top a, .hud-bottom button, .hud-bottom a, .hud-bottom details, #guide-drawer, #a11y-list-drawer { pointer-events: auto; }
+#a11y-list-drawer { position: fixed; top: 64px; left: 12px; right: 12px; max-height: 55vh; overflow-y: auto; z-index: 26; max-width: 720px; margin: 0 auto; padding: 12px 14px; background: rgba(8,11,14,0.97); border: 1px solid #4a6f8a; border-radius: 12px; display: none; }
+#a11y-list-drawer.open { display: block; }
+#a11y-list-drawer button { width: 100%; min-height: 48px; text-align: left; margin-top: 6px; padding: 10px 12px; border-radius: 8px; border: 1px solid rgba(220,230,238,0.22); background: #0d1318; color: #dce6ee; font-size: 0.85rem; cursor: pointer; }
+@media (prefers-reduced-motion: reduce) {
+  * { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+}
+/* 🌀🧬🙃☯️🫠🧬🌀#I8A🍎 */
+
+</style>
 </head>
 <body>
   <div class="hud-top">
@@ -40,13 +53,21 @@
     </div>
     <div class="hud-actions">
       <button class="btn btn-teal" id="btn-lock" type="button">3+1 Lock: ON</button>
-      <button class="btn" id="btn-guide" type="button">What Am I Watching?</button>
+      <button class="btn" id="btn-target-list" type="button" aria-expanded="false" aria-controls="a11y-list-drawer">List Targets</button>
+    <button class="btn" id="btn-guide" type="button">What Am I Watching?</button>
       <button class="btn btn-green" id="btn-gps" type="button">Use My GPS</button>
       <button class="btn" id="btn-zenith" type="button">Zenith</button>
       <a class="btn btn-gold" href="../../index.html">Portal</a>
     </div>
   </div>
-  <div class="guide-drawer" id="guide-drawer">
+  <div id="a11y-list-drawer" role="dialog" aria-label="Accessible list of sky objects">
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;">
+    <strong style="font-size:0.9rem;">All Tracked Sky Objects</strong>
+    <button type="button" class="btn" id="btn-close-a11y-list" style="width:auto;min-height:48px;">Close</button>
+  </div>
+  <div id="a11y-target-items" role="list"></div>
+</div>
+<div class="guide-drawer" id="guide-drawer">
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
       <strong style="color:var(--gold);">PLAIN-ENGLISH DOME &amp; 3+1 SPATIAL GUIDE</strong>
       <button class="btn" id="btn-close-guide" type="button" style="min-height:30px;padding:3px 9px;">Close</button>
@@ -55,13 +76,13 @@
     <div style="margin-top:4px;"><strong>2. 3+1 Spatial Lock:</strong> Locking a position in 3D space uses <strong>3 reference anchor stars + 1 Point of Origin (you)</strong>. Tap any target to see its 4-point lock rays and depth drop-line.</div>
     <div style="margin-top:4px;"><strong>3. Shapes &amp; Depth:</strong> <strong>Gold Halo</strong> = Star flare/supernova. <strong>Teal Trail</strong> = Moving rock/asteroid. <strong>Crimson Reticle</strong> = Unmatched Sky Sentinel anomaly. Closer objects sit deeper inside the dome.</div>
   </div>
-  <canvas id="dome-canvas"></canvas>
+  <canvas role="img" aria-label="Interactive 3D Sky Sentinel celestial dome. Use the List Targets button to browse objects with a keyboard or screen reader." id="dome-canvas"></canvas>
   <div class="hud-bottom">
     <div class="target-header">
       <span class="target-name" id="target-title">Drag inside the dome to scan — Tap any beacon for 3+1 lock</span>
       <span class="badge" id="target-count">Scanning...</span>
     </div>
-    <div class="target-meta" id="target-details">Radial depth shells and vertical drop-lines show real cosmic distance, not just sky direction.</div>
+    <div class="target-meta" id="target-details" role="region" aria-live="polite" aria-label="Selected sky object details">Radial depth shells and vertical drop-lines show real cosmic distance, not just sky direction.</div>
     <div class="spatial-readout" id="spatial-readout">4-Point Spatial Fix: Point 0 (Observer Origin) + 3 Reference Beacons ready</div>
     <div class="lc-wrap">
       <div class="lc-bars" id="lc-bars"></div>
@@ -195,10 +216,90 @@
       const markers = [], rings = [];
       function selectTarget(d) {
         document.getElementById("target-title").textContent = d.id + " — " + d.shape;
-        document.getElementById("target-details").textContent = "RA " + d.ra + "°, Dec " + d.dec + "° (" + d.src + ") — " + d.note;
+        document.getElementById("target-details").innerHTML = buildPlainVerificationHTML(d);
         renderLC(d.lc, d.lcTxt); drawSpatialLock(d.pos, d);
       }
-      function loadTargets(list) {
+      
+// 🌀🧬🙃☯️🫠🧬🌀#I8A🍎
+function mjdToDateLabel(mjd) {
+  if (!Number.isFinite(Number(mjd))) return "Unknown date";
+  const ms = (Number(mjd) - 40587) * 86400000;
+  return new Date(ms).toLocaleDateString("en-US", {
+    year: "numeric",
+    month: "short",
+    day: "numeric",
+    timeZone: "UTC"
+  });
+}
+
+function buildPlainVerificationHTML(t) {
+  const id = t.target_id || t.id || "Unknown";
+  const ra = Number(t.ra_deg ?? t.ra ?? 0);
+  const dec = Number(t.dec_deg ?? t.dec ?? 0);
+  const isReal = /^ZTF/i.test(id);
+  const badgeColor = isReal ? "#479c74" : "#b59038";
+  const badgeText = isReal ? "REAL TELESCOPE DATA" : "DEMO SAMPLE";
+  const lastSeen = t.latest_mjd ? mjdToDateLabel(t.latest_mjd) : "Sample record";
+  const fadeDays = t.analysis && t.analysis.efolding_fade_days;
+  const plainAction = (t.analysis && t.analysis.astro_hypothesis)
+    ? t.analysis.astro_hypothesis
+    : (t.classification || "Tracked sky event");
+  const fadeNote = fadeDays ? ` • Changes over ~${Number(fadeDays).toFixed(1)} days` : "";
+
+  const linksHTML = isReal
+    ? `
+      <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;">
+        <a href="https://fink-portal.org/${encodeURIComponent(id)}" target="_blank" rel="noopener noreferrer"
+           style="min-height:48px;padding:10px 14px;display:inline-flex;align-items:center;border-radius:8px;border:1px solid #4a6f8a;background:#080b0e;color:#dce6ee;text-decoration:none;font-size:0.85rem;font-weight:700;">
+          See Official Alert (Fink)
+        </a>
+        <a href="https://alerce.online/object/${encodeURIComponent(id)}" target="_blank" rel="noopener noreferrer"
+           style="min-height:48px;padding:10px 14px;display:inline-flex;align-items:center;border-radius:8px;border:1px solid #4a6f8a;background:#080b0e;color:#dce6ee;text-decoration:none;font-size:0.85rem;font-weight:700;">
+          Check 2nd Source (ALeRCE)
+        </a>
+        <a href="https://aladin.cds.unistra.fr/AladinLite/?target=${ra.toFixed(5)}%20${dec.toFixed(5)}&fov=0.1" target="_blank" rel="noopener noreferrer"
+           style="min-height:48px;padding:10px 14px;display:inline-flex;align-items:center;border-radius:8px;border:1px solid #479c74;background:#080b0e;color:#dce6ee;text-decoration:none;font-size:0.85rem;font-weight:700;">
+          Look at This Spot in the Sky
+        </a>
+      </div>
+      <div style="font-size:0.75rem;opacity:0.82;margin-top:6px;">
+        Tap any button to verify this object on public astronomy databases.
+      </div>
+    `
+    : `<div style="font-size:0.75rem;color:#b59038;margin-top:8px;">Showing built-in demo marker because live survey data wasn't loaded.</div>`;
+
+  const epochs = Array.isArray(t.epochs) ? t.epochs : [];
+  const rawRows = epochs.slice(-6).reverse().map(e =>
+    `<tr><td style="padding:4px 6px;">${mjdToDateLabel(e.mjd)}</td><td style="padding:4px 6px;">${e.band || "-"}</td><td style="padding:4px 6px;">${e.mag ?? "-"}</td><td style="padding:4px 6px;">±${e.err ?? "-"}</td></tr>`
+  ).join("");
+
+  const rawDrawer = epochs.length
+    ? `
+      <details style="margin-top:10px;border-top:1px solid rgba(220,230,238,0.15);padding-top:8px;">
+        <summary style="cursor:pointer;font-size:0.8rem;color:#4a6f8a;min-height:48px;display:flex;align-items:center;">
+          Show Raw Readings (For Fact-Checkers)
+        </summary>
+        <table style="width:100%;font-size:0.72rem;border-collapse:collapse;margin-top:4px;text-align:left;">
+          <thead><tr style="opacity:0.75;"><th>Date</th><th>Filter</th><th>Brightness</th><th>Margin</th></tr></thead>
+          <tbody>${rawRows}</tbody>
+        </table>
+      </details>
+    `
+    : "";
+
+  return `
+    <div style="display:inline-block;padding:3px 8px;border-radius:999px;font-size:0.7rem;font-weight:700;border:1px solid ${badgeColor};color:${badgeColor};margin-bottom:6px;">
+      ${badgeText}
+    </div>
+    <div style="font-size:0.85rem;margin-bottom:4px;"><strong>What it is:</strong> ${plainAction}${fadeNote}</div>
+    <div style="font-size:0.8rem;opacity:0.88;"><strong>Sky Address:</strong> ${ra.toFixed(2)}°, ${dec.toFixed(2)}° &nbsp;|&nbsp; <strong>Last Spotted:</strong> ${lastSeen}</div>
+    ${linksHTML}
+    ${rawDrawer}
+  `;
+}
+// 🌀🧬🙃☯️🫠🧬🌀#I8A🍎
+
+function loadTargets(list) {
         document.getElementById("target-count").textContent = list.length + " Depth-Locked Targets";
         list.forEach((it, i) => {
           const ra = Number(it.ra ?? it.ra_deg ?? (i * 67 + 25) % 360), dec = Number(it.dec ?? it.dec_deg ?? ((i * 31) % 110) - 35);
@@ -255,6 +356,67 @@
     })();
   </script>
   <script src="../../assets/wolf_human_loop.js"></script>
-  <script src="./sentinel_chronicle.js" defer></script>
+  <script src="./sentinel_chronicle.js" defer>
+// 🌀🧬🙃☯️🫠🧬🌀#I8A🍎
+(function wireSkySentinelA11y() {
+  const prefersReduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (prefersReduced) window.__WOLF_REDUCED_MOTION = true;
+  const listBtn = document.getElementById("btn-target-list");
+  const drawer = document.getElementById("a11y-list-drawer");
+  const closeBtn = document.getElementById("btn-close-a11y-list");
+  const container = document.getElementById("a11y-target-items");
+  if (!listBtn || !drawer || !container) return;
+
+  function tierTag(tier) {
+    const t = String(tier || "").toUpperCase();
+    if (t.includes("MOVING")) return "● [MOVING]";
+    if (t.includes("FLARE")) return "◆ [FLARE]";
+    return "▲ [ANOMALY]";
+  }
+
+  function renderList() {
+    container.innerHTML = "";
+    const list = (typeof markers !== "undefined") ? markers.map(m => m.userData).filter(Boolean) : [];
+    if (!list.length) {
+      container.innerHTML = '<div style="font-size:0.85rem;opacity:0.85;padding:8px 0;">No objects loaded yet.</div>';
+      return;
+    }
+    list.forEach(d => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.setAttribute("role", "listitem");
+      btn.textContent = `${tierTag(d.tier)} ${d.title || d.id || "Sky Object"} — Sky Address ${d.ra}°, ${d.dec}°`;
+      btn.addEventListener("click", () => {
+        if (typeof selectTarget === "function") selectTarget(d);
+        drawer.classList.remove("open");
+        listBtn.setAttribute("aria-expanded", "false");
+      });
+      container.appendChild(btn);
+    });
+  }
+
+  listBtn.addEventListener("click", () => {
+    renderList();
+    const isOpen = drawer.classList.toggle("open");
+    listBtn.setAttribute("aria-expanded", String(isOpen));
+  });
+  if (closeBtn) {
+    closeBtn.addEventListener("click", () => {
+      drawer.classList.remove("open");
+      listBtn.setAttribute("aria-expanded", "false");
+      listBtn.focus();
+    });
+  }
+  document.addEventListener("keydown", e => {
+    if (e.key === "Escape" && drawer.classList.contains("open")) {
+      drawer.classList.remove("open");
+      listBtn.setAttribute("aria-expanded", "false");
+      listBtn.focus();
+    }
+  });
+})();
+// 🌀🧬🙃☯️🫠🧬🌀#I8A🍎
+
+</script>
 </body>
 </html>
