@@ -20,3 +20,32 @@ table { display: block; width: 100%; overflow-x: auto; -webkit-overflow-scrollin
   body { padding-bottom: 58px; }
 }
 /* 🌀🧬🙃☯️🫠🧬🌀#I8A🍎 */
+
+/* 🌀🧬🙃☯️🫠🧬🌀#I8A🍎 */
+/* Desktop 16:9 Widescreen Stage — preserves mobile ergonomics on <=768px */
+@media (min-width: 1024px) {
+  html, body {
+    background-color: #080b0e;
+  }
+
+  .wolf-shell,
+  .citadel-shell,
+  main {
+    max-width: 1600px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .wolf-hero,
+  .citadel-stage,
+  .arcade-frame,
+  #sky-sentinel-container {
+    aspect-ratio: 16 / 9;
+    max-height: 82vh;
+    width: 100%;
+    margin-left: auto;
+    margin-right: auto;
+    overflow: hidden;
+  }
+}
+/* 🌀🧬🙃☯️🫠🧬🌀#I8A🍎 */
