@@ -590,7 +590,11 @@
     document.body.appendChild(dock);
 
     renderTexts();
-    window.addEventListener("resize", renderTexts, { passive: true });
+    window.addEventListener("resize", () => {
+    const ae = document.activeElement;
+    if (ae && panel.contains(ae) && ["INPUT", "TEXTAREA", "SELECT"].includes(ae.tagName)) return;
+    renderTexts();
+  }, { passive: true });
     langBtn.addEventListener("click", () => openPanel(langMenu));
     toggleBtn.addEventListener("click", () => openPanel(panel));
     backdrop.addEventListener("click", closeAll);

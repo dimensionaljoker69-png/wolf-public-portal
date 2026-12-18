@@ -485,6 +485,35 @@ def main():
     else:
         log_pass("F8", "Zero stray backup/dump artifacts in working tree or index")
 
+    # F14: Permanent UX, Focus Guard, Ergonomics & Zero Admin Leak Gate
+    f14_issues = []
+    from pathlib import Path
+    fb_js = Path("assets/wolf-feedback.js")
+    if fb_js.exists():
+        fb_txt = fb_js.read_text(encoding="utf-8", errors="ignore")
+        if 'addEventListener("resize", renderTexts' in fb_txt:
+            f14_issues.append("assets/wolf-feedback.js binds unguarded resize->renderTexts (Chrome focus lockout)")
+    css = Path("wolf-responsive.css")
+    if css.exists():
+        css_txt = css.read_text(encoding="utf-8", errors="ignore")
+        if "16px" not in css_txt or "scroll-margin-top" not in css_txt:
+            f14_issues.append("wolf-responsive.css missing 16px input lock or scroll-margin-top")
+    secret_hits = []
+    for p in Path(".").rglob("*"):
+        if ".git" in p.parts or p.suffix not in (".html", ".js"):
+            continue
+        t = p.read_text(encoding="utf-8", errors="ignore")
+        for tok in ("WEBHOOK_AUTH_TOKEN", "ADMIN_TOKEN", "dispatch_key", "driver_token"):
+            if tok in t:
+                secret_hits.append(f"{p}:{tok}")
+    if secret_hits:
+        f14_issues.append("Public secret/token leak: " + ", ".join(secret_hits[:5]))
+    if f14_issues:
+        for msg in f14_issues:
+            log_fail("F14", msg)
+    else:
+        log_pass("F14", "UX focus guard, 16px mobile ergonomics & zero public admin/token leaks verified")
+
     # F21 Live Production Truth Gate hook
     if getattr(args, "live_url", ""):
         import wolf_f21_live_gate

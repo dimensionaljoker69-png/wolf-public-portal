@@ -1058,7 +1058,11 @@
           </p>
 
           <div style="margin-top: 10px; display: flex; gap: 8px; flex-wrap: wrap;">
-            <button class="action-btn" type="button" onclick="saveIceCard()">Save Medical Card</button>
+            <button class="action-btn" type="button" onclick="saveIceCard(); var s=document.getElementById('ice-save-status'); if(s){s.textContent='Saved locally on this device — ' + new Date().toLocaleTimeString(); s.style.display='block';}">Save Medical Card</button>
+          <button class="action-btn" type="button" onclick="wolfCopyIceCard()">Copy Card</button>
+          <button class="action-btn" type="button" onclick="wolfExportIceCard()">Export .txt</button>
+          <button class="action-btn" type="button" onclick="window.print()">Print</button>
+          <div id="ice-save-status" role="status" aria-live="polite" style="display:none;margin-top:8px;padding:8px 10px;border-radius:6px;background:#0d1f18;border:1px solid #2f6f52;color:#b8efd4;font-size:0.9rem;"></div>
             <button class="action-btn secondary" type="button" onclick="toggleResponderView()">Responder Card View</button>
             <button class="action-btn danger" type="button" onclick="clearIceCard()">Clear Card</button>
           </div>
@@ -2478,5 +2482,49 @@
   <script src="/assets/wolf-feedback.js" defer></script>
   <div id="wolf-chime-pay-mount"></div>
   <script src="assets/wolf-chime-pay.js" defer></script>
+
+<script id="wolf-ice-export-helpers">
+function _wolfFormatIceText() {
+  const get = (id) => (document.getElementById(id)?.value || "").trim() || "Not listed";
+  return [
+    "=== W.O.L.F. MEDICAL & ICE CARD (LOCAL COPY) ===",
+    "Full Name: " + get("ice-name"),
+    "Blood Type: " + get("ice-blood"),
+    "Active Medications: " + get("ice-meds"),
+    "Known Allergies: " + get("ice-allergies"),
+    "Primary Physician: " + get("ice-doctor"),
+    "DNR / Special Instructions: " + get("ice-dnr"),
+    "Primary Emergency Contact: " + get("ice-contact1"),
+    "Secondary Emergency Contact: " + get("ice-contact2"),
+    "Saved: " + new Date().toLocaleString()
+  ].join("\n");
+}
+function _wolfIceStatus(msg) {
+  const s = document.getElementById("ice-save-status");
+  if (!s) return;
+  s.textContent = msg;
+  s.style.display = "block";
+}
+function wolfCopyIceCard() {
+  const txt = _wolfFormatIceText();
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(txt).then(() => _wolfIceStatus("Copied Medical & ICE card to clipboard."))
+      .catch(() => _wolfIceStatus("Clipboard blocked — use Export .txt instead."));
+  } else {
+    _wolfIceStatus("Clipboard unavailable — use Export .txt instead.");
+  }
+}
+function wolfExportIceCard() {
+  const blob = new Blob([_wolfFormatIceText()], { type: "text/plain;charset=utf-8" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "wolf-medical-ice-card.txt";
+  document.body.appendChild(a);
+  a.click();
+  setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+  _wolfIceStatus("Exported wolf-medical-ice-card.txt to device.");
+}
+</script>
+
 </body>
 </html>
