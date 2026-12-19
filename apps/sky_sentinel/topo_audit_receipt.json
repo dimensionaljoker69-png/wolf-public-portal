@@ -1,0 +1,72 @@
+{
+  "audited_at_utc": "2026-12-19T02:09:45.508137+00:00",
+  "file": "/data/data/com.termux/files/home/git_prod/Zeus/apps/sky_sentinel/telemetry.json",
+  "sha256": "0a67899b21c0c5587100946eb04199b074c94473abca2ef871eb52fa890673c3",
+  "schema": "wolf.sky.dome.v1",
+  "generated_utc": "2026-12-19T02:07:51Z",
+  "now_mjd": 61393.088761,
+  "site": {
+    "node_id": "WOLF-NODE-ALPHA",
+    "lat_deg": 34.066,
+    "lon_deg": -84.677,
+    "base_lim_mag": 20.2,
+    "min_alt_deg": 25.0
+  },
+  "analysis_summary": {
+    "total_alerts": 91886,
+    "total_detections": 56096,
+    "total_upper_limits": 35790,
+    "distinct_targets": 3592,
+    "regime_breakdown": {
+      "rebrightening": 1344,
+      "slow_rise": 257,
+      "ambiguous": 251,
+      "mover_candidate": 202,
+      "fast_rise": 94,
+      "fast_fade": 87
+    },
+    "tier_breakdown": {
+      "F_8": 97,
+      "F_7": 132,
+      "F_6": 299,
+      "F_5": 323,
+      "F_4": 1094,
+      "F_3": 290,
+      "F_1": 1357
+    },
+    "top_anomaly": {
+      "target_id": "ZTF18aaaalsa",
+      "physical_regime": "fast_fade",
+      "actionability_tier": "F_8",
+      "tier_score": 100.0
+    }
+  },
+  "record_count_total": 120,
+  "sampled_for_graph": 120,
+  "radius_deg": 5.0,
+  "edge_count": 106,
+  "connected_components": 53,
+  "largest_component": 14,
+  "null_model_h0": {
+    "trials": 25.0,
+    "observed_components": 53.0,
+    "mean_components": 32.96,
+    "std_components": 1.248,
+    "z_score": 16.053
+  },
+  "cadence": {
+    "samples": 0,
+    "dominant_deltas_s": [],
+    "jitter_flag": false
+  },
+  "blind_spot_flags": {
+    "missing_uncertainty_sigma_in_sample": 120,
+    "missing_mask_flag_in_sample": 120
+  },
+  "human_explanations": {
+    "topology": "At a 5.0 deg sky radius, 120 sampled targets formed 106 proximity links across 53 components (largest cluster: 14).",
+    "null_model": "Degree-preserving null checks compare observed clustering against randomized rewirings so pipeline artifacts are less likely to pass as structure.",
+    "blind_spots": "Blind-spot warning: 120/120 lack uncertainty_sigma and 120/120 lack mask_flag, so apparent clusters may reflect missing error bars or sky masks rather than real filaments.",
+    "top_anomaly": "Top triage item ZTF18aaaalsa (fast_fade, F_8) marks a review priority, not confirmed physics."
+  }
+}

@@ -1,0 +1,61 @@
+/* W.O.L.F. Sky Sentinel scoped HUD & tap-target override */
+#wolf-sky-hud,
+.wolf-sky-hud {
+  position: fixed !important;
+  inset: auto 12px 12px 12px !important;
+  z-index: 9999 !important;
+  background: rgba(16, 20, 24, 0.92) !important;
+  color: #e6eaee !important;
+  border: 1px solid #39424a !important;
+  border-radius: 8px !important;
+  padding: 12px !important;
+  font-family: system-ui, -apple-system, sans-serif !important;
+  max-width: 460px !important;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45) !important;
+}
+
+#wolf-sky-hud .wolf-sky-summary {
+  font-size: 14px !important;
+  line-height: 1.4 !important;
+  margin: 0 0 10px 0 !important;
+  color: #cfd8e0 !important;
+}
+
+#wolf-sky-hud .wolf-sky-actions {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  gap: 12px !important;
+}
+
+#wolf-sky-hud .wolf-sky-btn,
+.sky-controls .wolf-sky-btn {
+  min-height: 48px !important;
+  min-width: 48px !important;
+  padding: 12px 16px !important;
+  font-size: 15px !important;
+  line-height: 1.2 !important;
+  touch-action: manipulation;
+  background: #232a30 !important;
+  color: #f0f4f8 !important;
+  border: 1px solid #55626e !important;
+  border-radius: 6px !important;
+  font-weight: 600 !important;
+  cursor: pointer !important;
+}
+
+#wolf-sky-hud .wolf-sky-drawer {
+  display: none !important;
+  margin-top: 12px !important;
+  max-height: 36vh !important;
+  overflow: auto !important;
+  background: #111518 !important;
+  border: 1px solid #2b333a !important;
+  padding: 10px !important;
+  font-size: 12px !important;
+  white-space: pre-wrap !important;
+  color: #d6dde3 !important;
+}
+
+#wolf-sky-hud .wolf-sky-drawer.is-open {
+  display: block !important;
+}
