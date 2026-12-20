@@ -1,5 +1,5 @@
 {
-  "signature": "🌀🧬🙃☯️🫠🧬🌀#I8A🍎",
+  "signature": "\ud83c\udf00\ud83e\uddec\ud83d\ude43\u262f\ufe0f\ud83e\udee0\ud83e\uddec\ud83c\udf00#I8A\ud83c\udf4e",
   "updated_utc": "2026-12-15T19:42:32Z",
   "hall_title": "W.O.L.F. Hall of Family Lineage & Eternal Flame",
   "family_creed": "All life is paramount. Four generations of roots, living torches, and eternal stars.",
@@ -7,7 +7,7 @@
     {
       "id": "paternal-grandfather",
       "name": "Shaffer Grandfather",
-      "title": "Paternal Root • Shaffer Bloodline",
+      "title": "Paternal Root \u2022 Shaffer Bloodline",
       "relation": "Grandfather",
       "generation": 1,
       "gen_roman": "GEN I",
@@ -22,7 +22,7 @@
     {
       "id": "paternal-grandmother",
       "name": "Shaffer Grandmother",
-      "title": "Paternal Root • Heart of the Old Line",
+      "title": "Paternal Root \u2022 Heart of the Old Line",
       "relation": "Grandmother",
       "generation": 1,
       "gen_roman": "GEN I",
@@ -51,7 +51,7 @@
     },
     {
       "id": "wilma-pearl-cox",
-      "name": "Wilma Pearl Cox (née Thrasher)",
+      "name": "Wilma Pearl Cox (n\u00e9e Thrasher)",
       "title": "Maternal Grandmother - Thrasher-Cox Roots",
       "relation": "Maternal Grandmother",
       "generation": 1,
@@ -61,7 +61,7 @@
       "media": "",
       "fallback_initials": "WPC",
       "motto": "Love and grace carried from one generation to the next.",
-      "tribute": "Maternal grandmother (née Thrasher) and wife of Grady Bryant Cox, honored with an Eternal Flame as the guiding heart of Melissa Shaffer's line.",
+      "tribute": "Maternal grandmother (n\u00e9e Thrasher) and wife of Grady Bryant Cox, honored with an Eternal Flame as the guiding heart of Melissa Shaffer's line.",
       "parents": []
     },
     {
@@ -94,7 +94,7 @@
       "media": "",
       "fallback_initials": "MS",
       "motto": "Family stays anchored no matter how loud the storm gets.",
-      "tribute": "Daughter of Grady Bryant Cox and Wilma Pearl Cox (née Thrasher), wife of Richard Lowel Shaffer, and the steady heart binding the generations together.",
+      "tribute": "Daughter of Grady Bryant Cox and Wilma Pearl Cox (n\u00e9e Thrasher), wife of Richard Lowel Shaffer, and the steady heart binding the generations together.",
       "parents": [
         "grady-bryant-cox",
         "wilma-pearl-cox"
@@ -121,7 +121,7 @@
     {
       "id": "anandaji-shaffer",
       "name": "Anandaji Shaffer",
-      "title": "Dimensional Joker • W.O.L.F. Architect & Father",
+      "title": "Dimensional Joker \u2022 W.O.L.F. Architect & Father",
       "relation": "Self / Father",
       "generation": 3,
       "gen_roman": "GEN III",
@@ -144,10 +144,10 @@
       "generation": 3,
       "gen_roman": "GEN III",
       "status": "eternal",
-      "dates": "Passed April 8, 2026 • #weare6",
+      "dates": "Passed April 8, 2026 \u2022 #weare6",
       "media": "",
       "fallback_initials": "CLS",
-      "motto": "Two sparrows in a hurricane—never flying alone.",
+      "motto": "Two sparrows in a hurricane\u2014never flying alone.",
       "tribute": "Soulmate, mother, and heart of our dream to travel and help people in need. Her love, music, and fierce loyalty live on in every branch of this tree.",
       "parents": []
     },
@@ -159,7 +159,7 @@
       "generation": 4,
       "gen_roman": "GEN IV",
       "status": "eternal",
-      "dates": "Passed November 23, 2011 • #weare6",
+      "dates": "Passed November 23, 2011 \u2022 #weare6",
       "media": "",
       "fallback_initials": "HLS",
       "motto": "Forever part of the six, forever lighting the path forward.",
@@ -292,7 +292,7 @@
       "notes": "Shaffer-Doll Lineage SQLite"
     },
     {
-      "name": "Wilma Pearl Cox (née Thrasher)",
+      "name": "Wilma Pearl Cox (n\u00e9e Thrasher)",
       "birth": "",
       "death": "",
       "notes": "Shaffer-Doll Lineage SQLite"
@@ -443,18 +443,6 @@
     },
     {
       "name": "Delanne Frazee",
-      "birth": "",
-      "death": "",
-      "notes": "Shaffer-Doll Lineage SQLite"
-    },
-    {
-      "name": "Destiny Cox",
-      "birth": "",
-      "death": "",
-      "notes": "Shaffer-Doll Lineage SQLite"
-    },
-    {
-      "name": "Kris Cox",
       "birth": "",
       "death": "",
       "notes": "Shaffer-Doll Lineage SQLite"

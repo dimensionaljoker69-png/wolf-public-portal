@@ -28,9 +28,13 @@ GEDCOM_CANDIDATES = [
     os.path.join(REPO_DIR, "shaffer_doll_lineage.ged"),
 ]
 
+def _load_excluded_names():
+    p = Path(REPO_DIR) / ".wolf_lineage_blocklist.json"
+    if not p.exists(): return set()
+    return {str(x).strip().lower() for x in json.loads(p.read_text(encoding="utf-8")).get("excluded_names", [])}
+EXCLUDED_FAMILY_NAMES = _load_excluded_names()
 CORE_FAMILY = [
-    # GENERATION 1: THE DEEP ROOTS (GRANDPARENTS)
-    {
+  {
         "id": "paternal-grandfather",
         "name": "Shaffer Grandfather",
         "title": "Paternal Root • Shaffer Bloodline",
@@ -45,7 +49,7 @@ CORE_FAMILY = [
         "tribute": "Patriarchal root of the Shaffer line whose endurance, work ethic, and spirit carry forward through his children and grandchildren.",
         "parents": [],
     },
-    {
+  {
         "id": "paternal-grandmother",
         "name": "Shaffer Grandmother",
         "title": "Paternal Root • Heart of the Old Line",
@@ -60,7 +64,7 @@ CORE_FAMILY = [
         "tribute": "Matriarchal anchor of the Shaffer branch, remembered with gratitude and honor in the Hall of Roots.",
         "parents": [],
     },
-    {
+  {
         "id": "grady-bryant-cox",
         "name": "Grady Bryant Cox",
         "title": "Maternal Grandfather - Cox Bloodline",
@@ -75,7 +79,7 @@ CORE_FAMILY = [
         "tribute": "Maternal grandfather and husband of Wilma Pearl Cox, honored with an Eternal Flame at the foundation of Melissa Shaffer's family line.",
         "parents": [],
     },
-    {
+  {
         "id": "wilma-pearl-cox",
         "name": "Wilma Pearl Cox (née Thrasher)",
         "title": "Maternal Grandmother - Thrasher-Cox Roots",
@@ -90,9 +94,7 @@ CORE_FAMILY = [
         "tribute": "Maternal grandmother (née Thrasher) and wife of Grady Bryant Cox, honored with an Eternal Flame as the guiding heart of Melissa Shaffer's line.",
         "parents": [],
     },
-
-    # GENERATION 2: THE PILLARS (PARENTS)
-    {
+  {
         "id": "richard-lowel-shaffer",
         "name": "Richard Lowel Shaffer",
         "title": "Patriarch & Foundation Stone",
@@ -107,7 +109,7 @@ CORE_FAMILY = [
         "tribute": "The inaugural pillar of the W.O.L.F. Hall. His grit, humor, and quiet strength laid the bedrock for every branch that followed.",
         "parents": ["paternal-grandfather", "paternal-grandmother"],
     },
-    {
+  {
         "id": "melissa-shaffer",
         "name": "Melissa Shaffer",
         "title": "Mother & Heart of the Family",
@@ -122,9 +124,7 @@ CORE_FAMILY = [
         "tribute": "Daughter of Grady Bryant Cox and Wilma Pearl Cox (née Thrasher), wife of Richard Lowel Shaffer, and the steady heart binding the generations together.",
         "parents": ["grady-bryant-cox", "wilma-pearl-cox"],
     },
-
-    # GENERATION 3: THE VANGUARD
-    {
+  {
         "id": "ian-shaffer",
         "name": "Ian Shaffer",
         "title": "Brother-in-Arms & High-Canopy Climber",
@@ -139,7 +139,7 @@ CORE_FAMILY = [
         "tribute": "From running fiber optics lines to high-rigging commercial tree work side by side, Ian represents brotherhood tested in real steel and timber.",
         "parents": ["richard-lowel-shaffer", "melissa-shaffer"],
     },
-    {
+  {
         "id": "anandaji-shaffer",
         "name": "Anandaji Shaffer",
         "title": "Dimensional Joker • W.O.L.F. Architect & Father",
@@ -154,7 +154,7 @@ CORE_FAMILY = [
         "tribute": "Climber, systems architect, builder of the W.O.L.F. Citadel, and father dedicated to leaving his sons a living blueprint of resilience and love.",
         "parents": ["richard-lowel-shaffer", "melissa-shaffer"],
     },
-    {
+  {
         "id": "christine-l-shaffer",
         "name": "Christine L. 'Christi' Shaffer",
         "title": "Beloved Wife, Mother & Guiding Sparrow",
@@ -169,9 +169,7 @@ CORE_FAMILY = [
         "tribute": "Soulmate, mother, and heart of our dream to travel and help people in need. Her love, music, and fierce loyalty live on in every branch of this tree.",
         "parents": [],
     },
-
-    # GENERATION 4: THE NEXT GENERATION (THE SONS)
-    {
+  {
         "id": "hoshkay-lowell-shaffer",
         "name": "Hoshkay Lowell Shaffer",
         "title": "Firstborn Star & Eternal Spark",
@@ -186,7 +184,7 @@ CORE_FAMILY = [
         "tribute": "Our firstborn son whose memory ignites the W.O.L.F. code and reminds us every single day why every life carries infinite worth.",
         "parents": ["anandaji-shaffer", "christine-l-shaffer"],
     },
-    {
+  {
         "id": "huemito-shaffer",
         "name": "Huemito",
         "title": "Son & Vanguard of the Pack",
@@ -201,7 +199,7 @@ CORE_FAMILY = [
         "tribute": "Part of the living brotherhood carrying the Shaffer and Revis spirit, curiosity, and strength into the next era.",
         "parents": ["anandaji-shaffer", "christine-l-shaffer"],
     },
-    {
+  {
         "id": "kaedyn-shaffer",
         "name": "Kaedyn",
         "title": "Son, Tactician & Arena Challenger",
@@ -216,7 +214,7 @@ CORE_FAMILY = [
         "tribute": "Chess strategist, first tester of the Citadel worlds, and sharp mind keeping the whole family on its toes.",
         "parents": ["anandaji-shaffer", "christine-l-shaffer"],
     },
-    {
+  {
         "id": "kyler-shaffer",
         "name": "Kyler",
         "title": "Son & Rising Flame",
@@ -231,7 +229,7 @@ CORE_FAMILY = [
         "tribute": "A vital branch of the brotherhood, growing with heart, grit, and loyalty.",
         "parents": ["anandaji-shaffer", "christine-l-shaffer"],
     },
-    {
+  {
         "id": "hendrix-shaffer",
         "name": "Hendrix",
         "title": "Son & Youngest Torchbearer",
@@ -246,7 +244,7 @@ CORE_FAMILY = [
         "tribute": "The youngest spark of the brotherhood, surrounded by the love of his brothers, his father, and the eternal light watching over him.",
         "parents": ["anandaji-shaffer", "christine-l-shaffer"],
     },
-    {
+  {
         "id": "aila-revis",
         "name": "Aila Revis",
         "title": "Niece - Next Generation",
@@ -261,7 +259,7 @@ CORE_FAMILY = [
         "tribute": "Beloved niece and part of the next generation carrying our family bond and light forward.",
         "parents": [],
     },
-    {
+  {
         "id": "ethan-revis",
         "name": "Ethan Revis",
         "title": "Nephew - Next Generation",
@@ -275,7 +273,7 @@ CORE_FAMILY = [
         "motto": "Carrying the family fire forward.",
         "tribute": "Beloved nephew and part of the next generation carrying our family bond and strength forward.",
         "parents": [],
-    },
+    }
 ]
 
 

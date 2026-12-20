@@ -1,0 +1,104 @@
+/* Dreams of Chaos — Animated Book Cover & Desaturated Watermark */
+:root {
+  --wolf-chaos-img: url("/assets/dreams-of-chaos.jpg");
+}
+
+@keyframes wolfChaosDrift {
+  0% {
+    transform: scale(1.04) translate3d(-1.2%, -0.8%, 0);
+    filter: saturate(0.45) contrast(1.08) brightness(0.76);
+  }
+  50% {
+    transform: scale(1.11) translate3d(1.2%, 0.9%, 0);
+    filter: saturate(0.58) contrast(1.16) brightness(0.84);
+  }
+  100% {
+    transform: scale(1.04) translate3d(-1.2%, -0.8%, 0);
+    filter: saturate(0.45) contrast(1.08) brightness(0.76);
+  }
+}
+
+@keyframes wolfChaosScan {
+  0% { background-position: 0% 0%; opacity: 0.14; }
+  50% { background-position: 100% 100%; opacity: 0.24; }
+  100% { background-position: 0% 0%; opacity: 0.14; }
+}
+
+/* Global non-blocking watermark */
+body::before {
+  content: "";
+  position: fixed;
+  inset: -4%;
+  z-index: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(circle at 50% 35%, rgba(12, 16, 20, 0.56) 0%, rgba(8, 11, 14, 0.92) 100%),
+    var(--wolf-chaos-img);
+  background-size: cover;
+  background-position: center;
+  opacity: 0.16;
+  animation: wolfChaosDrift 26s ease-in-out infinite;
+}
+
+body > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* Animated Dreams of Chaos eBook / Reader Cover */
+.chaos-book-cover,
+[data-wolf-cover="dreams-of-chaos"] {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(180, 195, 208, 0.28);
+  border-radius: 12px;
+  background: #0b0f13;
+  isolation: isolate;
+}
+
+.chaos-book-cover::before,
+[data-wolf-cover="dreams-of-chaos"]::before {
+  content: "";
+  position: absolute;
+  inset: -6%;
+  z-index: 0;
+  pointer-events: none;
+  background-image: var(--wolf-chaos-img);
+  background-size: cover;
+  background-position: center;
+  animation: wolfChaosDrift 18s ease-in-out infinite;
+}
+
+.chaos-book-cover::after,
+[data-wolf-cover="dreams-of-chaos"]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 50% 45%, transparent 35%, rgba(7, 10, 13, 0.78) 100%),
+    repeating-linear-gradient(
+      135deg,
+      rgba(165, 185, 205, 0.04) 0px,
+      rgba(165, 185, 205, 0.04) 2px,
+      transparent 2px,
+      transparent 14px
+    );
+  animation: wolfChaosScan 12s linear infinite;
+}
+
+.chaos-book-cover > *,
+[data-wolf-cover="dreams-of-chaos"] > * {
+  position: relative;
+  z-index: 2;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body::before,
+  .chaos-book-cover::before,
+  .chaos-book-cover::after,
+  [data-wolf-cover="dreams-of-chaos"]::before,
+  [data-wolf-cover="dreams-of-chaos"]::after {
+  }
+}
