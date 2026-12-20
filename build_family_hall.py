@@ -1,3 +1,4 @@
+from pathlib import Path
 #!/usr/bin/env python3
 # 🌀🧬🙃☯️🫠🧬🌀#I8A🍎
 # W.O.L.F. Four-Generation Family Hall & Lineage Builder
@@ -196,7 +197,7 @@ CORE_FAMILY = [
         "media": "",
         "fallback_initials": "HM",
         "motto": "Carry the name forward with courage and clarity.",
-        "tribute": "Part of the living brotherhood carrying the Shaffer and Revis spirit, curiosity, and strength into the next era.",
+        "tribute": "Part of the living brotherhood carrying the Shaffer spirit, curiosity, and strength into the next era.",
         "parents": ["anandaji-shaffer", "christine-l-shaffer"],
     },
   {
@@ -804,7 +805,7 @@ function renderTree(highlightId = null) {{
     if (!pt) return;
     const isSelected = m.id === highlightId;
     const stroke = isSelected ? "#d8e1e8" : (m.status === "eternal" ? "#b59038" : "#479c74");
-    const label = m.name.replace(" • Revis-Shaffer Matriarch", "").split(" ").slice(0, 2).join(" ");
+    const label = m.name.replace(" • Shaffer Matriarch", "").split(" ").slice(0, 2).join(" ");
     nodes += `
       <g style="cursor:pointer" onclick="focusMember('${{m.id}}')">
         <rect x="${{pt.x - 76}}" y="${{pt.y - 23}}" width="152" height="46" rx="8" fill="#131b23" stroke="${{stroke}}" stroke-width="${{isSelected ? 2.6 : 1.8}}" />
@@ -907,7 +908,7 @@ function renderCards(filter = "all") {{
 
 function setupGuestbook() {{
   const select = document.getElementById("gbTarget");
-  select.innerHTML = `<option value="Whole Family">To: The Entire Revis &amp; Shaffer Family</option>` +
+  select.innerHTML = `<option value="Whole Family">To: The Entire Shaffer Family</option>` +
     FAMILY_DATA.members.map(m => `<option value="${{m.name}}">To: ${{m.name}}</option>`).join("");
 
   const renderEntries = () => {{

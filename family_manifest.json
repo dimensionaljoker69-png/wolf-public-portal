@@ -1,13 +1,13 @@
 {
-  "signature": "\ud83c\udf00\ud83e\uddec\ud83d\ude43\u262f\ufe0f\ud83e\udee0\ud83e\uddec\ud83c\udf00#I8A\ud83c\udf4e",
-  "updated_utc": "2026-12-15T19:42:32Z",
+  "signature": "🌀🧬🙃☯️🫠🧬🌀#I8A🍎",
+  "updated_utc": "2026-12-20T17:54:00Z",
   "hall_title": "W.O.L.F. Hall of Family Lineage & Eternal Flame",
   "family_creed": "All life is paramount. Four generations of roots, living torches, and eternal stars.",
   "members": [
     {
       "id": "paternal-grandfather",
       "name": "Shaffer Grandfather",
-      "title": "Paternal Root \u2022 Shaffer Bloodline",
+      "title": "Paternal Root • Shaffer Bloodline",
       "relation": "Grandfather",
       "generation": 1,
       "gen_roman": "GEN I",
@@ -22,7 +22,7 @@
     {
       "id": "paternal-grandmother",
       "name": "Shaffer Grandmother",
-      "title": "Paternal Root \u2022 Heart of the Old Line",
+      "title": "Paternal Root • Heart of the Old Line",
       "relation": "Grandmother",
       "generation": 1,
       "gen_roman": "GEN I",
@@ -51,7 +51,7 @@
     },
     {
       "id": "wilma-pearl-cox",
-      "name": "Wilma Pearl Cox (n\u00e9e Thrasher)",
+      "name": "Wilma Pearl Cox (née Thrasher)",
       "title": "Maternal Grandmother - Thrasher-Cox Roots",
       "relation": "Maternal Grandmother",
       "generation": 1,
@@ -61,7 +61,7 @@
       "media": "",
       "fallback_initials": "WPC",
       "motto": "Love and grace carried from one generation to the next.",
-      "tribute": "Maternal grandmother (n\u00e9e Thrasher) and wife of Grady Bryant Cox, honored with an Eternal Flame as the guiding heart of Melissa Shaffer's line.",
+      "tribute": "Maternal grandmother (née Thrasher) and wife of Grady Bryant Cox, honored with an Eternal Flame as the guiding heart of Melissa Shaffer's line.",
       "parents": []
     },
     {
@@ -94,7 +94,7 @@
       "media": "",
       "fallback_initials": "MS",
       "motto": "Family stays anchored no matter how loud the storm gets.",
-      "tribute": "Daughter of Grady Bryant Cox and Wilma Pearl Cox (n\u00e9e Thrasher), wife of Richard Lowel Shaffer, and the steady heart binding the generations together.",
+      "tribute": "Daughter of Grady Bryant Cox and Wilma Pearl Cox (née Thrasher), wife of Richard Lowel Shaffer, and the steady heart binding the generations together.",
       "parents": [
         "grady-bryant-cox",
         "wilma-pearl-cox"
@@ -103,7 +103,7 @@
     {
       "id": "ian-shaffer",
       "name": "Ian Shaffer",
-      "title": "Brother-in-Arms & High-Canopy Climber",
+      "title": "Ian Shaffer — Cringer",
       "relation": "Brother",
       "generation": 3,
       "gen_roman": "GEN III",
@@ -116,12 +116,13 @@
       "parents": [
         "richard-lowel-shaffer",
         "melissa-shaffer"
-      ]
+      ],
+      "hero_name": "Cringer"
     },
     {
       "id": "anandaji-shaffer",
       "name": "Anandaji Shaffer",
-      "title": "Dimensional Joker \u2022 W.O.L.F. Architect & Father",
+      "title": "Anandaji Shaffer — Dimensional Joker",
       "relation": "Self / Father",
       "generation": 3,
       "gen_roman": "GEN III",
@@ -134,22 +135,24 @@
       "parents": [
         "richard-lowel-shaffer",
         "melissa-shaffer"
-      ]
+      ],
+      "hero_name": "The Dimensional Joker"
     },
     {
       "id": "christine-l-shaffer",
       "name": "Christine L. 'Christi' Shaffer",
-      "title": "Beloved Wife, Mother & Guiding Sparrow",
+      "title": "Christine L. 'Christi' Shaffer — The Toymaker",
       "relation": "Wife & Mother",
       "generation": 3,
       "gen_roman": "GEN III",
       "status": "eternal",
-      "dates": "Passed April 8, 2026 \u2022 #weare6",
+      "dates": "Passed April 8, 2026 • #weare6",
       "media": "",
       "fallback_initials": "CLS",
-      "motto": "Two sparrows in a hurricane\u2014never flying alone.",
+      "motto": "Two sparrows in a hurricane—never flying alone.",
       "tribute": "Soulmate, mother, and heart of our dream to travel and help people in need. Her love, music, and fierce loyalty live on in every branch of this tree.",
-      "parents": []
+      "parents": [],
+      "hero_name": "The Toymaker"
     },
     {
       "id": "hoshkay-lowell-shaffer",
@@ -159,7 +162,7 @@
       "generation": 4,
       "gen_roman": "GEN IV",
       "status": "eternal",
-      "dates": "Passed November 23, 2011 \u2022 #weare6",
+      "dates": "Passed November 23, 2011 • #weare6",
       "media": "",
       "fallback_initials": "HLS",
       "motto": "Forever part of the six, forever lighting the path forward.",
@@ -172,7 +175,7 @@
     {
       "id": "huemito-shaffer",
       "name": "Huemito",
-      "title": "Son & Vanguard of the Pack",
+      "title": "Huemito Shaffer — Smokey",
       "relation": "Son",
       "generation": 4,
       "gen_roman": "GEN IV",
@@ -181,16 +184,17 @@
       "media": "",
       "fallback_initials": "HM",
       "motto": "Carry the name forward with courage and clarity.",
-      "tribute": "Part of the living brotherhood carrying the Shaffer and Revis spirit, curiosity, and strength into the next era.",
+      "tribute": "Part of the living brotherhood carrying the Shaffer spirit, curiosity, and strength into the next era.",
       "parents": [
         "anandaji-shaffer",
         "christine-l-shaffer"
-      ]
+      ],
+      "hero_name": "Smokey"
     },
     {
       "id": "kaedyn-shaffer",
       "name": "Kaedyn",
-      "title": "Son, Tactician & Arena Challenger",
+      "title": "Kaedyn Shaffer — Legion",
       "relation": "Son",
       "generation": 4,
       "gen_roman": "GEN IV",
@@ -203,12 +207,13 @@
       "parents": [
         "anandaji-shaffer",
         "christine-l-shaffer"
-      ]
+      ],
+      "hero_name": "Legion"
     },
     {
       "id": "kyler-shaffer",
       "name": "Kyler",
-      "title": "Son & Rising Flame",
+      "title": "Kyler Shaffer — Typhoon",
       "relation": "Son",
       "generation": 4,
       "gen_roman": "GEN IV",
@@ -221,25 +226,27 @@
       "parents": [
         "anandaji-shaffer",
         "christine-l-shaffer"
-      ]
+      ],
+      "hero_name": "Typhoon"
     },
     {
       "id": "hendrix-shaffer",
-      "name": "Hendrix",
-      "title": "Son & Youngest Torchbearer",
-      "relation": "Son",
-      "generation": 4,
-      "gen_roman": "GEN IV",
+      "name": "Hendrix Shaffer",
+      "title": "Grandson — Next Generation Torchbearer | Mini-Legion",
+      "relation": "Grandson",
+      "generation": 5,
+      "gen_roman": "GEN V",
       "status": "living",
-      "dates": "Living Torch",
+      "dates": "Next Generation",
       "media": "",
-      "fallback_initials": "HX",
-      "motto": "Bright spirit, fearless curiosity.",
-      "tribute": "The youngest spark of the brotherhood, surrounded by the love of his brothers, his father, and the eternal light watching over him.",
+      "fallback_initials": "HS",
+      "motto": "Time bends, the bloodline endures.",
+      "tribute": "Beloved grandson carrying the Shaffer spirit, curiosity, and strength into the next era. Known in the Chronicles as Mini-Legion — carrying echoes of Father Time from a previous life.",
       "parents": [
         "anandaji-shaffer",
         "christine-l-shaffer"
-      ]
+      ],
+      "hero_name": "Mini-Legion (Echo of Father Time)"
     },
     {
       "id": "aila-revis",
@@ -270,6 +277,21 @@
       "motto": "Carrying the family fire forward.",
       "tribute": "Beloved nephew and part of the next generation carrying our family bond and strength forward.",
       "parents": []
+    },
+    {
+      "id": "laala-tassida-rebus",
+      "name": "La'ala (Tassida Rebus)",
+      "title": "Family Tree Honoree",
+      "relation": "Family",
+      "generation": 4,
+      "gen_roman": "GEN IV",
+      "status": "living",
+      "dates": "Living Torch",
+      "media": "",
+      "fallback_initials": "TR",
+      "motto": "Carrying the light forward.",
+      "tribute": "Honored member of the family constellation.",
+      "parents": []
     }
   ],
   "gedcom_archive": [
@@ -292,7 +314,7 @@
       "notes": "Shaffer-Doll Lineage SQLite"
     },
     {
-      "name": "Wilma Pearl Cox (n\u00e9e Thrasher)",
+      "name": "Wilma Pearl Cox (née Thrasher)",
       "birth": "",
       "death": "",
       "notes": "Shaffer-Doll Lineage SQLite"
@@ -352,7 +374,7 @@
       "notes": "Shaffer-Doll Lineage SQLite"
     },
     {
-      "name": "Hendrix",
+      "name": "Hendrix Shaffer",
       "birth": "",
       "death": "",
       "notes": "Shaffer-Doll Lineage SQLite"
@@ -443,6 +465,18 @@
     },
     {
       "name": "Delanne Frazee",
+      "birth": "",
+      "death": "",
+      "notes": "Shaffer-Doll Lineage SQLite"
+    },
+    {
+      "name": "Destiny Doll",
+      "birth": "",
+      "death": "",
+      "notes": "Shaffer-Doll Lineage SQLite"
+    },
+    {
+      "name": "Kris Cox",
       "birth": "",
       "death": "",
       "notes": "Shaffer-Doll Lineage SQLite"
