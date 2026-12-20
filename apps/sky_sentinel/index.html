@@ -422,5 +422,68 @@ function loadTargets(list) {
 </script>
   <script src="./wolf_sky_patch.js" defer></script>
   <script src="./wolf_sky_lines_fix.js" defer></script>
+
+<div id="wolf-replay-bar" data-render-mode="math-projection" style="position:fixed;left:12px;right:12px;bottom:12px;z-index:40;display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:rgba(8,11,14,0.92);border:1px solid #4a6f8a;border-radius:10px;padding:8px 12px;color:#dce6ee;font:600 12px/1.2 system-ui,sans-serif;">
+  <span id="wolf-replay-mode" style="color:#479c74;letter-spacing:0.06em;">LIVE</span>
+  <button type="button" data-win="live">LIVE</button>
+  <button type="button" data-win="300">5M</button>
+  <button type="button" data-win="900">15M</button>
+  <button type="button" data-win="3600">1H</button>
+  <input id="wolf-replay-scrub" type="range" min="0" max="100" value="100" style="flex:1;min-width:120px;">
+  <span id="wolf-replay-ts" style="color:#b59038;font-variant-numeric:tabular-nums;">WINDOW: 0s</span>
+</div>
+<script id="wolf-replay-engine">
+(() => {
+  const MAX_FRAMES = 240;
+  const frames = [];
+  let activeWindowSec = 0;
+  let scrubIndex = -1;
+
+  function recordFrame(payload) {
+    const ts = Date.now();
+    const prev = frames[frames.length - 1];
+    const moved = !prev || JSON.stringify(prev.data) !== JSON.stringify(payload);
+    frames.push({ ts, moved, data: payload });
+    if (frames.length > MAX_FRAMES) frames.shift();
+    renderHud();
+  }
+
+  function renderHud() {
+    const modeEl = document.getElementById("wolf-replay-mode");
+    const tsEl = document.getElementById("wolf-replay-ts");
+    const scrubEl = document.getElementById("wolf-replay-scrub");
+    if (!modeEl || !tsEl || !scrubEl) return;
+    const cutoff = activeWindowSec > 0 ? Date.now() - activeWindowSec * 1000 : 0;
+    const slice = cutoff ? frames.filter(f => f.ts >= cutoff) : frames;
+    scrubEl.max = String(Math.max(0, slice.length - 1));
+    const idx = (scrubIndex >= 0 && scrubIndex < slice.length) ? scrubIndex : Math.max(0, slice.length - 1);
+    scrubEl.value = String(idx);
+    const current = slice[idx];
+    const deltaCount = slice.filter(f => f.moved).length;
+    modeEl.textContent = activeWindowSec === 0 ? "LIVE" : `REPLAY -${activeWindowSec / 60}M`;
+    modeEl.style.color = activeWindowSec === 0 ? "#479c74" : "#b59038";
+    tsEl.textContent = current
+      ? `${new Date(current.ts).toISOString().slice(11, 19)}Z · Δ${deltaCount}/${slice.length}`
+      : "NO BUFFER";
+  }
+
+  document.querySelectorAll("#wolf-replay-bar button[data-win]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const v = btn.getAttribute("data-win");
+      activeWindowSec = v === "live" ? 0 : Number(v);
+      scrubIndex = -1;
+      renderHud();
+    });
+  });
+
+  document.getElementById("wolf-replay-scrub")?.addEventListener("input", (e) => {
+    scrubIndex = Number(e.target.value);
+    renderHud();
+  });
+
+  window.wolfSentinelReplay = { recordFrame, frames };
+})();
+</script>
+
 </body>
 </html>
