@@ -1,0 +1,9 @@
+# Keep internal scripts/caches out of Cloudflare Pages
+apps/**/__pycache__/**
+apps/**/receipts/**
+apps/**/*.py
+apps/**/*.db
+apps/**/*.sqlite
+tools/**
+*.tmp
+apps/sky_sentinel/telemetry.json

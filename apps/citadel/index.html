@@ -265,7 +265,7 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .die-card.rolling { animation: none !important; }
+    .die-card.rolling { will-change: transform; }
     * { transition-duration: 0.01ms !important; }
   }
 </style>

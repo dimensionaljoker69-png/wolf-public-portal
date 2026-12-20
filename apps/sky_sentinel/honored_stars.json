@@ -1,0 +1,39 @@
+{
+  "schema": "wolf.sky_sentinel.honored_stars.v1",
+  "note": "Dedication registry linking Sky Sentinel finds to Memorial Hall honorees.",
+  "dedications": [
+    {
+      "id": "mem-richard-lowel-shaffer",
+      "honoree": "Richard Lowel Shaffer",
+      "memorial_slug": "richard-lowel-shaffer",
+      "object_id": "",
+      "ra_deg": null,
+      "dec_deg": null,
+      "constellation": "",
+      "tribute": "Patriarch & Foundation Stone — first light in Memorial Hall.",
+      "labeled_utc": ""
+    },
+    {
+      "id": "mem-christine-l-shaffer",
+      "honoree": "Christine L. 'Christi' Shaffer",
+      "memorial_slug": "christine-l-shaffer",
+      "object_id": "",
+      "ra_deg": null,
+      "dec_deg": null,
+      "constellation": "",
+      "tribute": "Heart of the Sanctuary — #weare7.",
+      "labeled_utc": ""
+    },
+    {
+      "id": "mem-hoshkay-lowell-shaffer",
+      "honoree": "Hoshkay Lowell Shaffer",
+      "memorial_slug": "hoshkay-lowell-shaffer",
+      "object_id": "",
+      "ra_deg": null,
+      "dec_deg": null,
+      "constellation": "",
+      "tribute": "Forever Young Warrior — #weare7.",
+      "labeled_utc": ""
+    }
+  ]
+}

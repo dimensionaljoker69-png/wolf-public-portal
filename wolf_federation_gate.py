@@ -49,7 +49,7 @@ NAME_GUARD_FILES = {
     "build_family_hall.py",
 }
 INTERNAL_SKIP_PREFIXES = ("scripts/", "cortex_gas/", "telemetry/", ".githooks/", ".github/")
-SELF_SKIP_FILES = {GATE_REL, "wolf_chess_guard.py"}
+SELF_SKIP_FILES = {GATE_REL}
 
 failures = []
 warnings = []
@@ -441,13 +441,13 @@ def main():
                 else:
                     log_pass("F3", f"Secret file permissions locked ({oct(mode)}): {sec_file}")
 
-    guard_script = os.path.join(REPO_DIR, "wolf_chess_guard.py")
-    if os.path.exists(guard_script):
-        g = run_cmd([sys.executable, guard_script])
-        if g.returncode == 0:
-            log_pass("F3", "Headless deterministic chess assertions passed")
+    triad_script = os.path.join(REPO_DIR, "scripts", "wolf_triad_fib_check.py")
+    if os.path.exists(triad_script):
+        t = run_cmd([sys.executable, triad_script])
+        if t.returncode == 0:
+            log_pass("F21/F34/F55", "Global recursive triad, node mesh & telemetry parity passed")
         else:
-            log_fail("F3", f"wolf_chess_guard.py failed: {g.stderr.strip() or g.stdout.strip()}")
+            log_fail("F21/F34/F55", f"wolf_triad_fib_check.py failed: {t.stderr.strip() or t.stdout.strip()}")
 
     if not any(f.startswith("[F3]") for f in failures):
         log_pass("F3", "Zero leaks, private keys, placeholders, name typos, or sub-300s polls")

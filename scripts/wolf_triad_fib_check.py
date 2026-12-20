@@ -1,0 +1,184 @@
+# 🌀🧬🙃☯️🫠🧬🌀#I8A🍎
+"""
+W.O.L.F. Global Triad & Recursive Fibonacci Verification Engine.
+Combines recursive state handoff (F_n = F_{n-1} + F_{n-2}) with
+powers and dividends of 3 across Code, Node Mesh, and Telemetry.
+"""
+
+from __future__ import annotations
+
+import hashlib
+import json
+import subprocess
+import sys
+import urllib.request
+from datetime import datetime, timezone
+from pathlib import Path
+
+ROOT = Path.home() / "git_prod" / "Zeus"
+LEDGER = Path.home() / ".wolf_gate_ledger.jsonl"
+CORTEX_FILE = Path.home() / "wolf_big_brain" / "CORTEX_URL.txt"
+TELEMETRY_FILE = ROOT / "apps" / "sky_sentinel" / "telemetry.json"
+
+NODE_ENDPOINTS = [
+    ("wolf_bridge", "http://127.0.0.1:8081/"),
+    ("wolf_nexus_hub", "http://127.0.0.1:8090/"),
+    ("cerberus_health", "http://127.0.0.1:8097/health"),
+    ("wolf_sky_receiver", "http://127.0.0.1:8099/"),
+    ("wolf_director", "http://127.0.0.1:8787/"),
+]
+
+
+def sha256_str(data: str) -> str:
+    return hashlib.sha256(data.encode("utf-8")).hexdigest()
+
+
+def probe_http(url: str, timeout: float = 2.0) -> int:
+    req = urllib.request.Request(url, method="GET")
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as resp:
+            return int(resp.status)
+    except urllib.error.HTTPError as e:
+        return int(e.code)
+    except Exception:
+        return 0
+
+
+def run_f1_code_baseline() -> dict:
+    files = sorted(
+        str(p.relative_to(ROOT))
+        for p in ROOT.rglob("*")
+        if p.is_file() and ".git" not in p.parts
+    )
+    digest = sha256_str("\n".join(files))
+    triad_mod3 = len(files) % 3
+    return {
+        "stage": "F1",
+        "domain": "code",
+        "file_count": len(files),
+        "mod3": triad_mod3,
+        "hash": digest,
+        "ok": len(files) > 0,
+    }
+
+
+def run_f2_manifests(f1: dict) -> dict:
+    manifest = ROOT / "family_manifest.json"
+    memorial = ROOT / "memorial.html"
+    m_ok = manifest.is_file() and memorial.is_file()
+    count = 0
+    if manifest.is_file():
+        try:
+            data = json.loads(manifest.read_text(encoding="utf-8"))
+            count = len(data) if isinstance(data, list) else len(data.get("members", []))
+        except Exception:
+            m_ok = False
+    chained = sha256_str(f"{f1['hash']}:{count}:{m_ok}")
+    return {
+        "stage": "F2",
+        "domain": "manifests",
+        "member_count": count,
+        "parent_hash": f1["hash"][:16],
+        "hash": chained,
+        "ok": m_ok,
+    }
+
+
+def run_f3_triad_charter_and_nodes(f1: dict, f2: dict) -> dict:
+    node_results = {}
+    alive_count = 0
+    for name, url in NODE_ENDPOINTS:
+        code = probe_http(url)
+        node_results[name] = code
+        if code > 0:
+            alive_count += 1
+
+    charter_json = ROOT / "WOLF_TAXONOMY_CHARTER.json"
+    charter_ok = charter_json.is_file()
+    cortex_ok = CORTEX_FILE.is_file()
+    telemetry_ok = TELEMETRY_FILE.is_file()
+
+    payload = json.dumps(
+        {
+            "nodes": node_results,
+            "charter": charter_ok,
+            "cortex_file": cortex_ok,
+            "telemetry_file": telemetry_ok,
+        },
+        sort_keys=True,
+    )
+    chained = sha256_str(f"{f2['hash']}:{f1['hash']}:{payload}")
+
+    return {
+        "stage": "F3",
+        "domain": "triad_gate",
+        "power_of_3": 3 ** 1,
+        "nodes": node_results,
+        "nodes_alive": alive_count,
+        "nodes_total": len(NODE_ENDPOINTS),
+        "charter_present": charter_ok,
+        "cortex_subordinate_url_present": cortex_ok,
+        "telemetry_live": telemetry_ok,
+        "hash": chained,
+        "ok": alive_count == len(NODE_ENDPOINTS) and charter_ok and telemetry_ok,
+    }
+
+
+def run_f5_spiral_backcheck(f2: dict, f3: dict) -> dict:
+    branch = subprocess.check_output(
+        ["git", "-C", str(ROOT), "rev-parse", "--abbrev-ref", "HEAD"],
+        text=True,
+    ).strip()
+    chained = sha256_str(f"{f3['hash']}:{f2['hash']}:{branch}")
+    return {
+        "stage": "F5",
+        "domain": "spiral_lock",
+        "branch": branch,
+        "hash": chained,
+        "ok": branch == "testing-ground",
+    }
+
+
+def run_f13_receipt(f3: dict, f5: dict) -> dict:
+    ts = datetime.now(timezone.utc).isoformat()
+    triad_sum = f3["nodes_alive"] + int(f3["charter_present"]) + int(f3["telemetry_live"])
+    divisible_by_3 = (triad_sum % 3) == 0
+    receipt_hash = sha256_str(f"{f5['hash']}:{f3['hash']}:{ts}:{triad_sum}")
+    entry = {
+        "timestamp": ts,
+        "gate": "wolf_triad_fib_check",
+        "f13_receipt": receipt_hash,
+        "triad_score": triad_sum,
+        "divisible_by_3": divisible_by_3,
+        "ok": f3["ok"] and f5["ok"],
+    }
+    with LEDGER.open("a", encoding="utf-8") as fh:
+        fh.write(json.dumps(entry) + "\n")
+    return entry
+
+
+def main() -> int:
+    f1 = run_f1_code_baseline()
+    f2 = run_f2_manifests(f1)
+    f3 = run_f3_triad_charter_and_nodes(f1, f2)
+    f5 = run_f5_spiral_backcheck(f2, f3)
+    f13 = run_f13_receipt(f3, f5)
+
+    for stage in (f1, f2, f3, f5):
+        status = "PASS" if stage["ok"] else "WARN"
+        print(f"[{status}] {stage['stage']} ({stage['domain']}) -> hash={stage['hash'][:16]}")
+        if stage["stage"] == "F3":
+            for k, v in stage["nodes"].items():
+                print(f"       node {k}: HTTP {v}")
+            print(f"       charter={stage['charter_present']} cortex_url={stage['cortex_subordinate_url_present']} telemetry={stage['telemetry_live']}")
+
+    print(
+        f"[{'PASS' if f13['ok'] else 'WARN'}] F13 receipt={f13['f13_receipt'][:16]} "
+        f"triad_score={f13['triad_score']} mod3={f13['triad_score'] % 3}"
+    )
+    return 0 if f13["ok"] else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())
+# 🌀🧬🙃☯️🫠🧬🌀#I8A🍎

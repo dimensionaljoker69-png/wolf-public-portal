@@ -126,7 +126,7 @@
     </div>
     <div class="actions">
       <button id="btn-primary">BOOST / FIRE [SHIFT/F]</button>
-      <button id="btn-chaos" class="gold">6-DIE CHAOS [SPACE]</button>
+      <button id="btn-chaos" class="gold">OVERDRIVE / MOD [SPACE]</button>
     </div>
   </div>
 
@@ -150,7 +150,104 @@ let toastTimer = null;
 let flashAlpha = 0;
 let flashColor = PAL.crimson;
 
-  let paused = false;
+  
+function wolfApplyOutcomeSpectrum(outcome = "neutral") {
+  const map = {
+    win: { color: PAL.emerald, alpha: 0.45, toast: "SECTOR SECURED" },
+    loss: { color: PAL.crimson, alpha: 0.65, toast: "HULL COLLAPSE" },
+    overdrive: { color: PAL.gold, alpha: 0.5, toast: "SPECTRUM SURGE" },
+    neutral: { color: PAL.steel, alpha: 0.15, toast: null }
+  };
+  const cfg = map[outcome] || map.neutral;
+  flashColor = cfg.color;
+  flashAlpha = cfg.alpha;
+  if (typeof vizCanvas !== "undefined" && vizCanvas) {
+    vizCanvas.dataset.spectrumState = outcome;
+  }
+  if (cfg.toast && typeof showToast === "function") showToast(cfg.toast);
+}
+
+function wolfInitArena3DStage(gameCanvas, vizCanvas) {
+  const stage = { mode: "2d-fallback", renderer: null, scene: null, camera: null, active: Boolean(gameCanvas) };
+  if (!gameCanvas || typeof THREE === "undefined") return stage;
+  try {
+    const renderer = new THREE.WebGLRenderer({ canvas: gameCanvas, antialias: false, alpha: true, powerPreference: "high-performance" });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.setSize(gameCanvas.clientWidth || 360, gameCanvas.clientHeight || 360, false);
+    const scene = new THREE.Scene();
+    scene.fog = new THREE.FogExp2(0x080b0e, 0.035);
+    const camera = new THREE.PerspectiveCamera(55, (gameCanvas.clientWidth || 360) / (gameCanvas.clientHeight || 360), 0.1, 240);
+    camera.position.set(0, 12, 24);
+    scene.add(new THREE.AmbientLight(0x4a6f8a, 0.9));
+    const key = new THREE.DirectionalLight(0xb59038, 1.15);
+    key.position.set(14, 22, 12);
+    scene.add(key);
+    if (vizCanvas) vizCanvas.dataset.rendererBackend = "threejs-64bit";
+    return { mode: "threejs-64bit", renderer, scene, camera, active: true };
+  } catch (_) {
+    return stage;
+  }
+}
+
+
+const WOLF_CHEAT_SEQUENCES = {
+  overdrive: ["ArrowUp","ArrowUp","ArrowDown","ArrowDown","ArrowLeft","ArrowRight","ArrowLeft","ArrowRight","KeyA","KeyB","KeyB","KeyA","Enter"],
+  spectrum:  ["ArrowUp","ArrowDown","ArrowUp","ArrowDown","ArrowLeft","ArrowRight","KeyB","KeyA","KeyB","KeyA","ArrowUp","ArrowDown","Enter"],
+  telemetry: ["ArrowLeft","ArrowLeft","ArrowRight","ArrowRight","ArrowUp","ArrowDown","KeyA","KeyA","KeyB","KeyB","ArrowLeft","ArrowRight","Enter"],
+  arena3d:   ["KeyA","KeyB","KeyB","KeyA","ArrowUp","ArrowUp","ArrowDown","ArrowDown","ArrowLeft","ArrowRight","KeyB","KeyA","Enter"]
+};
+const _wolfSeqState = Object.fromEntries(Object.keys(WOLF_CHEAT_SEQUENCES).map(k => [k, 0]));
+
+function wolfToastCard(title, detail = "", tone = "gold") {
+  let host = document.getElementById("wolf-toast-stack");
+  if (!host) {
+    host = document.createElement("div");
+    host.id = "wolf-toast-stack";
+    host.style.cssText = "position:fixed;right:14px;bottom:14px;z-index:9999;display:flex;flex-direction:column;gap:8px;pointer-events:none;max-width:320px;";
+    document.body.appendChild(host);
+  }
+  const border = tone === "emerald" ? "#479c74" : tone === "crimson" ? "#8c1d24" : "#b59038";
+  const card = document.createElement("div");
+  card.style.cssText = `background:rgba(8,11,14,0.94);color:#dce6ee;border:1px solid ${border};border-radius:10px;padding:10px 12px;font-family:system-ui,sans-serif;box-shadow:0 10px 28px rgba(0,0,0,0.55);`;
+  card.innerHTML = `<div style="font-weight:800;font-size:12px;letter-spacing:0.06em;color:${border};">${title}</div>` + (detail ? `<div style="font-size:11px;margin-top:3px;opacity:0.9;">${detail}</div>` : "");
+  host.appendChild(card);
+  setTimeout(() => { card.style.opacity = "0"; card.style.transition = "opacity 240ms ease"; setTimeout(() => card.remove(), 260); }, 2600);
+}
+
+function wolfTriggerCheatAction(name) {
+  if (name === "overdrive") {
+    if (typeof wolfApplyOutcomeSpectrum === "function") wolfApplyOutcomeSpectrum("overdrive");
+    wolfToastCard("OVERDRIVE 13-STEP", "Spectrum surge armed.", "gold");
+  } else if (name === "spectrum") {
+    if (typeof wolfApplyOutcomeSpectrum === "function") wolfApplyOutcomeSpectrum("win");
+    wolfToastCard("SPECTRUM LOCK", "Sector state surfaced.", "emerald");
+  } else if (name === "telemetry") {
+    wolfToastCard("TELEMETRY PING", "Coordinate mesh check queued.", "gold");
+  } else if (name === "arena3d") {
+    if (typeof wolfInitArena3DStage === "function") wolfInitArena3DStage(document.getElementById("game"), document.getElementById("viz"));
+    wolfToastCard("ARENA 3D STAGE", "64-bit renderer re-checked.", "emerald");
+  }
+}
+
+window.addEventListener("keydown", (e) => {
+  const code = e.code;
+  for (const [name, seq] of Object.entries(WOLF_CHEAT_SEQUENCES)) {
+    const idx = _wolfSeqState[name] || 0;
+    if (code === seq[idx]) {
+      const next = idx + 1;
+      if (next === seq.length) {
+        _wolfSeqState[name] = 0;
+        wolfTriggerCheatAction(name);
+      } else {
+        _wolfSeqState[name] = next;
+      }
+    } else {
+      _wolfSeqState[name] = (code === seq[0]) ? 1 : 0;
+    }
+  }
+});
+
+let paused = false;
   let bestRecord = {
     bestByMode: {
       cycle: { bestScore: 0, bestWave: 1 },
@@ -640,7 +737,7 @@ btnPrimary.addEventListener('pointerdown', e => {
 btnPrimary.addEventListener('pointerup', e => { e.preventDefault(); triggerPrimary(false); });
 btnPrimary.addEventListener('pointercancel', e => { e.preventDefault(); triggerPrimary(false); });
 
-document.getElementById('btn-chaos').addEventListener('pointerdown', e => { e.preventDefault(); triggerChaosRoll(); });
+document.getElementById('btn-chaos').addEventListener('pointerdown', e => { e.preventDefault(); wolfApplyOutcomeSpectrum("overdrive"); if (typeof triggerChaosRoll === "function") triggerChaosRoll(); });
 
 window.addEventListener('keydown', e => {
   if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Space'].includes(e.code)) {
@@ -1345,6 +1442,109 @@ requestAnimationFrame(loop);
 </script>
 <script src="/assets/wolf_human_loop.js" defer></script>
   <script src="/assets/wolf-feedback.js" defer></script>
+
+<style>
+  #wolf-gamepad {
+    position: fixed;
+    left: 0; right: 0; bottom: 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    padding: 12px 16px calc(12px + env(safe-area-inset-bottom, 0px));
+    pointer-events: none;
+    z-index: 999;
+    user-select: none;
+    -webkit-user-select: none;
+    touch-action: manipulation;
+  }
+  .wolf-pad-group {
+    pointer-events: auto;
+    display: grid;
+    gap: 8px;
+  }
+  .wolf-dpad {
+    grid-template-columns: repeat(3, 54px);
+    grid-template-rows: repeat(3, 54px);
+  }
+  .wolf-abcd {
+    grid-template-columns: repeat(3, 54px);
+    grid-template-rows: repeat(3, 54px);
+  }
+  .wolf-btn {
+    width: 54px; height: 54px;
+    border-radius: 12px;
+    border: 1px solid #4a5560;
+    background: rgba(24, 28, 32, 0.88);
+    color: #c8d0d8;
+    font: 700 15px/1 monospace;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.08);
+    touch-action: manipulation;
+  }
+  .wolf-btn:active, .wolf-btn.active {
+    background: #2f3b46;
+    border-color: #7ea0b7;
+    color: #e6eef5;
+    transform: scale(0.94);
+  }
+  .wolf-btn-round { border-radius: 50%; }
+  .wolf-gap { pointer-events: none; }
+</style>
+<div id="wolf-gamepad" aria-label="Touch Controller">
+  <div class="wolf-pad-group wolf-dpad">
+    <div class="wolf-gap"></div>
+    <button class="wolf-btn" type="button" data-key="ArrowUp" aria-label="Up">▲</button>
+    <div class="wolf-gap"></div>
+    <button class="wolf-btn" type="button" data-key="ArrowLeft" aria-label="Left">◄</button>
+    <div class="wolf-gap"></div>
+    <button class="wolf-btn" type="button" data-key="ArrowRight" aria-label="Right">►</button>
+    <div class="wolf-gap"></div>
+    <button class="wolf-btn" type="button" data-key="ArrowDown" aria-label="Down">▼</button>
+    <div class="wolf-gap"></div>
+  </div>
+  <div class="wolf-pad-group wolf-abcd">
+    <div class="wolf-gap"></div>
+    <button class="wolf-btn wolf-btn-round" type="button" data-key="KeyC" aria-label="Button C">C</button>
+    <div class="wolf-gap"></div>
+    <button class="wolf-btn wolf-btn-round" type="button" data-key="KeyD" aria-label="Button D">D</button>
+    <div class="wolf-gap"></div>
+    <button class="wolf-btn wolf-btn-round" type="button" data-key="KeyB" aria-label="Button B">B</button>
+    <div class="wolf-gap"></div>
+    <button class="wolf-btn wolf-btn-round" type="button" data-key="KeyA" aria-label="Button A">A</button>
+    <div class="wolf-gap"></div>
+  </div>
+</div>
+<script>
+(() => {
+  const pad = document.getElementById('wolf-gamepad');
+  if (!pad) return;
+  const fire = (type, key, code) => {
+    window.dispatchEvent(new KeyboardEvent(type, { key, code, bubbles: true, cancelable: true }));
+  };
+  const keyMap = {
+    ArrowUp: 'ArrowUp', ArrowDown: 'ArrowDown', ArrowLeft: 'ArrowLeft', ArrowRight: 'ArrowRight',
+    KeyA: 'a', KeyB: 'b', KeyC: 'c', KeyD: 'd'
+  };
+  pad.querySelectorAll('button[data-key]').forEach((btn) => {
+    const code = btn.dataset.key;
+    const key = keyMap[code] || code;
+    btn.addEventListener('pointerdown', (e) => {
+      e.preventDefault();
+      btn.classList.add('active');
+      fire('keydown', key, code);
+    });
+    const release = (e) => {
+      e.preventDefault();
+      btn.classList.remove('active');
+      fire('keyup', key, code);
+    };
+    btn.addEventListener('pointerup', release);
+    btn.addEventListener('pointercancel', release);
+    btn.addEventListener('pointerleave', release);
+  });
+})();
+</script>
+
 </body>
 </html>
 <!-- 🌀🧬🙃☯️🫠🧬🌀#I8A🍎 -->
