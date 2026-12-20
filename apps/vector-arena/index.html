@@ -189,6 +189,64 @@ function wolfInitArena3DStage(gameCanvas, vizCanvas) {
   }
 }
 
+
+const WOLF_CHEAT_SEQUENCES = {
+  overdrive: ["ArrowUp","ArrowUp","ArrowDown","ArrowDown","ArrowLeft","ArrowRight","ArrowLeft","ArrowRight","KeyA","KeyB","KeyB","KeyA","Enter"],
+  spectrum:  ["ArrowUp","ArrowDown","ArrowUp","ArrowDown","ArrowLeft","ArrowRight","KeyB","KeyA","KeyB","KeyA","ArrowUp","ArrowDown","Enter"],
+  telemetry: ["ArrowLeft","ArrowLeft","ArrowRight","ArrowRight","ArrowUp","ArrowDown","KeyA","KeyA","KeyB","KeyB","ArrowLeft","ArrowRight","Enter"],
+  arena3d:   ["KeyA","KeyB","KeyB","KeyA","ArrowUp","ArrowUp","ArrowDown","ArrowDown","ArrowLeft","ArrowRight","KeyB","KeyA","Enter"]
+};
+const _wolfSeqState = Object.fromEntries(Object.keys(WOLF_CHEAT_SEQUENCES).map(k => [k, 0]));
+
+function wolfToastCard(title, detail = "", tone = "gold") {
+  let host = document.getElementById("wolf-toast-stack");
+  if (!host) {
+    host = document.createElement("div");
+    host.id = "wolf-toast-stack";
+    host.style.cssText = "position:fixed;right:14px;bottom:14px;z-index:9999;display:flex;flex-direction:column;gap:8px;pointer-events:none;max-width:320px;";
+    document.body.appendChild(host);
+  }
+  const border = tone === "emerald" ? "#479c74" : tone === "crimson" ? "#8c1d24" : "#b59038";
+  const card = document.createElement("div");
+  card.style.cssText = `background:rgba(8,11,14,0.94);color:#dce6ee;border:1px solid ${border};border-radius:10px;padding:10px 12px;font-family:system-ui,sans-serif;box-shadow:0 10px 28px rgba(0,0,0,0.55);`;
+  card.innerHTML = `<div style="font-weight:800;font-size:12px;letter-spacing:0.06em;color:${border};">${title}</div>` + (detail ? `<div style="font-size:11px;margin-top:3px;opacity:0.9;">${detail}</div>` : "");
+  host.appendChild(card);
+  setTimeout(() => { card.style.opacity = "0"; card.style.transition = "opacity 240ms ease"; setTimeout(() => card.remove(), 260); }, 2600);
+}
+
+function wolfTriggerCheatAction(name) {
+  if (name === "overdrive") {
+    if (typeof wolfApplyOutcomeSpectrum === "function") wolfApplyOutcomeSpectrum("overdrive");
+    wolfToastCard("OVERDRIVE 13-STEP", "Spectrum surge armed.", "gold");
+  } else if (name === "spectrum") {
+    if (typeof wolfApplyOutcomeSpectrum === "function") wolfApplyOutcomeSpectrum("win");
+    wolfToastCard("SPECTRUM LOCK", "Sector state surfaced.", "emerald");
+  } else if (name === "telemetry") {
+    wolfToastCard("TELEMETRY PING", "Coordinate mesh check queued.", "gold");
+  } else if (name === "arena3d") {
+    if (typeof wolfInitArena3DStage === "function") wolfInitArena3DStage(document.getElementById("game"), document.getElementById("viz"));
+    wolfToastCard("ARENA 3D STAGE", "64-bit renderer re-checked.", "emerald");
+  }
+}
+
+window.addEventListener("keydown", (e) => {
+  const code = e.code;
+  for (const [name, seq] of Object.entries(WOLF_CHEAT_SEQUENCES)) {
+    const idx = _wolfSeqState[name] || 0;
+    if (code === seq[idx]) {
+      const next = idx + 1;
+      if (next === seq.length) {
+        _wolfSeqState[name] = 0;
+        wolfTriggerCheatAction(name);
+      } else {
+        _wolfSeqState[name] = next;
+      }
+    } else {
+      _wolfSeqState[name] = (code === seq[0]) ? 1 : 0;
+    }
+  }
+});
+
 let paused = false;
   let bestRecord = {
     bestByMode: {
