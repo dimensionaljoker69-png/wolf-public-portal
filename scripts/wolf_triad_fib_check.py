@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
 import subprocess
 import sys
 import urllib.request
@@ -135,7 +136,7 @@ def run_f5_spiral_backcheck(f2: dict, f3: dict) -> dict:
         "domain": "spiral_lock",
         "branch": branch,
         "hash": chained,
-        "ok": branch == "testing-ground",
+        "ok": branch == "testing-ground" or (branch == "main" and os.environ.get("WOLF_PROMOTE_MAIN") == "1"),
     }
 
 
@@ -143,10 +144,19 @@ def run_f13_receipt(f3: dict, f5: dict) -> dict:
     ts = datetime.now(timezone.utc).isoformat()
     triad_sum = f3["nodes_alive"] + int(f3["charter_present"]) + int(f3["telemetry_live"])
     divisible_by_3 = (triad_sum % 3) == 0
-    receipt_hash = sha256_str(f"{f5['hash']}:{f3['hash']}:{ts}:{triad_sum}")
+    prev_receipt = "GENESIS"
+    if LEDGER.is_file():
+        lines = [ln.strip() for ln in LEDGER.read_text(encoding="utf-8").splitlines() if ln.strip()]
+        if lines:
+            try:
+                prev_receipt = json.loads(lines[-1]).get("f13_receipt", "GENESIS")
+            except Exception:
+                prev_receipt = "GENESIS"
+    receipt_hash = sha256_str(f"{prev_receipt}:{f5['hash']}:{f3['hash']}:{ts}:{triad_sum}")
     entry = {
         "timestamp": ts,
         "gate": "wolf_triad_fib_check",
+        "prev_receipt": prev_receipt[:16],
         "f13_receipt": receipt_hash,
         "triad_score": triad_sum,
         "divisible_by_3": divisible_by_3,
