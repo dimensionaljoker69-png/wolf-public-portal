@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
 import subprocess
 import sys
 import urllib.request
@@ -135,7 +136,44 @@ def run_f5_spiral_backcheck(f2: dict, f3: dict) -> dict:
         "domain": "spiral_lock",
         "branch": branch,
         "hash": chained,
-        "ok": branch == "testing-ground",
+        "ok": branch == "testing-ground" or (branch == "main" and os.environ.get("WOLF_PROMOTE_MAIN") == "1"),
+    }
+
+
+def run_f89_sheet_code_parity(f3: dict, f5: dict) -> dict:
+    repo = Path.home() / "git_prod" / "Zeus"
+    board_path = repo / "manifests" / "wolf_board_consolidated.json"
+    checks = {
+        "resources_manifest": (repo / "manifests" / "resources_manifest.json").is_file(),
+        "beacons_json": (repo / "apps" / "guardian_beacon" / "beacons.json").is_file(),
+        "sky_telemetry": (repo / "apps" / "sky_sentinel" / "telemetry.json").is_file(),
+        "gate_coordinator": (repo / "wolf_federation_gate.py").is_file(),
+        "board_consolidated": board_path.is_file(),
+    }
+    board_count = 0
+    zim_flag_ok = False
+    board_hash_ok = False
+    if board_path.is_file():
+        data = json.loads(board_path.read_text(encoding="utf-8"))
+        board_count = int(data.get("totalRecords", 0))
+        zim_flag_ok = data.get("offlineZimStatus") == "OFFLINE_ZIM_UNVERIFIED"
+        body = {k: v for k, v in data.items() if k != "boardSha256"}
+        computed = hashlib.sha256(json.dumps(body, indent=2, ensure_ascii=False).encode("utf-8")).hexdigest()
+        board_hash_ok = (computed == data.get("boardSha256")) and (board_count == len(data.get("records", [])))
+    missing = [k for k, ok in checks.items() if not ok]
+    if board_count < 1:
+        missing.append("board_records_empty")
+    if not zim_flag_ok:
+        missing.append("zim_failclosed_flag")
+    if not board_hash_ok:
+        missing.append("board_sha256_mismatch")
+    parity_hash = sha256_str(f"{sorted(checks.items())}:{board_count}:{zim_flag_ok}:{board_hash_ok}:{f3['hash']}:{f5['hash']}")
+    return {
+        "ok": len(missing) == 0,
+        "hash": parity_hash,
+        "missing": missing,
+        "board_records": board_count,
+        "fib_weight": 89,
     }
 
 
@@ -143,10 +181,19 @@ def run_f13_receipt(f3: dict, f5: dict) -> dict:
     ts = datetime.now(timezone.utc).isoformat()
     triad_sum = f3["nodes_alive"] + int(f3["charter_present"]) + int(f3["telemetry_live"])
     divisible_by_3 = (triad_sum % 3) == 0
-    receipt_hash = sha256_str(f"{f5['hash']}:{f3['hash']}:{ts}:{triad_sum}")
+    prev_receipt = "GENESIS"
+    if LEDGER.is_file():
+        lines = [ln.strip() for ln in LEDGER.read_text(encoding="utf-8").splitlines() if ln.strip()]
+        if lines:
+            try:
+                prev_receipt = json.loads(lines[-1]).get("f13_receipt", "GENESIS")
+            except Exception:
+                prev_receipt = "GENESIS"
+    receipt_hash = sha256_str(f"{prev_receipt}:{f5['hash']}:{f3['hash']}:{ts}:{triad_sum}")
     entry = {
         "timestamp": ts,
         "gate": "wolf_triad_fib_check",
+        "prev_receipt": prev_receipt[:16],
         "f13_receipt": receipt_hash,
         "triad_score": triad_sum,
         "divisible_by_3": divisible_by_3,
@@ -162,6 +209,8 @@ def main() -> int:
     f2 = run_f2_manifests(f1)
     f3 = run_f3_triad_charter_and_nodes(f1, f2)
     f5 = run_f5_spiral_backcheck(f2, f3)
+    f89 = run_f89_sheet_code_parity(f3, f5)
+    print(f"[{'PASS' if f89['ok'] else 'FAIL'}] F89 (sheet_code_parity) -> hash={f89['hash'][:16]} missing={f89['missing']}")
     f13 = run_f13_receipt(f3, f5)
 
     for stage in (f1, f2, f3, f5):

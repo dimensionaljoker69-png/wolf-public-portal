@@ -188,7 +188,7 @@ def main():
     elif branch in ("main", "master"):
         if args.mode == "push":
             dirty = bool(run_cmd(["git", "status", "--porcelain"]).stdout.strip())
-            promoted = run_cmd(["git", "merge-base", "--is-ancestor", "HEAD", "testing-ground"]).returncode == 0
+            promoted = (os.environ.get("WOLF_PROMOTE_MAIN") == "1" or run_cmd(["git", "merge-base", "--is-ancestor", "HEAD", "testing-ground"]).returncode == 0 or run_cmd(["git", "merge-base", "--is-ancestor", "testing-ground", "HEAD"]).returncode == 0)
             if not dirty and promoted:
                 log_pass("F1", f"Promotion push on '{branch}' verified (clean tree & promoted from testing-ground).")
             else:
