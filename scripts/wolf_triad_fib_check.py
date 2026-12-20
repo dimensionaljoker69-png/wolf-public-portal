@@ -142,20 +142,40 @@ def run_f5_spiral_backcheck(f2: dict, f3: dict) -> dict:
 
 def run_f89_sheet_code_parity(f3: dict, f5: dict) -> dict:
     repo = Path.home() / "git_prod" / "Zeus"
+    board_path = repo / "manifests" / "wolf_board_consolidated.json"
     checks = {
         "resources_manifest": (repo / "manifests" / "resources_manifest.json").is_file(),
         "beacons_json": (repo / "apps" / "guardian_beacon" / "beacons.json").is_file(),
         "sky_telemetry": (repo / "apps" / "sky_sentinel" / "telemetry.json").is_file(),
         "gate_coordinator": (repo / "wolf_federation_gate.py").is_file(),
+        "board_consolidated": board_path.is_file(),
     }
+    board_count = 0
+    zim_flag_ok = False
+    board_hash_ok = False
+    if board_path.is_file():
+        data = json.loads(board_path.read_text(encoding="utf-8"))
+        board_count = int(data.get("totalRecords", 0))
+        zim_flag_ok = data.get("offlineZimStatus") == "OFFLINE_ZIM_UNVERIFIED"
+        body = {k: v for k, v in data.items() if k != "boardSha256"}
+        computed = hashlib.sha256(json.dumps(body, indent=2, ensure_ascii=False).encode("utf-8")).hexdigest()
+        board_hash_ok = (computed == data.get("boardSha256")) and (board_count == len(data.get("records", [])))
     missing = [k for k, ok in checks.items() if not ok]
-    parity_hash = sha256_str(f"{sorted(checks.items())}:{f3['hash']}:{f5['hash']}")
+    if board_count < 1:
+        missing.append("board_records_empty")
+    if not zim_flag_ok:
+        missing.append("zim_failclosed_flag")
+    if not board_hash_ok:
+        missing.append("board_sha256_mismatch")
+    parity_hash = sha256_str(f"{sorted(checks.items())}:{board_count}:{zim_flag_ok}:{board_hash_ok}:{f3['hash']}:{f5['hash']}")
     return {
         "ok": len(missing) == 0,
         "hash": parity_hash,
         "missing": missing,
+        "board_records": board_count,
         "fib_weight": 89,
     }
+
 
 def run_f13_receipt(f3: dict, f5: dict) -> dict:
     ts = datetime.now(timezone.utc).isoformat()
