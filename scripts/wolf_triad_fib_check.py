@@ -140,6 +140,23 @@ def run_f5_spiral_backcheck(f2: dict, f3: dict) -> dict:
     }
 
 
+def run_f89_sheet_code_parity(f3: dict, f5: dict) -> dict:
+    repo = Path.home() / "git_prod" / "Zeus"
+    checks = {
+        "resources_manifest": (repo / "manifests" / "resources_manifest.json").is_file(),
+        "beacons_json": (repo / "apps" / "guardian_beacon" / "beacons.json").is_file(),
+        "sky_telemetry": (repo / "apps" / "sky_sentinel" / "telemetry.json").is_file(),
+        "gate_coordinator": (repo / "wolf_federation_gate.py").is_file(),
+    }
+    missing = [k for k, ok in checks.items() if not ok]
+    parity_hash = sha256_str(f"{sorted(checks.items())}:{f3['hash']}:{f5['hash']}")
+    return {
+        "ok": len(missing) == 0,
+        "hash": parity_hash,
+        "missing": missing,
+        "fib_weight": 89,
+    }
+
 def run_f13_receipt(f3: dict, f5: dict) -> dict:
     ts = datetime.now(timezone.utc).isoformat()
     triad_sum = f3["nodes_alive"] + int(f3["charter_present"]) + int(f3["telemetry_live"])
@@ -172,6 +189,8 @@ def main() -> int:
     f2 = run_f2_manifests(f1)
     f3 = run_f3_triad_charter_and_nodes(f1, f2)
     f5 = run_f5_spiral_backcheck(f2, f3)
+    f89 = run_f89_sheet_code_parity(f3, f5)
+    print(f"[{'PASS' if f89['ok'] else 'FAIL'}] F89 (sheet_code_parity) -> hash={f89['hash'][:16]} missing={f89['missing']}")
     f13 = run_f13_receipt(f3, f5)
 
     for stage in (f1, f2, f3, f5):
