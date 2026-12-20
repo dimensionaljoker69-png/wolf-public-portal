@@ -1,0 +1,375 @@
+{
+  "signature": "\ud83c\udf00\ud83e\uddec\ud83d\ude43\u262f\ufe0f\ud83e\udee0\ud83e\uddec\ud83c\udf00#I8A\ud83c\udf4e",
+  "authority": "WOLF_MASTER_RESOURCE_HUB_V3",
+  "algorithm": "SHA-256",
+  "manifest_sha256": "c1a97bbc8f00ca15707984951d0766b45fb0748780646e4b0a33bc4ba992304f",
+  "record_count": 73,
+  "merkle_root": "b1eb8d4ee93033e65d67ce3f7f0229ef140210cf1c1180f406d8e0b6b340617f",
+  "leaves": [
+    {
+      "index": 0,
+      "id": "Georgia Poison Center",
+      "hash": "7b2de4778e77a226f93879ff5d82e47c347d642bafe7598780944a39680bff67"
+    },
+    {
+      "index": 1,
+      "id": "Grady Health System",
+      "hash": "d089cb94798bca1e3371052181b0d927630837577ecc327b1e5ab717612620e0"
+    },
+    {
+      "index": 2,
+      "id": "Offline Medical Wiki ZIM (Kiwix :8080)",
+      "hash": "26e304e43f24f0ea5598a95ffb57ebd9138f987c7175178b3859d53173c4a8e5"
+    },
+    {
+      "index": 3,
+      "id": "Childhelp National Child Abuse Hotline",
+      "hash": "3357c9f5a98746ca39133712524db6fa04dcc2341f5e9c6d92f26c168ea81b79"
+    },
+    {
+      "index": 4,
+      "id": "NCMEC 24-Hour Missing & Exploited Children",
+      "hash": "562a0ce6a57794655f7c04346651098c6ed090266f55314ef6827903a4eaa799"
+    },
+    {
+      "index": 5,
+      "id": "911 Emergency Dispatch",
+      "hash": "ebb564703b0cd7989830245deb46f6e7681cc53dd46e286468b03305993d49b6"
+    },
+    {
+      "index": 6,
+      "id": "National Human Trafficking Hotline",
+      "hash": "c25acdf39b30fb3aca4c9dfdcf57257ab2e65c1f23eef886b6ea07ef008c747d"
+    },
+    {
+      "index": 7,
+      "id": "211 United Way Community & Crisis",
+      "hash": "191b5b4e2d51e9e9388eb4d25fd2d69ab3e1fe4bb93d445c619dc88d2b02f1cb"
+    },
+    {
+      "index": 8,
+      "id": "988 Suicide & Crisis Lifeline",
+      "hash": "692e023c5ec5292e4978f8855f980a57a557221540d6b0622ca3f92a200774cd"
+    },
+    {
+      "index": 9,
+      "id": "Advance Learning Academy (FL Campus)",
+      "hash": "b42e980875fb373a103dbbce57b1c2cb38d19fe39d98c29ed6c177827454b20f"
+    },
+    {
+      "index": 10,
+      "id": "Advocates for Children",
+      "hash": "ed83a6016c53950e4d4a4464a0fcd4bdbedd532f00726c7f31345f3396e660fa"
+    },
+    {
+      "index": 11,
+      "id": "Advocates for Children (Gordon Office)",
+      "hash": "b6f8dd4b949207417f5cf13c37c827484cd883a2d62ab1b1d26fbdc012449c6d"
+    },
+    {
+      "index": 12,
+      "id": "Anna Crawford Children's Center",
+      "hash": "a2c88c4bdcd0ad4416abb39fdfa104f391f8168d525b65ec91d33229982a1627"
+    },
+    {
+      "index": 13,
+      "id": "Children's Advocacy Center of NWGA",
+      "hash": "69fbbe17099c26c4664af8fb1fb212a2f5f12afba9b410a29d65f6f46f716bd7"
+    },
+    {
+      "index": 14,
+      "id": "Georgia CASA",
+      "hash": "6642e541a3833788bbdec2b0029ff8f2ced84a5193ed1f2610332dd3d2e101b7"
+    },
+    {
+      "index": 15,
+      "id": "Georgia Center for Child Advocacy",
+      "hash": "b99b14ded5b38e015e20e428b356b194e95a8aa58a9ac19ad5175bc237c4d6ce"
+    },
+    {
+      "index": 16,
+      "id": "Office of the Child Advocate",
+      "hash": "4149c855d16ed35888cbd99538c917a5f272cf3dc661ec1d517046a2b937b108"
+    },
+    {
+      "index": 17,
+      "id": "SafePath Children's Advocacy Center",
+      "hash": "23be47c0f446f0eb0a8fcdc181096e6707a667af451b200c8ccef7519fe027fc"
+    },
+    {
+      "index": 18,
+      "id": "The Sunshine House CAC",
+      "hash": "0c1ec244bd78b8c49aeac3f06ab8dd547be59eef1c17c44fe1097593bffd8a69"
+    },
+    {
+      "index": 19,
+      "id": "Appling County E-911 Center",
+      "hash": "1bd269fe1a115fab19d548473be3760ca5066b0076081d2265f6569fea9d6a11"
+    },
+    {
+      "index": 20,
+      "id": "Appling County Sheriff's Office",
+      "hash": "c6e96df11b014dd6fd4e4162e4bc52e456318576d475a4694ba8fec8db85c1b2"
+    },
+    {
+      "index": 21,
+      "id": "Atkinson County Sheriff's Office",
+      "hash": "ef7eff164e09f2dc828bd73e9a8fde8b1882a52b2b451bb0db1e2bd32374e932"
+    },
+    {
+      "index": 22,
+      "id": "Bacon County Sheriff's Office",
+      "hash": "db9b3bc2d71d1660db80f5478c0c29a26485df927092b581599c07bbf05694d7"
+    },
+    {
+      "index": 23,
+      "id": "Brantley County Sheriff's Office",
+      "hash": "1cb4eda425557f2ee2ea617c34ce616adf5478123935b99d141fb34b04f88dad"
+    },
+    {
+      "index": 24,
+      "id": "Bryan County Sheriff's Office",
+      "hash": "604b4156239c13c4e26719e8710c0d90ff66565022091547081405389152768f"
+    },
+    {
+      "index": 25,
+      "id": "Bulloch County Sheriff's Office",
+      "hash": "00be0355cbbc1255ebbe8934933c7b2adb8734be55a820d87b785d141d01ea18"
+    },
+    {
+      "index": 26,
+      "id": "Camden County Sheriff's Office",
+      "hash": "379745007c069ff2ecd52fa5ed5a10742e32ed06402a3e878ec7f86697316de5"
+    },
+    {
+      "index": 27,
+      "id": "Charlton County 911",
+      "hash": "798f2231bb56fc80eaa91af4e686d484b2fb592d29855e9c5213ee7e86ac754e"
+    },
+    {
+      "index": 28,
+      "id": "Dawson Fire Department",
+      "hash": "581922f34ad8e6bf64f8ebf3c01e5c22bcb9d14a88b38f8eed8fa7947537492a"
+    },
+    {
+      "index": 29,
+      "id": "Grady County Volunteer Fire",
+      "hash": "1a6874fd4f30b6963c415209d06e76af3fcb61b4e6f3080102b204c95a7c9662"
+    },
+    {
+      "index": 30,
+      "id": "Moultrie Fire Department Station 1",
+      "hash": "bd37482b53d57f930f49df4ce779e464e895b7fb69e22185062dfea567c2c467"
+    },
+    {
+      "index": 31,
+      "id": "Appling County Food Bank",
+      "hash": "3290a1c6db8f4ec4b08b4d051ee0c4b62d7e37cd33353183b41c9e4209afc1e7"
+    },
+    {
+      "index": 32,
+      "id": "Atlanta Community Food Bank (ACFB)",
+      "hash": "677b31ce5ac7e8879528db968b29e7496d32157a532ef10f3d6730224b05e9aa"
+    },
+    {
+      "index": 33,
+      "id": "Bread of Life Food Pantry",
+      "hash": "069341944335f3aa69ba28d48a4047823078bd0d679d110051b34550cc7e4125"
+    },
+    {
+      "index": 34,
+      "id": "CARES Food Pantry",
+      "hash": "9cfb17c3e2750a5f711fc84898886d8f750c604e8ba32144362b0493b2285a7d"
+    },
+    {
+      "index": 35,
+      "id": "Dalton's Greater Works",
+      "hash": "01d7640de121aa61652ddd58b4227f22650f063070a8868ba46bf14515365139"
+    },
+    {
+      "index": 36,
+      "id": "Feeding Georgia",
+      "hash": "1cf72b46897164ef524d3f66c342ff0028f0ec14311e6d7d9633189100428263"
+    },
+    {
+      "index": 37,
+      "id": "Feeding the Valley Albany",
+      "hash": "8b5f3450387cdcef3875e8f24d3e28ebb3a9942c561cab83bdc916f177273dbf"
+    },
+    {
+      "index": 38,
+      "id": "Feeding the Valley Columbus",
+      "hash": "fae3e399b93bd52c71e0d3d8196a83c79805927097287108bec1b9b20c5035a3"
+    },
+    {
+      "index": 39,
+      "id": "Feeding the Valley LaGrange",
+      "hash": "3496d311c7af1abf23f59c1af0dd96abb5882659a7a3c81c09769a97e0ccf41b"
+    },
+    {
+      "index": 40,
+      "id": "Food Bank of Northeast Georgia",
+      "hash": "d61b675531ff2f5a8c6562158a2be83f350229fb96fc91fed56aa65bf1e51659"
+    },
+    {
+      "index": 41,
+      "id": "Georgia Mountain Food Bank",
+      "hash": "f4ab30a510331affa57ec887f72777f304e86a607ff30cb0998aa566a70c86a7"
+    },
+    {
+      "index": 42,
+      "id": "Helping Hands of Paulding County",
+      "hash": "d360dcfcf818281089feb830248fb16edffff6acda765c13be92aff5c952d79d"
+    },
+    {
+      "index": 43,
+      "id": "Loaves & Fishes Ministries",
+      "hash": "0f16f2ce669b3fc0ff5f6a8e1ecb519d32d8901e0561792cd02da6a043d963f8"
+    },
+    {
+      "index": 44,
+      "id": "Middle Georgia Community Food Bank",
+      "hash": "f9d3d27b07904a578dd2a0608cf435afd5cf6342516a1c98fc824708eb78a9c5"
+    },
+    {
+      "index": 45,
+      "id": "MUST Ministries - Marietta",
+      "hash": "4d3e78c22d081ce79d0e3895547234c1a2ce119fc473337b273a4da0342c29fc"
+    },
+    {
+      "index": 46,
+      "id": "Red Door Food Pantry",
+      "hash": "c29f5ad33a2211cf90d21b29bb23fcbda7c96dfa5dc0a3232eab090fae8cf085"
+    },
+    {
+      "index": 47,
+      "id": "Second Harvest of South Georgia (HQ)",
+      "hash": "da7795224ecc78b43619a002017673eded1b2c9a00d09c2e3218375fd81ad1ae"
+    },
+    {
+      "index": 48,
+      "id": "StreetWise Georgia",
+      "hash": "32f0552986c8d698c0b50e4f556fd1fe817d62a9ef596e16330745deb0290831"
+    },
+    {
+      "index": 49,
+      "id": "The Quinn House",
+      "hash": "b0da266c0fe069ea122f3f0d612de955e915f26d1b12792fac19fe69e72be826"
+    },
+    {
+      "index": 50,
+      "id": "The Salvation Army of Gwinnett County",
+      "hash": "0409b27edbd556d86543497af34959b7c10a13cd2a3311ad3773912e2f8624d3"
+    },
+    {
+      "index": 51,
+      "id": "Timothy's Cupboard",
+      "hash": "665e3d5bd82b82a3c6d83efacf31b6aabb32b38c24c2c4b24b613367f480aca2"
+    },
+    {
+      "index": 52,
+      "id": "Voluntary Action Center",
+      "hash": "f3e9b3b4e76acbf3dd4df4443b96ce402cae24c8cc4e87ecf112c440d6df5c63"
+    },
+    {
+      "index": 53,
+      "id": "Warehouse of Hope",
+      "hash": "1e964832448f6694797f0d512de71fd278657264b4d0ac280f198d4ee6b4066d"
+    },
+    {
+      "index": 54,
+      "id": "Cherokee County DFCS",
+      "hash": "e9191a4ffdf1583ec4047f9e06918f1f1c10603fd1c9be66b6b7367a5b9ace19"
+    },
+    {
+      "index": 55,
+      "id": "Cobb County DFCS",
+      "hash": "8d621aeffee79f270cc7d3a0b6bcb5998b6905339703c159f705a460f6bd07da"
+    },
+    {
+      "index": 56,
+      "id": "DHS State Office / DFCS Headquarters",
+      "hash": "818ce5efb43e9e2fa27d4bfc774d22b12ce4eb7817362107b5141e4cef32b839"
+    },
+    {
+      "index": 57,
+      "id": "Fulton County DFCS",
+      "hash": "b3ad872e7fd969014e3a7b2d6deb211997e969330be4c58068fae6ac35c103cd"
+    },
+    {
+      "index": 58,
+      "id": "Gwinnett County DFCS",
+      "hash": "4f7df5d702f59903ee456dbad42af475b59be6344b4d4d76071f98c88ada1b50"
+    },
+    {
+      "index": 59,
+      "id": "Hall County DFCS",
+      "hash": "697e9e79c3612ce1b5f5fddf9fc99601700abe9f68a2a5b98277c257ffa39cda"
+    },
+    {
+      "index": 60,
+      "id": "Pineland BHDD Services",
+      "hash": "235f4e845e6610f8e46e667fdcbe4ec6abc9c2ee1a211dcca5220ecdef0faa2e"
+    },
+    {
+      "index": 61,
+      "id": "Manna Dream Center",
+      "hash": "42cf24a11b527d942fd59cfd5f46993280436db916dbd4e52092308c39d41913"
+    },
+    {
+      "index": 62,
+      "id": "Rivers International Church",
+      "hash": "8a0bb6e2e65baf6045f3eddc74a222a48f41c41d0417313fcb0c65a68315254b"
+    },
+    {
+      "index": 63,
+      "id": "CAC of Anderson County",
+      "hash": "1f8bb1f246269547881a6770928a641ee1dbda8d24230d7da06cf6440104f9e6"
+    },
+    {
+      "index": 64,
+      "id": "Kids First Child Advocacy Center",
+      "hash": "b587dcb3e781c02592c83869c0fc9921d5b2017835fa2b97123c7d341ef20ab0"
+    },
+    {
+      "index": 65,
+      "id": "The Hope Center (CAC) - Athens",
+      "hash": "d8aefa1116c464b1193570bc7d1ce8d9855d3a3ae744687d140eba3e7ef28cb7"
+    },
+    {
+      "index": 66,
+      "id": "The Hope Center (CAC) - Cleveland",
+      "hash": "8e2c979fe8cb96bebbf38fbfb82e168a355b3472a891633615a47cb55402a1d8"
+    },
+    {
+      "index": 67,
+      "id": "Chattanooga Area Food Bank (Main)",
+      "hash": "f6dac6e845bb7382f412bcee6dcc94cc5c0a87645af82f819f489121052da4a7"
+    },
+    {
+      "index": 68,
+      "id": "First Christian Church Food Pantry",
+      "hash": "16503885efc4f2256d4a3936940d8639a77af4e89c1c7976280026342e98799a"
+    },
+    {
+      "index": 69,
+      "id": "Red Bank Community Food Pantry",
+      "hash": "0b6259dae90accf4b0b0207e0395d630e6b1fbcce0a10511e9895ba8f501c5d5"
+    },
+    {
+      "index": 70,
+      "id": "Dept of Children's Services - Bradley",
+      "hash": "708bf5e56d8251a22be33894f1f0bdef215d069a37399e276f26d8eee3fa6042"
+    },
+    {
+      "index": 71,
+      "id": "Dept of Children's Services - Hamilton",
+      "hash": "d8e704a9414e29330af6400b9e687f72feeba5ef67ed369d8cf8060d15fefe6c"
+    },
+    {
+      "index": 72,
+      "id": "Dept of Children's Services - Knox",
+      "hash": "1d6f9b42bf127da9e40896c73026568967ef498f335d892fd94d93b1cf752766"
+    }
+  ]
+}
