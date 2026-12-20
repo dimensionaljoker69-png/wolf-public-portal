@@ -330,6 +330,8 @@ svg#familyTreeSvg g:hover rect {
   filter: drop-shadow(0 0 10px rgba(181,144,56,0.65));
 }
 </style>
+<link rel="stylesheet" href="assets/wolf_3d_depth.css">
+<style id="wolf-oak-tree-css">#familyTreeSvg{background:radial-gradient(ellipse 68% 58% at 50% 42%,rgba(47,111,82,0.22),transparent 70%),radial-gradient(ellipse 40% 24% at 50% 94%,rgba(181,144,56,0.16),transparent 75%),linear-gradient(180deg,rgba(8,11,14,0.96) 0%,rgba(13,20,17,0.98) 100%);border-radius:18px;box-shadow:inset 0 2px 12px rgba(0,0,0,0.65),0 14px 34px rgba(0,0,0,0.65);}#familyTreeSvg g rect{rx:22px;ry:22px;filter:drop-shadow(0 6px 14px rgba(0,0,0,0.6));}#familyTreeSvg g:hover rect{filter:drop-shadow(0 0 14px rgba(71,156,116,0.72));}</style>
 </head>
 <body>
 <nav class="top-nav">
@@ -463,7 +465,7 @@ function renderTree(highlightId = null) {
     const isActive = highlightId && (a === highlightId || b === highlightId);
     const stroke = isActive ? "#479c74" : (isUnion ? "#b59038" : "#263645");
     const width = isActive ? 3 : (isUnion ? 2.4 : 1.4);
-    lines += `<line x1="${p1.x}" y1="${p1.y}" x2="${p2.x}" y2="${p2.y}" stroke="${stroke}" stroke-width="${width}" />`;
+    const my=(p1.y+p2.y)/2,cx1=p1.x+(p2.x-p1.x)*0.22,cx2=p2.x-(p2.x-p1.x)*0.22; lines+=`<path d="M ${p1.x} ${p1.y} C ${cx1} ${my}, ${cx2} ${my}, ${p2.x} ${p2.y}" fill="none" stroke="${stroke}" stroke-width="${width}" stroke-linecap="round" style="filter:drop-shadow(0 0 6px rgba(71,156,116,0.35));"/>`;
   });
 
   let nodes = "";
