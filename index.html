@@ -909,7 +909,7 @@
       color: #fde68a;
       margin-bottom: 4px;
     }
-    .toasty-card p { font-size: 12px; color: #cbd5e1; }
+    .toasty-card p { font-size: 1rem; color: #cbd5e1; }
     .toasty-close {
       background: none;
       border: none;
@@ -1039,16 +1039,16 @@
 
   <main class="main-wrap">
 
-<section id="wolf-priority-one-sanctuary" style="margin:14px auto;padding:16px 18px;max-width:1200px;background:linear-gradient(135deg,#171012 0%,#0b1613 100%);border:1px solid #b59038;border-radius:12px;color:#e2ebf2;">
-  <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;">
-    <div style="flex:1 1 300px;">
-      <span style="display:inline-block;padding:3px 10px;border-radius:999px;background:rgba(140,29,36,0.32);border:1px solid #8c1d24;color:#f5c8cb;font-size:0.74rem;font-weight:800;letter-spacing:0.06em;">PRIORITY ONE // SAVE ALL LIFE FIRST</span>
-      <h2 style="margin:8px 0 4px 0;font-size:1.18rem;color:#b59038;">Global Child Safety, Mental Health &amp; Offline Life-Saving Ark</h2>
-      <p style="margin:0;font-size:0.9rem;color:#c7d5e0;">Every life comes first. Instant worldwide crisis lines, child protection contacts, and downloadable offline survival guides—with zero location tracking.</p>
+<section id="wolf-priority-one-sanctuary" style="margin:8px auto;padding:10px 14px;max-width:1200px;background:linear-gradient(135deg,#171012 0%,#0b1414 100%);border:1px solid #b59038;border-radius:10px;color:#e2ebf2;">
+  <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;">
+    <div style="flex:1 1 280px;display:flex;flex-wrap:wrap;align-items:center;gap:8px;">
+      <span style="display:inline-block;padding:2px 8px;border-radius:999px;background:rgba(140,29,36,0.32);border:1px solid #8c1d24;color:#f5c8cb;font-size:0.78rem;font-weight:800;letter-spacing:0.05em;">PRIORITY ONE</span>
+      <h2 style="margin:0;font-size:1.05rem;color:#b59038;">Global Child Safety, Mental Health &amp; Offline Ark</h2>
+      <span style="font-size:0.9rem;color:#c7d5e0;">Instant crisis lines &amp; offline survival guides &bull; zero tracking.</span>
     </div>
-    <div style="display:flex;flex-wrap:wrap;gap:10px;">
-      <a href="sanctuary.html" style="min-height:44px;padding:10px 16px;border-radius:8px;background:#2b0d10;border:1px solid #8c1d24;color:#ffd6d9;font-weight:800;text-decoration:none;display:inline-flex;align-items:center;">Open Sanctuary &amp; Lifelines</a>
-      <a href="offline-ark/WOLF_Offline_Life_Saving_Ark.html" download="WOLF_Offline_Life_Saving_Ark.html" style="min-height:44px;padding:10px 16px;border-radius:8px;background:#13281f;border:1px solid #479c74;color:#dcf5e8;font-weight:800;text-decoration:none;display:inline-flex;align-items:center;">Save Offline Ark</a>
+    <div style="display:flex;flex-wrap:wrap;gap:8px;">
+      <a href="sanctuary.html" style="min-height:44px;padding:8px 14px;border-radius:8px;background:#2b0b10;border:1px solid #8c1d24;color:#ffd6d9;font-size:1rem;font-weight:800;text-decoration:none;display:inline-flex;align-items:center;">Open Sanctuary &amp; Lifelines</a>
+      <a href="offline-ark/WOLF_Offline_Life_Saving_Ark.html" download="WOLF_Offline_Life_Saving_Ark.html" style="min-height:44px;padding:8px 14px;border-radius:8px;background:#11281f;border:1px solid #479c74;color:#dcf5e8;font-size:1rem;font-weight:800;text-decoration:none;display:inline-flex;align-items:center;">Save Offline Ark</a>
     </div>
   </div>
 </section>
@@ -1388,7 +1388,7 @@
     </div>
   </div>
 
-  <button class="toast-replay-btn" type="button" onclick="resetToasts()">? Guide Cards</button>
+  <button id="toast-replay-btn" class="toast-replay-btn" type="button" aria-expanded="false" aria-controls="toasty-stack" onclick="toggleGuideCards()">? Guide Cards</button>
   <div class="toasty-stack" id="toasty-stack" aria-live="polite"></div>
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
@@ -1501,18 +1501,34 @@
       ]
     };
 
+    let guideCardsOpen = false;
+    function syncGuideBtn() {
+      const btn = document.getElementById("toast-replay-btn");
+      if (btn) {
+        btn.setAttribute("aria-expanded", String(guideCardsOpen));
+        btn.textContent = guideCardsOpen ? "\u00d7 Hide Guide" : "? Guide Cards";
+      }
+    }
     function renderHouseToasts(house) {
       const stack = document.getElementById("toasty-stack");
+      if (!stack) return;
       stack.innerHTML = "";
+      syncGuideBtn();
+      if (!guideCardsOpen) return;
       const dismissed = JSON.parse(sessionStorage.getItem("wolf_dismissed_toasts") || "[]");
-      (GUIDE_CARDS[house] || []).forEach(card => {
-        if (dismissed.includes(card.id)) return;
+      const cards = (GUIDE_CARDS[house] || []).filter(card => !dismissed.includes(card.id));
+      if (!cards.length) {
+        guideCardsOpen = false;
+        syncGuideBtn();
+        return;
+      }
+      cards.forEach(card => {
         const div = document.createElement("div");
         div.className = "toasty-card";
         div.innerHTML = `
           <div class="toasty-head">
             <span>${escapeHtml(card.title)}</span>
-            <button class="toasty-close" type="button" aria-label="Dismiss guide card">✕</button>
+            <button class="toasty-close" type="button" aria-label="Dismiss guide card">&times;</button>
           </div>
           <p>${escapeHtml(card.text)}</p>
         `;
@@ -1520,14 +1536,23 @@
           dismissed.push(card.id);
           sessionStorage.setItem("wolf_dismissed_toasts", JSON.stringify(dismissed));
           div.remove();
+          if (!stack.children.length) {
+            guideCardsOpen = false;
+            syncGuideBtn();
+          }
         });
         stack.appendChild(div);
       });
     }
-
-    function resetToasts() {
-      sessionStorage.removeItem("wolf_dismissed_toasts");
+    function toggleGuideCards() {
+      guideCardsOpen = !guideCardsOpen;
+      if (guideCardsOpen) {
+        sessionStorage.removeItem("wolf_dismissed_toasts");
+      }
       renderHouseToasts(activeHouse);
+    }
+    function resetToasts() {
+      toggleGuideCards();
     }
 
     /* TIER 1: VERIFIED REGIONAL RESOURCES */
