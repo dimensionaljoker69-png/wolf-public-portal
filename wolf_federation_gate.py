@@ -250,6 +250,17 @@ def _run_spiral_regression_checks(initial_hashes, f14_issues):
         else:
             log_pass("F2", "Spiral Sheets ID parity, receiver auth & header schema verified")
 
+    # === WOLF_CHESS_GUARD_HOOK ===
+    chess_guard_p = _Path("wolf_chess_guard.py")
+    if chess_guard_p.exists():
+        cg = _sub.run([sys.executable, str(chess_guard_p)], capture_output=True, text=True)
+        if cg.returncode != 0:
+            cg_err = (cg.stdout or cg.stderr or "wolf_chess_guard.py failed").strip().splitlines()
+            for line in cg_err[-4:]:
+                log_fail("F2", f"Chess Guard: {line.strip()[:90]}")
+        else:
+            log_pass("F2", "Spiral Chess/Arena/Forge/Gamepad guard verified GREEN")
+
     cta_re = _re.compile(r"<(?:a|button)\b[^>]*min-height\s*:\s*44px[^>]*>", _re.I)
     fsize_re = _re.compile(r"font-size\s*:\s*([0-9.]+)\s*(rem|px)", _re.I)
     exec_re = _re.compile(r"https://script\.google\.com/macros/s/[A-Za-z0-9_-]+/exec")
