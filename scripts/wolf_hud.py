@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """W.O.L.F. Citadel Reusable Left-Rail Emoji HUD + RED Code Inspector."""
 from __future__ import annotations
+import subprocess
 
 import argparse
 import re
@@ -144,11 +145,18 @@ def render_gate_hud(
     if status != "GREEN":
         for fmsg in failures_list[:6]:
             readout.append(f"FAIL: {str(fmsg)}")
-    next_steps = (
-        [f"Gate GREEN on {branch}. Ready to commit staged build."]
-        if status == "GREEN"
-        else ["Gate RED. Inspect CODE CONTEXT below, fix, and re-run wolf-gate --mode staged."]
-    )
+    has_staged = subprocess.run(
+        ["git", "diff", "--cached", "--quiet"], check=False
+    ).returncode != 0
+    if status == "GREEN":
+        msg = (
+            f"Gate GREEN on {branch}. Ready to commit staged build."
+            if has_staged
+            else f"Gate GREEN on {branch}. Working tree clean / synced."
+        )
+        next_steps = [msg]
+    else:
+        next_steps = ["Gate RED. Inspect CODE CONTEXT below, fix, and re-run wolf-gate --mode staged."]
     render_hud(
         happening=f"Federation Gate {status} | branch={branch} | mode={mode}",
         readout=readout,
