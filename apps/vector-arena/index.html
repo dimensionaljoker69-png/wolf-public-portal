@@ -168,15 +168,18 @@ function wolfApplyOutcomeSpectrum(outcome = "neutral") {
 }
 
 function wolfInitArena3DStage(gameCanvas, vizCanvas) {
-  const stage = { mode: "2d-fallback", renderer: null, scene: null, camera: null, active: Boolean(gameCanvas) };
+  const stage = { mode: "webgl3d-pending", renderer: null, scene: null, camera: null, active: Boolean(gameCanvas) };
   if (!gameCanvas || typeof THREE === "undefined") return stage;
   try {
-    const renderer = new THREE.WebGLRenderer({ canvas: gameCanvas, antialias: false, alpha: true, powerPreference: "high-performance" });
+    const w = gameCanvas.clientWidth || window.innerWidth || 960;
+    const h = gameCanvas.clientHeight || Math.max(420, Math.round(window.innerHeight * 0.65));
+    const renderer = new THREE.WebGLRenderer({ canvas: gameCanvas, antialias: true, alpha: true, powerPreference: "high-performance" });
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-    renderer.setSize(gameCanvas.clientWidth || 360, gameCanvas.clientHeight || 360, false);
+    renderer.setSize(w, h, false);
+    stage.mode = "webgl3d";
     const scene = new THREE.Scene();
     scene.fog = new THREE.FogExp2(0x080b0e, 0.035);
-    const camera = new THREE.PerspectiveCamera(55, (gameCanvas.clientWidth || 360) / (gameCanvas.clientHeight || 360), 0.1, 240);
+    const camera = new THREE.PerspectiveCamera(55, w / h, 0.1, 240);
     camera.position.set(0, 12, 24);
     scene.add(new THREE.AmbientLight(0x4a6f8a, 0.9));
     const key = new THREE.DirectionalLight(0xb59038, 1.15);

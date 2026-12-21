@@ -9,7 +9,7 @@
     :root { --bg:#080b0e; --panel:rgba(8,11,14,0.92); --green:#479c74; --teal:#4a6f8a; --gold:#b59038; --crimson:#8c1d24; --text:#dce6ee; --muted:#8ea1b2; --border:rgba(74,111,138,0.38); }
     * { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
     html, body { margin:0; padding:0; width:100%; height:100%; background:var(--bg); color:var(--text); font-family:system-ui,-apple-system,sans-serif; overflow:hidden; }
-    #dome-canvas { display:block; width:100vw; height:100vh; touch-action:none; }
+    #dome-canvas { display:block; box-sizing:border-box; width:100%; max-width:100vw; height:100vh; height:100dvh; touch-action:none; }
     .hud-top { position:fixed; top:0; left:0; right:0; z-index:20; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; padding:10px 14px; background:var(--panel); border-bottom:1px solid var(--border); }
     .hud-title { font-weight:800; font-size:0.9rem; letter-spacing:0.05em; color:var(--gold); }
     .hud-sub { font-size:0.74rem; color:var(--muted); }
