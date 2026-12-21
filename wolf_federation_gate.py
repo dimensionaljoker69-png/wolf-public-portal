@@ -188,10 +188,12 @@ def _run_spiral_regression_checks(initial_hashes, f14_issues):
         type_re = _re.compile(r"""type\s*=\s*["'](?:application/(?:ld\+)?json|importmap)["']""", _re.I)
         for rel in html_files:
             html_txt = _Path(rel).read_text(encoding="utf-8", errors="ignore")
-            for idx, (attrs, body) in enumerate(script_re.findall(html_txt), 1):
+            for idx, m in enumerate(script_re.finditer(html_txt), 1):
+                attrs, body = m.group(1), m.group(2)
                 if _re.search(r"\bsrc\s*=", attrs, _re.I) or type_re.search(attrs) or not body.strip():
                     continue
                 checked_blocks += 1
+                start_line = html_txt[:m.start(2)].count("\n") + 1
                 tmp_path = None
                 try:
                     with _tmp.NamedTemporaryFile("w", suffix=".js", encoding="utf-8", delete=False) as tf:
@@ -199,8 +201,11 @@ def _run_spiral_regression_checks(initial_hashes, f14_issues):
                         tmp_path = tf.name
                     res = _sub.run([node_bin, "--check", tmp_path], capture_output=True, text=True)
                     if res.returncode != 0:
-                        err_line = (res.stderr or res.stdout or "syntax error").strip().splitlines()[-1]
-                        js_errors.append(f"{rel}#script{idx}: {err_line[:90]}")
+                        raw_err = (res.stderr or res.stdout or "syntax error").strip()
+                        lm = _re.search(r":(\d+)\b", raw_err)
+                        real_line = start_line + int(lm.group(1)) - 1 if lm else start_line
+                        err_line = raw_err.splitlines()[-1][:90]
+                        js_errors.append(f"{rel}:{real_line}: {err_line}")
                 finally:
                     if tmp_path:
                         try:
@@ -225,9 +230,9 @@ def _run_spiral_regression_checks(initial_hashes, f14_issues):
         if not sync_ids or sync_ids != recv_ids:
             sheets_issues.append(f"Master Sheet ID drift: sync={sync_ids} vs receiver={recv_ids}")
         if "PropertiesService.getScriptProperties()" not in recv_txt or "WOLF_SHEETS_SHARED_SECRET" not in recv_txt:
-            sheets_issues.append("wolf_sheets_receiver.gs missing PropertiesService caller auth guard")
+            sheets_issues.append("scripts/wolf_sheets_receiver.gs missing PropertiesService caller auth guard")
         if "Object.keys(row).sort()" in recv_txt:
-            sheets_issues.append("wolf_sheets_receiver.gs still uses column-shifting Object.keys(row).sort()")
+            sheets_issues.append("scripts/wolf_sheets_receiver.gs still uses column-shifting Object.keys(row).sort()")
         if bundle_p.exists():
             try:
                 bdata = _json.loads(bundle_p.read_text(encoding="utf-8"))
@@ -250,15 +255,18 @@ def _run_spiral_regression_checks(initial_hashes, f14_issues):
     exec_re = _re.compile(r"https://script\.google\.com/macros/s/[A-Za-z0-9_-]+/exec")
     for rel in html_files:
         txt = _Path(rel).read_text(encoding="utf-8", errors="ignore")
-        for tag in cta_re.findall(txt):
-            m = fsize_re.search(tag)
-            if m:
-                val, unit = float(m.group(1)), m.group(2).lower()
+        for m in cta_re.finditer(txt):
+            fm = fsize_re.search(m.group(0))
+            if fm:
+                val, unit = float(fm.group(1)), fm.group(2).lower()
                 if (unit == "rem" and val < 0.9) or (unit == "px" and val < 14.0):
-                    f14_issues.append(f"{rel}: 44px CTA font-size below floor ({val}{unit})")
+                    ln = txt[:m.start()].count("\n") + 1
+                    f14_issues.append(f"{rel}:{ln}: 44px CTA font-size below floor ({val}{unit})")
         for marker in ("stealth-nexus", "master-switch", "[SYS.LINK]"):
-            if marker in txt:
-                f14_issues.append(f"{rel}: public admin/stealth link marker detected ({marker})")
+            idx = txt.find(marker)
+            if idx != -1:
+                ln = txt[:idx].count("\n") + 1
+                f14_issues.append(f"{rel}:{ln}: public admin/stealth link marker detected ({marker})")
         if exec_re.search(txt):
             log_warn("F14", f"{rel}: contains public Apps Script /exec endpoint (verify intentional)")
 
@@ -275,24 +283,15 @@ def _emit_gate_hud(branch, mode, file_count, status, elapsed_ms, receipt_hash, f
         return
     mod = _ilu.module_from_spec(spec)
     spec.loader.exec_module(mod)
-    readout = [
-        f"Files Locked : {file_count} | Fail={len(failures_list)} | Warn={warn_count}",
-        f"Elapsed      : {elapsed_ms:.1f}ms | Receipt={str(receipt_hash)[:16]}",
-        "Spiral Scope : F1 Inline JS + F2 Sheets Lock-In + F14 CTA/Leak Guard",
-    ]
-    for fmsg in failures_list[:4]:
-        readout.append(f"FAIL: {str(fmsg)[:60]}")
-    next_steps = (
-        [f"Gate GREEN on {branch}. Ready to commit staged build."]
-        if status == "GREEN"
-        else ["Gate RED. Fix FAIL item(s) above and re-run wolf-gate --mode staged."]
-    )
-    mod.render_hud(
-        happening=f"Federation Gate {status} | branch={branch} | mode={mode}",
-        readout=readout,
-        next_steps=next_steps,
+    mod.render_gate_hud(
+        branch=branch,
+        mode=mode,
+        file_count=file_count,
         status=status,
-        reset_top=True,
+        elapsed_ms=elapsed_ms,
+        receipt_hash=receipt_hash,
+        failures_list=failures_list,
+        warn_count=warn_count,
     )
 # === END WOLF_SPIRAL_EXPANSION_V1 ===
 

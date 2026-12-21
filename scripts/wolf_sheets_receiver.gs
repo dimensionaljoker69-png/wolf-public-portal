@@ -121,6 +121,98 @@ function doPost(e) {
   }
 }
 
+function runQueuedSheetCleanup(dryRun) {
+  const isDry = dryRun !== false;
+  const lock = LockService.getScriptLock();
+  lock.waitLock(15000);
+  const report = { dry_run: isDry, ts_utc: new Date().toISOString(), actions: [] };
+
+  try {
+    const ss = SpreadsheetApp.openById(MASTER_SHEET_ID);
+
+    // Action 1: Archive & lock stale FSS rows 8 & 24 in Supliers_Suplies
+    const supSheet = ss.getSheetByName("Supliers_Suplies");
+    if (supSheet) {
+      const targetRows = [24, 8].filter(r => r <= supSheet.getLastRow());
+      const archived = [];
+      if (targetRows.length) {
+        const archiveTab = ss.getSheetByName("ARCHIVE_SUPLIERS_SUPLIES") || (!isDry ? ss.insertSheet("ARCHIVE_SUPLIERS_SUPLIES") : null);
+        const colCount = Math.max(1, supSheet.getLastColumn());
+        targetRows.forEach(r => {
+          const vals = supSheet.getRange(r, 1, 1, colCount).getValues()[0];
+          archived.push({ row: r, preview: String(vals[0] || "") });
+          if (!isDry && archiveTab) {
+            archiveTab.appendRow([report.ts_utc, "ARCHIVE_LOCK_ROW_" + r].concat(vals));
+            supSheet.deleteRow(r);
+          }
+        });
+      }
+      report.actions.push({ target: "Supliers_Suplies", action: "ARCHIVE_LOCK", matched: archived });
+    } else {
+      report.actions.push({ target: "Supliers_Suplies", status: "TAB_NOT_IN_MASTER_BOOK" });
+    }
+
+    // Action 2: Deduplicate RES-016..021 and RES-262..272 in Resource hub 2.0 V2
+    const resSheet = ss.getSheetByName("Resource hub 2.0 V2");
+    if (resSheet && resSheet.getLastRow() > 1) {
+      const data = resSheet.getDataRange().getValues();
+      const targetIdRe = /^RES-(?:01[6-9]|02[01]|26[2-9]|27[0-2])$/;
+      const seenIds = {};
+      const dupRows = [];
+      for (let i = 1; i < data.length; i += 1) {
+        const rowHit = data[i].find(cell => targetIdRe.test(String(cell || "").trim()));
+        if (!rowHit) continue;
+        const key = String(rowHit).trim();
+        if (seenIds[key]) {
+          dupRows.push({ row: i + 1, id: key });
+        } else {
+          seenIds[key] = i + 1;
+        }
+      }
+      if (!isDry) {
+        dupRows.slice().reverse().forEach(item => resSheet.deleteRow(item.row));
+      }
+      report.actions.push({ target: "Resource hub 2.0 V2", action: "DEDUPE_IN_PLACE", duplicates: dupRows });
+    } else {
+      report.actions.push({ target: "Resource hub 2.0 V2", status: "TAB_NOT_IN_MASTER_BOOK" });
+    }
+
+    // Action 3: Flag overdue 2025 Equipment_Maintenance rows in [MASTER_03] Arborist & Tree Care Operations
+    const arbSheet = ss.getSheetByName("[MASTER_03] Arborist & Tree Care Operations");
+    if (arbSheet && arbSheet.getLastRow() > 1) {
+      const data = arbSheet.getDataRange().getValues();
+      const headers = data[0].map(h => String(h || "").trim());
+      let statusCol = headers.indexOf("PPE_Refresh_Status") + 1;
+      const flagged = [];
+      if (!isDry && statusCol === 0) {
+        statusCol = headers.length + 1;
+        arbSheet.getRange(1, statusCol).setValue("PPE_Refresh_Status");
+      }
+      for (let i = 1; i < data.length; i += 1) {
+        const rowStr = data[i].map(v => String(v || "")).join(" ");
+        if (/\b2025\b/.test(rowStr)) {
+          flagged.push(i + 1);
+          if (!isDry && statusCol > 0) {
+            arbSheet.getRange(i + 1, statusCol).setValue("PPE_INSPECTION_REFRESH_REQUIRED (" + report.ts_utc.slice(0, 10) + ")");
+          }
+        }
+      }
+      report.actions.push({ target: "[MASTER_03] Arborist & Tree Care Operations", action: "PPE_INSPECTION_REFRESH", flagged_rows: flagged });
+    } else {
+      report.actions.push({ target: "[MASTER_03] Arborist & Tree Care Operations", status: "TAB_NOT_IN_MASTER_BOOK" });
+    }
+
+    Logger.log(JSON.stringify(report, null, 2));
+    return report;
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+function runQueuedSheetCleanupLive() {
+  return runQueuedSheetCleanup(false);
+}
+
 function jsonOut(obj) {
   return ContentService
     .createTextOutput(JSON.stringify(obj))
