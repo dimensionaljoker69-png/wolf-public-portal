@@ -39,7 +39,7 @@ def main() -> int:
     targets = data.get("targets")
     target_count = len(targets) if isinstance(targets, (list, dict)) else 0
     size_kb = path.stat().st_size / 1024.0
-    load_score = min(0.95, round(0.15 + (target_count * 0.01) + (size_kb / 2048.0), 4))
+    load_score = min(0.95, round(0.05 + 0.45 * (target_count / 400.0) + 0.45 * (size_kb / 2048.0), 4))
 
     proc = subprocess.run(
         [
