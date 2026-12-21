@@ -169,6 +169,134 @@ def write_permanence_receipt(branch, mode, gate_sha, elapsed_ms, status):
     return payload["receipt_hash"]
 
 
+
+# === WOLF_SPIRAL_EXPANSION_V1 ===
+def _run_spiral_regression_checks(initial_hashes, f14_issues):
+    import json as _json
+    import re as _re
+    import shutil as _shutil
+    import subprocess as _sub
+    import tempfile as _tmp
+    from pathlib import Path as _Path
+
+    node_bin = _shutil.which("node")
+    html_files = sorted(k for k in initial_hashes if str(k).endswith(".html") and _Path(k).exists())
+    if node_bin and html_files:
+        checked_blocks = 0
+        js_errors = []
+        script_re = _re.compile(r"<script([^>]*)>([\s\S]*?)</script>", _re.I)
+        type_re = _re.compile(r"""type\s*=\s*["'](?:application/(?:ld\+)?json|importmap)["']""", _re.I)
+        for rel in html_files:
+            html_txt = _Path(rel).read_text(encoding="utf-8", errors="ignore")
+            for idx, (attrs, body) in enumerate(script_re.findall(html_txt), 1):
+                if _re.search(r"\bsrc\s*=", attrs, _re.I) or type_re.search(attrs) or not body.strip():
+                    continue
+                checked_blocks += 1
+                tmp_path = None
+                try:
+                    with _tmp.NamedTemporaryFile("w", suffix=".js", encoding="utf-8", delete=False) as tf:
+                        tf.write(body)
+                        tmp_path = tf.name
+                    res = _sub.run([node_bin, "--check", tmp_path], capture_output=True, text=True)
+                    if res.returncode != 0:
+                        err_line = (res.stderr or res.stdout or "syntax error").strip().splitlines()[-1]
+                        js_errors.append(f"{rel}#script{idx}: {err_line[:90]}")
+                finally:
+                    if tmp_path:
+                        try:
+                            _Path(tmp_path).unlink()
+                        except OSError:
+                            pass
+        if js_errors:
+            for msg in js_errors[:5]:
+                log_fail("F1", f"Spiral inline JS syntax error: {msg}")
+        else:
+            log_pass("F1", f"Spiral inline JS syntax verified ({len(html_files)} HTML, {checked_blocks} block(s))")
+
+    sync_p = _Path("scripts/wolf_sheets_sync.py")
+    recv_p = _Path("scripts/wolf_sheets_receiver.gs")
+    bundle_p = _Path(".wolf_sheets_bundle.json")
+    sheet_id_re = _re.compile(r"(?<![A-Za-z0-9_-])1[A-Za-z0-9_-]{38,50}(?![A-Za-z0-9_-])")
+    sheets_issues = []
+    if sync_p.exists() and recv_p.exists():
+        sync_ids = sorted(set(sheet_id_re.findall(sync_p.read_text(encoding="utf-8", errors="ignore"))))
+        recv_txt = recv_p.read_text(encoding="utf-8", errors="ignore")
+        recv_ids = sorted(set(sheet_id_re.findall(recv_txt)))
+        if not sync_ids or sync_ids != recv_ids:
+            sheets_issues.append(f"Master Sheet ID drift: sync={sync_ids} vs receiver={recv_ids}")
+        if "PropertiesService.getScriptProperties()" not in recv_txt or "WOLF_SHEETS_SHARED_SECRET" not in recv_txt:
+            sheets_issues.append("wolf_sheets_receiver.gs missing PropertiesService caller auth guard")
+        if "Object.keys(row).sort()" in recv_txt:
+            sheets_issues.append("wolf_sheets_receiver.gs still uses column-shifting Object.keys(row).sort()")
+        if bundle_p.exists():
+            try:
+                bdata = _json.loads(bundle_p.read_text(encoding="utf-8"))
+                bsid = bdata.get("sheet_id", "")
+                bdig = str(bdata.get("bundle_digest_sha256", ""))
+                if recv_ids and bsid != recv_ids[0]:
+                    sheets_issues.append(f".wolf_sheets_bundle.json sheet_id mismatch ({bsid})")
+                if not _re.fullmatch(r"[0-9a-f]{64}", bdig):
+                    sheets_issues.append(".wolf_sheets_bundle.json missing valid 64-hex SHA-256 digest")
+            except Exception as exc:
+                sheets_issues.append(f".wolf_sheets_bundle.json parse error: {exc}")
+        if sheets_issues:
+            for msg in sheets_issues:
+                log_fail("F2", f"Spiral Sheets lock-in: {msg}")
+        else:
+            log_pass("F2", "Spiral Sheets ID parity, receiver auth & header schema verified")
+
+    cta_re = _re.compile(r"<(?:a|button)\b[^>]*min-height\s*:\s*44px[^>]*>", _re.I)
+    fsize_re = _re.compile(r"font-size\s*:\s*([0-9.]+)\s*(rem|px)", _re.I)
+    exec_re = _re.compile(r"https://script\.google\.com/macros/s/[A-Za-z0-9_-]+/exec")
+    for rel in html_files:
+        txt = _Path(rel).read_text(encoding="utf-8", errors="ignore")
+        for tag in cta_re.findall(txt):
+            m = fsize_re.search(tag)
+            if m:
+                val, unit = float(m.group(1)), m.group(2).lower()
+                if (unit == "rem" and val < 0.9) or (unit == "px" and val < 14.0):
+                    f14_issues.append(f"{rel}: 44px CTA font-size below floor ({val}{unit})")
+        for marker in ("stealth-nexus", "master-switch", "[SYS.LINK]"):
+            if marker in txt:
+                f14_issues.append(f"{rel}: public admin/stealth link marker detected ({marker})")
+        if exec_re.search(txt):
+            log_warn("F14", f"{rel}: contains public Apps Script /exec endpoint (verify intentional)")
+
+
+def _emit_gate_hud(branch, mode, file_count, status, elapsed_ms, receipt_hash, failures_list, warn_count):
+    import importlib.util as _ilu
+    from pathlib import Path as _Path
+
+    hud_file = _Path("scripts/wolf_hud.py")
+    if not hud_file.exists():
+        return
+    spec = _ilu.spec_from_file_location("wolf_hud", str(hud_file))
+    if not spec or not spec.loader:
+        return
+    mod = _ilu.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    readout = [
+        f"Files Locked : {file_count} | Fail={len(failures_list)} | Warn={warn_count}",
+        f"Elapsed      : {elapsed_ms:.1f}ms | Receipt={str(receipt_hash)[:16]}",
+        "Spiral Scope : F1 Inline JS + F2 Sheets Lock-In + F14 CTA/Leak Guard",
+    ]
+    for fmsg in failures_list[:4]:
+        readout.append(f"FAIL: {str(fmsg)[:60]}")
+    next_steps = (
+        [f"Gate GREEN on {branch}. Ready to commit staged build."]
+        if status == "GREEN"
+        else ["Gate RED. Fix FAIL item(s) above and re-run wolf-gate --mode staged."]
+    )
+    mod.render_hud(
+        happening=f"Federation Gate {status} | branch={branch} | mode={mode}",
+        readout=readout,
+        next_steps=next_steps,
+        status=status,
+        reset_top=True,
+    )
+# === END WOLF_SPIRAL_EXPANSION_V1 ===
+
+
 def main():
     parser = argparse.ArgumentParser(description="W.O.L.F. Fibonacci Federation Gate (F1-F13)")
     parser.add_argument("--mode", choices=["all", "staged", "push", "ci"], default="all")
@@ -508,6 +636,7 @@ def main():
                 secret_hits.append(f"{p}:{tok}")
     if secret_hits:
         f14_issues.append("Public secret/token leak: " + ", ".join(secret_hits[:5]))
+    _run_spiral_regression_checks(initial_hashes, f14_issues)
     if f14_issues:
         for msg in f14_issues:
             log_fail("F14", msg)
@@ -533,6 +662,10 @@ def main():
         log_pass("F13", f"Receipt chained to ~/.wolf_gate_ledger.jsonl ({rhash[:16]}...)")
     else:
         log_pass("F13", "CI run verified (local ledger skipped)")
+
+    _rhash_hud = locals().get('rhash', 'ci-skip')
+    _warn_cnt = len(locals().get('warnings', globals().get('warnings', [])))
+    _emit_gate_hud(branch, args.mode, len(initial_hashes), status, elapsed_ms, _rhash_hud, list(failures), _warn_cnt)
 
     print("=" * 50)
     if failures:
