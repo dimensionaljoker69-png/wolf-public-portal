@@ -1,7 +1,7 @@
 {
   "schema": "wolf.sky.dome.v1",
-  "generated_utc": "2026-12-20T19:08:01Z",
-  "now_mjd": 61394.797191,
+  "generated_utc": "2026-12-21T01:38:05Z",
+  "now_mjd": 61395.068048,
   "site": {
     "node_id": "WOLF-NODE-ALPHA",
     "lat_deg": 34.066,
@@ -10,30 +10,30 @@
     "min_alt_deg": 25.0
   },
   "moon": {
-    "ra_deg": 40.7728,
-    "dec_deg": 21.1761
+    "ra_deg": 44.6882,
+    "dec_deg": 22.3031
   },
   "analysis_summary": {
-    "total_alerts": 118004,
-    "total_detections": 72280,
-    "total_upper_limits": 45724,
-    "distinct_targets": 4585,
+    "total_alerts": 119943,
+    "total_detections": 73366,
+    "total_upper_limits": 46577,
+    "distinct_targets": 4670,
     "regime_breakdown": {
-      "rebrightening": 1766,
-      "slow_rise": 351,
-      "ambiguous": 306,
+      "rebrightening": 1792,
+      "slow_rise": 355,
+      "ambiguous": 311,
       "mover_candidate": 200,
-      "fast_fade": 135,
-      "fast_rise": 129
+      "fast_fade": 137,
+      "fast_rise": 136
     },
     "tier_breakdown": {
-      "F_8": 141,
-      "F_7": 197,
-      "F_6": 416,
-      "F_5": 439,
-      "F_4": 1325,
-      "F_3": 369,
-      "F_1": 1698
+      "F_8": 145,
+      "F_7": 201,
+      "F_6": 424,
+      "F_5": 448,
+      "F_4": 1341,
+      "F_3": 372,
+      "F_1": 1739
     },
     "top_anomaly": {
       "target_id": "ZTF17aaaizfy",
@@ -29655,84 +29655,84 @@
   ],
   "schedule": [
     {
-      "slot_mjd": 61394.797191,
-      "target_id": "ZTF17aabpxgy",
-      "voi_utility": 3.194,
-      "pred_mag": 16.534,
-      "site_lim_mag": 20.071,
-      "airmass": 1.38,
-      "slew_deg": 91.6,
-      "slew_overhead_sec": 60.5
-    },
-    {
-      "slot_mjd": 61394.807607,
-      "target_id": "ZTF19aaucsvh",
-      "voi_utility": 2.8222,
-      "pred_mag": 17.545,
-      "site_lim_mag": 20.045,
-      "airmass": 1.462,
-      "slew_deg": 6.06,
-      "slew_overhead_sec": 32.0
-    },
-    {
-      "slot_mjd": 61394.818024,
-      "target_id": "ZTF17aaagdtm",
-      "voi_utility": 3.7985,
-      "pred_mag": 17.606,
-      "site_lim_mag": 19.67,
-      "airmass": 2.259,
-      "slew_deg": 32.55,
+      "slot_mjd": 61395.068048,
+      "target_id": "ZTF18acukooc",
+      "voi_utility": 7.0051,
+      "pred_mag": -109.487,
+      "site_lim_mag": 19.855,
+      "airmass": 1.8,
+      "slew_deg": 32.69,
       "slew_overhead_sec": 40.9
     },
     {
-      "slot_mjd": 61394.828441,
-      "target_id": "ZTF26acnwvov",
-      "voi_utility": 7.0971,
-      "pred_mag": -18.468,
-      "site_lim_mag": 19.662,
-      "airmass": 2.154,
-      "slew_deg": 2.14,
-      "slew_overhead_sec": 30.7
+      "slot_mjd": 61395.078465,
+      "target_id": "ZTF17aadcbci",
+      "voi_utility": 6.6443,
+      "pred_mag": 17.76,
+      "site_lim_mag": 19.882,
+      "airmass": 1.858,
+      "slew_deg": 4.78,
+      "slew_overhead_sec": 31.6
     },
     {
-      "slot_mjd": 61394.838857,
-      "target_id": "ZTF17aabpaip",
-      "voi_utility": 2.7447,
-      "pred_mag": 17.0,
-      "site_lim_mag": 19.842,
-      "airmass": 1.873,
-      "slew_deg": 11.35,
-      "slew_overhead_sec": 33.8
+      "slot_mjd": 61395.088881,
+      "target_id": "ZTF17aadklyz",
+      "voi_utility": 7.7193,
+      "pred_mag": 15.503,
+      "site_lim_mag": 19.898,
+      "airmass": 1.982,
+      "slew_deg": 6.29,
+      "slew_overhead_sec": 32.1
     },
     {
-      "slot_mjd": 61394.849274,
-      "target_id": "ZTF19aaahcts",
-      "voi_utility": 2.73,
-      "pred_mag": 15.194,
-      "site_lim_mag": 19.923,
-      "airmass": 1.719,
-      "slew_deg": 6.7,
-      "slew_overhead_sec": 32.2
+      "slot_mjd": 61395.099298,
+      "target_id": "ZTF17aadrjsu",
+      "voi_utility": 6.2407,
+      "pred_mag": 17.968,
+      "site_lim_mag": 19.664,
+      "airmass": 1.173,
+      "slew_deg": 32.53,
+      "slew_overhead_sec": 40.8
     },
     {
-      "slot_mjd": 61394.859691,
-      "target_id": "ZTF18abuenhl",
-      "voi_utility": 2.7316,
-      "pred_mag": 16.566,
-      "site_lim_mag": 20.039,
-      "airmass": 1.287,
-      "slew_deg": 13.54,
-      "slew_overhead_sec": 34.5
+      "slot_mjd": 61395.109715,
+      "target_id": "ZTF19aamwarh",
+      "voi_utility": 6.2417,
+      "pred_mag": 15.337,
+      "site_lim_mag": 19.644,
+      "airmass": 1.124,
+      "slew_deg": 1.29,
+      "slew_overhead_sec": 30.4
     },
     {
-      "slot_mjd": 61394.870107,
-      "target_id": "ZTF21acqpfnl",
-      "voi_utility": 2.9171,
-      "pred_mag": 18.123,
-      "site_lim_mag": 20.087,
-      "airmass": 1.284,
-      "slew_deg": 12.54,
-      "slew_overhead_sec": 34.2
+      "slot_mjd": 61395.120131,
+      "target_id": "ZTF17aabscbq",
+      "voi_utility": 6.2997,
+      "pred_mag": 17.56,
+      "site_lim_mag": 19.854,
+      "airmass": 1.413,
+      "slew_deg": 23.93,
+      "slew_overhead_sec": 38.0
+    },
+    {
+      "slot_mjd": 61395.130548,
+      "target_id": "ZTF17aaagypo",
+      "voi_utility": 6.0411,
+      "pred_mag": 15.542,
+      "site_lim_mag": 19.847,
+      "airmass": 1.332,
+      "slew_deg": 1.89,
+      "slew_overhead_sec": 30.6
+    },
+    {
+      "slot_mjd": 61395.140965,
+      "target_id": "ZTF20acmbiwo",
+      "voi_utility": 6.0639,
+      "pred_mag": 10.214,
+      "site_lim_mag": 19.72,
+      "airmass": 1.185,
+      "slew_deg": 9.89,
+      "slew_overhead_sec": 33.3
     }
   ]
 }
