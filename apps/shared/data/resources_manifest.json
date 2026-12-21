@@ -1,0 +1,35 @@
+{
+  "sheet_id": "1wkLmrFx9fg-hYeeLjGyzYmn0WS3gVmliWB_NhDuZTiI",
+  "source": "google_sheet_gviz",
+  "synced_at": "2026-12-21T04:24:49.039322+00:00",
+  "count": 321,
+  "sha256": "f67221b7b57fd7079ccd54db20e754db6b34f162aa28fe48a244cbc25c76993e",
+  "sharded": true,
+  "shards": [
+    {
+      "file": "/apps/shared/data/shards/resources_shard_00.json",
+      "count": 74,
+      "sha256": "d2067ca0b27dfa780985f29db2ccb91651ebcbee5a4a75a132a3bb9750b2ae1f"
+    },
+    {
+      "file": "/apps/shared/data/shards/resources_shard_01.json",
+      "count": 62,
+      "sha256": "097a36c284b4dc151db5dc185dd554baae00810e4997a1202db46ff5403c748c"
+    },
+    {
+      "file": "/apps/shared/data/shards/resources_shard_02.json",
+      "count": 71,
+      "sha256": "6ee646914b67cbfe1d4e7086f8f5f03c9a5b38dcbec536b89e8cbae640d46a0d"
+    },
+    {
+      "file": "/apps/shared/data/shards/resources_shard_03.json",
+      "count": 70,
+      "sha256": "b6c3d821e9ad80fffece56653b429235ff1f0ea58ab11821097b035e664e93e4"
+    },
+    {
+      "file": "/apps/shared/data/shards/resources_shard_04.json",
+      "count": 44,
+      "sha256": "205e411314c1dd9e0388572aa0145cfa7712ea4612f3407d73c714686bc12c3f"
+    }
+  ]
+}

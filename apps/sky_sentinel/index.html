@@ -243,7 +243,7 @@ function buildPlainVerificationHTML(t) {
   const id = t.target_id || t.id || "Unknown";
   const ra = Number(t.ra_deg ?? t.ra ?? 0);
   const dec = Number(t.dec_deg ?? t.dec ?? 0);
-  const isReal = /^ZTF/i.test(id);
+  const isReal = /^(ZTF|WOLF-|LIVE-)/i.test(id) || Boolean(window.__WOLF_LIVE_TELEMETRY__);
   const badgeColor = isReal ? "#479c74" : "#b59038";
   const badgeText = isReal ? "REAL TELESCOPE DATA" : "DEMO SAMPLE";
   const lastSeen = t.latest_mjd ? mjdToDateLabel(t.latest_mjd) : "Sample record";
@@ -553,5 +553,6 @@ function loadTargets(list) {
 })();
 </script>
 
+  <script type="module" src="/apps/shared/wolf_live_mounts.js"></script>
 </body>
 </html>

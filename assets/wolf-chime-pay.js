@@ -33,6 +33,7 @@
     if (!mount || mount.dataset.wolfChimeMounted === '1') return;
     mount.dataset.wolfChimeMounted = '1';
     mount.innerHTML = `
+      <details class="wolf-chime-details"><summary class="wolf-chime-summary">Chime Pay (${CHIME_TAG})</summary>
       <div class="wolf-chime-box" data-wolf-sig="${SIG}">
         <div class="wolf-chime-kicker">Universal Scan-to-Pay Rail</div>
         <h3 class="wolf-chime-title">Scan or Tap to Pay &ndash; Chime (${CHIME_TAG})</h3>
@@ -57,6 +58,7 @@
           &bull; Artists &amp; Crew: 100% direct earnings pass-through; corporate &amp; donation net flows follow the 50% / 35% / 15% ledger.
         </div>
       </div>
+      </details>
     `;
     mount.querySelectorAll('[data-copy]').forEach((btn) => {
       const label = btn.textContent;

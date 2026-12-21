@@ -1,34 +1,17 @@
-export const WOLF_MASTER_SHEET_ID = '1wkLmrFx9fg-hYeeLjGyzYmn0WS3gVmliWB_NhDuZTiI';
-
-export async function loadWolfResources(opts = {}) {
-  const sheetId = opts.sheetId || WOLF_MASTER_SHEET_ID;
-  const manifestUrl = opts.manifestUrl || '/apps/shared/data/resources_manifest.json';
-
-  try {
-    const res = await fetch(manifestUrl, { cache: 'no-store' });
-    if (res.ok) {
-      const json = await res.json();
-      const rows = Array.isArray(json.resources) ? json.resources : (Array.isArray(json) ? json : []);
-      if (rows.length > 0) {
-        return {
-          ok: true,
-          source: 'sheet-manifest',
-          sheetId,
-          syncedAt: json.synced_at || null,
-          total: rows.length,
-          rows
-        };
-      }
-    }
-  } catch (_) {}
-
-  const gvizUrl = `https://docs.google.com/spreadsheets/d/${sheetId}/gviz/tq?tqx=out:json`;
-  return {
-    ok: false,
-    source: 'manifest-pending',
-    sheetId,
-    gvizUrl,
-    total: 0,
-    rows: []
-  };
+export async function loadWolfResources() {
+  const res = await fetch('/apps/shared/data/resources_manifest.json', { cache: 'no-store' });
+  const data = await res.json();
+  if (!data.sharded || !Array.isArray(data.shards)) {
+    const rows = Array.isArray(data.resources) ? data.resources : [];
+    return { total: rows.length, resources: rows, meta: data };
+  }
+  const chunks = await Promise.all(
+    data.shards.map(async (s) => {
+      const r = await fetch(s.file, { cache: 'no-store' });
+      const j = await r.json();
+      return Array.isArray(j.resources) ? j.resources : [];
+    })
+  );
+  const resources = chunks.flat();
+  return { total: resources.length, resources, meta: data };
 }

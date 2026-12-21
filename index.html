@@ -1257,43 +1257,14 @@
         </div>
       </div>
 
-      <div class="biz-grid">
-        <div class="biz-card">
-          <div>
-            <h3>Logistics, Fleet &amp; Ambulance Support</h3>
-            <p>Commercial haulage, non-emergency medical/ambulance fleet logistics, and regional transport support.</p>
-          </div>
-          <button class="action-btn secondary" type="button" onclick="openBayModal(4, 'dispatch')">Open Road Warrior Bay →</button>
-        </div>
-        <div class="biz-card">
-          <div>
-            <h3>Ian-Credible Tree Service &amp; Rigging</h3>
-            <p>Controlled tree removal, multi-anchor rope rigging, hazard clearance, and storm debris recovery.</p>
-          </div>
-          <button class="action-btn secondary" type="button" onclick="openBayModal(0, 'dispatch')">Open Tree &amp; Rigging Bay →</button>
-        </div>
-        <div class="biz-card">
-          <div>
-            <h3>C&amp;J Cleaning &amp; Handy Services</h3>
-            <p>Commercial and residential turnover cleaning, post-construction cleanup, and general repairs.</p>
-          </div>
-          <button class="action-btn secondary" type="button" onclick="openBayModal(2, 'dispatch')">Open C&amp;J Cleaning Bay →</button>
-        </div>
-        <div class="biz-card">
-          <div>
-            <h3>Shoring, Scaffolding &amp; Labor Exchange</h3>
-            <p>Jobsite shoring and scaffolding staging alongside open peer-to-peer temp labor opportunities.</p>
-          </div>
-          <button class="action-btn secondary" type="button" onclick="openBayModal(1, 'dispatch')">Open Shoring &amp; Staging Bay →</button>
-        </div>
-      </div>
-
       <div class="bay-toolbar">
-        <span>STEEL DADDIES MARKETPLACE // 6 SECTOR BAYS</span>
-        <span>DIRECT LINE: <a href="tel:6787480033" style="color: #fde68a; text-decoration: none;">678-748-0033</a></span>
-      </div>
-
-      <div class="bay-grid" id="bay-grid"></div>
+  <span>STEEL DADDIES MARKETPLACE // 6 SECTOR BAYS</span>
+  <span>DIRECT LINE: <a href="tel:6787480033" style="color:#fde68a;text-decoration:none;">678-748-0033</a></span>
+</div>
+<div style="padding:12px;border:1px solid #2b4b52;border-radius:10px;background:#0b1416;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;">
+  <span style="color:#cfe2e8;font-size:0.9rem;">Tree service, rigging, shoring, cleaning, fleet &amp; bay dispatch live in the dedicated marketplace.</span>
+  <a href="marketplace.html" class="action-btn" style="min-height:44px;display:inline-flex;align-items:center;text-decoration:none;">Open Steel Daddies Marketplace</a>
+</div>
     </section>
 
     <!-- TIER 3: DARK JESTER STUDIOS -->
@@ -1556,6 +1527,7 @@
       renderHouseToasts(activeHouse);
     }
     function resetToasts() {
+  sessionStorage.setItem("wolf_guides_open", next);
       toggleGuideCards();
     }
 
@@ -2720,6 +2692,8 @@ function wolfExportIceCard() {
   btn.id = "wolf-hud-clean-btn";
   btn.type = "button";
   btn.textContent = "Clean View: OFF";
+  btn.dataset.wolfCleanPill = "1";
+  btn.style.cssText = "margin:6px 0 0 12px;padding:6px 14px;min-height:36px;border-radius:999px;background:rgba(11,20,22,0.88);border:1px solid #2b4b52;color:#cfe2e8;font-size:0.8rem;font-weight:700;cursor:pointer;";
   btn.addEventListener("click", () => {
     const on = document.body.dataset.hudClean === "on";
     document.body.dataset.hudClean = on ? "off" : "on";
@@ -2729,5 +2703,6 @@ function wolfExportIceCard() {
 })();
 </script>
 
+  <script type="module" src="/apps/shared/wolf_live_mounts.js"></script>
 </body>
 </html>

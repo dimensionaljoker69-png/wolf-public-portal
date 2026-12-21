@@ -1,0 +1,46 @@
+{
+  "version": "2026.12-zodiac-fib",
+  "branch_guard": "testing-ground",
+  "forbidden_spellings": [],
+  "canonical_spelling": "Aries",
+  "naming_pattern": "<DOMAIN>-<ELEMENT>-<GATE>",
+  "zodiac_fib_gates": [
+    {
+      "gate": "F1",
+      "fib": 1,
+      "zodiac": "Z01-FIRE-ARIES",
+      "scope": "syntax_and_sha256"
+    },
+    {
+      "gate": "F2",
+      "fib": 1,
+      "zodiac": "Z02-EARTH-TAURUS",
+      "scope": "placeholder_and_schema"
+    },
+    {
+      "gate": "F3",
+      "fib": 2,
+      "zodiac": "Z03-AIR-GEMINI",
+      "scope": "engine_and_mount_parity"
+    },
+    {
+      "gate": "F5",
+      "fib": 5,
+      "zodiac": "Z05-FIRE-LEO",
+      "scope": "boundary_and_quarantine"
+    },
+    {
+      "gate": "F8",
+      "fib": 21,
+      "zodiac": "Z08-WATER-SCORPIO",
+      "scope": "local_http_and_tunnel"
+    },
+    {
+      "gate": "F13",
+      "fib": 89,
+      "zodiac": "Z12-WATER-PISCES",
+      "scope": "full_stack_and_edge_seal"
+    }
+  ],
+  "forbidden_policy": "FORBID-001:enforced-by-gate-validator"
+}
