@@ -23,9 +23,9 @@ TELEMETRY_FILE = ROOT / "apps" / "sky_sentinel" / "telemetry.json"
 
 NODE_ENDPOINTS = [
     ("wolf_bridge", "http://127.0.0.1:8081/"),
-    ("wolf_nexus_hub", "http://127.0.0.1:8090/"),
+    ("wolf_nexus_hub", "http://127.0.0.1:8090/openapi.json"),
     ("cerberus_health", "http://127.0.0.1:8097/health"),
-    ("wolf_sky_receiver", "http://127.0.0.1:8099/"),
+    ("wolf_sky_receiver", "http://127.0.0.1:8099/health"),
     ("wolf_director", "http://127.0.0.1:8787/"),
 ]
 
