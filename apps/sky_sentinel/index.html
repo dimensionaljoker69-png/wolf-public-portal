@@ -51,6 +51,23 @@
 <link rel="icon" type="image/svg+xml" href="/apps/shared/assets/wolf-favicon.svg">
 <link rel="stylesheet" href="/apps/shared/wolf_living_ui.css">
 <!-- WOLF_LIVING_UI_END -->
+<style>
+/* WOLF_SKY_DROPDOWN_PASS_V1 */
+.wolf-dome-stage { position: relative; width: 100%; min-height: 78vh; background: #080b0e; overflow: hidden; }
+.wolf-hud-bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; padding: 10px 12px; background: rgba(8,11,14,0.88); border-bottom: 1px solid #2f6f52; }
+.wolf-hud-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.wolf-drawer-stack { display: grid; gap: 10px; padding: 12px; background: #080b0e; }
+details.wolf-card { border: 1px solid #2f6f52; border-radius: 8px; background: #0e1419; color: #dce7e2; overflow: hidden; }
+details.wolf-card > summary { list-style: none; cursor: pointer; padding: 12px 14px; font-weight: 600; display: flex; justify-content: space-between; align-items: center; background: #121a20; }
+details.wolf-card > summary::-webkit-details-marker { display: none; }
+.wolf-card-body { padding: 12px 14px; display: grid; gap: 12px; }
+.wolf-bar-row { display: grid; grid-template-columns: 110px 1fr 56px; gap: 8px; align-items: center; font-size: 12px; }
+.wolf-bar-track { height: 8px; background: #1a242b; border-radius: 4px; overflow: hidden; }
+.wolf-bar-fill { height: 100%; background: #479c74; }
+.wolf-bar-fill.warn { background: #8c1d24; }
+.wolf-yt-box { border: 1px solid #4a6f8a; border-radius: 6px; padding: 10px; background: #0b1116; font-size: 13px; }
+.wolf-yt-box button { margin-top: 8px; padding: 6px 10px; border: 1px solid #479c74; background: #162622; color: #e6f2ec; border-radius: 5px; cursor: pointer; }
+</style>
 </head>
 <body class="wolf-has-dock wolf-sky-inverted wolf-sky-declutter">
   <div class="hud-top">
@@ -555,5 +572,85 @@ let sentinelPaused = true; window.__wolfSetSentinelPaused = (v)=>{ sentinelPause
 </script>
 
   <script type="module" src="/apps/shared/wolf_live_mounts.js"></script>
+<section id="wolf-dropdown-suite" class="wolf-drawer-stack" aria-label="Sky Sentinel Inspector Drawers">
+  <details class="wolf-card">
+    <summary><span>Analyzed Events &amp; Magnitude Swing Bars</span><span>Expand</span></summary>
+    <div class="wolf-card-body">
+      <p style="margin:0;font-size:13px;line-height:1.45;">
+        Swing bars compare each flagged target's brightness change across epochs so you can spot high-amplitude transients without crowding the dome.
+      </p>
+      <div id="wolf-swing-bars"></div>
+    </div>
+  </details>
+  <details class="wolf-card">
+    <summary><span>Light Curve &amp; Telemetry Guide</span><span>Expand</span></summary>
+    <div class="wolf-card-body">
+      <p style="margin:0;font-size:13px;line-height:1.45;">
+        Lower magnitude numbers mean brighter objects. Sharp drops or multi-magnitude swings mark eclipsing binaries, AGN flares, or urgent follow-up candidates.
+      </p>
+      <div class="wolf-yt-box">
+        <div><strong>Explainer:</strong> Reading Astronomical Light Curves &amp; Transients</div>
+        <button type="button" onclick="wolfLoadExplainer(this, '0b0y8L8V8_s', 'Reading Light Curves')">Load Explainer Video</button>
+      </div>
+    </div>
+  </details>
+  <details class="wolf-card">
+    <summary><span>Sky Dome &amp; Coordinate Explainer</span><span>Expand</span></summary>
+    <div class="wolf-card-body">
+      <p style="margin:0;font-size:13px;line-height:1.45;">
+        Alt-Az dome projections map compass bearings (N/E/S/W) around the rim and elevation up to zenith. Toggle labels off when scanning dense ZTF clusters.
+      </p>
+      <div class="wolf-yt-box">
+        <div><strong>Explainer:</strong> Alt-Az Coordinates &amp; Night Sky Domes</div>
+        <button type="button" onclick="wolfLoadExplainer(this, 'x7Xq9W7K1qM', 'Alt-Az Sky Domes')">Load Explainer Video</button>
+      </div>
+    </div>
+  </details>
+</section>
+<script>
+(function () {
+  if (window.__wolfSkyPassV1) return;
+  window.__wolfSkyPassV1 = true;
+
+  function renderBars(container, items) {
+    if (!container || !Array.isArray(items) || !items.length) return;
+    const maxVal = Math.max(...items.map(i => Number(i.value) || 0), 1);
+    container.innerHTML = items.slice(0, 8).map(item => {
+      const val = Number(item.value) || 0;
+      const pct = Math.max(4, Math.min(100, Math.round((val / maxVal) * 100)));
+      const cls = item.urgent ? "wolf-bar-fill warn" : "wolf-bar-fill";
+      return `<div class="wolf-bar-row">
+        <span>${item.label}</span>
+        <div class="wolf-bar-track"><div class="${cls}" style="width:${pct}%"></div></div>
+        <span>${val.toFixed(2)}</span>
+      </div>`;
+    }).join("");
+  }
+
+  window.wolfLoadExplainer = function (btn, videoId, title) {
+    const host = btn && btn.closest(".wolf-yt-box");
+    if (!host || !videoId) return;
+    host.innerHTML = `
+      <div style="margin-bottom:6px;font-weight:600;">${title}</div>
+      <div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:6px;">
+        <iframe src="https://www.youtube-nocookie.com/embed/${videoId}?rel=0"
+          title="${title}" style="position:absolute;top:0;left:0;width:100%;height:100%;border:0;"
+          allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+      </div>`;
+  };
+
+  window.addEventListener("DOMContentLoaded", () => {
+    const barTarget = document.getElementById("wolf-swing-bars");
+    const sourceEvents = window.WOLF_SKY_EVENTS || window.skyEvents || [];
+    if (barTarget && Array.isArray(sourceEvents) && sourceEvents.length) {
+      renderBars(barTarget, sourceEvents.map(e => ({
+        label: e.id || e.objectId || e.name || "ZTF",
+        value: e.swing || e.amp || e.magSwing || 1,
+        urgent: Boolean(e.urgent || (e.swing && e.swing > 2))
+      })));
+    }
+  });
+})();
+</script>
 </body>
 </html>
