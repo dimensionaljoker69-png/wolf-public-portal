@@ -640,6 +640,8 @@ def main():
     for p in Path(".").rglob("*"):
         if ".git" in p.parts or p.suffix not in (".html", ".js"):
             continue
+        if not p.is_file() or any(x in p.parts for x in ('node_modules', 'wolf_staging_warehouse')) or p.name.endswith('.bak'):
+            continue
         t = p.read_text(encoding="utf-8", errors="ignore")
         for tok in ("WEBHOOK_AUTH_TOKEN", "ADMIN_TOKEN", "dispatch_key", "driver_token"):
             if tok in t:

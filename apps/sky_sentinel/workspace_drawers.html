@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>W.O.L.F. Sky Sentinel — Full-Dome First Workbench</title>
+  <style>
+    :root { --bg:#070d0a; --panel:rgba(11,22,16,.92); --border:#1f5f3b; --accent:#00d4aa; --gold:#f5b942; --text:#e6f4ec; --muted:#8cb39c; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; background:var(--bg); color:var(--text); overflow-x:hidden; }
+    #dome-stage { position:relative; width:100vw; height:100vh; background:radial-gradient(circle at 50% 45%,#102a1d 0%,#070d0a 65%,#030604 100%); overflow:hidden; }
+    #dome-stage.comparison-mode::before { content:""; position:absolute; inset:0; background-image:radial-gradient(circle at center,transparent 18%,rgba(0,212,170,.14) 18.5%,transparent 19%),radial-gradient(circle at center,transparent 36%,rgba(245,185,66,.14) 36.5%,transparent 37%),radial-gradient(circle at center,transparent 58%,rgba(0,212,170,.10) 58.5%,transparent 59%),linear-gradient(90deg,transparent 49.8%,rgba(245,185,66,.16) 50%,transparent 50.2%),linear-gradient(0deg,transparent 49.8%,rgba(245,185,66,.16) 50%,transparent 50.2%); pointer-events:none; }
+    #roi-canvas { position:absolute; inset:0; width:100%; height:100%; cursor:crosshair; touch-action:none; }
+    .hud-top { position:fixed; top:10px; left:10px; right:10px; display:flex; justify-content:space-between; align-items:center; gap:8px; z-index:20; pointer-events:none; }
+    .hud-top > * { pointer-events:auto; }
+    .badge { background:var(--panel); border:1px solid var(--border); padding:6px 10px; font-size:12px; color:var(--accent); border-radius:4px; }
+    .btn { background:#0d2117; color:var(--gold); border:1px solid var(--gold); padding:6px 10px; font-size:12px; cursor:pointer; border-radius:4px; }
+    .drawer-dock { position:fixed; right:10px; bottom:10px; width:min(380px,calc(100vw - 20px)); max-height:82vh; overflow-y:auto; display:flex; flex-direction:column; gap:6px; z-index:25; }
+    details.wolf-drawer { background:var(--panel); border:1px solid var(--border); border-left:3px solid var(--gold); border-radius:4px; padding:6px 10px; }
+    details.wolf-drawer[open] { border-color:var(--accent); }
+    details.wolf-drawer summary { cursor:pointer; font-weight:700; font-size:13px; color:var(--gold); list-style:none; display:flex; justify-content:space-between; align-items:center; }
+    details.wolf-drawer summary::-webkit-details-marker { display:none; }
+    details.wolf-drawer summary::after { content:"+"; color:var(--accent); }
+    details.wolf-drawer[open] summary::after { content:"-"; }
+    .drawer-body { margin-top:8px; padding-top:8px; border-top:1px dashed var(--border); font-size:12px; line-height:1.45; }
+    .muted { color:var(--muted); }
+    .pill-row { display:flex; flex-wrap:wrap; gap:6px; margin-top:6px; }
+    .pill { border:1px solid var(--border); background:#0b1912; color:var(--text); padding:3px 7px; border-radius:3px; font-size:11px; cursor:pointer; }
+    .pill.active { border-color:var(--accent); color:#04100b; background:var(--accent); font-weight:700; }
+    .bar-row { margin:6px 0; }
+    .bar-label { display:flex; justify-content:space-between; font-size:11px; }
+    .bar-track { height:8px; background:#0d1d15; border:1px solid var(--border); border-radius:2px; overflow:hidden; margin-top:2px; }
+    .bar-fill { height:100%; background:var(--accent); }
+    .bar-fill.gold { background:var(--gold); }
+    .search-row { display:flex; gap:6px; margin-top:6px; }
+    .search-row input { flex:1; background:#060d09; border:1px solid var(--border); color:var(--text); padding:6px 8px; font-size:12px; border-radius:3px; }
+    .yt-facade { position:relative; width:100%; aspect-ratio:16/9; background:#000 center/cover no-repeat; border:1px solid var(--border); border-radius:4px; cursor:pointer; display:flex; align-items:center; justify-content:center; margin-top:8px; overflow:hidden; }
+    .yt-facade::before { content:"Watch Walkthrough"; background:rgba(7,13,10,.85); color:var(--gold); border:1px solid var(--gold); padding:6px 12px; font-size:12px; border-radius:4px; }
+    .yt-facade iframe { width:100%; height:100%; border:0; }
+  </style>
+</head>
+<body>
+  <div id="dome-stage"><canvas id="roi-canvas"></canvas></div>
+  <div class="hud-top">
+    <div class="badge" id="frame-status">FRAME: EARTH | T: LIVE-REPLAY | BAND: OPTICAL</div>
+    <div style="display:flex; gap:6px;">
+      <button class="btn" id="btn-compare" type="button">Compare: Outside-In</button>
+      <button class="btn" id="btn-collapse-all" type="button">Dome Only</button>
+    </div>
+  </div>
+  <aside class="drawer-dock">
+    <details class="wolf-drawer"><summary>Controls · 4D Time &amp; Observer Frame</summary><div class="drawer-body"><div class="muted">Space = where. Time = the line connecting frames.</div><div class="pill-row" id="frame-pills"><button class="pill active" data-frame="EARTH" type="button">Earth</button><button class="pill" data-frame="HELIO" type="button">Sun</button><button class="pill" data-frame="BARY" type="button">Barycentric</button><button class="pill" data-frame="OFFSET" type="button">Offset</button></div><div class="bar-row" style="margin-top:8px;"><div class="bar-label"><span>Replay (45m)</span><span id="replay-label">t = 0 min</span></div><input type="range" id="replay-slider" min="-45" max="0" value="0" style="width:100%;" /></div></div></details>
+    <details class="wolf-drawer"><summary>Depth Layers · Light &amp; Frequencies</summary><div class="drawer-body"><div class="pill-row" id="band-pills"><button class="pill" data-band="RADIO" type="button">Radio</button><button class="pill" data-band="IR" type="button">IR</button><button class="pill active" data-band="OPTICAL" type="button">Optical</button><button class="pill" data-band="UV" type="button">UV</button><button class="pill" data-band="XRAY" type="button">X-Ray</button><button class="pill" data-band="GAMMA" type="button">Gamma</button></div><p class="muted" id="band-note" style="margin:6px 0 0;">Optical: catalog-backed baseline.</p></div></details>
+    <details class="wolf-drawer"><summary>Observer Math &amp; Walkthrough</summary><div class="drawer-body"><div>Same stars, new seat. Shift ~ baseline / distance.</div><div class="yt-facade" data-yt-id="j8q9X_5w3_0" data-title="Parallax Walkthrough" style="background-image:url('https://i.ytimg.com/vi/j8q9X_5w3_0/hqdefault.jpg');"></div></div></details>
+    <details class="wolf-drawer"><summary>Graphs &amp; Bars · Cross-Match</summary><div class="drawer-body"><div class="bar-row"><div class="bar-label"><span>HEALPix Match</span><span>92%</span></div><div class="bar-track"><div class="bar-fill" style="width:92%;"></div></div></div><div class="bar-row"><div class="bar-label"><span>Extinction Clarity</span><span>76%</span></div><div class="bar-track"><div class="bar-fill gold" style="width:76%;"></div></div></div><svg viewBox="0 0 240 40" width="100%" height="40" style="margin-top:6px; border:1px solid var(--border); background:#060c08;"><polyline fill="none" stroke="#00d4aa" stroke-width="2" points="4,32 45,28 85,14 130,18 180,22 236,12" /></svg></div></details>
+    <details class="wolf-drawer"><summary>Search &amp; Circle-to-Question</summary><div class="drawer-body"><div id="roi-readout" class="muted">ROI: none selected</div><div class="search-row"><input type="text" id="cse-query" placeholder="Ask about object/region..." /><button class="btn" id="btn-search" type="button">Search</button><button class="btn" id="btn-clear-roi" type="button">Clear</button></div></div></details>
+  </aside>
+  <script>
+    const stage=document.getElementById("dome-stage"),statusBadge=document.getElementById("frame-status"),bandNote=document.getElementById("band-note"),roiReadout=document.getElementById("roi-readout"),replaySlider=document.getElementById("replay-slider"),replayLabel=document.getElementById("replay-label");
+    let activeFrame="EARTH",activeBand="OPTICAL",replayMin=0;
+    const BAND_NOTES={RADIO:"Radio: archive/modeled overlay.",IR:"Infrared: dust-piercing modeled depth.",OPTICAL:"Optical: catalog-backed baseline.",UV:"UV: partial tile coverage.",XRAY:"X-Ray: archive cutouts.",GAMMA:"Gamma: event-window only."};
+    const updateStatus=()=>statusBadge.textContent=`FRAME: ${activeFrame} | T: ${replayMin===0?"LIVE-REPLAY":replayMin+"m"} | BAND: ${activeBand}`;
+    document.getElementById("frame-pills").addEventListener("click",(e)=>{const b=e.target.closest(".pill");if(!b)return;document.querySelectorAll("#frame-pills .pill").forEach(x=>x.classList.remove("active"));b.classList.add("active");activeFrame=b.dataset.frame;updateStatus();});
+    document.getElementById("band-pills").addEventListener("click",(e)=>{const b=e.target.closest(".pill");if(!b)return;document.querySelectorAll("#band-pills .pill").forEach(x=>x.classList.remove("active"));b.classList.add("active");activeBand=b.dataset.band;bandNote.textContent=BAND_NOTES[activeBand]||"";updateStatus();});
+    replaySlider.addEventListener("input",()=>{replayMin=Number(replaySlider.value);replayLabel.textContent=`t = ${replayMin} min`;updateStatus();});
+    document.getElementById("btn-compare").addEventListener("click",()=>stage.classList.toggle("comparison-mode"));
+    document.getElementById("btn-collapse-all").addEventListener("click",()=>document.querySelectorAll("details.wolf-drawer").forEach(d=>d.open=false));
+    document.querySelectorAll(".yt-facade").forEach(el=>el.addEventListener("click",()=>{if(el.querySelector("iframe"))return;const f=document.createElement("iframe");f.src=`https://www.youtube-nocookie.com/embed/${encodeURIComponent(el.dataset.ytId)}?autoplay=1&rel=0`;f.title=el.dataset.title||"Walkthrough";f.allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture";f.allowFullscreen=true;el.textContent="";el.style.backgroundImage="none";el.appendChild(f);},{once:true}));
+    const canvas=document.getElementById("roi-canvas"),ctx=canvas.getContext("2d");
+    let drawing=false,sx=0,sy=0;
+    const resize=()=>{canvas.width=window.innerWidth;canvas.height=window.innerHeight;};
+    window.addEventListener("resize",resize);resize();
+    canvas.addEventListener("pointerdown",(e)=>{const r=canvas.getBoundingClientRect();sx=e.clientX-r.left;sy=e.clientY-r.top;drawing=true;});
+    canvas.addEventListener("pointermove",(e)=>{if(!drawing)return;const r=canvas.getBoundingClientRect(),cx=e.clientX-r.left,cy=e.clientY-r.top,rad=Math.hypot(cx-sx,cy-sy);ctx.clearRect(0,0,canvas.width,canvas.height);ctx.beginPath();ctx.arc(sx,sy,rad,0,Math.PI*2);ctx.strokeStyle="#f5b942";ctx.lineWidth=2;ctx.setLineDash([6,4]);ctx.stroke();roiReadout.textContent=`ROI: center(${Math.round(sx)}, ${Math.round(sy)}) r=${Math.round(rad)}px`;});
+    canvas.addEventListener("pointerup",()=>{drawing=false;});
+    document.getElementById("btn-clear-roi").addEventListener("click",()=>{ctx.clearRect(0,0,canvas.width,canvas.height);roiReadout.textContent="ROI: none selected";});
+    document.getElementById("btn-search").addEventListener("click",()=>{const q=document.getElementById("cse-query").value.trim();if(q)window.open(`https://www.google.com/search?q=${encodeURIComponent(q+" astronomy")}`,"_blank","noopener,noreferrer");});
+  </script>
+  <footer id="human-contact-dock" aria-label="Human Contact and Emergency Support" style="position:fixed;left:10px;bottom:10px;z-index:24;">
+    <details class="wolf-drawer" style="padding:4px 8px;border-left-color:#facc15;">
+      <summary style="font-size:11px;">Human Contact / 911</summary>
+      <div class="drawer-body" style="font-size:11px;">
+        <div>Emergency: <a href="tel:911" style="color:#facc15;">Call 911</a></div>
+        <div>Crisis Line: <a href="tel:988" style="color:#00d4aa;">Call or Text 988</a></div>
+      </div>
+    </details>
+  </footer>
+<script src="/assets/wolf_human_loop.js" defer></script>
+</body>
+</html>
