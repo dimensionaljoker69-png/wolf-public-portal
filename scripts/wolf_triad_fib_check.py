@@ -91,7 +91,7 @@ def run_f3_triad_charter_and_nodes(f1: dict, f2: dict) -> dict:
     for name, url in NODE_ENDPOINTS:
         code = probe_http(url)
         node_results[name] = code
-        if code > 0 and (name != "wolf_director" or code in (200, 404)):
+        if code > 0 and ((name != "wolf_director" and code == 200) or (name == "wolf_director" and code in (200, 404))):
             alive_count += 1
 
     charter_json = ROOT / "WOLF_TAXONOMY_CHARTER.json"
