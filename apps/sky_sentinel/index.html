@@ -359,7 +359,8 @@ function loadTargets(list) {
       });
       window.addEventListener("resize", () => { camera.aspect = window.innerWidth / window.innerHeight; camera.updateProjectionMatrix(); renderer.setSize(window.innerWidth, window.innerHeight); });
       let t = 0;
-      (function anim() { requestAnimationFrame(anim); t += 0.03; if (typeof starMat !== "undefined") starMat.uniforms.uTime.value = t; rings.forEach((r, i) => { const s = 1 + 0.14 * Math.sin(t + i); r.scale.set(s, s, 1); }); controls.update(); renderer.render(scene, camera); })();
+let sentinelPaused = true; window.__wolfSetSentinelPaused = (v)=>{ sentinelPaused = !!v; };
+      (function anim() { requestAnimationFrame(anim); if (!sentinelPaused) { t += 0.03; if (typeof starMat !== "undefined") starMat.uniforms.uTime.value = t; rings.forEach((r, i) => { const s = 1 + 0.14 * Math.sin(t + i); r.scale.set(s, s, 1); }); } controls.update(); renderer.render(scene, camera); })();
     })();
   </script>
   <script src="../../assets/wolf_human_loop.js"></script>
