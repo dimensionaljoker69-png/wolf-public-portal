@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>W.O.L.F. Split Review & Fix Wall</title>
+  <style>
+    :root {
+      --bg: #07130e;
+      --panel: #013220;
+      --panel-2: #0d2226;
+      --ink: #eef5f0;
+      --muted: #a6bdb2;
+      --gold: #d4af37;
+      --warn: #ffb703;
+      --border: rgba(212, 175, 55, 0.35);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      height: 100dvh;
+      display: grid;
+      grid-template-rows: auto 52% 1fr;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 16px;
+    }
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 14px;
+      background: var(--panel);
+      border-bottom: 1px solid var(--border);
+    }
+    .title { color: var(--gold); font-weight: 700; }
+    .controls { display: flex; gap: 8px; flex-wrap: wrap; }
+    button {
+      background: var(--panel-2);
+      color: var(--ink);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 8px 12px;
+      font: inherit;
+      font-size: 14px;
+      cursor: pointer;
+    }
+    button:hover { border-color: var(--gold); }
+    .pane { overflow: auto; padding: 12px 14px; }
+    .code-pane { background: #060d0a; border-bottom: 2px solid var(--gold); }
+    pre { margin: 0; white-space: pre-wrap; word-break: break-word; line-height: 1.45; }
+    .wall-pane { background: var(--panel-2); display: grid; gap: 10px; align-content: start; }
+    .card {
+      background: rgba(1, 50, 32, 0.65);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--warn);
+      border-radius: 8px;
+      padding: 10px 12px;
+    }
+    .card-head { display: flex; justify-content: space-between; gap: 8px; margin-bottom: 6px; }
+    .badge { color: var(--warn); font-size: 13px; font-weight: 700; }
+    .muted { color: var(--muted); font-size: 14px; }
+    .fix { margin-top: 8px; background: #060d0a; padding: 8px; border-radius: 6px; font-size: 13px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="title">W.O.L.F. CODE + REVIEW WALL</div>
+    <div class="controls">
+      <button id="btn-load">Load JSON/Code</button>
+      <button id="btn-bundle">Load Bundle Tabs</button>
+      <button id="btn-rollup">Load Rollup</button>
+      <button id="btn-speak">Read Fixes Aloud</button>
+      <button id="btn-stop">Stop Voice</button>
+    </div>
+  </header>
+
+  <section class="pane code-pane" aria-label="Source code view">
+    <pre id="code-view"></pre>
+  </section>
+
+  <section class="pane wall-pane" aria-label="Reviews and suggested fixes">
+    <div id="wall-cards"></div>
+  </section>
+
+  <script>
+    const sampleCode = `// Active Snapshot: testing-ground @ ca0fc56
+{
+  "commercial_status": "HOLD_FOR_STABILITY",
+  "telemetry_mode": "UNKNOWN",
+  "spine_add_sha12": "c303c8dba2ac"
+}`;
+
+    const reviews = [
+      {
+        severity: "HIGH",
+        title: "Fail-closed telemetry gate",
+        detail: "UNKNOWN mode holds dispatch (HOLD_FOR_STABILITY) until telemetry.json reports an explicit non-degraded mode.",
+        fix: "Require telemetry_ok && allow_writes && mode not in {'UNKNOWN','INVALID_JSON'}."
+      },
+      {
+        severity: "MED",
+        title: "Interconnected Sheets handoff",
+        detail: "Route spine receipts, business packets, and notes through one master Sheet anchor without leaking internal secrets.",
+        fix: "Sync digests only when status != DEGRADED."
+      }
+    ];
+
+    const codeEl = document.getElementById("code-view");
+    const wallEl = document.getElementById("wall-cards");
+    codeEl.textContent = sampleCode;
+
+    wallEl.innerHTML = reviews.map((r, i) => `
+      <article class="card">
+        <div class="card-head">
+          <strong>#${i + 1} ${r.title}</strong>
+          <span class="badge">${r.severity}</span>
+        </div>
+        <div class="muted">${r.detail}</div>
+        <div class="fix">${r.fix}</div>
+      </article>
+    `).join("");
+
+    document.getElementById("btn-speak").addEventListener("click", () => {
+      if (!("speechSynthesis" in window)) return;
+      window.speechSynthesis.cancel();
+      const text = reviews.map(r => `${r.severity}: ${r.title}. ${r.detail}`).join(" ");
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.rate = 1.0;
+      window.speechSynthesis.speak(utter);
+    });
+
+    document.getElementById("btn-stop").addEventListener("click", () => {
+      if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+    });
+
+    document.getElementById("btn-load").addEventListener("click", () => {
+      const input = document.createElement("input");
+      input.type = "file";
+      input.accept = ".py,.js,.json,.md,.html,.txt";
+      input.onchange = async () => {
+        const file = input.files && input.files[0];
+        if (!file) return;
+        codeEl.textContent = await file.text();
+      };
+      input.click();
+    });
+
+    function renderBundle(bundle) {
+      if (!bundle || !bundle.tabs) return;
+      codeEl.textContent = JSON.stringify(bundle, null, 2);
+      const wallRows = Array.isArray(bundle.tabs.NOTES_AND_FIX_WALL) ? bundle.tabs.NOTES_AND_FIX_WALL : [];
+      const mapped = wallRows.length ? wallRows.map(r => ({
+        severity: r.severity || "INFO",
+        title: r.component || "W.O.L.F. Tab",
+        detail: r.finding || "",
+        fix: r.suggested_fix || ""
+      })) : reviews;
+      wallEl.innerHTML = mapped.map((r, i) => `
+        <article class="card">
+          <div class="card-head">
+            <strong>#${i + 1} ${r.title}</strong>
+            <span class="badge">${r.severity}</span>
+          </div>
+          <div class="muted">${r.detail}</div>
+          <div class="fix">${r.fix}</div>
+        </article>
+      `).join("");
+    }
+    document.getElementById("btn-bundle").addEventListener("click", async () => {
+      try {
+        const res = await fetch(".wolf_sheets_bundle.json", { cache: "no-store" });
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        renderBundle(await res.json());
+      } catch (err) {
+        codeEl.textContent = "Bundle fetch failed (use Load JSON/Code for .wolf_sheets_bundle.json): " + err;
+      }
+    });
+
+  
+const rb = document.getElementById("btn-rollup");
+if (rb) {
+  rb.addEventListener("click", async () => {
+    try {
+      const res = await fetch(".wolf_system_rollup.json", { cache: "no-store" });
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      const d = await res.json();
+      codeEl.textContent = JSON.stringify(d, null, 2);
+      wallEl.innerHTML = `<article class="card"><div class="card-head"><strong>Rollup ${d.branch} @ ${d.head_sha}</strong><span class="badge">${d.quorum_state}</span></div><div class="muted">uplink_allowed=${d.uplink_allowed} | root_uplink_weight=${d.root_uplink_weight}</div><div class="fix">digest: ${String(d.rollup_sha256 || "").slice(0, 16)}</div></article>`;
+    } catch (err) {
+      codeEl.textContent = "Rollup fetch failed (use Load JSON/Code): " + err;
+    }
+  });
+}
+</script>
+<!--WOLF_BREAK_NOTE-->
+<div class="muted" style="padding:6px 14px">Break check: testing-ground @ ca0fc56 | sheets bundle gated</div>
+<!-- WOLF_HUMAN_LOOP_DOCK -->
+<div id="wolf-human-loop" data-dock="911-human-loop" style="display:none">911 emergency safeguard &amp; direct human line (assets/wolf_human_loop.js)</div>
+<script src="/assets/wolf_human_loop.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+{
+  "gate_id": "WOLF-FIB-GATE-V2",
+  "active_branch": "testing-ground",
+  "aeries_registry_path": "~/wolf_aeries/aeries_registry.json",
+  "opt_in_layers": {
+    "biometrics_default": false,
+    "raw_telemetry_egress": false,
+    "local_fatigue_toggle": true
+  },
+  "checks": [
+    "fib_sequence_expanded",
+    "no_2d_fallback_active_arena",
+    "header_clearance_ok",
+    "state_filter_honest_label"
+  ]
+}

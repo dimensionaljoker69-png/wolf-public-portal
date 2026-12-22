@@ -29,8 +29,12 @@
   .playing-card.red { color: #dc2626; }
   .playing-card.back { background: #1e293b; color: #38bdf8; }
 </style>
+<!-- WOLF_LIVING_UI_START -->
+<link rel="icon" type="image/svg+xml" href="/apps/shared/assets/wolf-favicon.svg">
+<link rel="stylesheet" href="/apps/shared/wolf_living_ui.css">
+<!-- WOLF_LIVING_UI_END -->
 </head>
-<body>
+<body class="wolf-has-dock wolf-sky-inverted wolf-sky-declutter">
   <header id="top-bar">
     <div style="display:flex;align-items:center;gap:6px;">
       <strong style="color:#38bdf8;font-size:0.85rem;">DREAMS OF CHAOS</strong>
@@ -71,6 +75,53 @@
   <script src="/assets/wolf_human_loop.js" defer></script>
   <script src="/assets/wolf-feedback.js" defer></script>
   <script src="/assets/wolf-telemetry-bus.js" defer></script>
+  <script defer src="./retro_action_engine.js"></script>
+<!-- WOLF_UI_TRIGGERS_WIRED -->
+<script type="module">
+  import { createWolfUiAdapter } from '../../scripts/wolf_ui_triggers.mjs';
+
+  const retroEngine = {
+    executeMode(mode, payload = {}) {
+      if (typeof window.triggerMultiAttack === 'function') {
+        return window.triggerMultiAttack({ mode, ...payload });
+      }
+      return { queued: mode, payload };
+    }
+  };
+
+  const poolEngine = {
+    applyStickerToSurface(stickerId, selector) {
+      if (typeof window.applyStickerToSurface === 'function') {
+        return window.applyStickerToSurface(stickerId, selector);
+      }
+      const el = document.querySelector(selector) || document.getElementById('modal-body');
+      if (el) el.dataset.lastSticker = stickerId;
+      return { applied: stickerId, selector };
+    }
+  };
+
+  const wolfUi = createWolfUiAdapter({ retroEngine, poolEngine });
+  window.wolfUi = wolfUi;
+
+  const wireBtn = (id, fn) => {
+    const el = document.getElementById(id);
+    if (!el || el.dataset.wolfWired === '1') return;
+    el.dataset.wolfWired = '1';
+    el.addEventListener('click', fn);
+  };
+
+  wireBtn('btn-glide', () => wolfUi.triggerCombatMode('CHAIN'));
+  wireBtn('btn-mentor', () => wolfUi.triggerCombatMode('SWEEP'));
+  wireBtn('btn-interact', () => {
+    const prompt = document.getElementById('hud-prompt');
+    const stickerId = prompt?.dataset?.stickerId || 'shaolin-chamber-01';
+    wolfUi.slapSticker(stickerId, '#modal-body');
+    wolfUi.triggerCombatMode('TAG_SURGE');
+  });
+  wolfUi.bindDomTriggers(document);
+</script>
+
+  <script type="module" src="/apps/shared/wolf_live_mounts.js"></script>
 </body>
 <!-- 🌀🧬🙃☯️🫠🧬🌀#I8A🍎 -->
 </html>

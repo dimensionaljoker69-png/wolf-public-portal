@@ -909,7 +909,7 @@
       color: #fde68a;
       margin-bottom: 4px;
     }
-    .toasty-card p { font-size: 12px; color: #cbd5e1; }
+    .toasty-card p { font-size: 1rem; color: #cbd5e1; }
     .toasty-close {
       background: none;
       border: none;
@@ -996,8 +996,12 @@
 </style>
 
 <link rel="stylesheet" href="assets/wolf_3d_depth.css">
+<!-- WOLF_LIVING_UI_START -->
+<link rel="icon" type="image/svg+xml" href="/apps/shared/assets/wolf-favicon.svg">
+<link rel="stylesheet" href="/apps/shared/wolf_living_ui.css">
+<!-- WOLF_LIVING_UI_END -->
 </head>
-<body>
+<body class="wolf-has-dock wolf-sky-inverted wolf-sky-declutter">
 <nav aria-label="WOLF Quiet Cross-Sector Nav" style="max-width:980px;margin:12px auto;padding:8px 14px;background:#0b1016;border:1px solid #1e293b;border-radius:8px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;font-size:0.84rem;"><a href="index.html" style="color:#9fb0c3;text-decoration:none;">Home</a><a href="marketplace.html" style="color:#9fb0c3;text-decoration:none;">Marketplace</a><a href="logistics.html" style="color:#9fb0c3;text-decoration:none;">Logistics</a><a href="employment.html" style="color:#9fb0c3;text-decoration:none;">Shifts &amp; Jobs</a><a href="breakroom.html" style="color:#9fb0c3;text-decoration:none;">Breakroom</a><a href="executive_portfolio.html" style="color:#d4af37;text-decoration:none;">Executive Portfolio</a></nav>
 
   <canvas id="cosmos-canvas" aria-hidden="true"></canvas>
@@ -1039,16 +1043,16 @@
 
   <main class="main-wrap">
 
-<section id="wolf-priority-one-sanctuary" style="margin:14px auto;padding:16px 18px;max-width:1200px;background:linear-gradient(135deg,#171012 0%,#0b1613 100%);border:1px solid #b59038;border-radius:12px;color:#e2ebf2;">
-  <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;">
-    <div style="flex:1 1 300px;">
-      <span style="display:inline-block;padding:3px 10px;border-radius:999px;background:rgba(140,29,36,0.32);border:1px solid #8c1d24;color:#f5c8cb;font-size:0.74rem;font-weight:800;letter-spacing:0.06em;">PRIORITY ONE // SAVE ALL LIFE FIRST</span>
-      <h2 style="margin:8px 0 4px 0;font-size:1.18rem;color:#b59038;">Global Child Safety, Mental Health &amp; Offline Life-Saving Ark</h2>
-      <p style="margin:0;font-size:0.9rem;color:#c7d5e0;">Every life comes first. Instant worldwide crisis lines, child protection contacts, and downloadable offline survival guides—with zero location tracking.</p>
+<section id="wolf-priority-one-sanctuary" style="margin:8px auto;padding:10px 14px;max-width:1200px;background:linear-gradient(135deg,#171012 0%,#0b1414 100%);border:1px solid #b59038;border-radius:10px;color:#e2ebf2;">
+  <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;">
+    <div style="flex:1 1 280px;display:flex;flex-wrap:wrap;align-items:center;gap:8px;">
+      <span style="display:inline-block;padding:2px 8px;border-radius:999px;background:rgba(140,29,36,0.32);border:1px solid #8c1d24;color:#f5c8cb;font-size:0.78rem;font-weight:800;letter-spacing:0.05em;">PRIORITY ONE</span>
+      <h2 style="margin:0;font-size:1.05rem;color:#b59038;">Global Child Safety, Mental Health &amp; Offline Ark</h2>
+      <span style="font-size:0.9rem;color:#c7d5e0;">Instant crisis lines &amp; offline survival guides &bull; zero tracking.</span>
     </div>
-    <div style="display:flex;flex-wrap:wrap;gap:10px;">
-      <a href="sanctuary.html" style="min-height:44px;padding:10px 16px;border-radius:8px;background:#2b0d10;border:1px solid #8c1d24;color:#ffd6d9;font-weight:800;text-decoration:none;display:inline-flex;align-items:center;">Open Sanctuary &amp; Lifelines</a>
-      <a href="offline-ark/WOLF_Offline_Life_Saving_Ark.html" download="WOLF_Offline_Life_Saving_Ark.html" style="min-height:44px;padding:10px 16px;border-radius:8px;background:#13281f;border:1px solid #479c74;color:#dcf5e8;font-weight:800;text-decoration:none;display:inline-flex;align-items:center;">Save Offline Ark</a>
+    <div style="display:flex;flex-wrap:wrap;gap:8px;">
+      <a href="sanctuary.html" style="min-height:44px;padding:8px 14px;border-radius:8px;background:#2b0b10;border:1px solid #8c1d24;color:#ffd6d9;font-size:1rem;font-weight:800;text-decoration:none;display:inline-flex;align-items:center;">Open Sanctuary &amp; Lifelines</a>
+      <a href="offline-ark/WOLF_Offline_Life_Saving_Ark.html" download="WOLF_Offline_Life_Saving_Ark.html" style="min-height:44px;padding:8px 14px;border-radius:8px;background:#11281f;border:1px solid #479c74;color:#dcf5e8;font-size:1rem;font-weight:800;text-decoration:none;display:inline-flex;align-items:center;">Save Offline Ark</a>
     </div>
   </div>
 </section>
@@ -1253,43 +1257,14 @@
         </div>
       </div>
 
-      <div class="biz-grid">
-        <div class="biz-card">
-          <div>
-            <h3>Logistics, Fleet &amp; Ambulance Support</h3>
-            <p>Commercial haulage, non-emergency medical/ambulance fleet logistics, and regional transport support.</p>
-          </div>
-          <button class="action-btn secondary" type="button" onclick="openBayModal(4, 'dispatch')">Open Road Warrior Bay →</button>
-        </div>
-        <div class="biz-card">
-          <div>
-            <h3>Ian-Credible Tree Service &amp; Rigging</h3>
-            <p>Controlled tree removal, multi-anchor rope rigging, hazard clearance, and storm debris recovery.</p>
-          </div>
-          <button class="action-btn secondary" type="button" onclick="openBayModal(0, 'dispatch')">Open Tree &amp; Rigging Bay →</button>
-        </div>
-        <div class="biz-card">
-          <div>
-            <h3>C&amp;J Cleaning &amp; Handy Services</h3>
-            <p>Commercial and residential turnover cleaning, post-construction cleanup, and general repairs.</p>
-          </div>
-          <button class="action-btn secondary" type="button" onclick="openBayModal(2, 'dispatch')">Open C&amp;J Cleaning Bay →</button>
-        </div>
-        <div class="biz-card">
-          <div>
-            <h3>Shoring, Scaffolding &amp; Labor Exchange</h3>
-            <p>Jobsite shoring and scaffolding staging alongside open peer-to-peer temp labor opportunities.</p>
-          </div>
-          <button class="action-btn secondary" type="button" onclick="openBayModal(1, 'dispatch')">Open Shoring &amp; Staging Bay →</button>
-        </div>
-      </div>
-
       <div class="bay-toolbar">
-        <span>STEEL DADDIES MARKETPLACE // 6 SECTOR BAYS</span>
-        <span>DIRECT LINE: <a href="tel:6787480033" style="color: #fde68a; text-decoration: none;">678-748-0033</a></span>
-      </div>
-
-      <div class="bay-grid" id="bay-grid"></div>
+  <span>STEEL DADDIES MARKETPLACE // 6 SECTOR BAYS</span>
+  <span>DIRECT LINE: <a href="tel:6787480033" style="color:#fde68a;text-decoration:none;">678-748-0033</a></span>
+</div>
+<div style="padding:12px;border:1px solid #2b4b52;border-radius:10px;background:#0b1416;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;">
+  <span style="color:#cfe2e8;font-size:0.9rem;">Tree service, rigging, shoring, cleaning, fleet &amp; bay dispatch live in the dedicated marketplace.</span>
+  <a href="marketplace.html" class="action-btn" style="min-height:44px;display:inline-flex;align-items:center;text-decoration:none;">Open Steel Daddies Marketplace</a>
+</div>
     </section>
 
     <!-- TIER 3: DARK JESTER STUDIOS -->
@@ -1388,7 +1363,7 @@
     </div>
   </div>
 
-  <button class="toast-replay-btn" type="button" onclick="resetToasts()">? Guide Cards</button>
+  <button id="toast-replay-btn" class="toast-replay-btn" type="button" aria-expanded="false" aria-controls="toasty-stack" onclick="toggleGuideCards()">? Guide Cards</button>
   <div class="toasty-stack" id="toasty-stack" aria-live="polite"></div>
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
@@ -1501,18 +1476,34 @@
       ]
     };
 
+    let guideCardsOpen = false;
+    function syncGuideBtn() {
+      const btn = document.getElementById("toast-replay-btn");
+      if (btn) {
+        btn.setAttribute("aria-expanded", String(guideCardsOpen));
+        btn.textContent = guideCardsOpen ? "\u00d7 Hide Guide" : "? Guide Cards";
+      }
+    }
     function renderHouseToasts(house) {
       const stack = document.getElementById("toasty-stack");
+      if (!stack) return;
       stack.innerHTML = "";
+      syncGuideBtn();
+      if (!guideCardsOpen) return;
       const dismissed = JSON.parse(sessionStorage.getItem("wolf_dismissed_toasts") || "[]");
-      (GUIDE_CARDS[house] || []).forEach(card => {
-        if (dismissed.includes(card.id)) return;
+      const cards = (GUIDE_CARDS[house] || []).filter(card => !dismissed.includes(card.id));
+      if (!cards.length) {
+        guideCardsOpen = false;
+        syncGuideBtn();
+        return;
+      }
+      cards.forEach(card => {
         const div = document.createElement("div");
         div.className = "toasty-card";
         div.innerHTML = `
           <div class="toasty-head">
             <span>${escapeHtml(card.title)}</span>
-            <button class="toasty-close" type="button" aria-label="Dismiss guide card">✕</button>
+            <button class="toasty-close" type="button" aria-label="Dismiss guide card">&times;</button>
           </div>
           <p>${escapeHtml(card.text)}</p>
         `;
@@ -1520,14 +1511,24 @@
           dismissed.push(card.id);
           sessionStorage.setItem("wolf_dismissed_toasts", JSON.stringify(dismissed));
           div.remove();
+          if (!stack.children.length) {
+            guideCardsOpen = false;
+            syncGuideBtn();
+          }
         });
         stack.appendChild(div);
       });
     }
-
-    function resetToasts() {
-      sessionStorage.removeItem("wolf_dismissed_toasts");
+    function toggleGuideCards() {
+      guideCardsOpen = !guideCardsOpen;
+      if (guideCardsOpen) {
+        sessionStorage.removeItem("wolf_dismissed_toasts");
+      }
       renderHouseToasts(activeHouse);
+    }
+    function resetToasts() {
+  sessionStorage.setItem("wolf_guides_open", next);
+      toggleGuideCards();
     }
 
     /* TIER 1: VERIFIED REGIONAL RESOURCES */
@@ -2691,6 +2692,8 @@ function wolfExportIceCard() {
   btn.id = "wolf-hud-clean-btn";
   btn.type = "button";
   btn.textContent = "Clean View: OFF";
+  btn.dataset.wolfCleanPill = "1";
+  btn.style.cssText = "margin:6px 0 0 12px;padding:6px 14px;min-height:36px;border-radius:999px;background:rgba(11,20,22,0.88);border:1px solid #2b4b52;color:#cfe2e8;font-size:0.8rem;font-weight:700;cursor:pointer;";
   btn.addEventListener("click", () => {
     const on = document.body.dataset.hudClean === "on";
     document.body.dataset.hudClean = on ? "off" : "on";
@@ -2700,5 +2703,6 @@ function wolfExportIceCard() {
 })();
 </script>
 
+  <script type="module" src="/apps/shared/wolf_live_mounts.js"></script>
 </body>
 </html>

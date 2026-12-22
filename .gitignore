@@ -10,3 +10,6 @@ old_site_dump/
 *.db
 .bak/
 OPERATION_TORCH*
+
+.wolf_*
+.backups/

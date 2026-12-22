@@ -1,7 +1,7 @@
 {
   "schema": "wolf.sky.dome.v1",
-  "generated_utc": "2026-12-20T19:08:01Z",
-  "now_mjd": 61394.797191,
+  "generated_utc": "2026-12-21T05:07:26Z",
+  "now_mjd": 61395.213483,
   "site": {
     "node_id": "WOLF-NODE-ALPHA",
     "lat_deg": 34.066,
@@ -10,30 +10,30 @@
     "min_alt_deg": 25.0
   },
   "moon": {
-    "ra_deg": 40.7728,
-    "dec_deg": 21.1761
+    "ra_deg": 46.8232,
+    "dec_deg": 22.8723
   },
   "analysis_summary": {
-    "total_alerts": 118004,
-    "total_detections": 72280,
-    "total_upper_limits": 45724,
-    "distinct_targets": 4585,
+    "total_alerts": 122902,
+    "total_detections": 75111,
+    "total_upper_limits": 47791,
+    "distinct_targets": 4790,
     "regime_breakdown": {
-      "rebrightening": 1766,
-      "slow_rise": 351,
-      "ambiguous": 306,
+      "rebrightening": 1832,
+      "slow_rise": 370,
+      "ambiguous": 317,
       "mover_candidate": 200,
-      "fast_fade": 135,
-      "fast_rise": 129
+      "fast_rise": 140,
+      "fast_fade": 139
     },
     "tier_breakdown": {
-      "F_8": 141,
-      "F_7": 197,
-      "F_6": 416,
-      "F_5": 439,
-      "F_4": 1325,
-      "F_3": 369,
-      "F_1": 1698
+      "F_8": 149,
+      "F_7": 202,
+      "F_6": 434,
+      "F_5": 457,
+      "F_4": 1371,
+      "F_3": 385,
+      "F_1": 1792
     },
     "top_anomaly": {
       "target_id": "ZTF17aaaizfy",
@@ -16639,6 +16639,328 @@
       }
     },
     {
+      "target_id": "ZTF17aaawlex",
+      "ra_deg": 333.61853,
+      "dec_deg": 5.64142,
+      "mag_ab": 17.608,
+      "mag_dered": 17.608,
+      "band": "ztf_r",
+      "survey": "ZTF",
+      "latest_mjd": 61395.11575,
+      "tier": "F_8",
+      "tier_score": 97.0,
+      "effective_priority": 21.0,
+      "detection_count": 36,
+      "upper_limit_count": 14,
+      "lease_node": null,
+      "discovered_by": null,
+      "discovered_utc": null,
+      "observer_note": "",
+      "regime": "fast_fade",
+      "confidence": 0.55,
+      "cadence_hr": 2.0,
+      "rationale": "Fast intra-band decline (762.82 mag/day) requires urgent follow-up before fading below limit.",
+      "epochs": [
+        {
+          "mjd": 61366.10322,
+          "band": "ztf_r",
+          "ul": 0,
+          "mag": 17.12,
+          "err": 0.055
+        },
+        {
+          "mjd": 61366.10416,
+          "band": "ztf_r",
+          "ul": 0,
+          "mag": 17.024,
+          "err": 0.052
+        },
+        {
+          "mjd": 61366.13793,
+          "band": "ztf_i",
+          "ul": 0,
+          "mag": 17.719,
+          "err": 0.108
+        },
+        {
+          "mjd": 61366.14976,
+          "band": "ztf_g",
+          "ul": 0,
+          "mag": 16.523,
+          "err": 0.045
+        },
+        {
+          "mjd": 61366.15072,
+          "band": "ztf_g",
+          "ul": 0,
+          "mag": 16.782,
+          "err": 0.045
+        },
+        {
+          "mjd": 61368.09069,
+          "band": "ztf_r",
+          "ul": 0,
+          "mag": 17.107,
+          "err": 0.05
+        },
+        {
+          "mjd": 61368.09541,
+          "band": "ztf_r",
+          "ul": 0,
+          "mag": 17.037,
+          "err": 0.073
+        },
+        {
+          "mjd": 61369.14313,
+          "band": "ztf_g",
+          "ul": 0,
+          "mag": 17.62,
+          "err": 0.083
+        },
+        {
+          "mjd": 61370.25721,
+          "band": "ztf_r",
+          "ul": 0,
+          "mag": 16.024,
+          "err": 0.036
+        },
+        {
+          "mjd": 61380.08854,
+          "band": "ztf_r",
+          "ul": 1,
+          "mag": 20.308,
+          "err": 0.08
+        },
+        {
+          "mjd": 61380.09091,
+          "band": "ztf_r",
+          "ul": 0,
+          "mag": 18.235,
+          "err": 0.09
+        },
+        {
+          "mjd": 61380.10801,
+          "band": "ztf_g",
+          "ul": 0,
+          "mag": 17.504,
+          "err": 0.075
+        },
+        {
+          "mjd": 61380.15615,
+          "band": "ztf_i",
+          "ul": 1,
+          "mag": 19.631,
+          "err": 0.08
+        },
+        {
+          "mjd": 61381.09483,
+          "band": "ztf_g",
+          "ul": 1,
+          "mag": 20.344,
+          "err": 0.08
+        },
+        {
+          "mjd": 61381.09578,
+          "band": "ztf_g",
+          "ul": 1,
+          "mag": 20.347,
+          "err": 0.08
+        },
+        {
+          "mjd": 61381.11042,
+          "band": "ztf_r",
+          "ul": 1,
+          "mag": 20.252,
+          "err": 0.08
+        },
+        {
+          "mjd": 61381.11089,
+          "band": "ztf_r",
+          "ul": 0,
+          "mag": 16.473,
+          "err": 0.019
+        },
+        {
+          "mjd": 61381.11089,
+          "band": "ztf_r",
+          "ul": 0,
+          "mag": 16.485,
+          "err": 0.045
+        },
+        {
+          "mjd": 61381.1527,
+          "band": "ztf_i",
+          "ul": 1,
+          "mag": 19.685,
+          "err": 0.08
+        },
+        {
+          "mjd": 61381.15317,
+          "band": "ztf_i",
+          "ul": 0,
+          "mag": 16.138,
+          "err": 0.04
+        },
+        {
+          "mjd": 61382.08933,
+          "band": "ztf_g",
+          "ul": 0,
+          "mag": 17.934,
+          "err": 0.068
+        },
+        {
+          "mjd": 61382.09027,
+          "band": "ztf_g",
+          "ul": 0,
+          "mag": 17.211,
+          "err": 0.069
+        },
+        {
+          "mjd": 61382.11909,
+          "band": "ztf_i",
+          "ul": 1,
+          "mag": 19.506,
+          "err": 0.08
+        },
+        {
+          "mjd": 61382.11956,
+          "band": "ztf_i",
+          "ul": 1,
+          "mag": 19.424,
+          "err": 0.08
+        },
+        {
+          "mjd": 61383.15561,
+          "band": "ztf_i",
+          "ul": 0,
+          "mag": 16.702,
+          "err": 0.051
+        },
+        {
+          "mjd": 61383.15609,
+          "band": "ztf_i",
+          "ul": 0,
+          "mag": 16.451,
+          "err": 0.038
+        },
+        {
+          "mjd": 61383.17186,
+          "band": "ztf_g",
+          "ul": 0,
+          "mag": 15.714,
+          "err": 0.03
+        },
+        {
+          "mjd": 61383.17234,
+          "band": "ztf_g",
+          "ul": 0,
+          "mag": 15.834,
+          "err": 0.032
+        },
+        {
+          "mjd": 61384.08782,
+          "band": "ztf_r",
+          "ul": 1,
+          "mag": 19.597,
+          "err": 0.08
+        },
+        {
+          "mjd": 61388.09752,
+          "band": "ztf_i",
+          "ul": 0,
+          "mag": 17.138,
+          "err": 0.066
+        },
+        {
+          "mjd": 61388.098,
+          "band": "ztf_i",
+          "ul": 1,
+          "mag": 19.45,
+          "err": 0.08
+        },
+        {
+          "mjd": 61391.093,
+          "band": "ztf_g",
+          "ul": 0,
+          "mag": 16.738,
+          "err": 0.042
+        },
+        {
+          "mjd": 61391.11014,
+          "band": "ztf_r",
+          "ul": 0,
+          "mag": 17.555,
+          "err": 0.069
+        },
+        {
+          "mjd": 61392.08884,
+          "band": "ztf_r",
+          "ul": 0,
+          "mag": 16.386,
+          "err": 0.039
+        },
+        {
+          "mjd": 61392.09404,
+          "band": "ztf_r",
+          "ul": 0,
+          "mag": 16.479,
+          "err": 0.047
+        },
+        {
+          "mjd": 61392.11162,
+          "band": "ztf_g",
+          "ul": 0,
+          "mag": 16.591,
+          "err": 0.039
+        },
+        {
+          "mjd": 61392.11682,
+          "band": "ztf_g",
+          "ul": 0,
+          "mag": 16.916,
+          "err": 0.047
+        },
+        {
+          "mjd": 61392.13253,
+          "band": "ztf_i",
+          "ul": 0,
+          "mag": 17.069,
+          "err": 0.069
+        },
+        {
+          "mjd": 61392.13301,
+          "band": "ztf_i",
+          "ul": 0,
+          "mag": 16.785,
+          "err": 0.056
+        },
+        {
+          "mjd": 61393.09917,
+          "band": "ztf_r",
+          "ul": 1,
+          "mag": 19.819,
+          "err": 0.08
+        }
+      ],
+      "analysis": {
+        "astro_hypothesis": "FBOT / Kilonova / Early Shock-Cooling Candidate",
+        "anomaly_tags": [
+          "rapid_timescale_transient",
+          "hot_blue_continuum",
+          "high_amplitude_outburst"
+        ],
+        "variability_amp_mag": 2.522,
+        "efolding_fade_days": 0.001,
+        "efolding_rise_days": 0.004,
+        "cross_survey_matches": [],
+        "colors": {
+          "ztf_g_minus_ztf_i": -1.196,
+          "ztf_g_minus_ztf_r": -0.73,
+          "ztf_i_minus_ztf_r": 0.695
+        }
+      }
+    },
+    {
       "target_id": "ZTF18aabfebx",
       "ra_deg": 57.92176,
       "dec_deg": 31.71309,
@@ -29531,208 +29853,88 @@
           "ztf_i_minus_ztf_r": -0.144
         }
       }
-    },
-    {
-      "target_id": "ZTF26acnwnuc",
-      "ra_deg": 160.29479,
-      "dec_deg": -5.25496,
-      "mag_ab": 18.186,
-      "mag_dered": 18.186,
-      "band": "ztf_r",
-      "survey": "ZTF",
-      "latest_mjd": 61393.58145,
-      "tier": "F_8",
-      "tier_score": 89.0,
-      "effective_priority": 21.0,
-      "detection_count": 2,
-      "upper_limit_count": 10,
-      "lease_node": null,
-      "discovered_by": null,
-      "discovered_utc": null,
-      "observer_note": "",
-      "regime": "fast_fade",
-      "confidence": 0.55,
-      "cadence_hr": 2.0,
-      "rationale": "Fast intra-band decline (140.86 mag/day) requires urgent follow-up before fading below limit.",
-      "epochs": [
-        {
-          "mjd": 61391.48623,
-          "band": "ztf_i",
-          "ul": 1,
-          "mag": 19.44,
-          "err": 0.08
-        },
-        {
-          "mjd": 61391.48859,
-          "band": "ztf_i",
-          "ul": 1,
-          "mag": 19.542,
-          "err": 0.08
-        },
-        {
-          "mjd": 61391.50242,
-          "band": "ztf_g",
-          "ul": 1,
-          "mag": 20.243,
-          "err": 0.08
-        },
-        {
-          "mjd": 61391.50525,
-          "band": "ztf_g",
-          "ul": 1,
-          "mag": 20.038,
-          "err": 0.08
-        },
-        {
-          "mjd": 61391.54277,
-          "band": "ztf_r",
-          "ul": 1,
-          "mag": 19.956,
-          "err": 0.08
-        },
-        {
-          "mjd": 61391.54465,
-          "band": "ztf_r",
-          "ul": 1,
-          "mag": 20.165,
-          "err": 0.08
-        },
-        {
-          "mjd": 61392.52026,
-          "band": "ztf_r",
-          "ul": 1,
-          "mag": 19.918,
-          "err": 0.08
-        },
-        {
-          "mjd": 61392.52073,
-          "band": "ztf_r",
-          "ul": 1,
-          "mag": 19.736,
-          "err": 0.08
-        },
-        {
-          "mjd": 61392.54388,
-          "band": "ztf_g",
-          "ul": 1,
-          "mag": 20.06,
-          "err": 0.08
-        },
-        {
-          "mjd": 61392.54624,
-          "band": "ztf_g",
-          "ul": 1,
-          "mag": 19.86,
-          "err": 0.08
-        },
-        {
-          "mjd": 61393.58097,
-          "band": "ztf_r",
-          "ul": 0,
-          "mag": 18.119,
-          "err": 0.127
-        },
-        {
-          "mjd": 61393.58145,
-          "band": "ztf_r",
-          "ul": 0,
-          "mag": 18.186,
-          "err": 0.127
-        }
-      ],
-      "analysis": {
-        "astro_hypothesis": "Fast-Declining Optical Transient / Afterglow Candidate",
-        "anomaly_tags": [
-          "rapid_timescale_transient"
-        ],
-        "variability_amp_mag": 0.067,
-        "efolding_fade_days": 0.008,
-        "efolding_rise_days": null,
-        "cross_survey_matches": [],
-        "colors": {}
-      }
     }
   ],
   "schedule": [
     {
-      "slot_mjd": 61394.797191,
-      "target_id": "ZTF17aabpxgy",
-      "voi_utility": 3.194,
-      "pred_mag": 16.534,
-      "site_lim_mag": 20.071,
-      "airmass": 1.38,
-      "slew_deg": 91.6,
-      "slew_overhead_sec": 60.5
+      "slot_mjd": 61395.213483,
+      "target_id": "ZTF17aabvaaf",
+      "voi_utility": 12.1039,
+      "pred_mag": 16.938,
+      "site_lim_mag": 19.551,
+      "airmass": 2.328,
+      "slew_deg": 45.7,
+      "slew_overhead_sec": 45.2
     },
     {
-      "slot_mjd": 61394.807607,
-      "target_id": "ZTF19aaucsvh",
-      "voi_utility": 2.8222,
-      "pred_mag": 17.545,
-      "site_lim_mag": 20.045,
-      "airmass": 1.462,
-      "slew_deg": 6.06,
-      "slew_overhead_sec": 32.0
+      "slot_mjd": 61395.2239,
+      "target_id": "ZTF17aadklyz",
+      "voi_utility": 6.8374,
+      "pred_mag": 15.321,
+      "site_lim_mag": 20.051,
+      "airmass": 1.072,
+      "slew_deg": 88.66,
+      "slew_overhead_sec": 59.6
     },
     {
-      "slot_mjd": 61394.818024,
-      "target_id": "ZTF17aaagdtm",
-      "voi_utility": 3.7985,
-      "pred_mag": 17.606,
-      "site_lim_mag": 19.67,
-      "airmass": 2.259,
-      "slew_deg": 32.55,
-      "slew_overhead_sec": 40.9
+      "slot_mjd": 61395.234317,
+      "target_id": "ZTF17aaapjpi",
+      "voi_utility": 6.1617,
+      "pred_mag": 16.561,
+      "site_lim_mag": 20.117,
+      "airmass": 1.459,
+      "slew_deg": 34.55,
+      "slew_overhead_sec": 41.5
     },
     {
-      "slot_mjd": 61394.828441,
-      "target_id": "ZTF26acnwvov",
-      "voi_utility": 7.0971,
-      "pred_mag": -18.468,
-      "site_lim_mag": 19.662,
-      "airmass": 2.154,
-      "slew_deg": 2.14,
-      "slew_overhead_sec": 30.7
+      "slot_mjd": 61395.244733,
+      "target_id": "ZTF17aaaizhs",
+      "voi_utility": 5.788,
+      "pred_mag": 17.347,
+      "site_lim_mag": 20.116,
+      "airmass": 1.464,
+      "slew_deg": 5.73,
+      "slew_overhead_sec": 31.9
     },
     {
-      "slot_mjd": 61394.838857,
-      "target_id": "ZTF17aabpaip",
-      "voi_utility": 2.7447,
-      "pred_mag": 17.0,
-      "site_lim_mag": 19.842,
-      "airmass": 1.873,
-      "slew_deg": 11.35,
-      "slew_overhead_sec": 33.8
+      "slot_mjd": 61395.25515,
+      "target_id": "ZTF18aaafyxp",
+      "voi_utility": 5.7652,
+      "pred_mag": -346.837,
+      "site_lim_mag": 20.129,
+      "airmass": 1.392,
+      "slew_deg": 0.55,
+      "slew_overhead_sec": 30.2
     },
     {
-      "slot_mjd": 61394.849274,
-      "target_id": "ZTF19aaahcts",
-      "voi_utility": 2.73,
-      "pred_mag": 15.194,
-      "site_lim_mag": 19.923,
-      "airmass": 1.719,
-      "slew_deg": 6.7,
-      "slew_overhead_sec": 32.2
+      "slot_mjd": 61395.265567,
+      "target_id": "ZTF26acojcvw",
+      "voi_utility": 7.0236,
+      "pred_mag": -14.449,
+      "site_lim_mag": 19.98,
+      "airmass": 2.223,
+      "slew_deg": 29.81,
+      "slew_overhead_sec": 39.9
     },
     {
-      "slot_mjd": 61394.859691,
-      "target_id": "ZTF18abuenhl",
-      "voi_utility": 2.7316,
-      "pred_mag": 16.566,
-      "site_lim_mag": 20.039,
-      "airmass": 1.287,
-      "slew_deg": 13.54,
-      "slew_overhead_sec": 34.5
+      "slot_mjd": 61395.275983,
+      "target_id": "ZTF18acrxwuc",
+      "voi_utility": 7.9423,
+      "pred_mag": 14.313,
+      "site_lim_mag": 19.994,
+      "airmass": 2.142,
+      "slew_deg": 3.87,
+      "slew_overhead_sec": 31.3
     },
     {
-      "slot_mjd": 61394.870107,
-      "target_id": "ZTF21acqpfnl",
-      "voi_utility": 2.9171,
-      "pred_mag": 18.123,
-      "site_lim_mag": 20.087,
-      "airmass": 1.284,
-      "slew_deg": 12.54,
-      "slew_overhead_sec": 34.2
+      "slot_mjd": 61395.2864,
+      "target_id": "ZTF17aabwlwz",
+      "voi_utility": 7.7813,
+      "pred_mag": 16.954,
+      "site_lim_mag": 19.963,
+      "airmass": 2.318,
+      "slew_deg": 8.36,
+      "slew_overhead_sec": 32.8
     }
   ]
 }
