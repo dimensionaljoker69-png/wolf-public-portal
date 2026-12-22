@@ -225,7 +225,7 @@ def main() -> int:
         f"[{'PASS' if f13['ok'] else 'WARN'}] F13 receipt={f13['f13_receipt'][:16]} "
         f"triad_score={f13['triad_score']} mod3={f13['triad_score'] % 3}"
     )
-    return 0 if f13["ok"] else 1
+    return 0 if (f1["ok"] and f2["ok"] and f3["ok"] and f5["ok"] and f89["ok"]) else 1
 
 
 if __name__ == "__main__":
