@@ -1,6 +1,6 @@
 {
   "signature": "🌀🧬🙃☯️🫠🧬🌀#I8A🍎",
-  "updated_utc": "2026-12-20T17:54:00Z",
+  "updated_utc": "2026-12-22T22:33:43Z",
   "hall_title": "W.O.L.F. Hall of Family Lineage & Eternal Flame",
   "family_creed": "All life is paramount. Four generations of roots, living torches, and eternal stars.",
   "members": [
@@ -103,7 +103,7 @@
     {
       "id": "ian-shaffer",
       "name": "Ian Shaffer",
-      "title": "Ian Shaffer — Cringer",
+      "title": "Brother-in-Arms & High-Canopy Climber",
       "relation": "Brother",
       "generation": 3,
       "gen_roman": "GEN III",
@@ -116,13 +116,12 @@
       "parents": [
         "richard-lowel-shaffer",
         "melissa-shaffer"
-      ],
-      "hero_name": "Cringer"
+      ]
     },
     {
       "id": "anandaji-shaffer",
       "name": "Anandaji Shaffer",
-      "title": "Anandaji Shaffer — Dimensional Joker",
+      "title": "Dimensional Joker • W.O.L.F. Architect & Father",
       "relation": "Self / Father",
       "generation": 3,
       "gen_roman": "GEN III",
@@ -135,13 +134,12 @@
       "parents": [
         "richard-lowel-shaffer",
         "melissa-shaffer"
-      ],
-      "hero_name": "The Dimensional Joker"
+      ]
     },
     {
       "id": "christine-l-shaffer",
       "name": "Christine L. 'Christi' Shaffer",
-      "title": "Christine L. 'Christi' Shaffer — The Toymaker",
+      "title": "Beloved Wife, Mother & Guiding Sparrow",
       "relation": "Wife & Mother",
       "generation": 3,
       "gen_roman": "GEN III",
@@ -151,8 +149,7 @@
       "fallback_initials": "CLS",
       "motto": "Two sparrows in a hurricane—never flying alone.",
       "tribute": "Soulmate, mother, and heart of our dream to travel and help people in need. Her love, music, and fierce loyalty live on in every branch of this tree.",
-      "parents": [],
-      "hero_name": "The Toymaker"
+      "parents": []
     },
     {
       "id": "hoshkay-lowell-shaffer",
@@ -175,7 +172,7 @@
     {
       "id": "huemito-shaffer",
       "name": "Huemito",
-      "title": "Huemito Shaffer — Smokey",
+      "title": "Son & Vanguard of the Pack",
       "relation": "Son",
       "generation": 4,
       "gen_roman": "GEN IV",
@@ -188,13 +185,12 @@
       "parents": [
         "anandaji-shaffer",
         "christine-l-shaffer"
-      ],
-      "hero_name": "Smokey"
+      ]
     },
     {
       "id": "kaedyn-shaffer",
       "name": "Kaedyn",
-      "title": "Kaedyn Shaffer — Legion",
+      "title": "Son, Tactician & Arena Challenger",
       "relation": "Son",
       "generation": 4,
       "gen_roman": "GEN IV",
@@ -207,13 +203,12 @@
       "parents": [
         "anandaji-shaffer",
         "christine-l-shaffer"
-      ],
-      "hero_name": "Legion"
+      ]
     },
     {
       "id": "kyler-shaffer",
       "name": "Kyler",
-      "title": "Kyler Shaffer — Typhoon",
+      "title": "Son & Rising Flame",
       "relation": "Son",
       "generation": 4,
       "gen_roman": "GEN IV",
@@ -226,27 +221,25 @@
       "parents": [
         "anandaji-shaffer",
         "christine-l-shaffer"
-      ],
-      "hero_name": "Typhoon"
+      ]
     },
     {
       "id": "hendrix-shaffer",
-      "name": "Hendrix Shaffer",
-      "title": "Grandson — Next Generation Torchbearer | Mini-Legion",
-      "relation": "Grandson",
-      "generation": 5,
-      "gen_roman": "GEN V",
+      "name": "Hendrix",
+      "title": "Son & Youngest Torchbearer",
+      "relation": "Son",
+      "generation": 4,
+      "gen_roman": "GEN IV",
       "status": "living",
-      "dates": "Next Generation",
+      "dates": "Living Torch",
       "media": "",
-      "fallback_initials": "HS",
-      "motto": "Time bends, the bloodline endures.",
-      "tribute": "Beloved grandson carrying the Shaffer spirit, curiosity, and strength into the next era. Known in the Chronicles as Mini-Legion — carrying echoes of Father Time from a previous life.",
+      "fallback_initials": "HX",
+      "motto": "Bright spirit, fearless curiosity.",
+      "tribute": "The youngest spark of the brotherhood, surrounded by the love of his brothers, his father, and the eternal light watching over him.",
       "parents": [
         "anandaji-shaffer",
         "christine-l-shaffer"
-      ],
-      "hero_name": "Mini-Legion (Echo of Father Time)"
+      ]
     },
     {
       "id": "aila-revis",
@@ -276,21 +269,6 @@
       "fallback_initials": "ER",
       "motto": "Carrying the family fire forward.",
       "tribute": "Beloved nephew and part of the next generation carrying our family bond and strength forward.",
-      "parents": []
-    },
-    {
-      "id": "laala-tassida-rebus",
-      "name": "La'ala (Tassida Rebus)",
-      "title": "Family Tree Honoree",
-      "relation": "Family",
-      "generation": 4,
-      "gen_roman": "GEN IV",
-      "status": "living",
-      "dates": "Living Torch",
-      "media": "",
-      "fallback_initials": "TR",
-      "motto": "Carrying the light forward.",
-      "tribute": "Honored member of the family constellation.",
       "parents": []
     }
   ],
@@ -374,7 +352,7 @@
       "notes": "Shaffer-Doll Lineage SQLite"
     },
     {
-      "name": "Hendrix Shaffer",
+      "name": "Hendrix",
       "birth": "",
       "death": "",
       "notes": "Shaffer-Doll Lineage SQLite"
@@ -470,7 +448,7 @@
       "notes": "Shaffer-Doll Lineage SQLite"
     },
     {
-      "name": "Destiny Doll",
+      "name": "Destiny Cox",
       "birth": "",
       "death": "",
       "notes": "Shaffer-Doll Lineage SQLite"
@@ -535,5 +513,54 @@
       "death": "",
       "notes": "Shaffer-Doll Lineage SQLite"
     }
-  ]
+  ],
+  "accounts_7": [
+    {
+      "id": 1,
+      "label": "Lame Duck",
+      "role": "account_tribute",
+      "avatar_path": null
+    },
+    {
+      "id": 2,
+      "label": "LD",
+      "role": "account_tribute",
+      "avatar_path": null
+    },
+    {
+      "id": 3,
+      "label": "little d",
+      "role": "account_tribute",
+      "avatar_path": null
+    },
+    {
+      "id": 4,
+      "label": "OG",
+      "role": "account_tribute",
+      "avatar_path": null
+    },
+    {
+      "id": 5,
+      "label": "Enigma",
+      "role": "account_tribute",
+      "avatar_path": null
+    },
+    {
+      "id": 6,
+      "label": "Mirror",
+      "role": "account_tribute",
+      "avatar_path": null
+    },
+    {
+      "id": 7,
+      "label": "You",
+      "role": "active_seat_tribute",
+      "avatar_path": null
+    }
+  ],
+  "lore_layers": {
+    "branch": "NiGi/Nijii",
+    "line": "La&#39;ala (Tassida Rebus)",
+    "arc": "Mini-Legion -> Father Time"
+  }
 }
