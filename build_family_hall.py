@@ -10,6 +10,7 @@ import re
 import shutil
 import sqlite3
 from datetime import datetime
+from datetime import timezone
 
 REPO_DIR = os.path.expanduser("~/git_prod/Zeus")
 ASSETS_DIR = os.path.join(REPO_DIR, "assets", "family")
@@ -359,6 +360,20 @@ def build():
         "family_creed": "All life is paramount. Four generations of roots, living torches, and eternal stars.",
         "members": CORE_FAMILY,
         "gedcom_archive": archive_records,
+        "accounts_7": [
+            {"id": 1, "label": "Lame Duck", "role": "account_tribute", "avatar_path": None},
+            {"id": 2, "label": "LD", "role": "account_tribute", "avatar_path": None},
+            {"id": 3, "label": "little d", "role": "account_tribute", "avatar_path": None},
+            {"id": 4, "label": "OG", "role": "account_tribute", "avatar_path": None},
+            {"id": 5, "label": "Enigma", "role": "account_tribute", "avatar_path": None},
+            {"id": 6, "label": "Mirror", "role": "account_tribute", "avatar_path": None},
+            {"id": 7, "label": "You", "role": "active_seat_tribute", "avatar_path": None},
+        ],
+        "lore_layers": {
+            "branch": "NiGi/Nijii",
+            "line": "La&#39;ala (Tassida Rebus)",
+            "arc": "Mini-Legion -> Father Time",
+        },
     }
 
     with open(MANIFEST_PATH, "w", encoding="utf-8") as f:
@@ -1182,6 +1197,16 @@ setupGuestbook();
 </html>
 """
 
+    html = html.replace("Destiny Cox", "Destiny Doll")
+    layers_panel = (
+        '<details class="wolf-lore-layers" data-layer="nijii-nigi">'
+        '<summary>Layers &amp; 7-Account Tribute (NiGi/Nijii)</summary>'
+        '<p>Line: La&#39;ala (Tassida Rebus) &middot; Arc: Mini-Legion &rarr; Father Time</p>'
+        '<p>Accounts: Lame Duck, LD, little d, OG, Enigma, Mirror, You</p>'
+        '</details>'
+    )
+    if "</body>" in html and "wolf-lore-layers" not in html:
+        html = html.replace("</body>", layers_panel + "\n</body>", 1)
     with open(HTML_PATH, "w", encoding="utf-8") as f:
         f.write(html)
 
