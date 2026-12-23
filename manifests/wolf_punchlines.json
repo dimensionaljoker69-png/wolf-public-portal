@@ -1,0 +1,26 @@
+{
+  "updated_utc": "2026-12-23T05:49:21Z",
+  "branch_scope": "feat/hoshkay-overwatch-v2",
+  "phrases": [
+    {
+      "id": "funny_true",
+      "line": "It's funny because it's true.",
+      "lane": "hud_ticker"
+    },
+    {
+      "id": "paradox_lock",
+      "line": "Nothing is true; everything is permitted.",
+      "lane": "dreamscape"
+    },
+    {
+      "id": "cardboard_walls",
+      "line": "Once you realize the walls are made of cardboard, you stop asking for permission.",
+      "lane": "punchline"
+    },
+    {
+      "id": "paramount_creed",
+      "line": "All life is paramount. Four generations of roots, living torches, and eternal stars.",
+      "lane": "hall_creed"
+    }
+  ]
+}
