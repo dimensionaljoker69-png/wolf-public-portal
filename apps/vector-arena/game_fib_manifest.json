@@ -1,0 +1,55 @@
+{
+  "sequence": "WOLF_GAME_FIB",
+  "isolated_from_triad_gate": true,
+  "cache_ttl_sec": 300,
+  "tiers": [
+    {
+      "tier": "G1",
+      "fib": 1,
+      "game": "vector-arena",
+      "mode": "presets-3x3",
+      "repo_url": "https://github.com/dimensionaljoker69-png/wolf-public-portal",
+      "heavy_engine": false
+    },
+    {
+      "tier": "G2",
+      "fib": 1,
+      "game": "chaos-dj",
+      "mode": "standalone-audio",
+      "repo_url": "https://github.com/dimensionaljoker69-png/wolf-public-portal",
+      "heavy_engine": false
+    },
+    {
+      "tier": "G3",
+      "fib": 2,
+      "game": "shaolin-pool-stickers",
+      "mode": "surface-tags",
+      "repo_url": "https://github.com/dimensionaljoker69-png/wolf-public-portal",
+      "heavy_engine": false
+    },
+    {
+      "tier": "G5",
+      "fib": 3,
+      "game": "citadel-3d",
+      "mode": "dice-20-tumble",
+      "repo_url": "https://github.com/dimensionaljoker69-png/wolf-public-portal",
+      "heavy_engine": false
+    },
+    {
+      "tier": "G8",
+      "fib": 5,
+      "game": "vector-arena",
+      "mode": "ramp-lerp-bridges",
+      "repo_url": "https://github.com/dimensionaljoker69-png/wolf-public-portal",
+      "heavy_engine": false
+    },
+    {
+      "tier": "G13",
+      "fib": 8,
+      "game": "heavy-brawl-sandbox",
+      "mode": "external-repo-handoff",
+      "repo_url": "",
+      "heavy_engine": true
+    }
+  ]
+}
