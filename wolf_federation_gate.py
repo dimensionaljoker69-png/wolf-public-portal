@@ -448,6 +448,10 @@ def main():
                             log_fail("F2", f"Missing portrait in {rel} -> '{ref}'")
                 if portrait_warns:
                     log_warn("F2", f"{portrait_warns} family portrait(s) pending on disk (covered by fallback_initials; use --strict-assets to hard-fail)")
+                # [INFO] [F2] family_manifest rollup: non-blocking archive/account counts
+                _gedcom_n = len(manifest.get("gedcom_archive", [])) if isinstance(manifest.get("gedcom_archive"), list) else 0
+                _acct_n = len(manifest.get("accounts_7", [])) if isinstance(manifest.get("accounts_7"), list) else 0
+                print(f"  [INFO] [F2] family_manifest rollup: gedcom_archive={_gedcom_n}, accounts_7={_acct_n}")
             except Exception:
                 pass
             continue
@@ -676,7 +680,7 @@ def main():
         log_pass("F13", "CI run verified (local ledger skipped)")
 
     _rhash_hud = locals().get('rhash', 'ci-skip')
-    _warn_cnt = len(locals().get('warnings', globals().get('warnings', [])))
+    _warn_cnt = len(locals().get('warnings', globals().get('warnings', [])) or [])
     _emit_gate_hud(branch, args.mode, len(initial_hashes), status, elapsed_ms, _rhash_hud, list(failures), _warn_cnt)
 
     print("=" * 50)

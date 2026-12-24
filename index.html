@@ -1466,7 +1466,7 @@
 
     const GUIDE_CARDS = {
       public: [
-        { id: "pub-1", title: "Find Local Help Fast", text: "Filter by state or category, tap 'Use My GPS' to sort by distance, or tap any pin to call or get directions." }
+        { id: "pub-1", inline: true, floating: false, title: "Find Local Help Fast", text: "Filter by state or category, tap 'Use My GPS' to sort by distance, or tap any pin to call or get directions." }
       ],
       business: [
         { id: "biz-1", title: "Steel Daddies Sector Bays", text: "Tap any of the 6 bays to view division details, worker rights info, or prepare a direct quote inquiry." }
@@ -2706,3 +2706,5 @@ function wolfExportIceCard() {
   <script type="module" src="/apps/shared/wolf_live_mounts.js"></script>
 </body>
 </html>
+
+<style id="wolf-inline-help-guard">/* WOLF_INLINE_HELP_GUARD */.wolf-tour-popover,[data-tour-id="pub-1"].floating,.find-local-help-float{position:static!important;transform:none!important;max-width:100%!important;z-index:auto!important;}.cosmic-oak-backdrop{background:radial-gradient(circle at 50% 20%,rgba(56,118,96,.28),rgba(8,14,26,.95) 72%);}</style>

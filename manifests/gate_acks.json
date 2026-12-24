@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "policy": "QUARANTINE_PIN_ONLY_NO_DELETE",
+  "acks": [
+    {
+      "rule": "F14",
+      "file": "apps/citadel/index.html",
+      "reason": "Intentional public Apps Script /exec endpoint for Citadel/client rollup",
+      "expires_on_file_hash_change": true,
+      "pinned_sha256": "184e6c2d38c78caa84d8a0f0a84967713c84ff1dd3302a50b7b1e1e94f984823"
+    }
+  ]
+}

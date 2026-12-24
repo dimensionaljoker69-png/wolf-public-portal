@@ -1,0 +1,12 @@
+{
+  "schema_ver": "v2.0",
+  "branch": "feat/hoshkay-overwatch-v2",
+  "hlc_clock": "0:0:XT2575-4",
+  "signature": "🌀🧬🙃☯️🫠🧬🌀#I8A🍎",
+  "feeds": {
+    "life_safety": { "source": "NWS/CAP_v1.2", "fetched_utc": null, "age_sec": null, "status": "PENDING_LIVE_BIND" },
+    "geospace":    { "source": "NOAA_SWPC",    "fetched_utc": null, "age_sec": null, "status": "PENDING_LIVE_BIND" },
+    "earth":       { "source": "USGS_M2.5+",   "fetched_utc": null, "age_sec": null, "status": "PENDING_LIVE_BIND" },
+    "sky":         { "source": "ZTF/ALeRCE",   "fetched_utc": null, "age_sec": null, "status": "PENDING_LIVE_BIND" }
+  }
+}

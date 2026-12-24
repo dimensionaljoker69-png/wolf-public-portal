@@ -247,8 +247,8 @@ CORE_FAMILY = [
         "parents": ["anandaji-shaffer", "christine-l-shaffer"],
     },
   {
-        "id": "aila-revis",
-        "name": "Aila Revis",
+        "id": "aila-shaffer-cox",
+        "name": "Aila Shaffer-Cox",
         "title": "Niece - Next Generation",
         "relation": "Niece",
         "generation": 4,
@@ -262,8 +262,8 @@ CORE_FAMILY = [
         "parents": [],
     },
   {
-        "id": "ethan-revis",
-        "name": "Ethan Revis",
+        "id": "ethan-shaffer-cox",
+        "name": "Ethan Shaffer-Cox",
         "title": "Nephew - Next Generation",
         "relation": "Nephew",
         "generation": 4,
@@ -686,7 +686,7 @@ def build():
 </nav>
 
 <header>
-  <div class="sigil-banner">🌀🧬🙃☯️🫠🧬🌀#I8A🍎 • REVIS &amp; SHAFFER LINEAGE • ETERNAL FLAME</div>
+  <div class="sigil-banner cosmic-oak-backdrop">🌀🧬🙃☯️🫠🧬🌀#I8A🍎 • SHAFFER-COX &amp; SHAFFER LINEAGE • ETERNAL FLAME</div>
   <h1>W.O.L.F. Hall of Family &amp; Roots</h1>
   <p class="creed">All life is paramount. Four generations of roots, living torches, and eternal stars—who we are, where we come from, and the love that binds our family.</p>
   <div class="legend-bar">
@@ -699,7 +699,7 @@ def build():
   <h2 class="section-title">Four-Generation Family Tree</h2>
   <p class="tree-hint">Tap any family member on the tree to highlight their bloodline and jump straight to their tribute plaque.</p>
   <div class="tree-wrap">
-    <svg id="familyTreeSvg" viewBox="0 0 980 470" aria-label="Four-Generation Revis and Shaffer Family Tree"></svg>
+    <svg id="familyTreeSvg" viewBox="0 0 980 470" aria-label="Four-Generation Shaffer-Cox and Shaffer Family Tree"></svg>
   </div>
 
   <h2 class="section-title">Living Torches &amp; Eternal Tributes</h2>
@@ -739,8 +739,8 @@ const FAMILY_DATA = {manifest_json};
 const COORDS = {{
   "paternal-grandfather": {{ x: 140, y: 55 }},
   "paternal-grandmother": {{ x: 340, y: 55 }},
-  "ethan-revis": {{ x: 640, y: 55 }},
-  "aila-revis": {{ x: 840, y: 55 }},
+  "ethan-shaffer-cox": {{ x: 640, y: 55 }},
+  "aila-shaffer-cox": {{ x: 840, y: 55 }},
   "richard-lowel-shaffer": {{ x: 240, y: 170 }},
   "melissa-shaffer": {{ x: 740, y: 170 }},
   "ian-shaffer": {{ x: 150, y: 290 }},
@@ -756,8 +756,8 @@ const COORDS = {{
 const LINK_PAIRS = [
   ["paternal-grandfather", "richard-lowel-shaffer"],
   ["paternal-grandmother", "richard-lowel-shaffer"],
-  ["ethan-revis", "melissa-shaffer"],
-  ["aila-revis", "melissa-shaffer"],
+  ["ethan-shaffer-cox", "melissa-shaffer"],
+  ["aila-shaffer-cox", "melissa-shaffer"],
   ["richard-lowel-shaffer", "ian-shaffer"],
   ["melissa-shaffer", "ian-shaffer"],
   ["richard-lowel-shaffer", "anandaji-shaffer"],
@@ -792,7 +792,7 @@ function buildCrestSVG(member) {{
 function renderTree(highlightId = null) {{
   const svg = document.getElementById("familyTreeSvg");
   const genLabels = [
-    {{ y: 20, text: "GEN I • GRANDPARENTS (SHAFFER & REVIS ROOTS)" }},
+    {{ y: 20, text: "GEN I • GRANDPARENTS (SHAFFER & SHAFFER-COX ROOTS)" }},
     {{ y: 135, text: "GEN II • PARENTS (PILLARS)" }},
     {{ y: 255, text: "GEN III • VANGUARD" }},
     {{ y: 380, text: "GEN IV • THE SONS" }}

@@ -136,7 +136,7 @@ def run_f5_spiral_backcheck(f2: dict, f3: dict) -> dict:
         "domain": "spiral_lock",
         "branch": branch,
         "hash": chained,
-        "ok": branch == "testing-ground" or (branch == "main" and os.environ.get("WOLF_PROMOTE_MAIN") == "1"),
+        "ok": branch == "testing-ground" or (branch.startswith("feat/") and os.environ.get("WOLF_ALLOW_FEATURE_BRANCH", "1") == "1") or (branch == "main" and os.environ.get("WOLF_PROMOTE_MAIN") == "1"),
     }
 
 

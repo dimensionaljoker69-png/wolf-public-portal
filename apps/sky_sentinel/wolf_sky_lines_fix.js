@@ -1,3 +1,4 @@
+const WOLF_LED_STEP_MS = 650; const WOLF_AUTOPLAY_ON_LOAD = false;
 (function () {
   const LABEL_MAP = [
     [/^URGENT WATCH$/i, "CHANGES FAST (SAFE)"],
