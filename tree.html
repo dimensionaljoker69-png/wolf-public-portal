@@ -45,15 +45,6 @@
   <meta property="og:title" content="Tree Removal & Ground Rigging | Steel Daddies Marketplace">
   <meta property="og:url" content="https://warriorsoflightbeastmode.com/tree.html">
   <meta name="twitter:card" content="summary_large_image">
-<style id="wolf-cosmic-tree-style">
-  body.wolf-family-hall { background: radial-gradient(circle at 50% 15%, #15222b 0%, #080b0e 72%) !important; color: #e8eef2; }
-  body.wolf-family-hall .door-strip, body.wolf-family-hall [href^="tel:678-748-0033"] { display: none !important; }
-  #wolf-cosmic-tree-layer { position: relative; margin: 16px auto; max-width: 1120px; border: 1px solid #2f6f52; border-radius: 12px; padding: 20px; background: linear-gradient(180deg, rgba(21,34,43,0.72), rgba(8,11,14,0.92)); box-shadow: 0 0 0 1px rgba(181,144,56,0.22), inset 0 0 48px rgba(71,156,116,0.12); overflow: hidden; }
-  #wolf-cosmic-tree-layer .wolf-tree-svg { width: 100%; height: 180px; display: block; }
-  #wolf-cosmic-tree-layer .wolf-roots-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-top: 8px; }
-  #wolf-cosmic-tree-layer .wolf-root-node { background: rgba(8,11,14,0.85); border: 1px solid #479c74; border-top: 3px solid #b59038; border-radius: 8px; padding: 12px; }
-  #wolf-cosmic-tree-layer .wolf-crest { display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; border-radius: 50%; border: 1px solid #b59038; color: #b59038; font-weight: 700; margin-right: 8px; background: #15222b; }
-</style>
 </head>
 <body>
   <div class="hazard-bar"></div>
@@ -116,26 +107,5 @@
   </script>
 <script src="/assets/wolf_human_loop.js" defer></script>
   <script src="/assets/wolf-feedback.js" defer></script>
-<script id="wolf-cosmic-tree-boot" defer>
-document.addEventListener("DOMContentLoaded", async () => {
-  document.body.classList.add("wolf-family-hall");
-  const mount = document.createElement("section");
-  mount.id = "wolf-cosmic-tree-layer";
-  mount.innerHTML = `<svg class="wolf-tree-svg" viewBox="0 0 800 180" aria-hidden="true">
-    <path d="M400 175 C400 115, 340 85, 210 32 M400 175 C400 115, 460 85, 590 32 M400 175 L400 24" stroke="#479c74" stroke-width="2.5" fill="none" opacity="0.75"/>
-    <path d="M400 175 C320 175, 210 178, 90 178 M400 175 C480 175, 590 178, 710 178" stroke="#b59038" stroke-width="2" fill="none" stroke-dasharray="6 4"/>
-  </svg><div class="wolf-roots-grid" id="wolf-cosmic-roots"></div>`;
-  const target = document.querySelector("main") || document.body;
-  target.prepend(mount);
-  try {
-    const res = await fetch("./family_manifest.json", { cache: "no-store" });
-    if (!res.ok) return;
-    const data = await res.json();
-    const blocked = new Set(["destiny cox","kris cox","chris cox","justin"]); const roots = (data.members || []).filter(m => m.generation === 1 && !blocked.has((m.name || "").trim().toLowerCase()));
-    const grid = document.getElementById("wolf-cosmic-roots");
-    grid.innerHTML = roots.map(m => `<article class="wolf-root-node"><div><span class="wolf-crest">${m.fallback_initials || "W"}</span><strong>${m.name}</strong></div><div style="font-size:12px;opacity:.85;margin-top:6px;">${m.title || ""}</div><p style="font-size:13px;margin:8px 0 0;">${m.motto || ""}</p></article>`).join("");
-  } catch (_) {}
-});
-</script>
 </body>
 </html>
