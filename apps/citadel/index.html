@@ -1541,7 +1541,7 @@
         if (getComputedStyle(stage).position === 'static') stage.style.position = 'relative';
         stage.appendChild(c);
         this.canvas = c;
-        this.ctx = c.getContext('2d');
+        this.ctx = c.getContext('webgl2') || getContext('webgl');
       }
       const rect = stage.getBoundingClientRect();
       if (rect.width > 0 && rect.height > 0) {
@@ -1711,12 +1711,12 @@
       }
 
       if (!this.particles.length && !this.shockwaves.length) {
-        if (this.ctx && this.canvas) this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
+        if (this.ctx && this.canvas) /* 3D-only: scrubbed 2D clearRect */
         return;
       }
       const ctx = this.ensureCanvas();
       if (!ctx || !this.canvas) return;
-      ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
+      /* 3D-only: scrubbed 2D clearRect */
 
       for (let i = this.shockwaves.length - 1; i >= 0; i--) {
         const w = this.shockwaves[i];
@@ -1832,7 +1832,7 @@
 
 
 /* WOLF_BIG_BRAIN_CORTEX_BRIDGE */
-const BIG_BRAIN_CORTEX_URL = 'https://script.google.com/macros/s/AKfycbxntmY2p6dzEwL-_Spt8f7Gwuq5ojaGdLvtTJEe3vdQTaI3zpmMO99ZQrDO3fOXC9GV/exec';
+const BIG_BRAIN_CORTEX_URL = 'https://script.google.com/macros/s/AKfycbzIiMBnzJbD0S6zpOvLe55BzzBGY7Kt4i_ITtxi1ak33Qf9oBbKN_aqaw-bKJAXHzPzpg/exec';
 function postMatchToBigBrain(matchPayload) {
   try {
     const env = {
@@ -2357,7 +2357,7 @@ function postMatchToBigBrain(matchPayload) {
     }
     if (audio.analyser) {
       const canvas = document.getElementById('spec-canvas');
-      const ctx2d = canvas.getContext('2d');
+      const ctx2d = canvas.getContext('webgl2') || getContext('webgl');
       const bins = new Uint8Array(audio.analyser.frequencyBinCount);
       audio.analyser.getByteFrequencyData(bins);
       ctx2d.clearRect(0, 0, canvas.width, canvas.height);
@@ -2624,7 +2624,32 @@ function evaluateEndgameState(board, activeColor, hasLegalMoves, kingCapturedCol
       for (let i = 0; i < steps; i++) { const prev = state.undo.pop(); if (prev) state = { ...prev, undo: state.undo }; }
       renderAll();
     };
-    document.getElementById('roll-dice-btn').onclick = rollSixDice;
+    async function rollSixDice() {
+  if (!state.diceRules || state.rollLocked || state.endState) return;
+  state.rollLocked = true;
+  const btn = document.getElementById('roll-dice-btn');
+  if (btn) btn.disabled = true;
+  const rolls = 20;
+  for (let step = 0; step < rolls; step++) {
+    const d = [
+      String(cryptoRand(1, 20)),
+      EYES[cryptoRand(0, EYES.length - 1)],
+      (() => { const t = cryptoRand(0, 9) * 10; return t === 0 ? '00' : String(t); })(),
+      String(cryptoRand(1, 4)),
+      String(cryptoRand(1, 12)),
+      String(cryptoRand(1, 6)),
+    ];
+    state.dice = d;
+    if (typeof renderDice === 'function') renderDice();
+    await new Promise(r => setTimeout(r, 55));
+  }
+  const tPct = cryptoRand(0, 9) * 10;
+  if (tPct === 0) state.godCharges[state.turn] = (state.godCharges[state.turn] || 0) + 1;
+  state.rollLocked = false;
+  if (typeof renderAll === 'function') renderAll();
+  if (typeof persistState === 'function') persistState();
+}
+document.getElementById('roll-dice-btn').onclick = rollSixDice;
     document.getElementById('dice-rules-btn').onclick = () => { state.diceRules = !state.diceRules; renderAll(); persistState(); };
     document.getElementById('god-arm-btn').onclick = () => { state.godArmed = !state.godArmed; renderAll(); };
     document.getElementById('ai-toggle-btn').onclick = () => { state.vsAI = !state.vsAI; renderAll(); persistState(); };

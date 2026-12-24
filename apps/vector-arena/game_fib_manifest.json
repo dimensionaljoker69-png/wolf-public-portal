@@ -51,5 +51,41 @@
       "repo_url": "",
       "heavy_engine": true
     }
-  ]
+  ],
+  "preflight_lock": {
+    "status": "GO",
+    "resolved": {
+      "gate": {
+        "path": "./wolf_federation_gate.py",
+        "bytes": 31801,
+        "sha256_12": "d6e3fafcf620"
+      },
+      "vector_arena": {
+        "path": "./apps/vector-arena/index.html",
+        "bytes": 58362,
+        "sha256_12": "61cc4ef58c4c"
+      },
+      "fib_manifest": {
+        "path": "./apps/vector-arena/game_fib_manifest.json",
+        "bytes": 1394,
+        "sha256_12": "515757a7bec4"
+      },
+      "citadel": {
+        "path": "./apps/citadel/index.html",
+        "bytes": 130031,
+        "sha256_12": "5ff122441205"
+      },
+      "pool": {
+        "path": "./apps/forge/dark-jester-hall/shaolin-pool-36.js",
+        "bytes": 3527,
+        "sha256_12": "cadcef8db9fc"
+      },
+      "stickers": {
+        "path": "./apps/forge/dark-jester-hall/stickers-36.js",
+        "bytes": 2587,
+        "sha256_12": "d2e957405b44"
+      }
+    },
+    "aborts": []
+  }
 }
