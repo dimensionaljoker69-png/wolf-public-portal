@@ -91,8 +91,17 @@ def run_f3_triad_charter_and_nodes(f1: dict, f2: dict) -> dict:
     for name, url in NODE_ENDPOINTS:
         code = probe_http(url)
         node_results[name] = code
-        if code > 0 and ((name != "wolf_director" and code == 200) or (name == "wolf_director" and code in (200, 404))):
+        node_states = locals().setdefault("node_states", {})
+        if code == 200:
+            node_states[name] = "UP"
             alive_count += 1
+        elif name == "wolf_director" and code == 404:
+            node_states[name] = "ROUTE_404"
+            alive_count += 1
+        elif code > 0:
+            node_states[name] = f"HTTP_{code}"
+        else:
+            node_states[name] = "DOWN"
 
     charter_json = ROOT / "WOLF_TAXONOMY_CHARTER.json"
     charter_ok = charter_json.is_file()
@@ -225,7 +234,9 @@ def main() -> int:
         f"[{'PASS' if f13['ok'] else 'WARN'}] F13 receipt={f13['f13_receipt'][:16]} "
         f"triad_score={f13['triad_score']} mod3={f13['triad_score'] % 3}"
     )
-    return 0 if (f1["ok"] and f2["ok"] and f3["ok"] and f5["ok"] and f89["ok"]) else 1
+    strict_mod3 = str(__import__("os").environ.get("WOLF_TRIAD_STRICT_MOD3", "0")).lower() in ("1", "true", "yes")
+    mod3_ok = (int(f13["triad_score"]) % 3 == 0) if strict_mod3 else True
+    return 0 if (f1["ok"] and f2["ok"] and f3["ok"] and f5["ok"] and f89["ok"] and mod3_ok) else 1
 
 
 if __name__ == "__main__":
