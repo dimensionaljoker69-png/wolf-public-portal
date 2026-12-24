@@ -49,14 +49,25 @@ for line in combined.splitlines():
     if re.search(r"\bHTTP\s+(?!200\b)\d{3}\b|\bnode\s+\S+:\s*HTTP\s+\d{3}\b", s):
         probes.append(s)
 
+
+# DEDUPE_PATCH_V1
+def _dedupe_keep_order(items):
+    seen = set()
+    out = []
+    for x in items:
+        if x not in seen:
+            seen.add(x)
+            out.append(x)
+    return out
+
 report = {
     "branch": branch_out.strip(),
     "triad_rc": triad_rc,
     "gate_rc": gate_rc,
     "counts": {"failures": len(failures), "warnings": len(warnings), "probes": len(probes)},
-    "failures": failures,
-    "warnings": warnings,
-    "probes": probes,
+    "failures": _dedupe_keep_order(failures),
+    "warnings": _dedupe_keep_order([w for w in warnings if "FEDERATION GATE:" not in w and "Files Locked :" not in w]),
+    "probes": _dedupe_keep_order(probes),
 }
 
 (OUT_DIR / "latest_diag.json").write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
