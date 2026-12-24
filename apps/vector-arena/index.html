@@ -193,6 +193,63 @@ function wolfInitArena3DStage(gameCanvas, vizCanvas) {
 }
 
 
+const VECTOR_BOARD_PRESETS = {
+  classic:  { name: "Classic 3x3",  heights: [1,1,1, 1,2,1, 1,1,1], walls: [] },
+  courtyard:{ name: "Courtyard",    heights: [2,1,2, 1,0,1, 2,1,2], walls: [4] },
+  ridge:    { name: "Twin Ridge",   heights: [1,2,3, 1,2,3, 1,2,3], walls: [] }
+};
+let activeBoardPreset = "classic";
+
+const WOLF_BOARD_RAMPS = {
+  classic:   [{ from: 0, to: 4, y0: 1.4, y1: 2.8 }],
+  courtyard: [{ from: 1, to: 3, y0: 1.4, y1: 2.8 }],
+  ridge:     [{ from: 0, to: 2, y0: 1.4, y1: 4.2 }, { from: 3, to: 5, y0: 1.4, y1: 4.2 }]
+};
+
+function wolfSampleRampHeight(presetKey, fromIdx, toIdx, t) {
+  const ramps = WOLF_BOARD_RAMPS[presetKey] || [];
+  const clamped = Math.max(0, Math.min(1, Number(t) || 0));
+  const hit = ramps.find(r => r.from === fromIdx && r.to === toIdx);
+  if (!hit) return null;
+  return hit.y0 + (hit.y1 - hit.y0) * clamped;
+}
+
+function wolfResolveClash(attackerTier, defenderTier) {
+  const delta = (Number(attackerTier) || 1) - (Number(defenderTier) || 1);
+  return {
+    outcome: delta >= 0 ? "win" : "loss",
+    knockback: delta >= 0 ? 1 : -1,
+    impulse: Math.max(1, Math.abs(delta) + 1)
+  };
+}
+
+function wolfApplyBoardPreset(presetKey, scene) {
+  const cfg = VECTOR_BOARD_PRESETS[presetKey] || VECTOR_BOARD_PRESETS.classic;
+  activeBoardPreset = presetKey in VECTOR_BOARD_PRESETS ? presetKey : "classic";
+  if (typeof THREE === "undefined" || !scene) return cfg;
+  const group = scene.getObjectByName("wolf_board_buildings") || (() => {
+    const g = new THREE.Group();
+    g.name = "wolf_board_buildings";
+    scene.add(g);
+    return g;
+  })();
+  while (group.children.length) group.remove(group.children[0]);
+  const step = 2.4;
+  cfg.heights.forEach((tier, idx) => {
+    if (tier <= 0) return;
+    const h = tier * 1.4;
+    const gx = (idx % 3) - 1;
+    const gz = Math.floor(idx / 3) - 1;
+    const mesh = new THREE.Mesh(
+      new THREE.BoxGeometry(1.7, h, 1.7),
+      new THREE.MeshStandardMaterial({ color: tier >= 3 ? 0xb59038 : 0x479c74, roughness: 0.65 })
+    );
+    mesh.position.set(gx * step, h / 2, gz * step);
+    group.add(mesh);
+  });
+  return cfg;
+}
+
 const WOLF_CHEAT_SEQUENCES = {
   overdrive: ["ArrowUp","ArrowUp","ArrowDown","ArrowDown","ArrowLeft","ArrowRight","ArrowLeft","ArrowRight","KeyA","KeyB","KeyB","KeyA","Enter"],
   spectrum:  ["ArrowUp","ArrowDown","ArrowUp","ArrowDown","ArrowLeft","ArrowRight","KeyB","KeyA","KeyB","KeyA","ArrowUp","ArrowDown","Enter"],
