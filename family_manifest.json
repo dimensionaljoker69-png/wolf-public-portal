@@ -242,8 +242,8 @@
       ]
     },
     {
-      "id": "aila-revis",
-      "name": "Aila Revis",
+      "id": "aila-shaffer-cox",
+      "name": "Aila Shaffer-Cox",
       "title": "Niece - Next Generation",
       "relation": "Niece",
       "generation": 4,
@@ -257,8 +257,8 @@
       "parents": []
     },
     {
-      "id": "ethan-revis",
-      "name": "Ethan Revis",
+      "id": "ethan-shaffer-cox",
+      "name": "Ethan Shaffer-Cox",
       "title": "Nephew - Next Generation",
       "relation": "Nephew",
       "generation": 4,
@@ -358,13 +358,13 @@
       "notes": "Shaffer-Doll Lineage SQLite"
     },
     {
-      "name": "Aila Revis",
+      "name": "Aila Shaffer-Cox",
       "birth": "",
       "death": "",
       "notes": "Shaffer-Doll Lineage SQLite"
     },
     {
-      "name": "Ethan Revis",
+      "name": "Ethan Shaffer-Cox",
       "birth": "",
       "death": "",
       "notes": "Shaffer-Doll Lineage SQLite"
