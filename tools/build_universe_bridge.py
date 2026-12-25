@@ -238,7 +238,7 @@ CANONICAL_ROSTER = [
     {
         "id": "the_puppeteer",
         "hero_name": "The Puppeteer",
-        "real_name": "Justin Revis",
+        "real_name": "Justin",
         "dialogue_name": "Justin",
         "faction": "Dark",
         "role": "Systemic Manipulator",
