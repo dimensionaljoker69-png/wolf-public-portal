@@ -68,6 +68,55 @@ details.wolf-card > summary::-webkit-details-marker { display: none; }
 .wolf-yt-box { border: 1px solid #4a6f8a; border-radius: 6px; padding: 10px; background: #0b1116; font-size: 13px; }
 .wolf-yt-box button { margin-top: 8px; padding: 6px 10px; border: 1px solid #479c74; background: #162622; color: #e6f2ec; border-radius: 5px; cursor: pointer; }
 </style>
+<style>
+/* W.O.L.F. Ergonomic Controls, Toasty Cards & Full-Viewport Lock */
+.wolf-btn-array {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+}
+.wolf-btn-array > button,
+.wolf-btn-array > a.button,
+.wolf-btn-array > [role="button"] {
+  min-height: 44px;
+  padding: 0.55rem 0.85rem;
+  white-space: nowrap;
+}
+.wolf-viewport-lock {
+  min-height: 100dvh;
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  box-sizing: border-box;
+}
+.wolf-toasty-drawer {
+  border: 1px solid currentColor;
+  border-radius: 6px;
+  margin: 0.5rem 0;
+  background: rgba(10, 16, 14, 0.92);
+}
+.wolf-toasty-drawer > summary {
+  cursor: pointer;
+  list-style: none;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.55rem 0.85rem;
+  font-weight: 600;
+}
+.wolf-toasty-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 0.5rem;
+  padding: 0.65rem 0.85rem 0.85rem;
+}
+.wolf-toasty-card {
+  border-left: 3px solid currentColor;
+  padding: 0.45rem 0.65rem;
+  font-size: 0.9rem;
+  line-height: 1.35;
+}
+</style>
 </head>
 <body class="wolf-has-dock wolf-sky-inverted wolf-sky-declutter">
   <div class="hud-top">
@@ -652,5 +701,15 @@ let sentinelPaused = true; window.__wolfSetSentinelPaused = (v)=>{ sentinelPause
   });
 })();
 </script>
+<details class="wolf-toasty-drawer" data-wolf-toasty="1">
+  <summary><span>Field Guide &amp; Telemetry Context (What / Who / How / Why)</span><span aria-hidden="true">+/-</span></summary>
+  <div class="wolf-toasty-grid">
+    <div class="wolf-toasty-card"><strong>What:</strong> Unified button arrays, full-viewport framing, and route/lineage parity checks.</div>
+    <div class="wolf-toasty-card"><strong>Who:</strong> W.O.L.F. Federation &amp; Steel Daddies operators on mobile and desktop viewports.</div>
+    <div class="wolf-toasty-card"><strong>How:</strong> Pure-Python direct uploads from testing-ground with sidecar load-budget guards.</div>
+    <div class="wolf-toasty-card"><strong>Why:</strong> Magnitude is inverse (smaller number = brighter/piercing gauge); blueshift trends shorter/approaching, redshift trends longer/receding.</div>
+  </div>
+</details>
+
 </body>
 </html>
