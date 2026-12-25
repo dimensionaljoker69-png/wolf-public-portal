@@ -911,10 +911,6 @@ function renderCards(filter = "all") {{
             <span>${{actionLabel}}</span>
             <strong id="count-${{m.id}}">${{getCandleCount(m.id)}}</strong>
           </button>
-          <label class="photo-btn" title="Preview a photo from your device">
-            Test Photo
-            <input type="file" accept="image/*" style="display:none" onchange="previewLocalPhoto('${{m.id}}', this)">
-          </label>
         </div>
       </article>
     `;
