@@ -249,11 +249,11 @@ def main() -> int:
                 print(f"       node {k}: HTTP {v}")
             print(f"       charter={stage['charter_present']} cortex_url={stage['cortex_subordinate_url_present']} telemetry={stage['telemetry_live']}")
 
+    strict_mod3 = str(__import__("os").environ.get("WOLF_TRIAD_STRICT_MOD3", "0")).lower() in ("1", "true", "yes")
     print(
         f"[{'PASS' if (f13['ok'] or not strict_mod3) else 'WARN'}] F13 receipt={f13['f13_receipt'][:16]} "
         f"triad_score={f13['triad_score']} mod3={f13['triad_score'] % 3}"
     )
-    strict_mod3 = str(__import__("os").environ.get("WOLF_TRIAD_STRICT_MOD3", "0")).lower() in ("1", "true", "yes")
     mod3_ok = (int(f13["triad_score"]) % 3 == 0) if strict_mod3 else True
     if not f5["ok"] and f5.get("branch") == "main":
         print("[HINT] F5 promotion lock active: rerun with WOLF_PROMOTE_MAIN=1 git push origin main")
