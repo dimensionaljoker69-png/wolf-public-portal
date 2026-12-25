@@ -117,6 +117,7 @@ details.wolf-card > summary::-webkit-details-marker { display: none; }
   line-height: 1.35;
 }
 </style>
+<style id="wolf-bottom-safe-pad">body{padding-bottom:96px !important;}.wolf-floating-pills,.floating-controls{bottom:18px !important;z-index:40 !important;}[data-notes-scope='admin'],.field-notes-admin{display:none;}body.wolf-admin-mode [data-notes-scope='admin'],body.wolf-admin-mode .field-notes-admin{display:block;}</style>
 </head>
 <body class="wolf-has-dock wolf-sky-inverted wolf-sky-declutter">
   <div class="hud-top">
@@ -713,3 +714,6 @@ let sentinelPaused = true; window.__wolfSetSentinelPaused = (v)=>{ sentinelPause
 
 </body>
 </html>
+
+/* WOLF_SKY_AUTO_ZOOM */
+window.__WOLF_SKY_CONFIG = Object.assign({autoZoom:true,gridRings:6,gridSpokes:12,cardClearancePx:132,notesNamespace:'afn_sky_'}, window.__WOLF_SKY_CONFIG || {});

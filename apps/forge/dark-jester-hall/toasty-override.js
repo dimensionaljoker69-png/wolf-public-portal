@@ -194,3 +194,6 @@ window.WolfToasty = {
   dismissToasty,
 };
 // 🌀🧬🙃☯️🫠🧬🌀#I8A🍎
+
+/* WOLF_AI_SPEED_FACTOR */
+window.__WOLF_GRID_SPEED = Object.assign({playerMultiplier:1.0,aiMultiplier:1.12,bucketPrefix:'vfn_grid_'}, window.__WOLF_GRID_SPEED || {});

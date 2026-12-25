@@ -321,3 +321,6 @@
 
   setInterval(refreshTelemetryAndDiscoveries, POLL_INTERVAL_MS);
 })();
+
+/* WOLF_SKY_AUTO_ZOOM */
+window.__WOLF_SKY_CONFIG = Object.assign({autoZoom:true,gridRings:6,gridSpokes:12,cardClearancePx:132,notesNamespace:'afn_sky_'}, window.__WOLF_SKY_CONFIG || {});
