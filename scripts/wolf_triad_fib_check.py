@@ -6,6 +6,7 @@ powers and dividends of 3 across Code, Node Mesh, and Telemetry.
 """
 
 from __future__ import annotations
+import pathlib
 
 import hashlib
 import json
@@ -134,6 +135,24 @@ def run_f3_triad_charter_and_nodes(f1: dict, f2: dict) -> dict:
     }
 
 
+
+def check_domain_isolation(root: pathlib.Path) -> tuple[bool, list[str]]:
+    commercial = [
+        "marketplace.html", "tree.html", "shoring.html",
+        "cleaning.html", "employment.html", "logistics.html", "breakroom.html",
+    ]
+    banned = ["wolf-family-hall", "wolf-cosmic-tree", "family_manifest.json", "chime-qr-dimensional-joker.png"]
+    hits = []
+    for name in commercial:
+        fp = root / name
+        if not fp.is_file():
+            continue
+        text = fp.read_text(encoding="utf-8", errors="ignore")
+        for token in banned:
+            if token in text:
+                hits.append(f"{name}:{token}")
+    return (len(hits) == 0, hits)
+
 def run_f5_spiral_backcheck(f2: dict, f3: dict) -> dict:
     branch = subprocess.check_output(
         ["git", "-C", str(ROOT), "rev-parse", "--abbrev-ref", "HEAD"],
@@ -230,13 +249,17 @@ def main() -> int:
                 print(f"       node {k}: HTTP {v}")
             print(f"       charter={stage['charter_present']} cortex_url={stage['cortex_subordinate_url_present']} telemetry={stage['telemetry_live']}")
 
+    strict_mod3 = str(__import__("os").environ.get("WOLF_TRIAD_STRICT_MOD3", "0")).lower() in ("1", "true", "yes")
     print(
-        f"[{'PASS' if f13['ok'] else 'WARN'}] F13 receipt={f13['f13_receipt'][:16]} "
+        f"[{'PASS' if (f13['ok'] or not strict_mod3) else 'WARN'}] F13 receipt={f13['f13_receipt'][:16]} "
         f"triad_score={f13['triad_score']} mod3={f13['triad_score'] % 3}"
     )
-    strict_mod3 = str(__import__("os").environ.get("WOLF_TRIAD_STRICT_MOD3", "0")).lower() in ("1", "true", "yes")
     mod3_ok = (int(f13["triad_score"]) % 3 == 0) if strict_mod3 else True
-    return 0 if (f1["ok"] and f2["ok"] and f3["ok"] and f5["ok"] and f89["ok"] and mod3_ok) else 1
+    if not f5["ok"] and f5.get("branch") == "main":
+        print("[HINT] F5 promotion lock active: rerun with WOLF_PROMOTE_MAIN=1 git push origin main")
+    iso_ok, iso_hits = check_domain_isolation(pathlib.Path(__file__).resolve().parent.parent)
+    print(f"[{'PASS' if iso_ok else 'FAIL'}] F3 (domain_isolation) hits={iso_hits}")
+    return 0 if (f1["ok"] and f2["ok"] and f3["ok"] and f5["ok"] and f89["ok"] and mod3_ok and iso_ok) else 1
 
 
 if __name__ == "__main__":

@@ -1020,8 +1020,6 @@
         <button id="radio-btn" class="pill-btn" type="button" aria-pressed="false" onclick="toggleRadio()">
           <span id="radio-label">Chaos FM: Standby</span>
         </button>
-        <a class="pill-btn" style="text-decoration:none;border-color:#38bdf8;color:#bae6fd;" data-render-mode="math-projection" href="./apps/sky_sentinel/index.html">Sky Observatory ↗</a>
-        <a class="pill-btn" style="text-decoration:none;border-color:#b59038;color:#f3d78a;" href="./memorial.html">Memorial Hall</a>
         <button id="jester-switch-btn" class="pill-btn jester-portal" type="button" onclick="toggleJesterQuick()">
           Dark Jester Studios ↗
         </button>
@@ -1252,6 +1250,7 @@
           <p style="font-size: 12.5px; color: var(--text-muted);">West Georgia Operations (Acworth &bull; Villa Rica &bull; Douglasville &bull; Carrollton)</p>
         </div>
         <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+          <a class="action-btn amber" style="text-decoration: none;" href="tel:6787480033">Call 678-748-0033</a>
           <a class="action-btn amber" style="text-decoration: none;" href="tel:6787480033">Call 678-748-0033</a>
           <button class="action-btn secondary" type="button" onclick="openBayModal(0, 'dispatch')">Request Quote / Inquiry</button>
         </div>
@@ -1779,7 +1778,6 @@
       box.innerHTML = `
         <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
           <strong style="color:#fca5a5;font-family:'Share Tech Mono',monospace;">EMERGENCY RESPONDER ICE SUMMARY</strong>
-          <button class="pill-btn" type="button" onclick="window.print()">Print</button>
         </div>
         <div class="ice-responder-grid">
           <div class="ice-kv"><strong>Patient</strong><span>${escapeHtml(data.name || "Not listed")}</span></div>
@@ -1934,7 +1932,6 @@
             </div>
             <div style="margin-top:10px; display:flex; gap:8px; flex-wrap:wrap;">
               <button class="action-btn amber" type="submit">Format Inquiry &amp; Copy</button>
-              <a class="action-btn secondary" style="text-decoration:none;" href="tel:6787480033">Call 678-748-0033</a>
             </div>
           </form>
           <div id="inquiry-preview"></div>
@@ -1965,7 +1962,6 @@
           <pre style="white-space:pre-wrap; font-family:inherit; margin-top:6px; color:#cbd5e1;">${escapeHtml(summary)}</pre>
           <div style="margin-top:8px; display:flex; gap:8px; flex-wrap:wrap;">
             <a class="res-link call" href="sms:6787480033?&body=${smsBody}">Send via Text (678-748-0033)</a>
-            <a class="res-link" href="tel:6787480033">Call Now</a>
           </div>
         </div>
       `;
