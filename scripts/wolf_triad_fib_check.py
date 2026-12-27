@@ -27,6 +27,11 @@ NODE_ENDPOINTS = [
     ("wolf_nexus_hub", "http://127.0.0.1:8090/openapi.json"),
     ("cerberus_health", "http://127.0.0.1:8097/health"),
     ("wolf_sky_receiver", "http://127.0.0.1:8099/health"),
+    ("bay_alpha_compute", "http://127.0.0.1:8091/health"),
+    ("bay_bravo_logistics", "http://127.0.0.1:8092/health"),
+    ("bay_charlie_telemetry", "http://127.0.0.1:8093/health"),
+    ("bay_delta_mesh", "http://127.0.0.1:8094/health"),
+    ("bay_echo_media", "http://127.0.0.1:8095/health"),
     ("wolf_director", "http://127.0.0.1:8787/"),
 ]
 
@@ -35,7 +40,7 @@ def sha256_str(data: str) -> str:
     return hashlib.sha256(data.encode("utf-8")).hexdigest()
 
 
-def probe_http(url: str, timeout: float = 2.0) -> int:
+def probe_http(url: str, timeout: float = 0.4) -> int:
     req = urllib.request.Request(url, method="GET")
     try:
         with urllib.request.urlopen(req, timeout=timeout) as resp:
