@@ -182,6 +182,7 @@
 <script src="./assets/wolf_portal_bridge.js"></script>
 <script>
 (function(){
+  const CORTEX_URL = "https://script.google.com/macros/s/AKfycbzIiMBnzJbD0S6zpOvLe55BzzBGY7Kt4i_ITtxi1ak33Qf9oBbKN_aqaw-bKJAXHzPzpg/exec";
   const gateEl = document.getElementById("wolf-driver-gate");
   const btn = document.getElementById("drv_checkin_btn");
   const msg = document.getElementById("drv_status_msg");
@@ -193,8 +194,48 @@
     }
   }
 
+  async function pushToCortex(records) {
+    const payload = {
+      app_id: "STEEL_DADDIES_LOGISTICS",
+      hemisphere: "RIGHT",
+      mode: "INTERACTIVE",
+      tab: "DRIVER_HEARTBEATS",
+      records: records
+    };
+    const res = await fetch(CORTEX_URL, {
+      method: "POST",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify(payload)
+    });
+    if (!res.ok) throw new Error("HTTP " + res.status);
+    return await res.json();
+  }
+
+  async function flushQueue() {
+    const q = JSON.parse(localStorage.getItem(QKEY) || "[]");
+    if (!q.length || !navigator.onLine) return;
+    try {
+      const out = await pushToCortex(q);
+      if (out && out.ok) {
+        localStorage.setItem(QKEY, "[]");
+        if (msg) {
+          msg.textContent = "Cortex synced (" + q.length + " record(s) committed to MASTER_02)";
+          msg.style.color = "#4ade80";
+        }
+      }
+    } catch (err) {
+      if (msg) {
+        msg.textContent = "Offline queue held (" + q.length + " pending) — auto-retry on reconnect";
+        msg.style.color = "#f5c518";
+      }
+    }
+  }
+
+  window.addEventListener("online", flushQueue);
+  flushQueue();
+
   if (btn) {
-    btn.addEventListener("click", () => {
+    btn.addEventListener("click", async () => {
       const loadId = (document.getElementById("drv_load_id").value || "").trim() || ("SD-" + Math.floor(1000 + Math.random() * 9000));
       const corridor = document.getElementById("drv_corridor").value;
       const dvir = document.getElementById("drv_dvir").value;
@@ -202,18 +243,24 @@
       const packet = {
         ts_epoch_ms: Date.now(),
         load_id: loadId,
-        corridor,
+        corridor: corridor,
         dvir_status: dvir,
         stop_count: stops,
-        scope: stops > 1 || corridor !== "NW-GA" ? "NATIONWIDE_MULTI_STOP" : "REGIONAL_DISPATCH"
+        scope: stops > 1 || corridor !== "NW-GA" ? "NATIONWIDE_MULTI_STOP" : "REGIONAL_DISPATCH",
+        status: dvir === "GROUNDED" ? "GROUNDED_ALERT" : "PORTAL_CHECKIN"
       };
       const q = JSON.parse(localStorage.getItem(QKEY) || "[]");
       q.push(packet);
       localStorage.setItem(QKEY, JSON.stringify(q));
-      msg.textContent = dvir === "GROUNDED"
-        ? "GROUNDED ALERT queued (" + loadId + ") — call 678-748-0033 immediately"
-        : "Logged " + loadId + " [" + corridor + " / " + dvir + "] — queue depth: " + q.length;
-      msg.style.color = dvir === "GROUNDED" ? "#f87171" : "#4ade80";
+
+      if (dvir === "GROUNDED") {
+        msg.textContent = "GROUNDED ALERT queued (" + loadId + ") — call 678-748-0033 immediately";
+        msg.style.color = "#f87171";
+      } else {
+        msg.textContent = "Transmitting " + loadId + " to Node Brain...";
+        msg.style.color = "#94a3b8";
+      }
+      await flushQueue();
     });
   }
 })();
