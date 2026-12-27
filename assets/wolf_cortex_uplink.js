@@ -1,5 +1,5 @@
 (function () {
-  const CORTEX_URL = "https://script.google.com/macros/s/AKfycbzIiMBnzJbD0S6zpOvLe55BzzBGY7Kt4i_ITtxi1ak33Qf9oBbKN_aqaw-bKJAXHzPzpg/exec";
+  const CORTEX_URL = "/api/cortex";
   const QKEY = "WOLF_PORTAL_CORTEX_QUEUE";
 
   async function postPacket(tab, records) {
