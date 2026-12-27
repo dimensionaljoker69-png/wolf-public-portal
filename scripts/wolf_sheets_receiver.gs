@@ -4,14 +4,20 @@ const ALLOWED_TABS = [
   "SPINE_RECEIPTS",
   "TELEMETRY_GATE",
   "BUSINESS_PACKETS",
-  "NOTES_AND_FIX_WALL"
+  "NOTES_AND_FIX_WALL",
+  "ACTIVE_DISPATCH",
+  "DRIVER_HEARTBEATS",
+  "DVIR_BOL_LOGS"
 ];
 
 const TAB_SCHEMAS = {
   SPINE_RECEIPTS: ["ts_epoch_ms", "branch", "head_sha", "spine_add_sha12", "ledger_digest", "bundle_digest_sha256"],
   TELEMETRY_GATE: ["ts_epoch_ms", "status", "source", "quorum_state", "uplink_allowed", "notes"],
   BUSINESS_PACKETS: ["ts_epoch_ms", "division", "packet_id", "status", "digest", "notes"],
-  NOTES_AND_FIX_WALL: ["ts_epoch_ms", "category", "finding", "suggested_fix", "status"]
+  NOTES_AND_FIX_WALL: ["ts_epoch_ms", "category", "finding", "suggested_fix", "status"],
+  ACTIVE_DISPATCH: ["ts_epoch_ms", "load_id", "corridor", "sector", "origin", "destination", "stops_json", "driver_id", "status", "notes"],
+  DRIVER_HEARTBEATS: ["ts_epoch_ms", "driver_id", "load_id", "lat", "lng", "corridor", "hos_state", "qr_jti", "status"],
+  DVIR_BOL_LOGS: ["ts_epoch_ms", "load_id", "driver_id", "record_type", "dvir_status", "bol_ref", "photo_digest", "notes"]
 };
 
 function safeEquals(a, b) {

@@ -143,6 +143,82 @@
   <script src="/assets/wolf-feedback.js" defer></script>
 <script src="/assets/wolf_portal_bridge.js"></script>
 
+
+<section class="card" id="wolf-driver-portal-section" style="margin:1.25rem 0;border:1px solid #2f6f52;background:#0b110e;border-radius:10px;padding:1rem;">
+  <details id="wolf-driver-details">
+    <summary style="cursor:pointer;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:var(--hazard, #f5c518);">
+      Driver Portal &amp; Worldwide Telemetry Check-In (QR-Gated)
+    </summary>
+    <div id="wolf-driver-gate" style="margin-top:0.85rem;">
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin-bottom:10px;">
+        <label style="font-size:0.8rem;">Load ID
+          <input id="drv_load_id" type="text" placeholder="SD-US-XXXX" style="width:100%;margin-top:4px;padding:8px;background:#080c0a;color:#e6f4ea;border:1px solid #2b3a4a;border-radius:6px;">
+        </label>
+        <label style="font-size:0.8rem;">Corridor
+          <select id="drv_corridor" style="width:100%;margin-top:4px;padding:8px;background:#080c0a;color:#e6f4ea;border:1px solid #2b3a4a;border-radius:6px;">
+            <option value="NW-GA">NW-GA (Regional)</option>
+            <option value="US-NATIONWIDE">US-NATIONWIDE (Multi-Stop)</option>
+            <option value="WORLDWIDE">WORLDWIDE (Global)</option>
+          </select>
+        </label>
+        <label style="font-size:0.8rem;">DVIR Safety Status
+          <select id="drv_dvir" style="width:100%;margin-top:4px;padding:8px;background:#080c0a;color:#e6f4ea;border:1px solid #2b3a4a;border-radius:6px;">
+            <option value="PASS">PASS — Road Ready</option>
+            <option value="MINOR_NOTE">MINOR NOTE — Log Defect</option>
+            <option value="GROUNDED">GROUNDED — Critical Hold</option>
+          </select>
+        </label>
+        <label style="font-size:0.8rem;">Stops Count
+          <input id="drv_stops" type="number" min="1" value="1" style="width:100%;margin-top:4px;padding:8px;background:#080c0a;color:#e6f4ea;border:1px solid #2b3a4a;border-radius:6px;">
+        </label>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+        <button type="button" id="drv_checkin_btn" class="btn btn-primary" style="padding:8px 14px;">Log Heartbeat / DVIR</button>
+        <span id="drv_status_msg" style="font-family:monospace;font-size:0.8rem;color:#94a3b8;">Ready (offline store-and-forward active)</span>
+      </div>
+    </div>
+  </details>
+</section>
+<script src="./assets/wolf_portal_bridge.js"></script>
+<script>
+(function(){
+  const gateEl = document.getElementById("wolf-driver-gate");
+  const btn = document.getElementById("drv_checkin_btn");
+  const msg = document.getElementById("drv_status_msg");
+  const QKEY = "WOLF_DRIVER_OFFLINE_QUEUE";
+
+  if (gateEl && window.hasValidQrGateParams && window.enforceQrGateLock) {
+    if (window.location.search.includes("qr_lock=1")) {
+      window.enforceQrGateLock(gateEl, "driver");
+    }
+  }
+
+  if (btn) {
+    btn.addEventListener("click", () => {
+      const loadId = (document.getElementById("drv_load_id").value || "").trim() || ("SD-" + Math.floor(1000 + Math.random() * 9000));
+      const corridor = document.getElementById("drv_corridor").value;
+      const dvir = document.getElementById("drv_dvir").value;
+      const stops = Number(document.getElementById("drv_stops").value || 1);
+      const packet = {
+        ts_epoch_ms: Date.now(),
+        load_id: loadId,
+        corridor,
+        dvir_status: dvir,
+        stop_count: stops,
+        scope: stops > 1 || corridor !== "NW-GA" ? "NATIONWIDE_MULTI_STOP" : "REGIONAL_DISPATCH"
+      };
+      const q = JSON.parse(localStorage.getItem(QKEY) || "[]");
+      q.push(packet);
+      localStorage.setItem(QKEY, JSON.stringify(q));
+      msg.textContent = dvir === "GROUNDED"
+        ? "GROUNDED ALERT queued (" + loadId + ") — call 678-748-0033 immediately"
+        : "Logged " + loadId + " [" + corridor + " / " + dvir + "] — queue depth: " + q.length;
+      msg.style.color = dvir === "GROUNDED" ? "#f87171" : "#4ade80";
+    });
+  }
+})();
+</script>
+
 <div id="wolf-dispatch-board"></div>
 <script src="assets/wolf_reactive_dispatch.js" defer></script>
   <div id="wolf-chime-pay-mount"></div>
