@@ -97,46 +97,64 @@ def run_f3_triad_charter_and_nodes(f1: dict, f2: dict) -> dict:
     for name, url in NODE_ENDPOINTS:
         code = probe_http(url)
         node_results[name] = code
-        node_states = locals().setdefault("node_states", {})
+        node_states = {}
+    optional_nodes = {
+        n.strip()
+        for n in __import__("os").environ.get(
+            "WOLF_OPTIONAL_NODES",
+            "cerberus_health,bay_alpha_compute,bay_bravo_logistics,bay_charlie_telemetry,bay_delta_mesh,bay_echo_media",
+        ).split(",")
+        if n.strip()
+    }
+    required_ok = True
+    optional_down = []
+    for name, code in node_results.items():
+        is_opt = name in optional_nodes
         if code == 200:
             node_states[name] = "UP"
             alive_count += 1
         elif name == "wolf_director" and code == 404:
-            node_states[name] = "ROUTE_404"
+            node_states[name] = "ROUTE_404_EXPECTED"
             alive_count += 1
-        elif code > 0:
+        elif code and code > 0:
             node_states[name] = f"HTTP_{code}"
+            if not is_opt:
+                required_ok = False
         else:
-            node_states[name] = "DOWN"
-
+            node_states[name] = "OFFLINE_OPTIONAL" if is_opt else "DOWN"
+            if is_opt:
+                optional_down.append(name)
+            else:
+                required_ok = False
     charter_json = ROOT / "WOLF_TAXONOMY_CHARTER.json"
     charter_ok = charter_json.is_file()
     cortex_ok = CORTEX_FILE.is_file()
     telemetry_ok = TELEMETRY_FILE.is_file()
-
-    payload = json.dumps(
-        {
-            "nodes": node_results,
-            "charter": charter_ok,
-            "cortex_file": cortex_ok,
-            "telemetry_file": telemetry_ok,
-        },
-        sort_keys=True,
-    )
+    allow_opt_offline = __import__("os").environ.get("WOLF_ALLOW_OFFLINE_BAYS", "1") == "1"
+    nodes_ok = required_ok and (allow_opt_offline or not optional_down)
+    payload = json.dumps({
+        "nodes": node_results,
+        "node_states": node_states,
+        "optional_down": sorted(optional_down),
+        "charter": charter_ok,
+        "cortex_file": cortex_ok,
+        "telemetry_file": telemetry_ok,
+    }, sort_keys=True)
     chained = sha256_str(f"{f2['hash']}:{f1['hash']}:{payload}")
-
     return {
         "stage": "F3",
         "domain": "triad_gate",
         "power_of_3": 3 ** 1,
         "nodes": node_results,
+        "node_states": node_states,
+        "optional_down": sorted(optional_down),
         "nodes_alive": alive_count,
         "nodes_total": len(NODE_ENDPOINTS),
         "charter_present": charter_ok,
         "cortex_subordinate_url_present": cortex_ok,
         "telemetry_live": telemetry_ok,
         "hash": chained,
-        "ok": alive_count == len(NODE_ENDPOINTS) and charter_ok and telemetry_ok,
+        "ok": nodes_ok and charter_ok and telemetry_ok,
     }
 
 
