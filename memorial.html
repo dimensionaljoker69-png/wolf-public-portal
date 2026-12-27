@@ -294,6 +294,14 @@
   @media (max-width: 640px) {
     .gb-form { grid-template-columns: 1fr; }
   }
+
+/* Organic Tree & Badge Styling */
+.physical-tree-svg { display: block; width: 100%; height: auto; max-height: 1200px; }
+.tree-node:hover rect { fill: #44301d !important; stroke: #ffea88 !important; stroke-width: 3px !important; transition: all 0.2s ease; }
+.tree-node rect { transition: all 0.2s ease; }
+.tree-node.highlighted rect { stroke: #ffea88 !important; stroke-width: 4px !important; fill: #543a21 !important; filter: drop-shadow(0 0 12px #ffea88) !important; }
+.tree-ribbon { pointer-events: none; }
+
 </style>
 </head>
 <body>
@@ -315,9 +323,517 @@
 <main>
   <h2 class="section-title">Four-Generation Family Tree</h2>
   <p class="tree-hint">Tap any family member on the tree to highlight their bloodline and jump straight to their tribute plaque.</p>
-  <div class="tree-wrap">
-    <svg id="familyTreeSvg" viewBox="0 0 980 470" aria-label="Four-Generation Shaffer-Cox and Shaffer Family Tree"></svg>
-  </div>
+  <div class="tree-wrap" style="position: relative; overflow: auto; background: radial-gradient(circle at center, #18231c 0%, #0d1410 100%); border: 3px solid #3c2f1e; border-radius: 16px; box-shadow: inset 0 0 40px rgba(0,0,0,0.8), 0 8px 24px rgba(0,0,0,0.6); padding: 10px; margin-bottom: 30px;">
+    <div style="position: absolute; top: 15px; left: 15px; z-index: 10; display: flex; gap: 8px;">
+        <button onclick="zoomTree(1.2)" class="filter-btn" style="padding: 6px 12px; font-size: 14px; background: #261b10; border: 1px solid #d49a3b;">➕ Zoom In</button>
+        <button onclick="zoomTree(0.8)" class="filter-btn" style="padding: 6px 12px; font-size: 14px; background: #261b10; border: 1px solid #d49a3b;">➖ Zoom Out</button>
+        <button onclick="resetTree()" class="filter-btn" style="padding: 6px 12px; font-size: 14px; background: #261b10; border: 1px solid #d49a3b;">🔄 Reset</button>
+    </div>
+    <div style="position: absolute; top: 15px; right: 15px; z-index: 10; background: rgba(14,24,18,0.85); border: 1px solid #4da66a; border-radius: 8px; padding: 6px 12px; font-size: 11px; font-family: sans-serif; display: flex; gap: 12px;">
+        <span style="color: #ffd27f;">⭐ Eternal Flame (Passed)</span>
+        <span style="color: #96c963;">🔥 Living Torch (Active)</span>
+        <span style="color: #90b898;">🌱 Extended Branch</span>
+    </div>
+    <div id="treeContainer" style="transform-origin: center center; transition: transform 0.2s ease; overflow: visible;">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 1200" class="physical-tree-svg" id="treeOfLifeSvg">
+<defs>
+    <radialGradient id="sun-glow" cx="50%" cy="40%" r="60%">
+        <stop offset="0%" stop-color="#fff5cc" stop-opacity="0.3"/>
+        <stop offset="50%" stop-color="#ffd27f" stop-opacity="0.1"/>
+        <stop offset="100%" stop-color="#121815" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="root-glow" cx="50%" cy="95%" r="35%">
+        <stop offset="0%" stop-color="#3d2c18" stop-opacity="0.4"/>
+        <stop offset="100%" stop-color="#0a120c" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="trunk-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+        <stop offset="0%" stop-color="#2a1b10"/>
+        <stop offset="25%" stop-color="#3b2716"/>
+        <stop offset="50%" stop-color="#543820"/>
+        <stop offset="75%" stop-color="#3b2716"/>
+        <stop offset="100%" stop-color="#22150c"/>
+    </linearGradient>
+    <linearGradient id="branch-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%" stop-color="#543820"/>
+        <stop offset="100%" stop-color="#2a1b10"/>
+    </linearGradient>
+    <filter id="badge-glow-eternal" x="-30%" y="-30%" width="160%" height="160%">
+        <feGaussianBlur stdDeviation="6" result="blur" />
+        <feComposite in="SourceGraphic" in2="blur" operator="over" />
+    </filter>
+    <filter id="badge-glow-living" x="-30%" y="-30%" width="160%" height="160%">
+        <feGaussianBlur stdDeviation="4" result="blur" />
+        <feComposite in="SourceGraphic" in2="blur" operator="over" />
+    </filter>
+</defs>
+<circle cx="700" cy="550" r="650" fill="url(#sun-glow)"/>
+<ellipse cx="700" cy="1150" rx="600" ry="120" fill="url(#root-glow)"/>
+<g class="foliage-background" opacity="0.35">
+<circle cx="400" cy="200" r="180" fill="#163821" filter="blur(20px)"/>
+<circle cx="1000" cy="200" r="180" fill="#163821" filter="blur(20px)"/>
+<circle cx="250" cy="320" r="160" fill="#163821" filter="blur(20px)"/>
+<circle cx="1150" cy="320" r="160" fill="#163821" filter="blur(20px)"/>
+<circle cx="550" cy="140" r="200" fill="#163821" filter="blur(20px)"/>
+<circle cx="850" cy="140" r="200" fill="#163821" filter="blur(20px)"/>
+<circle cx="700" cy="110" r="220" fill="#163821" filter="blur(20px)"/>
+<circle cx="150" cy="420" r="140" fill="#163821" filter="blur(20px)"/>
+<circle cx="1250" cy="420" r="140" fill="#163821" filter="blur(20px)"/>
+</g>
+<g class="tree-roots" stroke="url(#trunk-grad)" stroke-linecap="round" fill="none">
+<path d="M 700 950 C 650 1020, 520 1060, 400 1090 C 320 1110, 220 1130, 120 1140" stroke-width="28"/>
+<path d="M 700 950 C 650 1020, 520 1060, 400 1090 C 320 1110, 220 1130, 120 1140" stroke="#130b06" stroke-width="14.0" opacity="0.6"/>
+<path d="M 710 950 C 760 1020, 880 1060, 1000 1090 C 1080 1110, 1180 1130, 1280 1140" stroke-width="28"/>
+<path d="M 710 950 C 760 1020, 880 1060, 1000 1090 C 1080 1110, 1180 1130, 1280 1140" stroke="#130b06" stroke-width="14.0" opacity="0.6"/>
+<path d="M 680 940 C 620 1010, 460 1040, 320 1060 C 240 1075, 150 1090, 60 1100" stroke-width="18"/>
+<path d="M 680 940 C 620 1010, 460 1040, 320 1060 C 240 1075, 150 1090, 60 1100" stroke="#130b06" stroke-width="9.0" opacity="0.6"/>
+<path d="M 730 940 C 790 1010, 950 1040, 1080 1060 C 1160 1075, 1250 1090, 1340 1100" stroke-width="18"/>
+<path d="M 730 940 C 790 1010, 950 1040, 1080 1060 C 1160 1075, 1250 1090, 1340 1100" stroke="#130b06" stroke-width="9.0" opacity="0.6"/>
+<path d="M 690 960 C 660 1030, 580 1080, 500 1110 C 440 1130, 360 1150, 280 1160" stroke-width="20"/>
+<path d="M 690 960 C 660 1030, 580 1080, 500 1110 C 440 1130, 360 1150, 280 1160" stroke="#130b06" stroke-width="10.0" opacity="0.6"/>
+<path d="M 710 960 C 740 1030, 820 1080, 900 1110 C 960 1130, 1040 1150, 1120 1160" stroke-width="20"/>
+<path d="M 710 960 C 740 1030, 820 1080, 900 1110 C 960 1130, 1040 1150, 1120 1160" stroke="#130b06" stroke-width="10.0" opacity="0.6"/>
+<path d="M 700 950 C 700 1030, 680 1090, 650 1150 C 630 1180, 590 1200, 520 1210" stroke-width="16"/>
+<path d="M 700 950 C 700 1030, 680 1090, 650 1150 C 630 1180, 590 1200, 520 1210" stroke="#130b06" stroke-width="8.0" opacity="0.6"/>
+<path d="M 710 950 C 710 1030, 730 1090, 760 1150 C 780 1180, 820 1200, 890 1210" stroke-width="16"/>
+<path d="M 710 950 C 710 1030, 730 1090, 760 1150 C 780 1180, 820 1200, 890 1210" stroke="#130b06" stroke-width="8.0" opacity="0.6"/>
+</g>
+<g class="tree-trunk-canopy">
+<path d="M 620 950 C 610 820, 590 750, 540 680 C 480 590, 350 510, 260 480 C 180 450, 120 440, 60 450 M 780 950 C 790 820, 810 750, 860 680 C 920 590, 1050 510, 1140 480 C 1220 450, 1280 440, 1340 450 L 1340 470 C 1270 460, 1200 480, 1120 520 C 1020 560, 900 640, 840 730 C 800 800, 780 870, 790 950 Z" fill="url(#trunk-grad)"/>
+<path d="M 660 950 C 655 830, 640 720, 600 630 C 560 550, 480 480, 380 440 C 280 400, 180 390, 100 400" stroke="#422916" stroke-width="12" fill="none" opacity="0.8"/>
+<path d="M 740 950 C 745 830, 760 720, 800 630 C 840 550, 920 480, 1020 440 C 1120 400, 1220 390, 1300 400" stroke="#422916" stroke-width="12" fill="none" opacity="0.8"/>
+<path d="M 700 950 C 695 850, 680 730, 660 620 C 650 540, 660 450, 670 340 C 680 250, 640 180, 550 140" stroke="url(#trunk-grad)" stroke-width="45" fill="none"/>
+<path d="M 705 950 C 710 850, 725 730, 745 620 C 755 540, 750 450, 735 340 C 720 250, 760 180, 850 140" stroke="url(#trunk-grad)" stroke-width="45" fill="none"/>
+</g>
+<path d="M 530 670 C 420 630, 320 550, 240 520" stroke="url(#branch-grad)" stroke-width="30" stroke-linecap="round" fill="none"/>
+<path d="M 530 670 C 420 630, 320 550, 240 520" stroke="#1c1007" stroke-width="12.0" stroke-linecap="round" fill="none" opacity="0.7"/>
+<path d="M 870 670 C 980 630, 1080 550, 1160 520" stroke="url(#branch-grad)" stroke-width="30" stroke-linecap="round" fill="none"/>
+<path d="M 870 670 C 980 630, 1080 550, 1160 520" stroke="#1c1007" stroke-width="12.0" stroke-linecap="round" fill="none" opacity="0.7"/>
+<path d="M 660 480 C 560 440, 460 360, 380 320" stroke="url(#branch-grad)" stroke-width="25" stroke-linecap="round" fill="none"/>
+<path d="M 660 480 C 560 440, 460 360, 380 320" stroke="#1c1007" stroke-width="10.0" stroke-linecap="round" fill="none" opacity="0.7"/>
+<path d="M 740 480 C 840 440, 940 360, 1020 320" stroke="url(#branch-grad)" stroke-width="25" stroke-linecap="round" fill="none"/>
+<path d="M 740 480 C 840 440, 940 360, 1020 320" stroke="#1c1007" stroke-width="10.0" stroke-linecap="round" fill="none" opacity="0.7"/>
+<path d="M 670 330 C 640 240, 580 180, 460 140" stroke="url(#branch-grad)" stroke-width="20" stroke-linecap="round" fill="none"/>
+<path d="M 670 330 C 640 240, 580 180, 460 140" stroke="#1c1007" stroke-width="8.0" stroke-linecap="round" fill="none" opacity="0.7"/>
+<path d="M 730 330 C 760 240, 820 180, 940 140" stroke="url(#branch-grad)" stroke-width="20" stroke-linecap="round" fill="none"/>
+<path d="M 730 330 C 760 240, 820 180, 940 140" stroke="#1c1007" stroke-width="8.0" stroke-linecap="round" fill="none" opacity="0.7"/>
+<path d="M 690 300 C 690 200, 710 140, 700 80" stroke="url(#branch-grad)" stroke-width="22" stroke-linecap="round" fill="none"/>
+<path d="M 690 300 C 690 200, 710 140, 700 80" stroke="#1c1007" stroke-width="8.8" stroke-linecap="round" fill="none" opacity="0.7"/>
+<g class="lantern" transform="translate(260,590)">
+            <line x1="0" y1="-30" x2="0" y2="0" stroke="#332211" stroke-width="3"/>
+            <circle cx="0" cy="0" r="4" fill="#664422"/>
+            <circle cx="0" cy="15" r="18" fill="#ffcc44" opacity="0.3" filter="url(#badge-glow-living)"/>
+            <path d="M -10 0 L 10 0 L 12 6 L -12 6 Z" fill="#2a1a0c"/>
+            <path d="M -12 6 L 12 6 L 8 26 L -8 26 Z" fill="#ffb833" stroke="#2a1a0c" stroke-width="2" opacity="0.9"/>
+            <path d="M -8 26 L 8 26 L 5 32 L -5 32 Z" fill="#2a1a0c"/>
+            <circle cx="0" cy="16" r="6" fill="#ffea88"/>
+        </g>
+<g class="lantern" transform="translate(1140,590)">
+            <line x1="0" y1="-30" x2="0" y2="0" stroke="#332211" stroke-width="3"/>
+            <circle cx="0" cy="0" r="4" fill="#664422"/>
+            <circle cx="0" cy="15" r="18" fill="#ffcc44" opacity="0.3" filter="url(#badge-glow-living)"/>
+            <path d="M -10 0 L 10 0 L 12 6 L -12 6 Z" fill="#2a1a0c"/>
+            <path d="M -12 6 L 12 6 L 8 26 L -8 26 Z" fill="#ffb833" stroke="#2a1a0c" stroke-width="2" opacity="0.9"/>
+            <path d="M -8 26 L 8 26 L 5 32 L -5 32 Z" fill="#2a1a0c"/>
+            <circle cx="0" cy="16" r="6" fill="#ffea88"/>
+        </g>
+<g class="lantern" transform="translate(450,410)">
+            <line x1="0" y1="-30" x2="0" y2="0" stroke="#332211" stroke-width="3"/>
+            <circle cx="0" cy="0" r="4" fill="#664422"/>
+            <circle cx="0" cy="15" r="18" fill="#ffcc44" opacity="0.3" filter="url(#badge-glow-living)"/>
+            <path d="M -10 0 L 10 0 L 12 6 L -12 6 Z" fill="#2a1a0c"/>
+            <path d="M -12 6 L 12 6 L 8 26 L -8 26 Z" fill="#ffb833" stroke="#2a1a0c" stroke-width="2" opacity="0.9"/>
+            <path d="M -8 26 L 8 26 L 5 32 L -5 32 Z" fill="#2a1a0c"/>
+            <circle cx="0" cy="16" r="6" fill="#ffea88"/>
+        </g>
+<g class="lantern" transform="translate(950,410)">
+            <line x1="0" y1="-30" x2="0" y2="0" stroke="#332211" stroke-width="3"/>
+            <circle cx="0" cy="0" r="4" fill="#664422"/>
+            <circle cx="0" cy="15" r="18" fill="#ffcc44" opacity="0.3" filter="url(#badge-glow-living)"/>
+            <path d="M -10 0 L 10 0 L 12 6 L -12 6 Z" fill="#2a1a0c"/>
+            <path d="M -12 6 L 12 6 L 8 26 L -8 26 Z" fill="#ffb833" stroke="#2a1a0c" stroke-width="2" opacity="0.9"/>
+            <path d="M -8 26 L 8 26 L 5 32 L -5 32 Z" fill="#2a1a0c"/>
+            <circle cx="0" cy="16" r="6" fill="#ffea88"/>
+        </g>
+<g class="lantern" transform="translate(630,230)">
+            <line x1="0" y1="-30" x2="0" y2="0" stroke="#332211" stroke-width="3"/>
+            <circle cx="0" cy="0" r="4" fill="#664422"/>
+            <circle cx="0" cy="15" r="18" fill="#ffcc44" opacity="0.3" filter="url(#badge-glow-living)"/>
+            <path d="M -10 0 L 10 0 L 12 6 L -12 6 Z" fill="#2a1a0c"/>
+            <path d="M -12 6 L 12 6 L 8 26 L -8 26 Z" fill="#ffb833" stroke="#2a1a0c" stroke-width="2" opacity="0.9"/>
+            <path d="M -8 26 L 8 26 L 5 32 L -5 32 Z" fill="#2a1a0c"/>
+            <circle cx="0" cy="16" r="6" fill="#ffea88"/>
+        </g>
+<g class="lantern" transform="translate(770,230)">
+            <line x1="0" y1="-30" x2="0" y2="0" stroke="#332211" stroke-width="3"/>
+            <circle cx="0" cy="0" r="4" fill="#664422"/>
+            <circle cx="0" cy="15" r="18" fill="#ffcc44" opacity="0.3" filter="url(#badge-glow-living)"/>
+            <path d="M -10 0 L 10 0 L 12 6 L -12 6 Z" fill="#2a1a0c"/>
+            <path d="M -12 6 L 12 6 L 8 26 L -8 26 Z" fill="#ffb833" stroke="#2a1a0c" stroke-width="2" opacity="0.9"/>
+            <path d="M -8 26 L 8 26 L 5 32 L -5 32 Z" fill="#2a1a0c"/>
+            <circle cx="0" cy="16" r="6" fill="#ffea88"/>
+        </g>
+<g class="tree-vine-links" stroke="#2d4022" stroke-width="2" stroke-dasharray="1 1" opacity="0.6">
+<path d="M 250 1020 Q 280 970, 560 800" fill="none"/>
+<path d="M 430 1030 Q 460 980, 560 800" fill="none"/>
+<path d="M 200 1115 Q 230 1065, 560 800" fill="none"/>
+<path d="M 700 1035 Q 670 985, 840 800" fill="none"/>
+<path d="M 890 1035 Q 860 985, 840 800" fill="none"/>
+<path d="M 1070 1030 Q 1040 980, 840 800" fill="none"/>
+<path d="M 1230 1060 Q 1200 1010, 840 800" fill="none"/>
+<path d="M 560 800 C 510 700, 450 600, 450 530" fill="none" stroke="#3b2716" stroke-width="3"/>
+<path d="M 560 800 C 600 680, 630 550, 630 470" fill="none" stroke="#3b2716" stroke-width="3"/>
+<path d="M 840 800 C 800 680, 770 550, 770 470" fill="none" stroke="#3b2716" stroke-width="3"/>
+<path d="M 840 800 C 890 700, 950 600, 950 530" fill="none" stroke="#3b2716" stroke-width="3"/>
+</g>
+<g class="tree-node badge-standard" id="node-gen1-paternal-gf" data-id="gen1-paternal-gf" data-name="Shaffer Grandfather" transform="translate(183,995)" style="cursor: pointer;">
+            <rect x="0" y="0" width="135" height="50" rx="12" fill="#231a10" stroke="#d49a3b" stroke-width="2.5"  />
+            <rect x="3" y="3" width="129" height="44" rx="9" fill="none" stroke="#d49a3b" stroke-width="1" opacity="0.4" />
+<text x="67" y="20" text-anchor="middle" fill="#ffeed1" font-family="Georgia, serif" font-size="10" font-weight="bold">Shaffer Grandfather</text>
+            <text x="67" y="35" text-anchor="middle" fill="#d49a3b" font-family="sans-serif" font-size="8" font-weight="600">⭐ Paternal Root</text>
+            <text x="67" y="44" text-anchor="middle" fill="#8ca08c" font-family="sans-serif" font-size="7" letter-spacing="1">GEN I</text>
+</g>
+<g class="tree-node badge-standard" id="node-gen1-paternal-gm" data-id="gen1-paternal-gm" data-name="Shaffer Grandmother" transform="translate(363,1005)" style="cursor: pointer;">
+            <rect x="0" y="0" width="135" height="50" rx="12" fill="#231a10" stroke="#d49a3b" stroke-width="2.5"  />
+            <rect x="3" y="3" width="129" height="44" rx="9" fill="none" stroke="#d49a3b" stroke-width="1" opacity="0.4" />
+<text x="67" y="20" text-anchor="middle" fill="#ffeed1" font-family="Georgia, serif" font-size="10" font-weight="bold">Shaffer Grandmother</text>
+            <text x="67" y="35" text-anchor="middle" fill="#d49a3b" font-family="sans-serif" font-size="8" font-weight="600">⭐ Paternal Root</text>
+            <text x="67" y="44" text-anchor="middle" fill="#8ca08c" font-family="sans-serif" font-size="7" letter-spacing="1">GEN I</text>
+</g>
+<g class="tree-node badge-standard" id="node-gen1-perham" data-id="gen1-perham" data-name="Minnie A. Perham" transform="translate(133,1090)" style="cursor: pointer;">
+            <rect x="0" y="0" width="135" height="50" rx="12" fill="#231a10" stroke="#d49a3b" stroke-width="2.5"  />
+            <rect x="3" y="3" width="129" height="44" rx="9" fill="none" stroke="#d49a3b" stroke-width="1" opacity="0.4" />
+<text x="67" y="20" text-anchor="middle" fill="#ffeed1" font-family="Georgia, serif" font-size="10" font-weight="bold">Minnie A. Perham</text>
+            <text x="67" y="35" text-anchor="middle" fill="#d49a3b" font-family="sans-serif" font-size="8" font-weight="600">⭐ Paternal Ancestor</text>
+            <text x="67" y="44" text-anchor="middle" fill="#8ca08c" font-family="sans-serif" font-size="7" letter-spacing="1">GEN I</text>
+</g>
+<g class="tree-node badge-standard" id="node-gen1-maternal-gf" data-id="gen1-maternal-gf" data-name="Grady Bryant Cox" transform="translate(633,1010)" style="cursor: pointer;">
+            <rect x="0" y="0" width="135" height="50" rx="12" fill="#231a10" stroke="#d49a3b" stroke-width="2.5"  />
+            <rect x="3" y="3" width="129" height="44" rx="9" fill="none" stroke="#d49a3b" stroke-width="1" opacity="0.4" />
+<text x="67" y="20" text-anchor="middle" fill="#ffeed1" font-family="Georgia, serif" font-size="10" font-weight="bold">Grady Bryant Cox</text>
+            <text x="67" y="35" text-anchor="middle" fill="#d49a3b" font-family="sans-serif" font-size="8" font-weight="600">⭐ Maternal Grandfather</text>
+            <text x="67" y="44" text-anchor="middle" fill="#8ca08c" font-family="sans-serif" font-size="7" letter-spacing="1">GEN I</text>
+</g>
+<g class="tree-node badge-standard" id="node-gen1-maternal-gm" data-id="gen1-maternal-gm" data-name="Wilma Pearl Cox (née Thrasher)" transform="translate(823,1010)" style="cursor: pointer;">
+            <rect x="0" y="0" width="135" height="50" rx="12" fill="#231a10" stroke="#d49a3b" stroke-width="2.5"  />
+            <rect x="3" y="3" width="129" height="44" rx="9" fill="none" stroke="#d49a3b" stroke-width="1" opacity="0.4" />
+<text x="67" y="20" text-anchor="middle" fill="#ffeed1" font-family="Georgia, serif" font-size="10" font-weight="bold">Wilma Pearl Cox (née Thrasher)</text>
+            <text x="67" y="35" text-anchor="middle" fill="#d49a3b" font-family="sans-serif" font-size="8" font-weight="600">⭐ Maternal Grandmother</text>
+            <text x="67" y="44" text-anchor="middle" fill="#8ca08c" font-family="sans-serif" font-size="7" letter-spacing="1">GEN I</text>
+</g>
+<g class="tree-node badge-standard" id="node-gen1-frazee-dd" data-id="gen1-frazee-dd" data-name="Delbert Donald Frazee" transform="translate(1003,1005)" style="cursor: pointer;">
+            <rect x="0" y="0" width="135" height="50" rx="12" fill="#231a10" stroke="#d49a3b" stroke-width="2.5"  />
+            <rect x="3" y="3" width="129" height="44" rx="9" fill="none" stroke="#d49a3b" stroke-width="1" opacity="0.4" />
+<text x="67" y="20" text-anchor="middle" fill="#ffeed1" font-family="Georgia, serif" font-size="10" font-weight="bold">Delbert Donald Frazee</text>
+            <text x="67" y="35" text-anchor="middle" fill="#d49a3b" font-family="sans-serif" font-size="8" font-weight="600">⭐ Maternal Ancestor</text>
+            <text x="67" y="44" text-anchor="middle" fill="#8ca08c" font-family="sans-serif" font-size="7" letter-spacing="1">GEN I</text>
+</g>
+<g class="tree-node badge-standard" id="node-gen1-frazee-en" data-id="gen1-frazee-en" data-name="Edith Nell Smith Frazee" transform="translate(1163,1035)" style="cursor: pointer;">
+            <rect x="0" y="0" width="135" height="50" rx="12" fill="#231a10" stroke="#d49a3b" stroke-width="2.5"  />
+            <rect x="3" y="3" width="129" height="44" rx="9" fill="none" stroke="#d49a3b" stroke-width="1" opacity="0.4" />
+<text x="67" y="20" text-anchor="middle" fill="#ffeed1" font-family="Georgia, serif" font-size="10" font-weight="bold">Edith Nell Smith Frazee</text>
+            <text x="67" y="35" text-anchor="middle" fill="#d49a3b" font-family="sans-serif" font-size="8" font-weight="600">⭐ Maternal Ancestor</text>
+            <text x="67" y="44" text-anchor="middle" fill="#8ca08c" font-family="sans-serif" font-size="7" letter-spacing="1">GEN I</text>
+</g>
+<g class="tree-node badge-standard" id="node-gen1-frazee-donna" data-id="gen1-frazee-donna" data-name="Donna Frazee" transform="translate(1083,1100)" style="cursor: pointer;">
+            <rect x="0" y="0" width="135" height="50" rx="12" fill="#231a10" stroke="#d49a3b" stroke-width="2.5"  />
+            <rect x="3" y="3" width="129" height="44" rx="9" fill="none" stroke="#d49a3b" stroke-width="1" opacity="0.4" />
+<text x="67" y="20" text-anchor="middle" fill="#ffeed1" font-family="Georgia, serif" font-size="10" font-weight="bold">Donna Frazee</text>
+            <text x="67" y="35" text-anchor="middle" fill="#d49a3b" font-family="sans-serif" font-size="8" font-weight="600">⭐ Maternal Ancestor</text>
+            <text x="67" y="44" text-anchor="middle" fill="#8ca08c" font-family="sans-serif" font-size="7" letter-spacing="1">GEN I</text>
+</g>
+<g class="tree-node badge-pillar" id="node-gen2-father" data-id="gen2-father" data-name="Richard Lowell Shaffer" transform="translate(473,763)" style="cursor: pointer;">
+            <rect x="0" y="0" width="175" height="75" rx="12" fill="#3a2818" stroke="#e5a93c" stroke-width="2.5" filter="url(#badge-glow-eternal)" />
+            <rect x="3" y="3" width="169" height="69" rx="9" fill="none" stroke="#e5a93c" stroke-width="1" opacity="0.4" />
+<text x="87" y="24" text-anchor="middle" fill="#ffeed1" font-family="Georgia, serif" font-size="12" font-weight="bold">Richard Lowell Shaffer</text>
+            <text x="87" y="42" text-anchor="middle" fill="#e5a93c" font-family="sans-serif" font-size="9" font-weight="600">⭐ Father & Patriarch</text>
+            <text x="87" y="56" text-anchor="middle" fill="#a8bda8" font-family="sans-serif" font-size="8" letter-spacing="1">GEN II</text>
+</g>
+<g class="tree-node badge-pillar" id="node-gen2-mother" data-id="gen2-mother" data-name="Melissa Shaffer" transform="translate(753,763)" style="cursor: pointer;">
+            <rect x="0" y="0" width="175" height="75" rx="12" fill="#2d3522" stroke="#84b553" stroke-width="2.5" filter="url(#badge-glow-living)" />
+            <rect x="3" y="3" width="169" height="69" rx="9" fill="none" stroke="#84b553" stroke-width="1" opacity="0.4" />
+<text x="87" y="24" text-anchor="middle" fill="#ffeed1" font-family="Georgia, serif" font-size="12" font-weight="bold">Melissa Shaffer</text>
+            <text x="87" y="42" text-anchor="middle" fill="#84b553" font-family="sans-serif" font-size="9" font-weight="600">🔥 Mother & Heart</text>
+            <text x="87" y="56" text-anchor="middle" fill="#a8bda8" font-family="sans-serif" font-size="8" letter-spacing="1">GEN II</text>
+</g>
+<g class="tree-node badge-core" id="node-gen3-self" data-id="gen3-self" data-name="Anandaji Shaffer" transform="translate(375,498)" style="cursor: pointer;">
+            <rect x="0" y="0" width="150" height="65" rx="12" fill="#232e18" stroke="#96c963" stroke-width="2.5" filter="url(#badge-glow-living)" />
+            <rect x="3" y="3" width="144" height="59" rx="9" fill="none" stroke="#96c963" stroke-width="1" opacity="0.4" />
+<text x="75" y="24" text-anchor="middle" fill="#ffeed1" font-family="Georgia, serif" font-size="12" font-weight="bold">Anandaji Shaffer</text>
+            <text x="75" y="42" text-anchor="middle" fill="#96c963" font-family="sans-serif" font-size="9" font-weight="600">🔥 Self / Father / Architect</text>
+            <text x="75" y="56" text-anchor="middle" fill="#a8bda8" font-family="sans-serif" font-size="8" letter-spacing="1">GEN III</text>
+</g>
+<g class="tree-node badge-core" id="node-gen3-wife" data-id="gen3-wife" data-name="Christine L. 'Christi' Shaffer" transform="translate(555,438)" style="cursor: pointer;">
+            <rect x="0" y="0" width="150" height="65" rx="12" fill="#3a2614" stroke="#ffcf66" stroke-width="2.5" filter="url(#badge-glow-eternal)" />
+            <rect x="3" y="3" width="144" height="59" rx="9" fill="none" stroke="#ffcf66" stroke-width="1" opacity="0.4" />
+<text x="75" y="24" text-anchor="middle" fill="#ffeed1" font-family="Georgia, serif" font-size="12" font-weight="bold">Christine L. 'Christi' Shaffer</text>
+            <text x="75" y="42" text-anchor="middle" fill="#ffcf66" font-family="sans-serif" font-size="9" font-weight="600">⭐ Beloved Wife & Mother</text>
+            <text x="75" y="56" text-anchor="middle" fill="#a8bda8" font-family="sans-serif" font-size="8" letter-spacing="1">GEN III</text>
+</g>
+<g class="tree-node badge-standard" id="node-gen3-brother" data-id="gen3-brother" data-name="Ian Shaffer" transform="translate(703,445)" style="cursor: pointer;">
+            <rect x="0" y="0" width="135" height="50" rx="12" fill="#1a2415" stroke="#6b9643" stroke-width="2.5"  />
+            <rect x="3" y="3" width="129" height="44" rx="9" fill="none" stroke="#6b9643" stroke-width="1" opacity="0.4" />
+<text x="67" y="20" text-anchor="middle" fill="#ffeed1" font-family="Georgia, serif" font-size="10" font-weight="bold">Ian Shaffer</text>
+            <text x="67" y="35" text-anchor="middle" fill="#6b9643" font-family="sans-serif" font-size="8" font-weight="600">🔥 Brother</text>
+            <text x="67" y="44" text-anchor="middle" fill="#8ca08c" font-family="sans-serif" font-size="7" letter-spacing="1">GEN III</text>
+</g>
+<g class="tree-node badge-standard" id="node-gen3-leila" data-id="gen3-leila" data-name="Leila Revis" transform="translate(883,505)" style="cursor: pointer;">
+            <rect x="0" y="0" width="135" height="50" rx="12" fill="#1a2415" stroke="#6b9643" stroke-width="2.5"  />
+            <rect x="3" y="3" width="129" height="44" rx="9" fill="none" stroke="#6b9643" stroke-width="1" opacity="0.4" />
+<text x="67" y="20" text-anchor="middle" fill="#ffeed1" font-family="Georgia, serif" font-size="10" font-weight="bold">Leila Revis</text>
+            <text x="67" y="35" text-anchor="middle" fill="#6b9643" font-family="sans-serif" font-size="8" font-weight="600">🔥 Mother of Aila & Ethan</text>
+            <text x="67" y="44" text-anchor="middle" fill="#8ca08c" font-family="sans-serif" font-size="7" letter-spacing="1">GEN III</text>
+</g>
+<g class="tree-node badge-standard" id="node-gen3-mandy" data-id="gen3-mandy" data-name="Mandy Hardy" transform="translate(193,445)" style="cursor: pointer;">
+            <rect x="0" y="0" width="135" height="50" rx="12" fill="#1a2415" stroke="#6b9643" stroke-width="2.5"  />
+            <rect x="3" y="3" width="129" height="44" rx="9" fill="none" stroke="#6b9643" stroke-width="1" opacity="0.4" />
+<text x="67" y="20" text-anchor="middle" fill="#ffeed1" font-family="Georgia, serif" font-size="10" font-weight="bold">Mandy Hardy</text>
+            <text x="67" y="35" text-anchor="middle" fill="#6b9643" font-family="sans-serif" font-size="8" font-weight="600">🔥 Extended Family</text>
+            <text x="67" y="44" text-anchor="middle" fill="#8ca08c" font-family="sans-serif" font-size="7" letter-spacing="1">GEN III</text>
+</g>
+<g class="tree-node badge-standard" id="node-gen3-dwight" data-id="gen3-dwight" data-name="Dwight Hardy" transform="translate(83,465)" style="cursor: pointer;">
+            <rect x="0" y="0" width="135" height="50" rx="12" fill="#1a2415" stroke="#6b9643" stroke-width="2.5"  />
+            <rect x="3" y="3" width="129" height="44" rx="9" fill="none" stroke="#6b9643" stroke-width="1" opacity="0.4" />
+<text x="67" y="20" text-anchor="middle" fill="#ffeed1" font-family="Georgia, serif" font-size="10" font-weight="bold">Dwight Hardy</text>
+            <text x="67" y="35" text-anchor="middle" fill="#6b9643" font-family="sans-serif" font-size="8" font-weight="600">🔥 Extended Family</text>
+            <text x="67" y="44" text-anchor="middle" fill="#8ca08c" font-family="sans-serif" font-size="7" letter-spacing="1">GEN III</text>
+</g>
+<g class="tree-node badge-standard" id="node-gen3-barbara" data-id="gen3-barbara" data-name="Barbara Vasser" transform="translate(53,545)" style="cursor: pointer;">
+            <rect x="0" y="0" width="135" height="50" rx="12" fill="#1a2415" stroke="#6b9643" stroke-width="2.5"  />
+            <rect x="3" y="3" width="129" height="44" rx="9" fill="none" stroke="#6b9643" stroke-width="1" opacity="0.4" />
+<text x="67" y="20" text-anchor="middle" fill="#ffeed1" font-family="Georgia, serif" font-size="10" font-weight="bold">Barbara Vasser</text>
+            <text x="67" y="35" text-anchor="middle" fill="#6b9643" font-family="sans-serif" font-size="8" font-weight="600">🔥 Extended Family</text>
+            <text x="67" y="44" text-anchor="middle" fill="#8ca08c" font-family="sans-serif" font-size="7" letter-spacing="1">GEN III</text>
+</g>
+<g class="tree-node badge-standard" id="node-gen3-paige" data-id="gen3-paige" data-name="Paige Vasser" transform="translate(113,615)" style="cursor: pointer;">
+            <rect x="0" y="0" width="135" height="50" rx="12" fill="#1a2415" stroke="#6b9643" stroke-width="2.5"  />
+            <rect x="3" y="3" width="129" height="44" rx="9" fill="none" stroke="#6b9643" stroke-width="1" opacity="0.4" />
+<text x="67" y="20" text-anchor="middle" fill="#ffeed1" font-family="Georgia, serif" font-size="10" font-weight="bold">Paige Vasser</text>
+            <text x="67" y="35" text-anchor="middle" fill="#6b9643" font-family="sans-serif" font-size="8" font-weight="600">🔥 Extended Family</text>
+            <text x="67" y="44" text-anchor="middle" fill="#8ca08c" font-family="sans-serif" font-size="7" letter-spacing="1">GEN III</text>
+</g>
+<g class="tree-node badge-standard" id="node-gen3-brianna" data-id="gen3-brianna" data-name="Brianna Vasser" transform="translate(203,595)" style="cursor: pointer;">
+            <rect x="0" y="0" width="135" height="50" rx="12" fill="#1a2415" stroke="#6b9643" stroke-width="2.5"  />
+            <rect x="3" y="3" width="129" height="44" rx="9" fill="none" stroke="#6b9643" stroke-width="1" opacity="0.4" />
+<text x="67" y="20" text-anchor="middle" fill="#ffeed1" font-family="Georgia, serif" font-size="10" font-weight="bold">Brianna Vasser</text>
+            <text x="67" y="35" text-anchor="middle" fill="#6b9643" font-family="sans-serif" font-size="8" font-weight="600">🔥 Extended Family</text>
+            <text x="67" y="44" text-anchor="middle" fill="#8ca08c" font-family="sans-serif" font-size="7" letter-spacing="1">GEN III</text>
+</g>
+<g class="tree-node badge-standard" id="node-gen3-jordan" data-id="gen3-jordan" data-name="Jordan" transform="translate(263,525)" style="cursor: pointer;">
+            <rect x="0" y="0" width="135" height="50" rx="12" fill="#1a2415" stroke="#6b9643" stroke-width="2.5"  />
+            <rect x="3" y="3" width="129" height="44" rx="9" fill="none" stroke="#6b9643" stroke-width="1" opacity="0.4" />
+<text x="67" y="20" text-anchor="middle" fill="#ffeed1" font-family="Georgia, serif" font-size="10" font-weight="bold">Jordan</text>
+            <text x="67" y="35" text-anchor="middle" fill="#6b9643" font-family="sans-serif" font-size="8" font-weight="600">🔥 Extended Family</text>
+            <text x="67" y="44" text-anchor="middle" fill="#8ca08c" font-family="sans-serif" font-size="7" letter-spacing="1">GEN III</text>
+</g>
+<g class="tree-node badge-standard" id="node-gen3-frazee-deb" data-id="gen3-frazee-deb" data-name="Deborah Lanell Frazee Trapp (Doll)" transform="translate(1183,525)" style="cursor: pointer;">
+            <rect x="0" y="0" width="135" height="50" rx="12" fill="#231a10" stroke="#d49a3b" stroke-width="2.5"  />
+            <rect x="3" y="3" width="129" height="44" rx="9" fill="none" stroke="#d49a3b" stroke-width="1" opacity="0.4" />
+<text x="67" y="20" text-anchor="middle" fill="#ffeed1" font-family="Georgia, serif" font-size="10" font-weight="bold">Deborah Lanell Frazee Trapp (Doll)</text>
+            <text x="67" y="35" text-anchor="middle" fill="#d49a3b" font-family="sans-serif" font-size="8" font-weight="600">⭐ Extended Ancestor</text>
+            <text x="67" y="44" text-anchor="middle" fill="#8ca08c" font-family="sans-serif" font-size="7" letter-spacing="1">GEN III</text>
+</g>
+<g class="tree-node badge-standard" id="node-gen3-frazee-don" data-id="gen3-frazee-don" data-name="Donald Frazee" transform="translate(1013,445)" style="cursor: pointer;">
+            <rect x="0" y="0" width="135" height="50" rx="12" fill="#1a2415" stroke="#6b9643" stroke-width="2.5"  />
+            <rect x="3" y="3" width="129" height="44" rx="9" fill="none" stroke="#6b9643" stroke-width="1" opacity="0.4" />
+<text x="67" y="20" text-anchor="middle" fill="#ffeed1" font-family="Georgia, serif" font-size="10" font-weight="bold">Donald Frazee</text>
+            <text x="67" y="35" text-anchor="middle" fill="#6b9643" font-family="sans-serif" font-size="8" font-weight="600">🔥 Extended Family</text>
+            <text x="67" y="44" text-anchor="middle" fill="#8ca08c" font-family="sans-serif" font-size="7" letter-spacing="1">GEN III</text>
+</g>
+<g class="tree-node badge-standard" id="node-gen3-frazee-angela" data-id="gen3-frazee-angela" data-name="Angela Frazee" transform="translate(1113,455)" style="cursor: pointer;">
+            <rect x="0" y="0" width="135" height="50" rx="12" fill="#1a2415" stroke="#6b9643" stroke-width="2.5"  />
+            <rect x="3" y="3" width="129" height="44" rx="9" fill="none" stroke="#6b9643" stroke-width="1" opacity="0.4" />
+<text x="67" y="20" text-anchor="middle" fill="#ffeed1" font-family="Georgia, serif" font-size="10" font-weight="bold">Angela Frazee</text>
+            <text x="67" y="35" text-anchor="middle" fill="#6b9643" font-family="sans-serif" font-size="8" font-weight="600">🔥 Extended Family</text>
+            <text x="67" y="44" text-anchor="middle" fill="#8ca08c" font-family="sans-serif" font-size="7" letter-spacing="1">GEN III</text>
+</g>
+<g class="tree-node badge-standard" id="node-gen3-folsom-dawn" data-id="gen3-folsom-dawn" data-name="Dawn Folsom" transform="translate(1153,595)" style="cursor: pointer;">
+            <rect x="0" y="0" width="135" height="50" rx="12" fill="#1a2415" stroke="#6b9643" stroke-width="2.5"  />
+            <rect x="3" y="3" width="129" height="44" rx="9" fill="none" stroke="#6b9643" stroke-width="1" opacity="0.4" />
+<text x="67" y="20" text-anchor="middle" fill="#ffeed1" font-family="Georgia, serif" font-size="10" font-weight="bold">Dawn Folsom</text>
+            <text x="67" y="35" text-anchor="middle" fill="#6b9643" font-family="sans-serif" font-size="8" font-weight="600">🔥 Extended Family</text>
+            <text x="67" y="44" text-anchor="middle" fill="#8ca08c" font-family="sans-serif" font-size="7" letter-spacing="1">GEN III</text>
+</g>
+<g class="tree-node badge-standard" id="node-gen3-frazee-delanne" data-id="gen3-frazee-delanne" data-name="Delanne Frazee" transform="translate(1043,575)" style="cursor: pointer;">
+            <rect x="0" y="0" width="135" height="50" rx="12" fill="#1a2415" stroke="#6b9643" stroke-width="2.5"  />
+            <rect x="3" y="3" width="129" height="44" rx="9" fill="none" stroke="#6b9643" stroke-width="1" opacity="0.4" />
+<text x="67" y="20" text-anchor="middle" fill="#ffeed1" font-family="Georgia, serif" font-size="10" font-weight="bold">Delanne Frazee</text>
+            <text x="67" y="35" text-anchor="middle" fill="#6b9643" font-family="sans-serif" font-size="8" font-weight="600">🔥 Extended Family</text>
+            <text x="67" y="44" text-anchor="middle" fill="#8ca08c" font-family="sans-serif" font-size="7" letter-spacing="1">GEN III</text>
+</g>
+<g class="tree-node badge-core" id="node-gen4-hoshkay" data-id="gen4-hoshkay" data-name="Hoshkay Lowell Shaffer" transform="translate(345,178)" style="cursor: pointer;">
+            <rect x="0" y="0" width="150" height="65" rx="12" fill="#3a2614" stroke="#ffcf66" stroke-width="2.5" filter="url(#badge-glow-eternal)" />
+            <rect x="3" y="3" width="144" height="59" rx="9" fill="none" stroke="#ffcf66" stroke-width="1" opacity="0.4" />
+<text x="75" y="24" text-anchor="middle" fill="#ffeed1" font-family="Georgia, serif" font-size="12" font-weight="bold">Hoshkay Lowell Shaffer</text>
+            <text x="75" y="42" text-anchor="middle" fill="#ffcf66" font-family="sans-serif" font-size="9" font-weight="600">⭐ Firstborn Son • #weare6</text>
+            <text x="75" y="56" text-anchor="middle" fill="#a8bda8" font-family="sans-serif" font-size="8" letter-spacing="1">GEN IV</text>
+</g>
+<g class="tree-node badge-standard" id="node-gen4-huemito" data-id="gen4-huemito" data-name="Huemito" transform="translate(473,135)" style="cursor: pointer;">
+            <rect x="0" y="0" width="135" height="50" rx="12" fill="#1a2415" stroke="#6b9643" stroke-width="2.5"  />
+            <rect x="3" y="3" width="129" height="44" rx="9" fill="none" stroke="#6b9643" stroke-width="1" opacity="0.4" />
+<text x="67" y="20" text-anchor="middle" fill="#ffeed1" font-family="Georgia, serif" font-size="10" font-weight="bold">Huemito</text>
+            <text x="67" y="35" text-anchor="middle" fill="#6b9643" font-family="sans-serif" font-size="8" font-weight="600">🔥 Son</text>
+            <text x="67" y="44" text-anchor="middle" fill="#8ca08c" font-family="sans-serif" font-size="7" letter-spacing="1">GEN IV</text>
+</g>
+<g class="tree-node badge-standard" id="node-gen4-kaedyn" data-id="gen4-kaedyn" data-name="Kaedyn" transform="translate(543,85)" style="cursor: pointer;">
+            <rect x="0" y="0" width="135" height="50" rx="12" fill="#1a2415" stroke="#6b9643" stroke-width="2.5"  />
+            <rect x="3" y="3" width="129" height="44" rx="9" fill="none" stroke="#6b9643" stroke-width="1" opacity="0.4" />
+<text x="67" y="20" text-anchor="middle" fill="#ffeed1" font-family="Georgia, serif" font-size="10" font-weight="bold">Kaedyn</text>
+            <text x="67" y="35" text-anchor="middle" fill="#6b9643" font-family="sans-serif" font-size="8" font-weight="600">🔥 Son</text>
+            <text x="67" y="44" text-anchor="middle" fill="#8ca08c" font-family="sans-serif" font-size="7" letter-spacing="1">GEN IV</text>
+</g>
+<g class="tree-node badge-standard" id="node-gen4-kyler" data-id="gen4-kyler" data-name="Kyler" transform="translate(723,85)" style="cursor: pointer;">
+            <rect x="0" y="0" width="135" height="50" rx="12" fill="#1a2415" stroke="#6b9643" stroke-width="2.5"  />
+            <rect x="3" y="3" width="129" height="44" rx="9" fill="none" stroke="#6b9643" stroke-width="1" opacity="0.4" />
+<text x="67" y="20" text-anchor="middle" fill="#ffeed1" font-family="Georgia, serif" font-size="10" font-weight="bold">Kyler</text>
+            <text x="67" y="35" text-anchor="middle" fill="#6b9643" font-family="sans-serif" font-size="8" font-weight="600">🔥 Son</text>
+            <text x="67" y="44" text-anchor="middle" fill="#8ca08c" font-family="sans-serif" font-size="7" letter-spacing="1">GEN IV</text>
+</g>
+<g class="tree-node badge-standard" id="node-gen4-hendrix" data-id="gen4-hendrix" data-name="Hendrix" transform="translate(793,135)" style="cursor: pointer;">
+            <rect x="0" y="0" width="135" height="50" rx="12" fill="#1a2415" stroke="#6b9643" stroke-width="2.5"  />
+            <rect x="3" y="3" width="129" height="44" rx="9" fill="none" stroke="#6b9643" stroke-width="1" opacity="0.4" />
+<text x="67" y="20" text-anchor="middle" fill="#ffeed1" font-family="Georgia, serif" font-size="10" font-weight="bold">Hendrix</text>
+            <text x="67" y="35" text-anchor="middle" fill="#6b9643" font-family="sans-serif" font-size="8" font-weight="600">🔥 Son</text>
+            <text x="67" y="44" text-anchor="middle" fill="#8ca08c" font-family="sans-serif" font-size="7" letter-spacing="1">GEN IV</text>
+</g>
+<g class="tree-node badge-standard" id="node-gen4-aila" data-id="gen4-aila" data-name="Aila Shaffer-Cox" transform="translate(913,185)" style="cursor: pointer;">
+            <rect x="0" y="0" width="135" height="50" rx="12" fill="#1a2415" stroke="#6b9643" stroke-width="2.5"  />
+            <rect x="3" y="3" width="129" height="44" rx="9" fill="none" stroke="#6b9643" stroke-width="1" opacity="0.4" />
+<text x="67" y="20" text-anchor="middle" fill="#ffeed1" font-family="Georgia, serif" font-size="10" font-weight="bold">Aila Shaffer-Cox</text>
+            <text x="67" y="35" text-anchor="middle" fill="#6b9643" font-family="sans-serif" font-size="8" font-weight="600">🔥 Niece</text>
+            <text x="67" y="44" text-anchor="middle" fill="#8ca08c" font-family="sans-serif" font-size="7" letter-spacing="1">GEN IV</text>
+</g>
+<g class="tree-node badge-standard" id="node-gen4-ethan" data-id="gen4-ethan" data-name="Ethan Shaffer-Cox" transform="translate(1023,225)" style="cursor: pointer;">
+            <rect x="0" y="0" width="135" height="50" rx="12" fill="#1a2415" stroke="#6b9643" stroke-width="2.5"  />
+            <rect x="3" y="3" width="129" height="44" rx="9" fill="none" stroke="#6b9643" stroke-width="1" opacity="0.4" />
+<text x="67" y="20" text-anchor="middle" fill="#ffeed1" font-family="Georgia, serif" font-size="10" font-weight="bold">Ethan Shaffer-Cox</text>
+            <text x="67" y="35" text-anchor="middle" fill="#6b9643" font-family="sans-serif" font-size="8" font-weight="600">🔥 Nephew</text>
+            <text x="67" y="44" text-anchor="middle" fill="#8ca08c" font-family="sans-serif" font-size="7" letter-spacing="1">GEN IV</text>
+</g>
+<g class="tree-node badge-standard" id="node-gen4-destiny-cox" data-id="gen4-destiny-cox" data-name="Destiny Cox" transform="translate(1133,185)" style="cursor: pointer;">
+            <rect x="0" y="0" width="135" height="50" rx="12" fill="#1a2415" stroke="#6b9643" stroke-width="2.5"  />
+            <rect x="3" y="3" width="129" height="44" rx="9" fill="none" stroke="#6b9643" stroke-width="1" opacity="0.4" />
+<text x="67" y="20" text-anchor="middle" fill="#ffeed1" font-family="Georgia, serif" font-size="10" font-weight="bold">Destiny Cox</text>
+            <text x="67" y="35" text-anchor="middle" fill="#6b9643" font-family="sans-serif" font-size="8" font-weight="600">🔥 Extended Family</text>
+            <text x="67" y="44" text-anchor="middle" fill="#8ca08c" font-family="sans-serif" font-size="7" letter-spacing="1">GEN IV</text>
+</g>
+<g class="tree-node badge-standard" id="node-gen4-kris-cox" data-id="gen4-kris-cox" data-name="Kris Cox" transform="translate(1073,135)" style="cursor: pointer;">
+            <rect x="0" y="0" width="135" height="50" rx="12" fill="#1a2415" stroke="#6b9643" stroke-width="2.5"  />
+            <rect x="3" y="3" width="129" height="44" rx="9" fill="none" stroke="#6b9643" stroke-width="1" opacity="0.4" />
+<text x="67" y="20" text-anchor="middle" fill="#ffeed1" font-family="Georgia, serif" font-size="10" font-weight="bold">Kris Cox</text>
+            <text x="67" y="35" text-anchor="middle" fill="#6b9643" font-family="sans-serif" font-size="8" font-weight="600">🔥 Extended Family</text>
+            <text x="67" y="44" text-anchor="middle" fill="#8ca08c" font-family="sans-serif" font-size="7" letter-spacing="1">GEN IV</text>
+</g>
+<g class="tree-node badge-standard" id="node-gen4-angelique" data-id="gen4-angelique" data-name="Angelique Doll" transform="translate(93,225)" style="cursor: pointer;">
+            <rect x="0" y="0" width="135" height="50" rx="12" fill="#1a2415" stroke="#6b9643" stroke-width="2.5"  />
+            <rect x="3" y="3" width="129" height="44" rx="9" fill="none" stroke="#6b9643" stroke-width="1" opacity="0.4" />
+<text x="67" y="20" text-anchor="middle" fill="#ffeed1" font-family="Georgia, serif" font-size="10" font-weight="bold">Angelique Doll</text>
+            <text x="67" y="35" text-anchor="middle" fill="#6b9643" font-family="sans-serif" font-size="8" font-weight="600">🔥 Extended Family</text>
+            <text x="67" y="44" text-anchor="middle" fill="#8ca08c" font-family="sans-serif" font-size="7" letter-spacing="1">GEN IV</text>
+</g>
+<g class="tree-node badge-standard" id="node-gen4-dj" data-id="gen4-dj" data-name="D.J. Doll" transform="translate(43,285)" style="cursor: pointer;">
+            <rect x="0" y="0" width="135" height="50" rx="12" fill="#1a2415" stroke="#6b9643" stroke-width="2.5"  />
+            <rect x="3" y="3" width="129" height="44" rx="9" fill="none" stroke="#6b9643" stroke-width="1" opacity="0.4" />
+<text x="67" y="20" text-anchor="middle" fill="#ffeed1" font-family="Georgia, serif" font-size="10" font-weight="bold">D.J. Doll</text>
+            <text x="67" y="35" text-anchor="middle" fill="#6b9643" font-family="sans-serif" font-size="8" font-weight="600">🔥 Extended Family</text>
+            <text x="67" y="44" text-anchor="middle" fill="#8ca08c" font-family="sans-serif" font-size="7" letter-spacing="1">GEN IV</text>
+</g>
+<g class="tree-node badge-standard" id="node-gen4-tj" data-id="gen4-tj" data-name="T.J. Doll" transform="translate(153,305)" style="cursor: pointer;">
+            <rect x="0" y="0" width="135" height="50" rx="12" fill="#1a2415" stroke="#6b9643" stroke-width="2.5"  />
+            <rect x="3" y="3" width="129" height="44" rx="9" fill="none" stroke="#6b9643" stroke-width="1" opacity="0.4" />
+<text x="67" y="20" text-anchor="middle" fill="#ffeed1" font-family="Georgia, serif" font-size="10" font-weight="bold">T.J. Doll</text>
+            <text x="67" y="35" text-anchor="middle" fill="#6b9643" font-family="sans-serif" font-size="8" font-weight="600">🔥 Extended Family</text>
+            <text x="67" y="44" text-anchor="middle" fill="#8ca08c" font-family="sans-serif" font-size="7" letter-spacing="1">GEN IV</text>
+</g>
+<g class="tree-node badge-standard" id="node-gen4-william" data-id="gen4-william" data-name="William Doll" transform="translate(213,255)" style="cursor: pointer;">
+            <rect x="0" y="0" width="135" height="50" rx="12" fill="#1a2415" stroke="#6b9643" stroke-width="2.5"  />
+            <rect x="3" y="3" width="129" height="44" rx="9" fill="none" stroke="#6b9643" stroke-width="1" opacity="0.4" />
+<text x="67" y="20" text-anchor="middle" fill="#ffeed1" font-family="Georgia, serif" font-size="10" font-weight="bold">William Doll</text>
+            <text x="67" y="35" text-anchor="middle" fill="#6b9643" font-family="sans-serif" font-size="8" font-weight="600">🔥 Extended Family</text>
+            <text x="67" y="44" text-anchor="middle" fill="#8ca08c" font-family="sans-serif" font-size="7" letter-spacing="1">GEN IV</text>
+</g>
+<g class="tree-node badge-standard" id="node-gen4-jessica" data-id="gen4-jessica" data-name="Jessica Doll" transform="translate(273,315)" style="cursor: pointer;">
+            <rect x="0" y="0" width="135" height="50" rx="12" fill="#1a2415" stroke="#6b9643" stroke-width="2.5"  />
+            <rect x="3" y="3" width="129" height="44" rx="9" fill="none" stroke="#6b9643" stroke-width="1" opacity="0.4" />
+<text x="67" y="20" text-anchor="middle" fill="#ffeed1" font-family="Georgia, serif" font-size="10" font-weight="bold">Jessica Doll</text>
+            <text x="67" y="35" text-anchor="middle" fill="#6b9643" font-family="sans-serif" font-size="8" font-weight="600">🔥 Extended Family</text>
+            <text x="67" y="44" text-anchor="middle" fill="#8ca08c" font-family="sans-serif" font-size="7" letter-spacing="1">GEN IV</text>
+</g>
+<g class="tree-node badge-standard" id="node-gen4-destiny-doll" data-id="gen4-destiny-doll" data-name="Destiny Doll" transform="translate(153,185)" style="cursor: pointer;">
+            <rect x="0" y="0" width="135" height="50" rx="12" fill="#1a2415" stroke="#6b9643" stroke-width="2.5"  />
+            <rect x="3" y="3" width="129" height="44" rx="9" fill="none" stroke="#6b9643" stroke-width="1" opacity="0.4" />
+<text x="67" y="20" text-anchor="middle" fill="#ffeed1" font-family="Georgia, serif" font-size="10" font-weight="bold">Destiny Doll</text>
+            <text x="67" y="35" text-anchor="middle" fill="#6b9643" font-family="sans-serif" font-size="8" font-weight="600">🔥 Extended Family</text>
+            <text x="67" y="44" text-anchor="middle" fill="#8ca08c" font-family="sans-serif" font-size="7" letter-spacing="1">GEN IV</text>
+</g>
+<g class="tree-node badge-standard" id="node-gen4-mack" data-id="gen4-mack" data-name="Mack Garland" transform="translate(863,295)" style="cursor: pointer;">
+            <rect x="0" y="0" width="135" height="50" rx="12" fill="#1a2415" stroke="#6b9643" stroke-width="2.5"  />
+            <rect x="3" y="3" width="129" height="44" rx="9" fill="none" stroke="#6b9643" stroke-width="1" opacity="0.4" />
+<text x="67" y="20" text-anchor="middle" fill="#ffeed1" font-family="Georgia, serif" font-size="10" font-weight="bold">Mack Garland</text>
+            <text x="67" y="35" text-anchor="middle" fill="#6b9643" font-family="sans-serif" font-size="8" font-weight="600">🔥 Extended Family</text>
+            <text x="67" y="44" text-anchor="middle" fill="#8ca08c" font-family="sans-serif" font-size="7" letter-spacing="1">GEN IV</text>
+</g>
+<g class="tree-node badge-standard" id="node-gen4-kathy" data-id="gen4-kathy" data-name="Kathy Garland" transform="translate(963,315)" style="cursor: pointer;">
+            <rect x="0" y="0" width="135" height="50" rx="12" fill="#1a2415" stroke="#6b9643" stroke-width="2.5"  />
+            <rect x="3" y="3" width="129" height="44" rx="9" fill="none" stroke="#6b9643" stroke-width="1" opacity="0.4" />
+<text x="67" y="20" text-anchor="middle" fill="#ffeed1" font-family="Georgia, serif" font-size="10" font-weight="bold">Kathy Garland</text>
+            <text x="67" y="35" text-anchor="middle" fill="#6b9643" font-family="sans-serif" font-size="8" font-weight="600">🔥 Extended Family</text>
+            <text x="67" y="44" text-anchor="middle" fill="#8ca08c" font-family="sans-serif" font-size="7" letter-spacing="1">GEN IV</text>
+</g>
+<g class="tree-node badge-tribute" id="node-trib-lame-duck" data-id="trib-lame-duck" data-name="Lame Duck" transform="translate(413,1140)" style="cursor: pointer;">
+            <rect x="0" y="0" width="75" height="30" rx="12" fill="#161b17" stroke="#526d56" stroke-width="2.5"  />
+            <rect x="3" y="3" width="69" height="24" rx="9" fill="none" stroke="#526d56" stroke-width="1" opacity="0.4" />
+<text x="37" y="20" text-anchor="middle" fill="#d0dfd4" font-family="sans-serif" font-size="10" font-weight="bold">Lame Duck</text>
+</g>
+<g class="tree-node badge-tribute" id="node-trib-ld" data-id="trib-ld" data-name="LD" transform="translate(488,1160)" style="cursor: pointer;">
+            <rect x="0" y="0" width="75" height="30" rx="12" fill="#161b17" stroke="#526d56" stroke-width="2.5"  />
+            <rect x="3" y="3" width="69" height="24" rx="9" fill="none" stroke="#526d56" stroke-width="1" opacity="0.4" />
+<text x="37" y="20" text-anchor="middle" fill="#d0dfd4" font-family="sans-serif" font-size="10" font-weight="bold">LD</text>
+</g>
+<g class="tree-node badge-tribute" id="node-trib-littled" data-id="trib-littled" data-name="little d" transform="translate(563,1165)" style="cursor: pointer;">
+            <rect x="0" y="0" width="75" height="30" rx="12" fill="#161b17" stroke="#526d56" stroke-width="2.5"  />
+            <rect x="3" y="3" width="69" height="24" rx="9" fill="none" stroke="#526d56" stroke-width="1" opacity="0.4" />
+<text x="37" y="20" text-anchor="middle" fill="#d0dfd4" font-family="sans-serif" font-size="10" font-weight="bold">little d</text>
+</g>
+<g class="tree-node badge-tribute" id="node-trib-og" data-id="trib-og" data-name="OG" transform="translate(638,1170)" style="cursor: pointer;">
+            <rect x="0" y="0" width="75" height="30" rx="12" fill="#161b17" stroke="#526d56" stroke-width="2.5"  />
+            <rect x="3" y="3" width="69" height="24" rx="9" fill="none" stroke="#526d56" stroke-width="1" opacity="0.4" />
+<text x="37" y="20" text-anchor="middle" fill="#d0dfd4" font-family="sans-serif" font-size="10" font-weight="bold">OG</text>
+</g>
+<g class="tree-node badge-tribute" id="node-trib-enigma" data-id="trib-enigma" data-name="Enigma" transform="translate(703,1170)" style="cursor: pointer;">
+            <rect x="0" y="0" width="75" height="30" rx="12" fill="#161b17" stroke="#526d56" stroke-width="2.5"  />
+            <rect x="3" y="3" width="69" height="24" rx="9" fill="none" stroke="#526d56" stroke-width="1" opacity="0.4" />
+<text x="37" y="20" text-anchor="middle" fill="#d0dfd4" font-family="sans-serif" font-size="10" font-weight="bold">Enigma</text>
+</g>
+<g class="tree-node badge-tribute" id="node-trib-mirror" data-id="trib-mirror" data-name="Mirror" transform="translate(773,1160)" style="cursor: pointer;">
+            <rect x="0" y="0" width="75" height="30" rx="12" fill="#161b17" stroke="#526d56" stroke-width="2.5"  />
+            <rect x="3" y="3" width="69" height="24" rx="9" fill="none" stroke="#526d56" stroke-width="1" opacity="0.4" />
+<text x="37" y="20" text-anchor="middle" fill="#d0dfd4" font-family="sans-serif" font-size="10" font-weight="bold">Mirror</text>
+</g>
+<g class="tree-node badge-tribute" id="node-trib-you" data-id="trib-you" data-name="You" transform="translate(848,1140)" style="cursor: pointer;">
+            <rect x="0" y="0" width="75" height="30" rx="12" fill="#161b17" stroke="#4da6ff" stroke-width="2.5"  />
+            <rect x="3" y="3" width="69" height="24" rx="9" fill="none" stroke="#4da6ff" stroke-width="1" opacity="0.4" />
+<text x="37" y="20" text-anchor="middle" fill="#d0dfd4" font-family="sans-serif" font-size="10" font-weight="bold">You</text>
+</g>
+<g class="tree-ribbon" transform="translate(700,1100)">
+            <path d="M -220 -14 L 220 -14 L 235 4 L 220 22 L -220 22 L -235 4 Z" fill="#241b12" stroke="#d49a3b" stroke-width="2"/>
+            <text x="0" y="8" text-anchor="middle" fill="#ffeed1" font-family="Georgia, serif" font-size="12" font-weight="bold" letter-spacing="2">GEN I • ROOTS & GRANDPARENTS (FOUNDATION)</text>
+        </g>
+<g class="tree-ribbon" transform="translate(700,875)">
+            <path d="M -220 -14 L 220 -14 L 235 4 L 220 22 L -220 22 L -235 4 Z" fill="#241b12" stroke="#ffd27f" stroke-width="2"/>
+            <text x="0" y="8" text-anchor="middle" fill="#ffeed1" font-family="Georgia, serif" font-size="12" font-weight="bold" letter-spacing="2">GEN II • PARENTS & PILLARS (THE TRUNK)</text>
+        </g>
+<g class="tree-ribbon" transform="translate(700,385)">
+            <path d="M -220 -14 L 220 -14 L 235 4 L 220 22 L -220 22 L -235 4 Z" fill="#241b12" stroke="#ffd27f" stroke-width="2"/>
+            <text x="0" y="8" text-anchor="middle" fill="#ffeed1" font-family="Georgia, serif" font-size="12" font-weight="bold" letter-spacing="2">GEN III • VANGUARD & MAIN BRANCHES</text>
+        </g>
+<g class="tree-ribbon" transform="translate(700,50)">
+            <path d="M -220 -14 L 220 -14 L 235 4 L 220 22 L -220 22 L -235 4 Z" fill="#241b12" stroke="#96c963" stroke-width="2"/>
+            <text x="0" y="8" text-anchor="middle" fill="#ffeed1" font-family="Georgia, serif" font-size="12" font-weight="bold" letter-spacing="2">GEN IV • THE SONS & NEXT GENERATION (CANOPY)</text>
+        </g>
+</svg>
+    </div>
+    <div id="treeTooltip" style="position: absolute; display: none; background: rgba(22,34,26,0.95); border: 2px solid #d49a3b; border-radius: 8px; padding: 10px 14px; color: #fff; font-family: sans-serif; font-size: 12px; max-width: 260px; pointer-events: none; z-index: 1000; box-shadow: 0 4px 12px rgba(0,0,0,0.6);"></div>
+</div>
 
   <h2 class="section-title">Living Torches &amp; Eternal Tributes</h2>
   <div class="filter-bar">
@@ -330,7 +846,7 @@
   <div class="hall-grid" id="hallGrid"></div>
 
   <div id="archiveSection" style="display:none;">
-    <h2 class="section-title">Shaffer-Doll GEDCOM Lineage Archive</h2>
+    <h2 class="section-title">SHAFFER LINEAGE & RECORDS ARCHIVE</h2>
     <div class="tree-wrap" id="archiveList"></div>
   </div>
 
@@ -351,7 +867,752 @@
 </footer>
 
 <script>
-const FAMILY_DATA = {"signature":"\ud83c\udf00\ud83e\uddec\ud83d\ude43\u262f\ufe0f\ud83e\udee0\ud83e\uddec\ud83c\udf00#I8A\ud83c\udf4e","updated_utc":"2026-12-25T10:25:00Z","hall_title":"W.O.L.F. Hall of Family Lineage & Eternal Flame","family_creed":"All life is paramount. Four generations of roots, living torches, and eternal stars.","members":[{"id":"paternal-grandfather","name":"Shaffer Grandfather","title":"Paternal Root \u2022 Shaffer Bloodline","relation":"Grandfather","generation":1,"gen_roman":"GEN I","status":"eternal","dates":"Paternal Roots","media":"","fallback_initials":"SG","motto":"Deep roots hold the ridge when the wind turns fierce.","tribute":"Patriarchal root of the Shaffer line whose endurance, work ethic, and spirit carry forward through his children and grandchildren.","parents":[]},{"id":"paternal-grandmother","name":"Shaffer Grandmother","title":"Paternal Root \u2022 Heart of the Old Line","relation":"Grandmother","generation":1,"gen_roman":"GEN I","status":"eternal","dates":"Paternal Roots","media":"","fallback_initials":"SM","motto":"Kindness and grit woven into every generation.","tribute":"Matriarchal anchor of the Shaffer branch, remembered with gratitude and honor in the Hall of Roots.","parents":[]},{"id":"grady-bryant-cox","name":"Grady Bryant Cox","title":"Maternal Grandfather - Cox Bloodline","relation":"Maternal Grandfather","generation":1,"gen_roman":"GEN I","status":"eternal","dates":"Maternal Roots","media":"","fallback_initials":"GBC","motto":"Steady hands and quiet devotion anchor the generations.","tribute":"Maternal grandfather and husband of Wilma Pearl Cox, honored with an Eternal Flame at the foundation of Melissa Shaffer's family line.","parents":[]},{"id":"wilma-pearl-cox","name":"Wilma Pearl Cox (n\u00e9e Thrasher)","title":"Maternal Grandmother - Thrasher-Cox Roots","relation":"Maternal Grandmother","generation":1,"gen_roman":"GEN I","status":"eternal","dates":"Maternal Roots","media":"","fallback_initials":"WPC","motto":"Love and grace carried from one generation to the next.","tribute":"Maternal grandmother (n\u00e9e Thrasher) and wife of Grady Bryant Cox, honored with an Eternal Flame as the guiding heart of Melissa Shaffer's line.","parents":[]},{"id":"richard-lowel-shaffer","name":"Richard Lowel Shaffer","title":"Patriarch & Foundation Stone","relation":"Father","generation":2,"gen_roman":"GEN II","status":"eternal","dates":"In Eternal Memory","media":"","fallback_initials":"RLS","motto":"Stand solid, work with your hands, and leave the ground stronger than you found it.","tribute":"The inaugural pillar of the W.O.L.F. Hall. His grit, humor, and quiet strength laid the bedrock for every branch that followed.","parents":["paternal-grandfather","paternal-grandmother"]},{"id":"melissa-shaffer","name":"Melissa Shaffer","title":"Mother & Heart of the Family","relation":"Mother","generation":2,"gen_roman":"GEN II","status":"living","dates":"Georgia - Living Torch","media":"","fallback_initials":"MS","motto":"Family stays anchored no matter how loud the storm gets.","tribute":"Daughter of Grady Bryant Cox and Wilma Pearl Cox (n\u00e9e Thrasher), wife of Richard Lowel Shaffer, and the steady heart binding the generations together.","parents":["grady-bryant-cox","wilma-pearl-cox"]},{"id":"ian-shaffer","name":"Ian Shaffer","title":"Brother-in-Arms & High-Canopy Climber","relation":"Brother","generation":3,"gen_roman":"GEN III","status":"living","dates":"Living Torch","media":"","fallback_initials":"IS","motto":"Trust the rope, trust your brother, finish the cut.","tribute":"From running fiber optics lines to high-rigging commercial tree work side by side, Ian represents brotherhood tested in real steel and timber.","parents":["richard-lowel-shaffer","melissa-shaffer"]},{"id":"anandaji-shaffer","name":"Anandaji Shaffer","title":"Dimensional Joker \u2022 W.O.L.F. Architect & Father","relation":"Self / Father","generation":3,"gen_roman":"GEN III","status":"living","dates":"Born April 22, 1977","media":"","fallback_initials":"AS","motto":"All life is paramount. Build open tools, protect the pack, and never quit.","tribute":"Climber, systems architect, builder of the W.O.L.F. Citadel, and father dedicated to leaving his sons a living blueprint of resilience and love.","parents":["richard-lowel-shaffer","melissa-shaffer"]},{"id":"christine-l-shaffer","name":"Christine L. 'Christi' Shaffer","title":"Beloved Wife, Mother & Guiding Sparrow","relation":"Wife & Mother","generation":3,"gen_roman":"GEN III","status":"eternal","dates":"Passed April 8, 2026 \u2022 #weare6","media":"","fallback_initials":"CLS","motto":"Two sparrows in a hurricane\u2014never flying alone.","tribute":"Soulmate, mother, and heart of our dream to travel and help people in need. Her love, music, and fierce loyalty live on in every branch of this tree.","parents":[]},{"id":"hoshkay-lowell-shaffer","name":"Hoshkay Lowell Shaffer","title":"Firstborn Star & Eternal Spark","relation":"Son","generation":4,"gen_roman":"GEN IV","status":"eternal","dates":"Passed November 23, 2011 \u2022 #weare6","media":"","fallback_initials":"HLS","motto":"Forever part of the six, forever lighting the path forward.","tribute":"Our firstborn son whose memory ignites the W.O.L.F. code and reminds us every single day why every life carries infinite worth.","parents":["anandaji-shaffer","christine-l-shaffer"]},{"id":"huemito-shaffer","name":"Huemito","title":"Son & Vanguard of the Pack","relation":"Son","generation":4,"gen_roman":"GEN IV","status":"living","dates":"Living Torch","media":"","fallback_initials":"HM","motto":"Carry the name forward with courage and clarity.","tribute":"Part of the living brotherhood carrying the Shaffer spirit, curiosity, and strength into the next era.","parents":["anandaji-shaffer","christine-l-shaffer"]},{"id":"kaedyn-shaffer","name":"Kaedyn","title":"Son, Tactician & Arena Challenger","relation":"Son","generation":4,"gen_roman":"GEN IV","status":"living","dates":"Living Torch","media":"","fallback_initials":"KD","motto":"Think three moves ahead on the board and in life.","tribute":"Chess strategist, first tester of the Citadel worlds, and sharp mind keeping the whole family on its toes.","parents":["anandaji-shaffer","christine-l-shaffer"]},{"id":"kyler-shaffer","name":"Kyler","title":"Son & Rising Flame","relation":"Son","generation":4,"gen_roman":"GEN IV","status":"living","dates":"Living Torch","media":"","fallback_initials":"KL","motto":"Stay true, stay strong, stand by your brothers.","tribute":"A vital branch of the brotherhood, growing with heart, grit, and loyalty.","parents":["anandaji-shaffer","christine-l-shaffer"]},{"id":"hendrix-shaffer","name":"Hendrix","title":"Son & Youngest Torchbearer","relation":"Son","generation":4,"gen_roman":"GEN IV","status":"living","dates":"Living Torch","media":"","fallback_initials":"HX","motto":"Bright spirit, fearless curiosity.","tribute":"The youngest spark of the brotherhood, surrounded by the love of his brothers, his father, and the eternal light watching over him.","parents":["anandaji-shaffer","christine-l-shaffer"]},{"id":"aila-shaffer-cox","name":"Aila Shaffer-Cox","title":"Niece - Next Generation","relation":"Niece","generation":4,"gen_roman":"GEN IV","status":"living","dates":"Next Generation","media":"","fallback_initials":"AR","motto":"Light of the next generation.","tribute":"Beloved niece and part of the next generation carrying our family bond and light forward.","parents":["leila-revis"]},{"id":"ethan-shaffer-cox","name":"Ethan Shaffer-Cox","title":"Nephew - Next Generation","relation":"Nephew","generation":4,"gen_roman":"GEN IV","status":"living","dates":"Next Generation","media":"","fallback_initials":"ER","motto":"Carrying the family fire forward.","tribute":"Beloved nephew and part of the next generation carrying our family bond and strength forward.","parents":["leila-revis"]},{"id":"leila-revis","name":"Leila Revis","title":"Mother of Aila & Ethan Revis","relation":"Mother","generation":3,"gen_roman":"GEN III","status":"living","dates":"Living Torch","media":"","fallback_initials":"LR","motto":"Carrying the next generation forward with love.","tribute":"Beloved mother of Aila Revis and Ethan Revis.","parents":[]}],"gedcom_archive":[{"name":"Shaffer Grandfather","birth":"","death":"","notes":"Shaffer-Doll Lineage SQLite"},{"name":"Shaffer Grandmother","birth":"","death":"","notes":"Shaffer-Doll Lineage SQLite"},{"name":"Grady Bryant Cox","birth":"","death":"","notes":"Shaffer-Doll Lineage SQLite"},{"name":"Wilma Pearl Cox (n\u00e9e Thrasher)","birth":"","death":"","notes":"Shaffer-Doll Lineage SQLite"},{"name":"Richard Lowel Shaffer","birth":"","death":"","notes":"Shaffer-Doll Lineage SQLite"},{"name":"Melissa Shaffer","birth":"","death":"","notes":"Shaffer-Doll Lineage SQLite"},{"name":"Ian Shaffer","birth":"","death":"","notes":"Shaffer-Doll Lineage SQLite"},{"name":"Anandaji Shaffer","birth":"","death":"","notes":"Shaffer-Doll Lineage SQLite"},{"name":"Christine L. 'Christi' Shaffer","birth":"","death":"","notes":"Shaffer-Doll Lineage SQLite"},{"name":"Hoshkay Lowell Shaffer","birth":"","death":"","notes":"Shaffer-Doll Lineage SQLite"},{"name":"Huemito","birth":"","death":"","notes":"Shaffer-Doll Lineage SQLite"},{"name":"Kaedyn","birth":"","death":"","notes":"Shaffer-Doll Lineage SQLite"},{"name":"Kyler","birth":"","death":"","notes":"Shaffer-Doll Lineage SQLite"},{"name":"Hendrix","birth":"","death":"","notes":"Shaffer-Doll Lineage SQLite"},{"name":"Aila Shaffer-Cox","birth":"","death":"","notes":"Shaffer-Doll Lineage SQLite"},{"name":"Ethan Shaffer-Cox","birth":"","death":"","notes":"Shaffer-Doll Lineage SQLite"},{"name":"Minnie A. Perham","birth":"","death":"","notes":"Shaffer-Doll Lineage SQLite"},{"name":"Barbara Vasser","birth":"","death":"","notes":"Shaffer-Doll Lineage SQLite"},{"name":"Paige Vasser","birth":"","death":"","notes":"Shaffer-Doll Lineage SQLite"},{"name":"Brianna Vasser","birth":"","death":"","notes":"Shaffer-Doll Lineage SQLite"},{"name":"Jordan","birth":"","death":"","notes":"Shaffer-Doll Lineage SQLite"},{"name":"Delbert Donald Frazee","birth":"","death":"","notes":"Shaffer-Doll Lineage SQLite"},{"name":"Edith Nell Smith Frazee","birth":"","death":"","notes":"Shaffer-Doll Lineage SQLite"},{"name":"Deborah Lanell Frazee Trapp (Doll)","birth":"","death":"","notes":"Shaffer-Doll Lineage SQLite"},{"name":"Donna Frazee","birth":"","death":"","notes":"Shaffer-Doll Lineage SQLite"},{"name":"Donald Frazee","birth":"","death":"","notes":"Shaffer-Doll Lineage SQLite"},{"name":"Angela Frazee","birth":"","death":"","notes":"Shaffer-Doll Lineage SQLite"},{"name":"Dawn Folsom","birth":"","death":"","notes":"Shaffer-Doll Lineage SQLite"},{"name":"Delanne Frazee","birth":"","death":"","notes":"Shaffer-Doll Lineage SQLite"},{"name":"Destiny Doll","birth":"","death":"","notes":"Shaffer-Doll Lineage SQLite"},{"name":"Kris Cox","birth":"","death":"","notes":"Shaffer-Doll Lineage SQLite"},{"name":"Mandy Hardy","birth":"","death":"","notes":"Shaffer-Doll Lineage SQLite"},{"name":"Dwight Hardy","birth":"","death":"","notes":"Shaffer-Doll Lineage SQLite"},{"name":"Angelique Doll","birth":"","death":"","notes":"Shaffer-Doll Lineage SQLite"},{"name":"D.J. Doll","birth":"","death":"","notes":"Shaffer-Doll Lineage SQLite"},{"name":"T.J. Doll","birth":"","death":"","notes":"Shaffer-Doll Lineage SQLite"},{"name":"William Doll","birth":"","death":"","notes":"Shaffer-Doll Lineage SQLite"},{"name":"Jessica Doll","birth":"","death":"","notes":"Shaffer-Doll Lineage SQLite"},{"name":"Mack Garland","birth":"","death":"","notes":"Shaffer-Doll Lineage SQLite"},{"name":"Kathy Garland","birth":"","death":"","notes":"Shaffer-Doll Lineage SQLite"}],"accounts_7":[{"id":1,"label":"Lame Duck","role":"account_tribute","avatar_path":null},{"id":2,"label":"LD","role":"account_tribute","avatar_path":null},{"id":3,"label":"little d","role":"account_tribute","avatar_path":null},{"id":4,"label":"OG","role":"account_tribute","avatar_path":null},{"id":5,"label":"Enigma","role":"account_tribute","avatar_path":null},{"id":6,"label":"Mirror","role":"account_tribute","avatar_path":null},{"id":7,"label":"You","role":"active_seat_tribute","avatar_path":null}],"lore_layers":{"branch":"NiGi/Nijii","line":"La&#39;ala (Tassida Rebus)","arc":"Mini-Legion -> Father Time"}};
+const FAMILY_DATA = {
+  "signature": "🌀🧬🙃☯️🫠🧬🌀#I8A🍎",
+  "updated_utc": "2026-12-26T21:50:00Z",
+  "hall_title": "W.O.L.F. Hall of Family Lineage & Eternal Flame",
+  "family_creed": "All life is paramount. Four generations of roots, living torches, and eternal stars.",
+  "members": [
+    {
+      "id": "gen1-paternal-gf",
+      "name": "Shaffer Grandfather",
+      "gen": "GEN I",
+      "branch": "Paternal Root",
+      "status": "eternal",
+      "role": "Paternal Grandfather",
+      "desc": "Patriarchal root of the Shaffer line whose endurance and spirit carry forward."
+    },
+    {
+      "id": "gen1-paternal-gm",
+      "name": "Shaffer Grandmother",
+      "gen": "GEN I",
+      "branch": "Paternal Root",
+      "status": "eternal",
+      "role": "Paternal Grandmother",
+      "desc": "Matriarchal anchor of the Shaffer branch, remembered with gratitude and honor."
+    },
+    {
+      "id": "gen1-perham",
+      "name": "Minnie A. Perham",
+      "gen": "GEN I",
+      "branch": "Paternal Ancestor",
+      "status": "eternal",
+      "role": "Paternal Great-Grandmother",
+      "desc": "Cherished elder of the foundational Shaffer lineage."
+    },
+    {
+      "id": "gen1-maternal-gf",
+      "name": "Grady Bryant Cox",
+      "gen": "GEN I",
+      "branch": "Maternal Root",
+      "status": "eternal",
+      "role": "Maternal Grandfather",
+      "desc": "Maternal grandfather, steady hands and quiet devotion anchoring the Cox family line."
+    },
+    {
+      "id": "gen1-maternal-gm",
+      "name": "Wilma Pearl Cox (née Thrasher)",
+      "gen": "GEN I",
+      "branch": "Maternal Root",
+      "status": "eternal",
+      "role": "Maternal Grandmother",
+      "desc": "Maternal grandmother (née Thrasher), loving guiding heart of the family."
+    },
+    {
+      "id": "gen1-frazee-dd",
+      "name": "Delbert Donald Frazee",
+      "gen": "GEN I",
+      "branch": "Frazee Root",
+      "status": "eternal",
+      "role": "Maternal Ancestor",
+      "desc": "Foundational ancestor of the Frazee maternal line."
+    },
+    {
+      "id": "gen1-frazee-en",
+      "name": "Edith Nell Smith Frazee",
+      "gen": "GEN I",
+      "branch": "Frazee Root",
+      "status": "eternal",
+      "role": "Maternal Ancestor",
+      "desc": "Cherished matriarch of the Frazee-Smith lineage."
+    },
+    {
+      "id": "gen1-frazee-donna",
+      "name": "Donna Frazee",
+      "gen": "GEN I",
+      "branch": "Frazee Root",
+      "status": "eternal",
+      "role": "Maternal Ancestor",
+      "desc": "Remembered with love in the extended maternal branch."
+    },
+    {
+      "id": "gen2-father",
+      "name": "Richard Lowell Shaffer",
+      "gen": "GEN II",
+      "branch": "Pillar",
+      "status": "eternal",
+      "role": "Father & Patriarch",
+      "desc": "The foundational pillar of the Shaffer line. Grit, humor, and unshakeable strength."
+    },
+    {
+      "id": "gen2-mother",
+      "name": "Melissa Shaffer",
+      "gen": "GEN II",
+      "branch": "Pillar",
+      "status": "living",
+      "role": "Mother & Heart",
+      "desc": "Daughter of Grady & Wilma Cox, wife of Richard, and the unifying heart of the family."
+    },
+    {
+      "id": "gen3-self",
+      "name": "Anandaji Shaffer",
+      "gen": "GEN III",
+      "branch": "Vanguard",
+      "status": "living",
+      "role": "Self / Father / Architect",
+      "desc": "W.O.L.F. builder, systems architect, and dedicated father."
+    },
+    {
+      "id": "gen3-wife",
+      "name": "Christine L. 'Christi' Shaffer",
+      "gen": "GEN III",
+      "branch": "Vanguard",
+      "status": "eternal",
+      "role": "Beloved Wife & Mother",
+      "desc": "Soulmate, mother, and guiding sparrow. #weare6. Passed April 8, 2026."
+    },
+    {
+      "id": "gen3-brother",
+      "name": "Ian Shaffer",
+      "gen": "GEN III",
+      "branch": "Vanguard",
+      "status": "living",
+      "role": "Brother",
+      "desc": "Brother-in-arms, high-canopy timberman, tested in real steel and timber."
+    },
+    {
+      "id": "gen3-leila",
+      "name": "Leila Revis",
+      "gen": "GEN III",
+      "branch": "Vanguard",
+      "status": "living",
+      "role": "Mother of Aila & Ethan",
+      "desc": "Beloved mother of Aila Revis and Ethan Revis."
+    },
+    {
+      "id": "gen3-mandy",
+      "name": "Mandy Hardy",
+      "gen": "GEN III",
+      "branch": "Hardy Branch",
+      "status": "living",
+      "role": "Extended Family",
+      "desc": "Honored member of the Hardy extended branch."
+    },
+    {
+      "id": "gen3-dwight",
+      "name": "Dwight Hardy",
+      "gen": "GEN III",
+      "branch": "Hardy Branch",
+      "status": "living",
+      "role": "Extended Family",
+      "desc": "Honored member of the Hardy extended branch."
+    },
+    {
+      "id": "gen3-barbara",
+      "name": "Barbara Vasser",
+      "gen": "GEN III",
+      "branch": "Vasser Branch",
+      "status": "living",
+      "role": "Extended Family",
+      "desc": "Valued elder of the Vasser extended branch."
+    },
+    {
+      "id": "gen3-paige",
+      "name": "Paige Vasser",
+      "gen": "GEN III",
+      "branch": "Vasser Branch",
+      "status": "living",
+      "role": "Extended Family",
+      "desc": "Extended family, Vasser line."
+    },
+    {
+      "id": "gen3-brianna",
+      "name": "Brianna Vasser",
+      "gen": "GEN III",
+      "branch": "Vasser Branch",
+      "status": "living",
+      "role": "Extended Family",
+      "desc": "Extended family, Vasser line."
+    },
+    {
+      "id": "gen3-jordan",
+      "name": "Jordan",
+      "gen": "GEN III",
+      "branch": "Extended",
+      "status": "living",
+      "role": "Extended Family",
+      "desc": "Extended family member."
+    },
+    {
+      "id": "gen3-frazee-deb",
+      "name": "Deborah Lanell Frazee Trapp (Doll)",
+      "gen": "GEN III",
+      "branch": "Frazee-Doll",
+      "status": "eternal",
+      "role": "Extended Ancestor",
+      "desc": "Beloved memory in the Frazee-Doll branch."
+    },
+    {
+      "id": "gen3-frazee-don",
+      "name": "Donald Frazee",
+      "gen": "GEN III",
+      "branch": "Frazee Branch",
+      "status": "living",
+      "role": "Extended Family",
+      "desc": "Frazee extended branch."
+    },
+    {
+      "id": "gen3-frazee-angela",
+      "name": "Angela Frazee",
+      "gen": "GEN III",
+      "branch": "Frazee Branch",
+      "status": "living",
+      "role": "Extended Family",
+      "desc": "Frazee extended branch."
+    },
+    {
+      "id": "gen3-folsom-dawn",
+      "name": "Dawn Folsom",
+      "gen": "GEN III",
+      "branch": "Extended",
+      "status": "living",
+      "role": "Extended Family",
+      "desc": "Extended family member."
+    },
+    {
+      "id": "gen3-frazee-delanne",
+      "name": "Delanne Frazee",
+      "gen": "GEN III",
+      "branch": "Frazee Branch",
+      "status": "living",
+      "role": "Extended Family",
+      "desc": "Frazee extended branch."
+    },
+    {
+      "id": "gen4-hoshkay",
+      "name": "Hoshkay Lowell Shaffer",
+      "gen": "GEN IV",
+      "branch": "The Sons",
+      "status": "eternal",
+      "role": "Firstborn Son",
+      "desc": "Firstborn star & eternal spark. #weare6. Forever lighting the path."
+    },
+    {
+      "id": "gen4-huemito",
+      "name": "Huemito",
+      "gen": "GEN IV",
+      "branch": "The Sons",
+      "status": "living",
+      "role": "Son",
+      "desc": "Living brotherhood, carrying Shaffer courage and clarity."
+    },
+    {
+      "id": "gen4-kaedyn",
+      "name": "Kaedyn",
+      "gen": "GEN IV",
+      "branch": "The Sons",
+      "status": "living",
+      "role": "Son",
+      "desc": "Tactician, chess strategist, and builder of Citadel worlds."
+    },
+    {
+      "id": "gen4-kyler",
+      "name": "Kyler",
+      "gen": "GEN IV",
+      "branch": "The Sons",
+      "status": "living",
+      "role": "Son",
+      "desc": "Rising flame, growing with heart, grit, and loyalty."
+    },
+    {
+      "id": "gen4-hendrix",
+      "name": "Hendrix",
+      "gen": "GEN IV",
+      "branch": "The Sons",
+      "status": "living",
+      "role": "Son",
+      "desc": "Youngest torchbearer, surrounded by brotherhood and love."
+    },
+    {
+      "id": "gen4-aila",
+      "name": "Aila Shaffer-Cox",
+      "gen": "GEN IV",
+      "branch": "Next Gen",
+      "status": "living",
+      "role": "Niece",
+      "desc": "Beloved niece carrying the family light forward."
+    },
+    {
+      "id": "gen4-ethan",
+      "name": "Ethan Shaffer-Cox",
+      "gen": "GEN IV",
+      "branch": "Next Gen",
+      "status": "living",
+      "role": "Nephew",
+      "desc": "Beloved nephew carrying the family fire forward."
+    },
+    {
+      "id": "gen4-destiny-cox",
+      "name": "Destiny Cox",
+      "gen": "GEN IV",
+      "branch": "Next Gen",
+      "status": "living",
+      "role": "Extended Family",
+      "desc": "Next generation Cox line."
+    },
+    {
+      "id": "gen4-kris-cox",
+      "name": "Kris Cox",
+      "gen": "GEN IV",
+      "branch": "Next Gen",
+      "status": "living",
+      "role": "Extended Family",
+      "desc": "Next generation Cox line."
+    },
+    {
+      "id": "gen4-angelique",
+      "name": "Angelique Doll",
+      "gen": "GEN IV",
+      "branch": "Doll Branch",
+      "status": "living",
+      "role": "Extended Family",
+      "desc": "Doll extended branch."
+    },
+    {
+      "id": "gen4-dj",
+      "name": "D.J. Doll",
+      "gen": "GEN IV",
+      "branch": "Doll Branch",
+      "status": "living",
+      "role": "Extended Family",
+      "desc": "Doll extended branch."
+    },
+    {
+      "id": "gen4-tj",
+      "name": "T.J. Doll",
+      "gen": "GEN IV",
+      "branch": "Doll Branch",
+      "status": "living",
+      "role": "Extended Family",
+      "desc": "Doll extended branch."
+    },
+    {
+      "id": "gen4-william",
+      "name": "William Doll",
+      "gen": "GEN IV",
+      "branch": "Doll Branch",
+      "status": "living",
+      "role": "Extended Family",
+      "desc": "Doll extended branch."
+    },
+    {
+      "id": "gen4-jessica",
+      "name": "Jessica Doll",
+      "gen": "GEN IV",
+      "branch": "Doll Branch",
+      "status": "living",
+      "role": "Extended Family",
+      "desc": "Doll extended branch."
+    },
+    {
+      "id": "gen4-destiny-doll",
+      "name": "Destiny Doll",
+      "gen": "GEN IV",
+      "branch": "Doll Branch",
+      "status": "living",
+      "role": "Extended Family",
+      "desc": "Doll extended branch."
+    },
+    {
+      "id": "gen4-mack",
+      "name": "Mack Garland",
+      "gen": "GEN IV",
+      "branch": "Garland Branch",
+      "status": "living",
+      "role": "Extended Family",
+      "desc": "Garland extended branch."
+    },
+    {
+      "id": "gen4-kathy",
+      "name": "Kathy Garland",
+      "gen": "GEN IV",
+      "branch": "Garland Branch",
+      "status": "living",
+      "role": "Extended Family",
+      "desc": "Garland extended branch."
+    },
+    {
+      "id": "trib-lame-duck",
+      "name": "Lame Duck",
+      "gen": "Tribute",
+      "branch": "Guardian",
+      "status": "tribute",
+      "role": "Honorary / Account",
+      "desc": "Account Tribute • W.O.L.F. Guardian Layer."
+    },
+    {
+      "id": "trib-ld",
+      "name": "LD",
+      "gen": "Tribute",
+      "branch": "Guardian",
+      "status": "tribute",
+      "role": "Honorary / Account",
+      "desc": "Account Tribute • W.O.L.F. Guardian Layer."
+    },
+    {
+      "id": "trib-littled",
+      "name": "little d",
+      "gen": "Tribute",
+      "branch": "Guardian",
+      "status": "tribute",
+      "role": "Honorary / Account",
+      "desc": "Account Tribute • W.O.L.F. Guardian Layer."
+    },
+    {
+      "id": "trib-og",
+      "name": "OG",
+      "gen": "Tribute",
+      "branch": "Guardian",
+      "status": "tribute",
+      "role": "Honorary / Account",
+      "desc": "Account Tribute • W.O.L.F. Guardian Layer."
+    },
+    {
+      "id": "trib-enigma",
+      "name": "Enigma",
+      "gen": "Tribute",
+      "branch": "Guardian",
+      "status": "tribute",
+      "role": "Honorary / Account",
+      "desc": "Account Tribute • W.O.L.F. Guardian Layer."
+    },
+    {
+      "id": "trib-mirror",
+      "name": "Mirror",
+      "gen": "Tribute",
+      "branch": "Guardian",
+      "status": "tribute",
+      "role": "Honorary / Account",
+      "desc": "Account Tribute • W.O.L.F. Guardian Layer."
+    },
+    {
+      "id": "trib-you",
+      "name": "You",
+      "gen": "Tribute",
+      "branch": "Guardian",
+      "status": "active_seat",
+      "role": "Active Seat",
+      "desc": "Active Seat • Sentinel & Keeper of the Flame."
+    }
+  ],
+  "gedcom_archive": [
+    {
+      "name": "Shaffer Grandfather",
+      "birth": "",
+      "death": "",
+      "notes": "Archive Records Only (Isolated)"
+    },
+    {
+      "name": "Shaffer Grandmother",
+      "birth": "",
+      "death": "",
+      "notes": "Archive Records Only (Isolated)"
+    },
+    {
+      "name": "Grady Bryant Cox",
+      "birth": "",
+      "death": "",
+      "notes": "Archive Records Only (Isolated)"
+    },
+    {
+      "name": "Wilma Pearl Cox (née Thrasher)",
+      "birth": "",
+      "death": "",
+      "notes": "Archive Records Only (Isolated)"
+    },
+    {
+      "name": "Richard Lowell Shaffer",
+      "birth": "",
+      "death": "",
+      "notes": "Archive Records Only (Isolated)"
+    },
+    {
+      "name": "Melissa Shaffer",
+      "birth": "",
+      "death": "",
+      "notes": "Archive Records Only (Isolated)"
+    },
+    {
+      "name": "Ian Shaffer",
+      "birth": "",
+      "death": "",
+      "notes": "Archive Records Only (Isolated)"
+    },
+    {
+      "name": "Anandaji Shaffer",
+      "birth": "",
+      "death": "",
+      "notes": "Archive Records Only (Isolated)"
+    },
+    {
+      "name": "Christine L. 'Christi' Shaffer",
+      "birth": "",
+      "death": "",
+      "notes": "Archive Records Only (Isolated)"
+    },
+    {
+      "name": "Hoshkay Lowell Shaffer",
+      "birth": "",
+      "death": "",
+      "notes": "Archive Records Only (Isolated)"
+    },
+    {
+      "name": "Huemito",
+      "birth": "",
+      "death": "",
+      "notes": "Archive Records Only (Isolated)"
+    },
+    {
+      "name": "Kaedyn",
+      "birth": "",
+      "death": "",
+      "notes": "Archive Records Only (Isolated)"
+    },
+    {
+      "name": "Kyler",
+      "birth": "",
+      "death": "",
+      "notes": "Archive Records Only (Isolated)"
+    },
+    {
+      "name": "Hendrix",
+      "birth": "",
+      "death": "",
+      "notes": "Archive Records Only (Isolated)"
+    },
+    {
+      "name": "Aila Revis",
+      "birth": "",
+      "death": "",
+      "notes": "Archive Records Only (Isolated)"
+    },
+    {
+      "name": "Ethan Revis",
+      "birth": "",
+      "death": "",
+      "notes": "Archive Records Only (Isolated)"
+    },
+    {
+      "name": "Minnie A. Perham",
+      "birth": "",
+      "death": "",
+      "notes": "Archive Records Only (Isolated)"
+    },
+    {
+      "name": "Barbara Vasser",
+      "birth": "",
+      "death": "",
+      "notes": "Archive Records Only (Isolated)"
+    },
+    {
+      "name": "Paige Vasser",
+      "birth": "",
+      "death": "",
+      "notes": "Archive Records Only (Isolated)"
+    },
+    {
+      "name": "Brianna Vasser",
+      "birth": "",
+      "death": "",
+      "notes": "Archive Records Only (Isolated)"
+    },
+    {
+      "name": "Jordan",
+      "birth": "",
+      "death": "",
+      "notes": "Archive Records Only (Isolated)"
+    },
+    {
+      "name": "Delbert Donald Frazee",
+      "birth": "",
+      "death": "",
+      "notes": "Archive Records Only (Isolated)"
+    },
+    {
+      "name": "Edith Nell Smith Frazee",
+      "birth": "",
+      "death": "",
+      "notes": "Archive Records Only (Isolated)"
+    },
+    {
+      "name": "Donna Frazee",
+      "birth": "",
+      "death": "",
+      "notes": "Archive Records Only (Isolated)"
+    },
+    {
+      "name": "Donald Frazee",
+      "birth": "",
+      "death": "",
+      "notes": "Archive Records Only (Isolated)"
+    },
+    {
+      "name": "Angela Frazee",
+      "birth": "",
+      "death": "",
+      "notes": "Archive Records Only (Isolated)"
+    },
+    {
+      "name": "Dawn Folsom",
+      "birth": "",
+      "death": "",
+      "notes": "Archive Records Only (Isolated)"
+    },
+    {
+      "name": "Delanne Frazee",
+      "birth": "",
+      "death": "",
+      "notes": "Archive Records Only (Isolated)"
+    },
+    {
+      "name": "Kris Cox",
+      "birth": "",
+      "death": "",
+      "notes": "Archive Records Only (Isolated)"
+    },
+    {
+      "name": "Mandy Hardy",
+      "birth": "",
+      "death": "",
+      "notes": "Archive Records Only (Isolated)"
+    },
+    {
+      "name": "Dwight Hardy",
+      "birth": "",
+      "death": "",
+      "notes": "Archive Records Only (Isolated)"
+    }
+  ],
+  "accounts_7": [
+    {
+      "id": 1,
+      "label": "Lame Duck",
+      "role": "account_tribute"
+    },
+    {
+      "id": 2,
+      "label": "LD",
+      "role": "account_tribute"
+    },
+    {
+      "id": 3,
+      "label": "little d",
+      "role": "account_tribute"
+    },
+    {
+      "id": 4,
+      "label": "OG",
+      "role": "account_tribute"
+    },
+    {
+      "id": 5,
+      "label": "Enigma",
+      "role": "account_tribute"
+    },
+    {
+      "id": 6,
+      "label": "Mirror",
+      "role": "account_tribute"
+    },
+    {
+      "id": 7,
+      "label": "You",
+      "role": "active_seat_tribute"
+    }
+  ],
+  "lore_layers": {
+    "branch": "NiGi/Nijii",
+    "line": "La&#39;ala (Tassida Rebus)",
+    "arc": "Mini-Legion -> Father Time"
+  },
+  "records_only_archive": {
+    "doll_garland_records": [
+      {
+        "name": "Deborah Lanell Frazee Trapp (Doll)",
+        "birth": "",
+        "death": "",
+        "notes": "Archive Records Only (Isolated)",
+        "visibility": "records_only"
+      },
+      {
+        "name": "Destiny Doll",
+        "birth": "",
+        "death": "",
+        "notes": "Archive Records Only (Isolated)",
+        "visibility": "records_only"
+      },
+      {
+        "name": "Angelique Doll",
+        "birth": "",
+        "death": "",
+        "notes": "Archive Records Only (Isolated)",
+        "visibility": "records_only"
+      },
+      {
+        "name": "D.J. Doll",
+        "birth": "",
+        "death": "",
+        "notes": "Archive Records Only (Isolated)",
+        "visibility": "records_only"
+      },
+      {
+        "name": "T.J. Doll",
+        "birth": "",
+        "death": "",
+        "notes": "Archive Records Only (Isolated)",
+        "visibility": "records_only"
+      },
+      {
+        "name": "William Doll",
+        "birth": "",
+        "death": "",
+        "notes": "Archive Records Only (Isolated)",
+        "visibility": "records_only"
+      },
+      {
+        "name": "Jessica Doll",
+        "birth": "",
+        "death": "",
+        "notes": "Archive Records Only (Isolated)",
+        "visibility": "records_only"
+      },
+      {
+        "name": "Mack Garland",
+        "birth": "",
+        "death": "",
+        "notes": "Archive Records Only (Isolated)",
+        "visibility": "records_only"
+      },
+      {
+        "name": "Kathy Garland",
+        "birth": "",
+        "death": "",
+        "notes": "Archive Records Only (Isolated)",
+        "visibility": "records_only"
+      }
+    ]
+  }
+};
 
 const COORDS = {
   "paternal-grandfather": { x: 140, y: 55 },
@@ -703,7 +1964,7 @@ setupGuestbook();
     <select id="wolf-candle-target" aria-label="Honoree">
       <option value="Christine L. &quot;Christi&quot; Shaffer">Christine L. &ldquo;Christi&rdquo; Shaffer</option>
       <option value="Hoshkay Lowell Shaffer">Hoshkay Lowell Shaffer (#weare6)</option>
-      <option value="Richard Lowel Shaffer">Richard Lowel Shaffer</option>
+      <option value="Richard Lowell Shaffer">Richard Lowell Shaffer</option>
       <option value="Grady Bryant Cox &amp; Wilma Pearl Cox">Grady Bryant &amp; Wilma Pearl Cox</option>
       <option value="All Passed Loved Ones">All Passed Loved Ones</option>
     </select>
@@ -807,5 +2068,63 @@ setupGuestbook();
 
 <script src="/assets/wolf_human_loop.js" defer></script>
 <details class="wolf-lore-layers" data-layer="nijii-nigi"><summary>Layers &amp; 7-Account Tribute (NiGi/Nijii)</summary><p>Line: La&#39;ala (Tassida Rebus) &middot; Arc: Mini-Legion &rarr; Father Time</p><p>Accounts: Lame Duck, LD, little d, OG, Enigma, Mirror, You</p></details>
+
+<script>
+let currentZoom = 1.0;
+function zoomTree(factor) {
+    currentZoom = Math.min(Math.max(currentZoom * factor, 0.6), 2.2);
+    const el = document.getElementById('treeContainer');
+    if (el) el.style.transform = `scale(${currentZoom})`;
+}
+function resetTree() {
+    currentZoom = 1.0;
+    const el = document.getElementById('treeContainer');
+    if (el) el.style.transform = 'scale(1)';
+}
+document.addEventListener('DOMContentLoaded', () => {
+    const tooltip = document.getElementById('treeTooltip');
+    const nodes = document.querySelectorAll('.tree-node');
+    nodes.forEach(node => {
+        node.addEventListener('mouseenter', () => {
+            const pid = node.getAttribute('data-id');
+            const member = FAMILY_DATA.members.find(m => m.id === pid);
+            if (!member || !tooltip) return;
+            const badgeText = member.status === 'eternal' ? '⭐ Eternal Flame' : member.status === 'living' ? '🔥 Living Torch' : '🌱 Extended Family';
+            tooltip.innerHTML = `<div style="font-weight:bold;font-size:13px;color:#ffeed1;margin-bottom:4px;">${member.name}</div><div style="font-size:11px;color:#ffd27f;font-weight:600;margin-bottom:6px;">${member.role} (${member.gen})</div><div style="font-size:10px;color:#96c963;margin-bottom:6px;">${badgeText}</div><div style="font-size:11px;color:#d0dfd4;line-height:1.3;">${member.desc}</div><div style="font-size:9px;color:#88aa88;margin-top:6px;font-style:italic;">Tap to jump to tribute plaque</div>`;
+            tooltip.style.display = 'block';
+        });
+        node.addEventListener('mousemove', (e) => {
+            const wrap = document.querySelector('.tree-wrap');
+            if (!wrap || !tooltip) return;
+            const container = wrap.getBoundingClientRect();
+            tooltip.style.left = `${e.clientX - container.left + 15}px`;
+            tooltip.style.top = `${e.clientY - container.top + 15}px`;
+        });
+        node.addEventListener('mouseleave', () => { if (tooltip) tooltip.style.display = 'none'; });
+        node.addEventListener('click', () => {
+            const pid = node.getAttribute('data-id');
+            const member = FAMILY_DATA.members.find(m => m.id === pid);
+            if (!member) return;
+            document.querySelectorAll('.tree-node').forEach(n => n.classList.remove('highlighted'));
+            node.classList.add('highlighted');
+            const cards = document.querySelectorAll('#hallGrid .member-card, [data-member-name]');
+            let foundCard = null;
+            cards.forEach(card => {
+                const title = card.querySelector('h3, h4, .member-name');
+                if (title && title.textContent.toLowerCase().includes(member.name.toLowerCase().split(' ')[0])) {
+                    foundCard = card;
+                }
+            });
+            if (foundCard) {
+                foundCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                foundCard.style.outline = '3px solid #ffea88';
+                foundCard.style.borderRadius = '12px';
+                setTimeout(() => { foundCard.style.outline = 'none'; }, 2500);
+            }
+        });
+    });
+});
+</script>
+
 </body>
 </html>

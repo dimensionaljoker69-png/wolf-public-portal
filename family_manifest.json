@@ -1,290 +1,449 @@
 {
-  "signature": "\ud83c\udf00\ud83e\uddec\ud83d\ude43\u262f\ufe0f\ud83e\udee0\ud83e\uddec\ud83c\udf00#I8A\ud83c\udf4e",
-  "updated_utc": "2026-12-25T10:25:00Z",
+  "signature": "🌀🧬🙃☯️🫠🧬🌀#I8A🍎",
+  "updated_utc": "2026-12-26T21:50:00Z",
   "hall_title": "W.O.L.F. Hall of Family Lineage & Eternal Flame",
   "family_creed": "All life is paramount. Four generations of roots, living torches, and eternal stars.",
   "members": [
     {
-      "id": "paternal-grandfather",
+      "id": "gen1-paternal-gf",
       "name": "Shaffer Grandfather",
-      "title": "Paternal Root \u2022 Shaffer Bloodline",
-      "relation": "Grandfather",
-      "generation": 1,
-      "gen_roman": "GEN I",
+      "gen": "GEN I",
+      "branch": "Paternal Root",
       "status": "eternal",
-      "dates": "Paternal Roots",
-      "media": "",
-      "fallback_initials": "SG",
-      "motto": "Deep roots hold the ridge when the wind turns fierce.",
-      "tribute": "Patriarchal root of the Shaffer line whose endurance, work ethic, and spirit carry forward through his children and grandchildren.",
-      "parents": []
+      "role": "Paternal Grandfather",
+      "desc": "Patriarchal root of the Shaffer line whose endurance and spirit carry forward."
     },
     {
-      "id": "paternal-grandmother",
+      "id": "gen1-paternal-gm",
       "name": "Shaffer Grandmother",
-      "title": "Paternal Root \u2022 Heart of the Old Line",
-      "relation": "Grandmother",
-      "generation": 1,
-      "gen_roman": "GEN I",
+      "gen": "GEN I",
+      "branch": "Paternal Root",
       "status": "eternal",
-      "dates": "Paternal Roots",
-      "media": "",
-      "fallback_initials": "SM",
-      "motto": "Kindness and grit woven into every generation.",
-      "tribute": "Matriarchal anchor of the Shaffer branch, remembered with gratitude and honor in the Hall of Roots.",
-      "parents": []
+      "role": "Paternal Grandmother",
+      "desc": "Matriarchal anchor of the Shaffer branch, remembered with gratitude and honor."
     },
     {
-      "id": "grady-bryant-cox",
+      "id": "gen1-perham",
+      "name": "Minnie A. Perham",
+      "gen": "GEN I",
+      "branch": "Paternal Ancestor",
+      "status": "eternal",
+      "role": "Paternal Great-Grandmother",
+      "desc": "Cherished elder of the foundational Shaffer lineage."
+    },
+    {
+      "id": "gen1-maternal-gf",
       "name": "Grady Bryant Cox",
-      "title": "Maternal Grandfather - Cox Bloodline",
-      "relation": "Maternal Grandfather",
-      "generation": 1,
-      "gen_roman": "GEN I",
+      "gen": "GEN I",
+      "branch": "Maternal Root",
       "status": "eternal",
-      "dates": "Maternal Roots",
-      "media": "",
-      "fallback_initials": "GBC",
-      "motto": "Steady hands and quiet devotion anchor the generations.",
-      "tribute": "Maternal grandfather and husband of Wilma Pearl Cox, honored with an Eternal Flame at the foundation of Melissa Shaffer's family line.",
-      "parents": []
+      "role": "Maternal Grandfather",
+      "desc": "Maternal grandfather, steady hands and quiet devotion anchoring the Cox family line."
     },
     {
-      "id": "wilma-pearl-cox",
-      "name": "Wilma Pearl Cox (n\u00e9e Thrasher)",
-      "title": "Maternal Grandmother - Thrasher-Cox Roots",
-      "relation": "Maternal Grandmother",
-      "generation": 1,
-      "gen_roman": "GEN I",
+      "id": "gen1-maternal-gm",
+      "name": "Wilma Pearl Cox (née Thrasher)",
+      "gen": "GEN I",
+      "branch": "Maternal Root",
       "status": "eternal",
-      "dates": "Maternal Roots",
-      "media": "",
-      "fallback_initials": "WPC",
-      "motto": "Love and grace carried from one generation to the next.",
-      "tribute": "Maternal grandmother (n\u00e9e Thrasher) and wife of Grady Bryant Cox, honored with an Eternal Flame as the guiding heart of Melissa Shaffer's line.",
-      "parents": []
+      "role": "Maternal Grandmother",
+      "desc": "Maternal grandmother (née Thrasher), loving guiding heart of the family."
     },
     {
-      "id": "richard-lowel-shaffer",
-      "name": "Richard Lowel Shaffer",
-      "title": "Patriarch & Foundation Stone",
-      "relation": "Father",
-      "generation": 2,
-      "gen_roman": "GEN II",
+      "id": "gen1-frazee-dd",
+      "name": "Delbert Donald Frazee",
+      "gen": "GEN I",
+      "branch": "Frazee Root",
       "status": "eternal",
-      "dates": "In Eternal Memory",
-      "media": "",
-      "fallback_initials": "RLS",
-      "motto": "Stand solid, work with your hands, and leave the ground stronger than you found it.",
-      "tribute": "The inaugural pillar of the W.O.L.F. Hall. His grit, humor, and quiet strength laid the bedrock for every branch that followed.",
-      "parents": [
-        "paternal-grandfather",
-        "paternal-grandmother"
-      ]
+      "role": "Maternal Ancestor",
+      "desc": "Foundational ancestor of the Frazee maternal line."
     },
     {
-      "id": "melissa-shaffer",
+      "id": "gen1-frazee-en",
+      "name": "Edith Nell Smith Frazee",
+      "gen": "GEN I",
+      "branch": "Frazee Root",
+      "status": "eternal",
+      "role": "Maternal Ancestor",
+      "desc": "Cherished matriarch of the Frazee-Smith lineage."
+    },
+    {
+      "id": "gen1-frazee-donna",
+      "name": "Donna Frazee",
+      "gen": "GEN I",
+      "branch": "Frazee Root",
+      "status": "eternal",
+      "role": "Maternal Ancestor",
+      "desc": "Remembered with love in the extended maternal branch."
+    },
+    {
+      "id": "gen2-father",
+      "name": "Richard Lowell Shaffer",
+      "gen": "GEN II",
+      "branch": "Pillar",
+      "status": "eternal",
+      "role": "Father & Patriarch",
+      "desc": "The foundational pillar of the Shaffer line. Grit, humor, and unshakeable strength."
+    },
+    {
+      "id": "gen2-mother",
       "name": "Melissa Shaffer",
-      "title": "Mother & Heart of the Family",
-      "relation": "Mother",
-      "generation": 2,
-      "gen_roman": "GEN II",
+      "gen": "GEN II",
+      "branch": "Pillar",
       "status": "living",
-      "dates": "Georgia - Living Torch",
-      "media": "",
-      "fallback_initials": "MS",
-      "motto": "Family stays anchored no matter how loud the storm gets.",
-      "tribute": "Daughter of Grady Bryant Cox and Wilma Pearl Cox (n\u00e9e Thrasher), wife of Richard Lowel Shaffer, and the steady heart binding the generations together.",
-      "parents": [
-        "grady-bryant-cox",
-        "wilma-pearl-cox"
-      ]
+      "role": "Mother & Heart",
+      "desc": "Daughter of Grady & Wilma Cox, wife of Richard, and the unifying heart of the family."
     },
     {
-      "id": "ian-shaffer",
-      "name": "Ian Shaffer",
-      "title": "Brother-in-Arms & High-Canopy Climber",
-      "relation": "Brother",
-      "generation": 3,
-      "gen_roman": "GEN III",
-      "status": "living",
-      "dates": "Living Torch",
-      "media": "",
-      "fallback_initials": "IS",
-      "motto": "Trust the rope, trust your brother, finish the cut.",
-      "tribute": "From running fiber optics lines to high-rigging commercial tree work side by side, Ian represents brotherhood tested in real steel and timber.",
-      "parents": [
-        "richard-lowel-shaffer",
-        "melissa-shaffer"
-      ]
-    },
-    {
-      "id": "anandaji-shaffer",
+      "id": "gen3-self",
       "name": "Anandaji Shaffer",
-      "title": "Dimensional Joker \u2022 W.O.L.F. Architect & Father",
-      "relation": "Self / Father",
-      "generation": 3,
-      "gen_roman": "GEN III",
+      "gen": "GEN III",
+      "branch": "Vanguard",
       "status": "living",
-      "dates": "Born April 22, 1977",
-      "media": "",
-      "fallback_initials": "AS",
-      "motto": "All life is paramount. Build open tools, protect the pack, and never quit.",
-      "tribute": "Climber, systems architect, builder of the W.O.L.F. Citadel, and father dedicated to leaving his sons a living blueprint of resilience and love.",
-      "parents": [
-        "richard-lowel-shaffer",
-        "melissa-shaffer"
-      ]
+      "role": "Self / Father / Architect",
+      "desc": "W.O.L.F. builder, systems architect, and dedicated father."
     },
     {
-      "id": "christine-l-shaffer",
+      "id": "gen3-wife",
       "name": "Christine L. 'Christi' Shaffer",
-      "title": "Beloved Wife, Mother & Guiding Sparrow",
-      "relation": "Wife & Mother",
-      "generation": 3,
-      "gen_roman": "GEN III",
+      "gen": "GEN III",
+      "branch": "Vanguard",
       "status": "eternal",
-      "dates": "Passed April 8, 2026 \u2022 #weare6",
-      "media": "",
-      "fallback_initials": "CLS",
-      "motto": "Two sparrows in a hurricane\u2014never flying alone.",
-      "tribute": "Soulmate, mother, and heart of our dream to travel and help people in need. Her love, music, and fierce loyalty live on in every branch of this tree.",
-      "parents": []
+      "role": "Beloved Wife & Mother",
+      "desc": "Soulmate, mother, and guiding sparrow. #weare6. Passed April 8, 2026."
     },
     {
-      "id": "hoshkay-lowell-shaffer",
-      "name": "Hoshkay Lowell Shaffer",
-      "title": "Firstborn Star & Eternal Spark",
-      "relation": "Son",
-      "generation": 4,
-      "gen_roman": "GEN IV",
-      "status": "eternal",
-      "dates": "Passed November 23, 2011 \u2022 #weare6",
-      "media": "",
-      "fallback_initials": "HLS",
-      "motto": "Forever part of the six, forever lighting the path forward.",
-      "tribute": "Our firstborn son whose memory ignites the W.O.L.F. code and reminds us every single day why every life carries infinite worth.",
-      "parents": [
-        "anandaji-shaffer",
-        "christine-l-shaffer"
-      ]
-    },
-    {
-      "id": "huemito-shaffer",
-      "name": "Huemito",
-      "title": "Son & Vanguard of the Pack",
-      "relation": "Son",
-      "generation": 4,
-      "gen_roman": "GEN IV",
+      "id": "gen3-brother",
+      "name": "Ian Shaffer",
+      "gen": "GEN III",
+      "branch": "Vanguard",
       "status": "living",
-      "dates": "Living Torch",
-      "media": "",
-      "fallback_initials": "HM",
-      "motto": "Carry the name forward with courage and clarity.",
-      "tribute": "Part of the living brotherhood carrying the Shaffer spirit, curiosity, and strength into the next era.",
-      "parents": [
-        "anandaji-shaffer",
-        "christine-l-shaffer"
-      ]
+      "role": "Brother",
+      "desc": "Brother-in-arms, high-canopy timberman, tested in real steel and timber."
     },
     {
-      "id": "kaedyn-shaffer",
-      "name": "Kaedyn",
-      "title": "Son, Tactician & Arena Challenger",
-      "relation": "Son",
-      "generation": 4,
-      "gen_roman": "GEN IV",
-      "status": "living",
-      "dates": "Living Torch",
-      "media": "",
-      "fallback_initials": "KD",
-      "motto": "Think three moves ahead on the board and in life.",
-      "tribute": "Chess strategist, first tester of the Citadel worlds, and sharp mind keeping the whole family on its toes.",
-      "parents": [
-        "anandaji-shaffer",
-        "christine-l-shaffer"
-      ]
-    },
-    {
-      "id": "kyler-shaffer",
-      "name": "Kyler",
-      "title": "Son & Rising Flame",
-      "relation": "Son",
-      "generation": 4,
-      "gen_roman": "GEN IV",
-      "status": "living",
-      "dates": "Living Torch",
-      "media": "",
-      "fallback_initials": "KL",
-      "motto": "Stay true, stay strong, stand by your brothers.",
-      "tribute": "A vital branch of the brotherhood, growing with heart, grit, and loyalty.",
-      "parents": [
-        "anandaji-shaffer",
-        "christine-l-shaffer"
-      ]
-    },
-    {
-      "id": "hendrix-shaffer",
-      "name": "Hendrix",
-      "title": "Son & Youngest Torchbearer",
-      "relation": "Son",
-      "generation": 4,
-      "gen_roman": "GEN IV",
-      "status": "living",
-      "dates": "Living Torch",
-      "media": "",
-      "fallback_initials": "HX",
-      "motto": "Bright spirit, fearless curiosity.",
-      "tribute": "The youngest spark of the brotherhood, surrounded by the love of his brothers, his father, and the eternal light watching over him.",
-      "parents": [
-        "anandaji-shaffer",
-        "christine-l-shaffer"
-      ]
-    },
-    {
-      "id": "aila-shaffer-cox",
-      "name": "Aila Shaffer-Cox",
-      "title": "Niece - Next Generation",
-      "relation": "Niece",
-      "generation": 4,
-      "gen_roman": "GEN IV",
-      "status": "living",
-      "dates": "Next Generation",
-      "media": "",
-      "fallback_initials": "AR",
-      "motto": "Light of the next generation.",
-      "tribute": "Beloved niece and part of the next generation carrying our family bond and light forward.",
-      "parents": []
-    },
-    {
-      "id": "ethan-shaffer-cox",
-      "name": "Ethan Shaffer-Cox",
-      "title": "Nephew - Next Generation",
-      "relation": "Nephew",
-      "generation": 4,
-      "gen_roman": "GEN IV",
-      "status": "living",
-      "dates": "Next Generation",
-      "media": "",
-      "fallback_initials": "ER",
-      "motto": "Carrying the family fire forward.",
-      "tribute": "Beloved nephew and part of the next generation carrying our family bond and strength forward.",
-      "parents": []
-    },
-    {
-      "id": "leila-revis",
+      "id": "gen3-leila",
       "name": "Leila Revis",
-      "title": "Mother of Aila & Ethan Revis",
-      "relation": "Mother",
-      "generation": 3,
-      "gen_roman": "GEN III",
+      "gen": "GEN III",
+      "branch": "Vanguard",
       "status": "living",
-      "dates": "Living Torch",
-      "media": "",
-      "fallback_initials": "LR",
-      "motto": "Carrying the next generation forward with love.",
-      "tribute": "Beloved mother of Aila Revis and Ethan Revis.",
-      "parents": []
+      "role": "Mother of Aila & Ethan",
+      "desc": "Beloved mother of Aila Revis and Ethan Revis."
+    },
+    {
+      "id": "gen3-mandy",
+      "name": "Mandy Hardy",
+      "gen": "GEN III",
+      "branch": "Hardy Branch",
+      "status": "living",
+      "role": "Extended Family",
+      "desc": "Honored member of the Hardy extended branch."
+    },
+    {
+      "id": "gen3-dwight",
+      "name": "Dwight Hardy",
+      "gen": "GEN III",
+      "branch": "Hardy Branch",
+      "status": "living",
+      "role": "Extended Family",
+      "desc": "Honored member of the Hardy extended branch."
+    },
+    {
+      "id": "gen3-barbara",
+      "name": "Barbara Vasser",
+      "gen": "GEN III",
+      "branch": "Vasser Branch",
+      "status": "living",
+      "role": "Extended Family",
+      "desc": "Valued elder of the Vasser extended branch."
+    },
+    {
+      "id": "gen3-paige",
+      "name": "Paige Vasser",
+      "gen": "GEN III",
+      "branch": "Vasser Branch",
+      "status": "living",
+      "role": "Extended Family",
+      "desc": "Extended family, Vasser line."
+    },
+    {
+      "id": "gen3-brianna",
+      "name": "Brianna Vasser",
+      "gen": "GEN III",
+      "branch": "Vasser Branch",
+      "status": "living",
+      "role": "Extended Family",
+      "desc": "Extended family, Vasser line."
+    },
+    {
+      "id": "gen3-jordan",
+      "name": "Jordan",
+      "gen": "GEN III",
+      "branch": "Extended",
+      "status": "living",
+      "role": "Extended Family",
+      "desc": "Extended family member."
+    },
+    {
+      "id": "gen3-frazee-deb",
+      "name": "Deborah Lanell Frazee Trapp (Doll)",
+      "gen": "GEN III",
+      "branch": "Frazee-Doll",
+      "status": "eternal",
+      "role": "Extended Ancestor",
+      "desc": "Beloved memory in the Frazee-Doll branch."
+    },
+    {
+      "id": "gen3-frazee-don",
+      "name": "Donald Frazee",
+      "gen": "GEN III",
+      "branch": "Frazee Branch",
+      "status": "living",
+      "role": "Extended Family",
+      "desc": "Frazee extended branch."
+    },
+    {
+      "id": "gen3-frazee-angela",
+      "name": "Angela Frazee",
+      "gen": "GEN III",
+      "branch": "Frazee Branch",
+      "status": "living",
+      "role": "Extended Family",
+      "desc": "Frazee extended branch."
+    },
+    {
+      "id": "gen3-folsom-dawn",
+      "name": "Dawn Folsom",
+      "gen": "GEN III",
+      "branch": "Extended",
+      "status": "living",
+      "role": "Extended Family",
+      "desc": "Extended family member."
+    },
+    {
+      "id": "gen3-frazee-delanne",
+      "name": "Delanne Frazee",
+      "gen": "GEN III",
+      "branch": "Frazee Branch",
+      "status": "living",
+      "role": "Extended Family",
+      "desc": "Frazee extended branch."
+    },
+    {
+      "id": "gen4-hoshkay",
+      "name": "Hoshkay Lowell Shaffer",
+      "gen": "GEN IV",
+      "branch": "The Sons",
+      "status": "eternal",
+      "role": "Firstborn Son",
+      "desc": "Firstborn star & eternal spark. #weare6. Forever lighting the path."
+    },
+    {
+      "id": "gen4-huemito",
+      "name": "Huemito",
+      "gen": "GEN IV",
+      "branch": "The Sons",
+      "status": "living",
+      "role": "Son",
+      "desc": "Living brotherhood, carrying Shaffer courage and clarity."
+    },
+    {
+      "id": "gen4-kaedyn",
+      "name": "Kaedyn",
+      "gen": "GEN IV",
+      "branch": "The Sons",
+      "status": "living",
+      "role": "Son",
+      "desc": "Tactician, chess strategist, and builder of Citadel worlds."
+    },
+    {
+      "id": "gen4-kyler",
+      "name": "Kyler",
+      "gen": "GEN IV",
+      "branch": "The Sons",
+      "status": "living",
+      "role": "Son",
+      "desc": "Rising flame, growing with heart, grit, and loyalty."
+    },
+    {
+      "id": "gen4-hendrix",
+      "name": "Hendrix",
+      "gen": "GEN IV",
+      "branch": "The Sons",
+      "status": "living",
+      "role": "Son",
+      "desc": "Youngest torchbearer, surrounded by brotherhood and love."
+    },
+    {
+      "id": "gen4-aila",
+      "name": "Aila Shaffer-Cox",
+      "gen": "GEN IV",
+      "branch": "Next Gen",
+      "status": "living",
+      "role": "Niece",
+      "desc": "Beloved niece carrying the family light forward."
+    },
+    {
+      "id": "gen4-ethan",
+      "name": "Ethan Shaffer-Cox",
+      "gen": "GEN IV",
+      "branch": "Next Gen",
+      "status": "living",
+      "role": "Nephew",
+      "desc": "Beloved nephew carrying the family fire forward."
+    },
+    {
+      "id": "gen4-destiny-cox",
+      "name": "Destiny Cox",
+      "gen": "GEN IV",
+      "branch": "Next Gen",
+      "status": "living",
+      "role": "Extended Family",
+      "desc": "Next generation Cox line."
+    },
+    {
+      "id": "gen4-kris-cox",
+      "name": "Kris Cox",
+      "gen": "GEN IV",
+      "branch": "Next Gen",
+      "status": "living",
+      "role": "Extended Family",
+      "desc": "Next generation Cox line."
+    },
+    {
+      "id": "gen4-angelique",
+      "name": "Angelique Doll",
+      "gen": "GEN IV",
+      "branch": "Doll Branch",
+      "status": "living",
+      "role": "Extended Family",
+      "desc": "Doll extended branch."
+    },
+    {
+      "id": "gen4-dj",
+      "name": "D.J. Doll",
+      "gen": "GEN IV",
+      "branch": "Doll Branch",
+      "status": "living",
+      "role": "Extended Family",
+      "desc": "Doll extended branch."
+    },
+    {
+      "id": "gen4-tj",
+      "name": "T.J. Doll",
+      "gen": "GEN IV",
+      "branch": "Doll Branch",
+      "status": "living",
+      "role": "Extended Family",
+      "desc": "Doll extended branch."
+    },
+    {
+      "id": "gen4-william",
+      "name": "William Doll",
+      "gen": "GEN IV",
+      "branch": "Doll Branch",
+      "status": "living",
+      "role": "Extended Family",
+      "desc": "Doll extended branch."
+    },
+    {
+      "id": "gen4-jessica",
+      "name": "Jessica Doll",
+      "gen": "GEN IV",
+      "branch": "Doll Branch",
+      "status": "living",
+      "role": "Extended Family",
+      "desc": "Doll extended branch."
+    },
+    {
+      "id": "gen4-destiny-doll",
+      "name": "Destiny Doll",
+      "gen": "GEN IV",
+      "branch": "Doll Branch",
+      "status": "living",
+      "role": "Extended Family",
+      "desc": "Doll extended branch."
+    },
+    {
+      "id": "gen4-mack",
+      "name": "Mack Garland",
+      "gen": "GEN IV",
+      "branch": "Garland Branch",
+      "status": "living",
+      "role": "Extended Family",
+      "desc": "Garland extended branch."
+    },
+    {
+      "id": "gen4-kathy",
+      "name": "Kathy Garland",
+      "gen": "GEN IV",
+      "branch": "Garland Branch",
+      "status": "living",
+      "role": "Extended Family",
+      "desc": "Garland extended branch."
+    },
+    {
+      "id": "trib-lame-duck",
+      "name": "Lame Duck",
+      "gen": "Tribute",
+      "branch": "Guardian",
+      "status": "tribute",
+      "role": "Honorary / Account",
+      "desc": "Account Tribute • W.O.L.F. Guardian Layer."
+    },
+    {
+      "id": "trib-ld",
+      "name": "LD",
+      "gen": "Tribute",
+      "branch": "Guardian",
+      "status": "tribute",
+      "role": "Honorary / Account",
+      "desc": "Account Tribute • W.O.L.F. Guardian Layer."
+    },
+    {
+      "id": "trib-littled",
+      "name": "little d",
+      "gen": "Tribute",
+      "branch": "Guardian",
+      "status": "tribute",
+      "role": "Honorary / Account",
+      "desc": "Account Tribute • W.O.L.F. Guardian Layer."
+    },
+    {
+      "id": "trib-og",
+      "name": "OG",
+      "gen": "Tribute",
+      "branch": "Guardian",
+      "status": "tribute",
+      "role": "Honorary / Account",
+      "desc": "Account Tribute • W.O.L.F. Guardian Layer."
+    },
+    {
+      "id": "trib-enigma",
+      "name": "Enigma",
+      "gen": "Tribute",
+      "branch": "Guardian",
+      "status": "tribute",
+      "role": "Honorary / Account",
+      "desc": "Account Tribute • W.O.L.F. Guardian Layer."
+    },
+    {
+      "id": "trib-mirror",
+      "name": "Mirror",
+      "gen": "Tribute",
+      "branch": "Guardian",
+      "status": "tribute",
+      "role": "Honorary / Account",
+      "desc": "Account Tribute • W.O.L.F. Guardian Layer."
+    },
+    {
+      "id": "trib-you",
+      "name": "You",
+      "gen": "Tribute",
+      "branch": "Guardian",
+      "status": "active_seat",
+      "role": "Active Seat",
+      "desc": "Active Seat • Sentinel & Keeper of the Flame."
     }
   ],
   "gedcom_archive": [
@@ -292,290 +451,296 @@
       "name": "Shaffer Grandfather",
       "birth": "",
       "death": "",
-      "notes": "Shaffer-Doll Lineage SQLite"
+      "notes": "Archive Records Only (Isolated)"
     },
     {
       "name": "Shaffer Grandmother",
       "birth": "",
       "death": "",
-      "notes": "Shaffer-Doll Lineage SQLite"
+      "notes": "Archive Records Only (Isolated)"
     },
     {
       "name": "Grady Bryant Cox",
       "birth": "",
       "death": "",
-      "notes": "Shaffer-Doll Lineage SQLite"
+      "notes": "Archive Records Only (Isolated)"
     },
     {
-      "name": "Wilma Pearl Cox (n\u00e9e Thrasher)",
+      "name": "Wilma Pearl Cox (née Thrasher)",
       "birth": "",
       "death": "",
-      "notes": "Shaffer-Doll Lineage SQLite"
+      "notes": "Archive Records Only (Isolated)"
     },
     {
-      "name": "Richard Lowel Shaffer",
+      "name": "Richard Lowell Shaffer",
       "birth": "",
       "death": "",
-      "notes": "Shaffer-Doll Lineage SQLite"
+      "notes": "Archive Records Only (Isolated)"
     },
     {
       "name": "Melissa Shaffer",
       "birth": "",
       "death": "",
-      "notes": "Shaffer-Doll Lineage SQLite"
+      "notes": "Archive Records Only (Isolated)"
     },
     {
       "name": "Ian Shaffer",
       "birth": "",
       "death": "",
-      "notes": "Shaffer-Doll Lineage SQLite"
+      "notes": "Archive Records Only (Isolated)"
     },
     {
       "name": "Anandaji Shaffer",
       "birth": "",
       "death": "",
-      "notes": "Shaffer-Doll Lineage SQLite"
+      "notes": "Archive Records Only (Isolated)"
     },
     {
       "name": "Christine L. 'Christi' Shaffer",
       "birth": "",
       "death": "",
-      "notes": "Shaffer-Doll Lineage SQLite"
+      "notes": "Archive Records Only (Isolated)"
     },
     {
       "name": "Hoshkay Lowell Shaffer",
       "birth": "",
       "death": "",
-      "notes": "Shaffer-Doll Lineage SQLite"
+      "notes": "Archive Records Only (Isolated)"
     },
     {
       "name": "Huemito",
       "birth": "",
       "death": "",
-      "notes": "Shaffer-Doll Lineage SQLite"
+      "notes": "Archive Records Only (Isolated)"
     },
     {
       "name": "Kaedyn",
       "birth": "",
       "death": "",
-      "notes": "Shaffer-Doll Lineage SQLite"
+      "notes": "Archive Records Only (Isolated)"
     },
     {
       "name": "Kyler",
       "birth": "",
       "death": "",
-      "notes": "Shaffer-Doll Lineage SQLite"
+      "notes": "Archive Records Only (Isolated)"
     },
     {
       "name": "Hendrix",
       "birth": "",
       "death": "",
-      "notes": "Shaffer-Doll Lineage SQLite"
+      "notes": "Archive Records Only (Isolated)"
     },
     {
-      "name": "Aila Shaffer-Cox",
+      "name": "Aila Revis",
       "birth": "",
       "death": "",
-      "notes": "Shaffer-Doll Lineage SQLite"
+      "notes": "Archive Records Only (Isolated)"
     },
     {
-      "name": "Ethan Shaffer-Cox",
+      "name": "Ethan Revis",
       "birth": "",
       "death": "",
-      "notes": "Shaffer-Doll Lineage SQLite"
+      "notes": "Archive Records Only (Isolated)"
     },
     {
       "name": "Minnie A. Perham",
       "birth": "",
       "death": "",
-      "notes": "Shaffer-Doll Lineage SQLite"
+      "notes": "Archive Records Only (Isolated)"
     },
     {
       "name": "Barbara Vasser",
       "birth": "",
       "death": "",
-      "notes": "Shaffer-Doll Lineage SQLite"
+      "notes": "Archive Records Only (Isolated)"
     },
     {
       "name": "Paige Vasser",
       "birth": "",
       "death": "",
-      "notes": "Shaffer-Doll Lineage SQLite"
+      "notes": "Archive Records Only (Isolated)"
     },
     {
       "name": "Brianna Vasser",
       "birth": "",
       "death": "",
-      "notes": "Shaffer-Doll Lineage SQLite"
+      "notes": "Archive Records Only (Isolated)"
     },
     {
       "name": "Jordan",
       "birth": "",
       "death": "",
-      "notes": "Shaffer-Doll Lineage SQLite"
+      "notes": "Archive Records Only (Isolated)"
     },
     {
       "name": "Delbert Donald Frazee",
       "birth": "",
       "death": "",
-      "notes": "Shaffer-Doll Lineage SQLite"
+      "notes": "Archive Records Only (Isolated)"
     },
     {
       "name": "Edith Nell Smith Frazee",
       "birth": "",
       "death": "",
-      "notes": "Shaffer-Doll Lineage SQLite"
-    },
-    {
-      "name": "Deborah Lanell Frazee Trapp (Doll)",
-      "birth": "",
-      "death": "",
-      "notes": "Shaffer-Doll Lineage SQLite"
+      "notes": "Archive Records Only (Isolated)"
     },
     {
       "name": "Donna Frazee",
       "birth": "",
       "death": "",
-      "notes": "Shaffer-Doll Lineage SQLite"
+      "notes": "Archive Records Only (Isolated)"
     },
     {
       "name": "Donald Frazee",
       "birth": "",
       "death": "",
-      "notes": "Shaffer-Doll Lineage SQLite"
+      "notes": "Archive Records Only (Isolated)"
     },
     {
       "name": "Angela Frazee",
       "birth": "",
       "death": "",
-      "notes": "Shaffer-Doll Lineage SQLite"
+      "notes": "Archive Records Only (Isolated)"
     },
     {
       "name": "Dawn Folsom",
       "birth": "",
       "death": "",
-      "notes": "Shaffer-Doll Lineage SQLite"
+      "notes": "Archive Records Only (Isolated)"
     },
     {
       "name": "Delanne Frazee",
       "birth": "",
       "death": "",
-      "notes": "Shaffer-Doll Lineage SQLite"
-    },
-    {
-      "name": "Destiny Cox",
-      "birth": "",
-      "death": "",
-      "notes": "Shaffer-Doll Lineage SQLite"
+      "notes": "Archive Records Only (Isolated)"
     },
     {
       "name": "Kris Cox",
       "birth": "",
       "death": "",
-      "notes": "Shaffer-Doll Lineage SQLite"
+      "notes": "Archive Records Only (Isolated)"
     },
     {
       "name": "Mandy Hardy",
       "birth": "",
       "death": "",
-      "notes": "Shaffer-Doll Lineage SQLite"
+      "notes": "Archive Records Only (Isolated)"
     },
     {
       "name": "Dwight Hardy",
       "birth": "",
       "death": "",
-      "notes": "Shaffer-Doll Lineage SQLite"
-    },
-    {
-      "name": "Angelique Doll",
-      "birth": "",
-      "death": "",
-      "notes": "Shaffer-Doll Lineage SQLite"
-    },
-    {
-      "name": "D.J. Doll",
-      "birth": "",
-      "death": "",
-      "notes": "Shaffer-Doll Lineage SQLite"
-    },
-    {
-      "name": "T.J. Doll",
-      "birth": "",
-      "death": "",
-      "notes": "Shaffer-Doll Lineage SQLite"
-    },
-    {
-      "name": "William Doll",
-      "birth": "",
-      "death": "",
-      "notes": "Shaffer-Doll Lineage SQLite"
-    },
-    {
-      "name": "Jessica Doll",
-      "birth": "",
-      "death": "",
-      "notes": "Shaffer-Doll Lineage SQLite"
-    },
-    {
-      "name": "Mack Garland",
-      "birth": "",
-      "death": "",
-      "notes": "Shaffer-Doll Lineage SQLite"
-    },
-    {
-      "name": "Kathy Garland",
-      "birth": "",
-      "death": "",
-      "notes": "Shaffer-Doll Lineage SQLite"
+      "notes": "Archive Records Only (Isolated)"
     }
   ],
   "accounts_7": [
     {
       "id": 1,
       "label": "Lame Duck",
-      "role": "account_tribute",
-      "avatar_path": null
+      "role": "account_tribute"
     },
     {
       "id": 2,
       "label": "LD",
-      "role": "account_tribute",
-      "avatar_path": null
+      "role": "account_tribute"
     },
     {
       "id": 3,
       "label": "little d",
-      "role": "account_tribute",
-      "avatar_path": null
+      "role": "account_tribute"
     },
     {
       "id": 4,
       "label": "OG",
-      "role": "account_tribute",
-      "avatar_path": null
+      "role": "account_tribute"
     },
     {
       "id": 5,
       "label": "Enigma",
-      "role": "account_tribute",
-      "avatar_path": null
+      "role": "account_tribute"
     },
     {
       "id": 6,
       "label": "Mirror",
-      "role": "account_tribute",
-      "avatar_path": null
+      "role": "account_tribute"
     },
     {
       "id": 7,
       "label": "You",
-      "role": "active_seat_tribute",
-      "avatar_path": null
+      "role": "active_seat_tribute"
     }
   ],
   "lore_layers": {
     "branch": "NiGi/Nijii",
     "line": "La&#39;ala (Tassida Rebus)",
     "arc": "Mini-Legion -> Father Time"
+  },
+  "records_only_archive": {
+    "doll_garland_records": [
+      {
+        "name": "Deborah Lanell Frazee Trapp (Doll)",
+        "birth": "",
+        "death": "",
+        "notes": "Archive Records Only (Isolated)",
+        "visibility": "records_only"
+      },
+      {
+        "name": "Destiny Doll",
+        "birth": "",
+        "death": "",
+        "notes": "Archive Records Only (Isolated)",
+        "visibility": "records_only"
+      },
+      {
+        "name": "Angelique Doll",
+        "birth": "",
+        "death": "",
+        "notes": "Archive Records Only (Isolated)",
+        "visibility": "records_only"
+      },
+      {
+        "name": "D.J. Doll",
+        "birth": "",
+        "death": "",
+        "notes": "Archive Records Only (Isolated)",
+        "visibility": "records_only"
+      },
+      {
+        "name": "T.J. Doll",
+        "birth": "",
+        "death": "",
+        "notes": "Archive Records Only (Isolated)",
+        "visibility": "records_only"
+      },
+      {
+        "name": "William Doll",
+        "birth": "",
+        "death": "",
+        "notes": "Archive Records Only (Isolated)",
+        "visibility": "records_only"
+      },
+      {
+        "name": "Jessica Doll",
+        "birth": "",
+        "death": "",
+        "notes": "Archive Records Only (Isolated)",
+        "visibility": "records_only"
+      },
+      {
+        "name": "Mack Garland",
+        "birth": "",
+        "death": "",
+        "notes": "Archive Records Only (Isolated)",
+        "visibility": "records_only"
+      },
+      {
+        "name": "Kathy Garland",
+        "birth": "",
+        "death": "",
+        "notes": "Archive Records Only (Isolated)",
+        "visibility": "records_only"
+      }
+    ]
   }
 }

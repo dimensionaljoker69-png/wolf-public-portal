@@ -1000,6 +1000,56 @@
 <link rel="icon" type="image/svg+xml" href="/apps/shared/assets/wolf-favicon.svg">
 <link rel="stylesheet" href="/apps/shared/wolf_living_ui.css">
 <!-- WOLF_LIVING_UI_END -->
+<style>
+/* W.O.L.F. Ergonomic Controls, Toasty Cards & Full-Viewport Lock */
+.wolf-btn-array {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+}
+.wolf-btn-array > button,
+.wolf-btn-array > a.button,
+.wolf-btn-array > [role="button"] {
+  min-height: 44px;
+  padding: 0.55rem 0.85rem;
+  white-space: nowrap;
+}
+.wolf-viewport-lock {
+  min-height: 100dvh;
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  box-sizing: border-box;
+}
+.wolf-toasty-drawer {
+  border: 1px solid currentColor;
+  border-radius: 6px;
+  margin: 0.5rem 0;
+  background: rgba(10, 16, 14, 0.92);
+}
+.wolf-toasty-drawer > summary {
+  cursor: pointer;
+  list-style: none;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.55rem 0.85rem;
+  font-weight: 600;
+}
+.wolf-toasty-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 0.5rem;
+  padding: 0.65rem 0.85rem 0.85rem;
+}
+.wolf-toasty-card {
+  border-left: 3px solid currentColor;
+  padding: 0.45rem 0.65rem;
+  font-size: 0.9rem;
+  line-height: 1.35;
+}
+</style>
+<style id="wolf-bottom-safe-pad">body{padding-bottom:96px !important;}.wolf-floating-pills,.floating-controls{bottom:18px !important;z-index:40 !important;}[data-notes-scope='admin'],.field-notes-admin{display:none;}body.wolf-admin-mode [data-notes-scope='admin'],body.wolf-admin-mode .field-notes-admin{display:block;}</style>
 </head>
 <body class="wolf-has-dock wolf-sky-inverted wolf-sky-declutter">
 <nav aria-label="WOLF Quiet Cross-Sector Nav" style="max-width:980px;margin:12px auto;padding:8px 14px;background:#0b1016;border:1px solid #1e293b;border-radius:8px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;font-size:0.84rem;"><a href="index.html" style="color:#9fb0c3;text-decoration:none;">Home</a><a href="marketplace.html" style="color:#9fb0c3;text-decoration:none;">Marketplace</a><a href="logistics.html" style="color:#9fb0c3;text-decoration:none;">Logistics</a><a href="employment.html" style="color:#9fb0c3;text-decoration:none;">Shifts &amp; Jobs</a><a href="breakroom.html" style="color:#9fb0c3;text-decoration:none;">Breakroom</a><a href="executive_portfolio.html" style="color:#d4af37;text-decoration:none;">Executive Portfolio</a></nav>
@@ -1040,6 +1090,16 @@
   </header>
 
   <main class="main-wrap">
+<details class="wolf-toasty-drawer" data-wolf-toasty="1">
+  <summary><span>Field Guide &amp; Telemetry Context (What / Who / How / Why)</span><span aria-hidden="true">+/-</span></summary>
+  <div class="wolf-toasty-grid">
+    <div class="wolf-toasty-card"><strong>What:</strong> Unified button arrays, full-viewport framing, and route/lineage parity checks.</div>
+    <div class="wolf-toasty-card"><strong>Who:</strong> W.O.L.F. Federation &amp; Steel Daddies operators on mobile and desktop viewports.</div>
+    <div class="wolf-toasty-card"><strong>How:</strong> Pure-Python direct uploads from testing-ground with sidecar load-budget guards.</div>
+    <div class="wolf-toasty-card"><strong>Why:</strong> Magnitude is inverse (smaller number = brighter/piercing gauge); blueshift trends shorter/approaching, redshift trends longer/receding.</div>
+  </div>
+</details>
+
 
 <section id="wolf-priority-one-sanctuary" style="margin:8px auto;padding:10px 14px;max-width:1200px;background:linear-gradient(135deg,#171012 0%,#0b1414 100%);border:1px solid #b59038;border-radius:10px;color:#e2ebf2;">
   <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;">

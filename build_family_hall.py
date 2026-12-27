@@ -305,7 +305,7 @@ def load_lineage_records():
                                 "name": name,
                                 "birth": str(item.get("birth_date") or item.get("birth") or ""),
                                 "death": str(item.get("death_date") or item.get("death") or ""),
-                                "notes": str(item.get("notes") or item.get("place") or "Shaffer-Doll Lineage SQLite"),
+                                "notes": str(item.get("notes") or item.get("place") or "Shaffer Lineage (Records Only) Lineage SQLite"),
                             })
                 conn.close()
                 if records:
@@ -324,7 +324,7 @@ def load_lineage_records():
                         if line.startswith("0 ") and line.endswith(" INDI"):
                             if current and current.get("name"):
                                 records.append(current)
-                            current = {"name": "", "birth": "", "death": "", "notes": "Shaffer-Doll GEDCOM Archive"}
+                            current = {"name": "", "birth": "", "death": "", "notes": "Shaffer Lineage (Records Only) GEDCOM Archive"}
                             tag_ctx = ""
                         elif current is not None:
                             if line.startswith("1 NAME "):
@@ -713,7 +713,7 @@ def build():
   <div class="hall-grid" id="hallGrid"></div>
 
   <div id="archiveSection" style="display:none;">
-    <h2 class="section-title">Shaffer-Doll GEDCOM Lineage Archive</h2>
+    <h2 class="section-title">SHAFFER LINEAGE & RECORDS ARCHIVE</h2>
     <div class="tree-wrap" id="archiveList"></div>
   </div>
 
