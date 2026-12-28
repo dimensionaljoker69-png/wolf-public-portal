@@ -1860,7 +1860,7 @@ function postMatchToBigBrain(matchPayload) {
     fetch(BIG_BRAIN_CORTEX_URL, {
       method: 'POST',
       mode: 'no-cors',
-      headers: { 'Content-Type': 'application/json' },
+      headers: wolfCitadelHeaders(),
       body: JSON.stringify(env)
     }).catch(() => {});
   } catch (_) {}
