@@ -1,0 +1,24 @@
+{
+  "skywatch_gas": {
+    "dir": "skywatch_gas",
+    "owns_web_app": true,
+    "role": "primary_router"
+  },
+  "wolf_sheets_receiver": {
+    "dir": "scripts",
+    "file": "wolf_sheets_receiver.gs",
+    "owns_web_app": false,
+    "role": "sheet_cleanup_and_ingest"
+  },
+  "apps_script_append_clean": {
+    "dir": ".",
+    "file": "apps_script_append_clean.gs",
+    "owns_web_app": false,
+    "role": "legacy_batch_append_quarantine"
+  },
+  "wolf_big_brain": {
+    "dir": "../wolf_big_brain",
+    "owns_web_app": false,
+    "role": "cortex_registry_quarantine"
+  }
+}
