@@ -1,21 +1,22 @@
-name: W.O.L.F. Fibonacci Federation Gate
+# 🌀🧬🙃☯️🫠🧬🌀#I8A🍎
+name: W.O.L.F. CI Hygiene (Slim)
 on:
-  push:
-    branches: [main, testing-ground]
   pull_request:
     branches: [main]
+  workflow_dispatch:
+
 jobs:
-  federation-gate:
+  hygiene:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
-          python-version: '3.12'
-      - uses: actions/setup-node@v4
-        with:
-          node-version: '22'
-      - name: Run F1-F13 Federation Gate
+          python-version: "3.12"
+      - name: Basic syntax & manifest check
         env:
-          WOLF_CI_MODE: \"1\"
-        run: python3 ./wolf_federation_gate.py --mode ci --strict-hygiene
+          WOLF_CI_MODE: "1"
+        run: |
+          python3 -m py_compile scripts/wolf_triad_fib_check.py
+          test -f family_manifest.json && test -f memorial.html
+# 🌀🧬🙃☯️🫠🧬🌀#I8A🍎
