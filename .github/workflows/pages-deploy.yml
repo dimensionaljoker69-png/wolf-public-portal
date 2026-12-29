@@ -1,0 +1,28 @@
+name: Deploy W.O.L.F. Pages
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+concurrency:
+  group: wolf-pages-deploy-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      deployments: write
+    steps:
+      - name: Checkout Zeus repository
+        uses: actions/checkout@v4
+
+      - name: Deploy wolf-public-portal to Cloudflare Pages
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: 6d41cfc6a3bf200b42c3a5fa16e5d0da
+          command: pages deploy . --project-name=wolf-public-portal --branch=main
