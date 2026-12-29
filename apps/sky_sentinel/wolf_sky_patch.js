@@ -236,6 +236,14 @@ window.__WOLF_SKY_CONFIG = Object.assign({autoZoom:true,gridRings:6,gridSpokes:1
     `;
     document.body.appendChild(card);
     card.querySelector("#wolfCardClose")?.addEventListener("click", () => { card.hidden = true; });
+  // wolf_dbltap_collapse: dblclick or double-tap collapses inspector card
+  card.addEventListener("dblclick", () => { card.hidden = true; });
+  let _lastCardTap = 0;
+  card.addEventListener("touchend", () => {
+    const now = Date.now();
+    if (now - _lastCardTap < 320) { card.hidden = true; _lastCardTap = 0; }
+    else { _lastCardTap = now; }
+  }, { passive: true });
     return card;
   };
 

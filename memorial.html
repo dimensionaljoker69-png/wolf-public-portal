@@ -1668,6 +1668,19 @@ function buildCrestSVG(member) {
   `;
 }
 
+const WOLF_ATTACHED_BY_HOST = (() => {
+  const map = new Map();
+  const list = (typeof FAMILY_DATA !== "undefined" && Array.isArray(FAMILY_DATA.members)) ? FAMILY_DATA.members : [];
+  for (const item of list) {
+    if (item && item.attached_under) {
+      const key = String(item.attached_under);
+      if (!map.has(key)) map.set(key, []);
+      map.get(key).push(item);
+    }
+  }
+  return map;
+})();
+
 function renderTree(highlightId = null) {
   const svg = document.getElementById("familyTreeSvg");
   const genLabels = [
@@ -1768,7 +1781,7 @@ function renderCards(filter = "all") {
     const crestEncoded = encodeURIComponent(buildCrestSVG(m));
 
     return `
-      <article class="member-card ${m.status}" id="card-${m.id}">
+      <article class="member-card ${m.status}" id="card-${m.id}" data-attached-under="${m.attached_under || ''}">
         <div class="card-top">
           <div class="portrait-frame" id="frame-${m.id}">
             <img src="${imgSrc}" alt="${m.name}" onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,${crestEncoded}';">
