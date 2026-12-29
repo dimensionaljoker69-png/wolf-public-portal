@@ -17,7 +17,8 @@ import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
 
-ROOT = Path.home() / "git_prod" / "Zeus"
+_CANDIDATE = Path(__file__).resolve().parent.parent
+ROOT = _CANDIDATE if (_CANDIDATE / ".git").exists() else Path.home() / "git_prod" / "Zeus"
 LEDGER = Path.home() / ".wolf_gate_ledger.jsonl"
 CORTEX_FILE = Path.home() / "wolf_big_brain" / "CORTEX_URL.txt"
 TELEMETRY_FILE = ROOT / "apps" / "sky_sentinel" / "telemetry.json"
@@ -192,7 +193,7 @@ def run_f5_spiral_backcheck(f2: dict, f3: dict) -> dict:
 
 
 def run_f89_sheet_code_parity(f3: dict, f5: dict) -> dict:
-    repo = Path.home() / "git_prod" / "Zeus"
+    repo = ROOT
     board_path = repo / "manifests" / "wolf_board_consolidated.json"
     checks = {
         "resources_manifest": (repo / "manifests" / "resources_manifest.json").is_file(),
