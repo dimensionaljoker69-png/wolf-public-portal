@@ -1,0 +1,98 @@
+/* === 1. 3-Door Hero === */
+.wolf-3doors {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 14px;
+  margin: 18px 0 28px;
+}
+.wolf-door {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 84px;
+  padding: 16px 20px;
+  border-radius: 12px;
+  text-decoration: none;
+  font-weight: 800;
+  font-size: 1.05rem;
+  line-height: 1.3;
+  border: 2px solid transparent;
+  transition: transform 0.12s ease;
+}
+.wolf-door:active { transform: scale(0.98); }
+.wolf-door small {
+  font-weight: 500;
+  font-size: 0.85rem;
+  margin-top: 4px;
+  opacity: 0.92;
+}
+.wolf-door-crisis {
+  background: #b91c1c;
+  color: #ffffff;
+  border-color: #fca5a5;
+}
+.wolf-door-resources {
+  background: #0f3d2e;
+  color: #ecfdf5;
+  border-color: #34d399;
+}
+.wolf-door-work {
+  background: #92400e;
+  color: #fffbeb;
+  border-color: #fbbf24;
+}
+
+/* === 2. Sticky Mobile Crisis Bar === */
+.wolf-sticky-crisis {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 9999;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  padding: 8px 10px calc(8px + env(safe-area-inset-bottom));
+  background: #09090b;
+  border-top: 2px solid #ef4444;
+}
+.wolf-sticky-crisis a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  border-radius: 8px;
+  font-weight: 800;
+  font-size: 0.95rem;
+  text-decoration: none;
+  color: #ffffff;
+  background: #dc2626;
+}
+.wolf-sticky-crisis a.crisis-988 { background: #1d4ed8; }
+.wolf-sticky-crisis a.crisis-211 { background: #047857; }
+body { padding-bottom: 76px; }
+
+/* === 3. Sunlight Contrast & Operator Notes Toggle === */
+.wolf-operator-notes {
+  margin-top: 32px;
+  border-top: 1px solid #3f3f46;
+  padding-top: 14px;
+}
+.wolf-operator-notes summary {
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: #a1a1aa;
+  padding: 8px 0;
+}
+
+/* === 4. Offline Ark First Responder High-Contrast View === */
+.wolf-responder-view {
+  background: #ffffff !important;
+  color: #000000 !important;
+  padding: 20px;
+  font-size: 1.2rem;
+  line-height: 1.5;
+  border: 4px solid #000000;
+  border-radius: 10px;
+}
