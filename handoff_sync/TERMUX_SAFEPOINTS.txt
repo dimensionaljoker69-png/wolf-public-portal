@@ -1,0 +1,14 @@
+TERMUX DEVELOPER SAFE POINTS
+Signature: 🌀🧬🙃☯️🫠🧬🌀#I8A🍎
+Latest Safe Point: safepoints/LATEST_SAFEPOINT.json
+
+1. SAFE STARTUP (FIRST TIME ON A DEVICE)
+   - Install Termux + termux-api (if using device hooks), disable battery optimization on Termux.
+   - Run: sh ~/wolf_remaster_work/START_SAFEPOINT.sh
+
+2. OPTIONAL DAEMON CHECKS (NO SECRETS)
+   - Check runit services if configured: sv status /var/service/* 2>/dev/null || true
+
+3. SAFE REPO / CLASP RULE
+   - Inspect ~/git_prod/Zeus on testing-ground or main before committing.
+   - Never archive .env, OAuth client secrets, or API keys inside tarballs.

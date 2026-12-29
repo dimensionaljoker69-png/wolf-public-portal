@@ -1834,6 +1834,18 @@
 
 /* WOLF_BIG_BRAIN_CORTEX_BRIDGE */
 const BIG_BRAIN_CORTEX_URL = '/api/cortex';
+const WOLF_CITADEL_STORAGE_PREFIX = 'wolf_citadel_';
+function wolfCitadelHeaders(extra = {}) {
+  const headers = Object.assign({ 'Content-Type': 'application/json' }, extra);
+  try {
+    const gateKey =
+      (typeof window !== 'undefined' && window.__WOLF_GATE_KEY__) ||
+      (typeof sessionStorage !== 'undefined' && sessionStorage.getItem('wolf_gate_key')) ||
+      '';
+    if (gateKey) headers['X-Wolf-Admin-Key'] = String(gateKey).trim();
+  } catch (_) {}
+  return headers;
+}
 function postMatchToBigBrain(matchPayload) {
   try {
     const env = {
@@ -1848,7 +1860,7 @@ function postMatchToBigBrain(matchPayload) {
     fetch(BIG_BRAIN_CORTEX_URL, {
       method: 'POST',
       mode: 'no-cors',
-      headers: { 'Content-Type': 'application/json' },
+      headers: wolfCitadelHeaders(),
       body: JSON.stringify(env)
     }).catch(() => {});
   } catch (_) {}

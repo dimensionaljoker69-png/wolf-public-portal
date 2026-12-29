@@ -1,0 +1,7 @@
+track_id,title,source_url,local_path,channel,kind,discovery_inject,approved
+DJ_01,Deck A 128 BPM Anchor,https://music.youtube.com,,deck_a,bpm_128,0,1
+DJ_02,Deck B 140 BPM Drive,https://music.youtube.com,,deck_b,bpm_140,0,1
+PAD_808,Synth 808 Sub Bank,https://music.youtube.com,~/wolf_dj/pads/synth808,pads,synth808,1,1
+PAD_CLUB,Club Percussion Bank,https://music.youtube.com,~/wolf_dj/pads/club,pads,club,1,1
+PAD_CHAOS,Chaos FM Stinger Bank,https://music.youtube.com,~/wolf_dj/pads/chaos,pads,chaos,1,1
+STEM_VID,Video Stem Proxy Cue,https://music.youtube.com,~/wolf_remaster_work/video_stems,visual,video_stem,1,1
