@@ -16,4 +16,6 @@ jobs:
         with:
           node-version: '22'
       - name: Run F1-F13 Federation Gate
+        env:
+          WOLF_CI_MODE: \"1\"
         run: python3 ./wolf_federation_gate.py --mode ci --strict-hygiene
