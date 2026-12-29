@@ -27,3 +27,4 @@ credentials.json
 *.bak_*.db
 wolf_torch_handoff_*.tar.gz
 feedback_queue.jsonl
+feedback_manifest_quarantine.jsonl
