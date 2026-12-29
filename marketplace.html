@@ -1229,6 +1229,7 @@
   line-height: 1.35;
 }
 </style>
+  <link rel="stylesheet" href="wolf_polish_sprint.css">
 </head>
 <body>
 <nav aria-label="WOLF Quiet Cross-Sector Nav" style="max-width:980px;margin:12px auto;padding:8px 14px;background:#0b1016;border:1px solid #1e293b;border-radius:8px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;font-size:0.84rem;"><a href="index.html" style="color:#9fb0c3;text-decoration:none;">Home</a><a href="marketplace.html" style="color:#9fb0c3;text-decoration:none;">Marketplace</a><a href="logistics.html" style="color:#9fb0c3;text-decoration:none;">Logistics</a><a href="employment.html" style="color:#9fb0c3;text-decoration:none;">Shifts &amp; Jobs</a><a href="breakroom.html" style="color:#9fb0c3;text-decoration:none;">Breakroom</a><a href="executive_portfolio.html" style="color:#d4af37;text-decoration:none;">Executive Portfolio</a></nav>
@@ -2341,6 +2342,36 @@
   <div id="wolf-chime-pay-mount"></div>
   <script src="assets/wolf-chime-pay.js" defer></script>
   <script src="assets/wolf_cortex_uplink.js"></script>
+
+<section id="steel-daddies-quote" class="wolf-quote-section" aria-labelledby="quote-heading">
+  <h2 id="quote-heading">Request a Steel Daddies Quote</h2>
+  <p>
+    Serving <strong>Acworth, Villa Rica, Douglasville, Carrollton</strong> and surrounding West Georgia.
+    Prefer to talk? Call direct: <a href="tel:6787480033"><strong>678-748-0033</strong></a>.
+  </p>
+  <form class="wolf-quote-form" action="#" method="post" enctype="multipart/form-data">
+    <label for="sd-name">Your Name</label>
+    <input id="sd-name" name="name" type="text" required autocomplete="name" />
+
+    <label for="sd-phone">Phone Number</label>
+    <input id="sd-phone" name="phone" type="tel" required autocomplete="tel" />
+
+    <label for="sd-job">Job Type</label>
+    <select id="sd-job" name="job_type" required>
+      <option value="tree">Tree Service &amp; Ground Rigging</option>
+      <option value="cleanout">Cleaning / Property Cleanout</option>
+      <option value="remodel">Remodeling &amp; Repair</option>
+      <option value="logistics">Logistics / Dispatch</option>
+      <option value="other">Other</option>
+    </select>
+
+    <label for="sd-photo">Job Photo (optional)</label>
+    <input id="sd-photo" name="photo" type="file" accept="image/*" />
+
+    <button type="submit" class="wolf-door wolf-door-work">Send Quote Request</button>
+    <p class="wolf-privacy-note">Zero tracking: form details are used only to respond to your quote request.</p>
+  </form>
+</section>
 </body>
 </html>
 <!-- 🌀🧬🙃☯️🫠🧬🌀#I8A🍎 -->
