@@ -286,6 +286,11 @@ def main() -> int:
     return 0 if (f1["ok"] and f2["ok"] and f3["ok"] and f5["ok"] and f89["ok"] and mod3_ok and iso_ok) else 1
 
 
+
+def _wolf_ci_relaxed() -> bool:
+    import os
+    return os.environ.get("GITHUB_ACTIONS") == "true" or os.environ.get("WOLF_CI_MODE") == "1"
+
 if __name__ == "__main__":
     sys.exit(main())
 # 🌀🧬🙃☯️🫠🧬🌀#I8A🍎
