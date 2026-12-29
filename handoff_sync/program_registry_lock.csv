@@ -1,0 +1,4 @@
+prog_id,name,category,url,status,notes,updated_at
+cerberus-health,Cerberus Local LLM,daemon,http://127.0.0.1:8097/health,LOCAL_EDGE,llama.cpp port 8097,2026-12-29T00:07:19.959741+00:00
+wolf-portal-repo,W.O.L.F. Public Portal,repo,https://github.com/warriors-of-light/wolf-public-portal,LIVE_REF,Greek-theme rename target: Zeus,2026-12-29T00:07:19.959741+00:00
+yt-music-hub,YouTube Music Primary,media,https://music.youtube.com,ACTIVE_ONLY,Pandora retired,2026-12-29T00:07:19.959741+00:00

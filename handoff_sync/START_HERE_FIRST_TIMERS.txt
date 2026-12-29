@@ -1,0 +1,39 @@
+START HERE — FIRST-TIME READER GUIDE
+Signature: 🌀🧬🙃☯️🫠🧬🌀#I8A🍎
+Closing Inscription: Until next games
+
+WHO THIS IS FOR
+This archive belongs to all of Anandaji (Dimensional) Shaffer's children.
+Kyler Shaffer is noted as the primary technical point-of-contact to help
+navigate the files, but every step below is written so someone seeing
+this code for the very first time can open and inspect it safely.
+(Note: This is a technical and memorial archive, not a legal will.)
+
+STEP 1 — UNPACK SAFELY (DO NOT EDIT THE ORIGINAL .tar.gz)
+  mkdir -p ~/handoff_review
+  tar -xzf wolf_torch_handoff_*.tar.gz -C ~/handoff_review
+  ls -la ~/handoff_review
+
+STEP 2 — VERIFY NOTHING WAS CORRUPTED
+  cd ~/handoff_review
+  sha256sum -c SHA256SUMS.txt
+  # Every line should say: OK
+
+STEP 3 — READ THE HUMAN-READABLE FILES FIRST
+  1. START_HERE_FIRST_TIMERS.txt   (this file)
+  2. HANDOFF_README.txt             (ports, database path, auth boundaries)
+  3. memorial_index.json            (family/memorial anchors & book notes)
+  4. sheets/program_registry_lock.csv
+
+STEP 4 — OPEN THE VISUAL DECK (READ-ONLY)
+  python3 -m http.server 8790 -d ~/handoff_review
+  # Open http://127.0.0.1:8790/stem_deck.html in a browser.
+
+STEP 5 — INSPECT THE DATABASE WITHOUT CHANGING IT
+  sqlite3 -readonly ~/handoff_review/media_catalog.db "PRAGMA integrity_check;"
+  sqlite3 -readonly ~/handoff_review/media_catalog.db ".tables"
+
+WHAT YOU WILL NOT FIND HERE (NORMAL)
+- Passwords, private API keys, or OAuth tokens are intentionally excluded.
+- Cloud links, Google Sheets triggers, and phone background services may
+  need manual re-authentication after time away or OS updates.

@@ -1,0 +1,406 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no" />
+<title>W.O.L.F. Citadel Triad — Chaos DJ & Rhythm Chess</title>
+<style>
+  :root { --bg:#070b12; --panel:#101724; --line:#24334d; --fg:#e8eef8; --mut:#94a7c4; --acc:#4be3b5; --dark:#f43f5e; --gold:#fbbf24; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg); font-family:system-ui,-apple-system,sans-serif; min-height:100dvh; display:flex; flex-direction:column; }
+  header { position:sticky; top:0; z-index:10; display:flex; flex-wrap:wrap; align-items:center; gap:10px; justify-content:space-between; padding:10px 14px; background:var(--panel); border-bottom:1px solid var(--line); }
+  .row { display:flex; flex-wrap:wrap; align-items:center; gap:8px; }
+  button, select { background:#182336; color:var(--fg); border:1px solid var(--line); border-radius:8px; padding:7px 11px; font-weight:600; cursor:pointer; touch-action:manipulation; }
+  button.primary { background:var(--acc); color:#05110d; border-color:transparent; }
+  button.warn { background:var(--dark); color:#fff; border-color:transparent; }
+  canvas#viz { width:180px; height:34px; background:#05080f; border:1px solid var(--line); border-radius:6px; }
+  nav { display:flex; gap:6px; padding:8px 14px; background:#0c121d; border-bottom:1px solid var(--line); flex-wrap:wrap; }
+  nav button.active { border-color:var(--acc); color:var(--acc); }
+  main { flex:1; padding:12px 14px; display:grid; gap:12px; }
+  .view { display:none; }
+  .view.active { display:grid; gap:12px; grid-template-columns:minmax(280px,1.25fr) minmax(240px,0.75fr); }
+  @media (max-width:820px) { .view.active { grid-template-columns:1fr; } }
+  .card { background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:12px; }
+  canvas#arena { width:100%; max-width:520px; aspect-ratio:1/1; display:block; margin:0 auto; background:#05080f; border:1px solid var(--line); border-radius:10px; touch-action:none; }
+  .dpad { display:grid; grid-template-columns:repeat(3,54px); gap:6px; justify-content:center; margin-top:10px; touch-action:none; }
+  .dpad button { height:48px; }
+  .mono { font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:12px; color:var(--mut); white-space:pre-wrap; }
+  footer { position:sticky; bottom:0; display:flex; flex-wrap:wrap; justify-content:space-between; gap:10px; padding:9px 14px; background:var(--panel); border-top:1px solid var(--line); font-size:12px; color:var(--mut); }
+  .pill { padding:2px 8px; border-radius:999px; border:1px solid var(--line); color:var(--fg); }
+</style>
+</head>
+<body>
+<div id="wolf-human-contact-dock" role="region" aria-label="Human Contact and 911 Dock" data-wolf-dock="human-contact-911" data-human-loop="911" style="position:relative;z-index:20;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding:8px 14px;background:#1b0b12;border-bottom:2px solid #f43f5e;color:#ffe4e6;font-size:13px;">
+  <span><strong>PRIORITY ONE · HUMAN CONTACT / 911 DOCK:</strong> Call/Text <strong>911</strong> for emergencies · Crisis/211 support available</span>
+  <span style="display:flex;gap:8px;flex-wrap:wrap;">
+    <a href="tel:911" style="background:#f43f5e;color:#ffffff;text-decoration:none;padding:4px 10px;border-radius:6px;font-weight:700;">Dial 911</a>
+    <a href="tel:211" style="background:#182336;color:#e8eef8;border:1px solid #4be3b5;text-decoration:none;padding:4px 10px;border-radius:6px;font-weight:700;">211 Help</a>
+  </span>
+</div>
+
+  <header>
+    <div class="row">
+      <strong>W.O.L.F. CITADEL</strong>
+      <span class="pill" id="freqBadge">432 Hz · 128 BPM</span>
+      <button class="primary" id="radioBtn">Start Radio</button>
+      <button id="chaosBtn">Chaos FM: OFF</button>
+      <select id="matrixSelect" title="Chaos DJ Matrix"></select>
+    </div>
+    <canvas id="viz" width="180" height="34"></canvas>
+  </header>
+
+  <nav>
+    <button class="active" data-tab="arenaView">Arena & Rhythm-Chess</button>
+    <button data-tab="codexView">Codex eBook</button>
+    <button data-tab="heroesView">Hall of Heroes</button>
+    <button data-tab="warView">Multiverse Wars</button>
+  </nav>
+
+  <main>
+    <section id="arenaView" class="view active">
+      <div class="card">
+        <canvas id="arena" width="520" height="520"></canvas>
+        <div class="row" style="justify-content:center;margin-top:10px;">
+          <button id="pathLight">Light Path</button>
+          <button class="warn" id="pathDark">Dark Path</button>
+          <button id="mentorBtn">[V] Veteran Wingman</button>
+          <button id="diceBtn">Roll Capture Dice</button>
+        </div>
+        <div class="dpad" aria-label="Touch D-Pad">
+          <span></span><button data-dir="0,-1">▲</button><span></span>
+          <button data-dir="-1,0">◀</button><button id="pulseBtn">⚡</button><button data-dir="1,0">▶</button>
+          <span></span><button data-dir="0,1">▼</button><span></span>
+        </div>
+      </div>
+      <div class="card">
+        <strong>Phase 1 Queue → Phase 2 Beat Commit</strong>
+        <div class="mono" id="combatLog">Ready. Tap/WASD to queue move; commits on beat window.</div>
+      </div>
+    </section>
+
+    <section id="codexView" class="view">
+      <div class="card">
+        <h3>Codex — Dreams of Chaos</h3>
+        <p>Supreme Law: <strong>All life is paramount.</strong> Chapter unlocks persist in <code>wolf_citadel_codex</code>.</p>
+        <div class="row" id="chapterButtons"></div>
+        <div class="mono" id="chapterBody" style="margin-top:10px;"></div>
+      </div>
+      <div class="card">
+        <strong>Control Plane Snapshot</strong>
+        <div class="mono" id="planePreview">Loading sheets_control_plane.json...</div>
+      </div>
+    </section>
+
+    <section id="heroesView" class="view">
+      <div class="card">
+        <h3>Hall of Heroes — Christie 4 Hoshke Family Hall</h3>
+        <div class="row">
+          <input id="heroCallsign" placeholder="Call-sign (e.g. Dimensional)" style="padding:7px;border-radius:8px;border:1px solid var(--line);background:#0b111c;color:var(--fg);" />
+          <input id="heroDynasty" placeholder="Dynasty / Branch" style="padding:7px;border-radius:8px;border:1px solid var(--line);background:#0b111c;color:var(--fg);" />
+          <button class="primary" id="immortalizeBtn">Immortalize</button>
+        </div>
+        <div class="mono" id="heroesList" style="margin-top:10px;"></div>
+      </div>
+      <div class="card">
+        <strong>Closing Inscription</strong>
+        <div class="mono">Until next games\n🌀🧬🙃☯️🫠🧬🌀#I8A🍎</div>
+      </div>
+    </section>
+
+    <section id="warView" class="view">
+      <div class="card">
+        <h3>Multiverse Faction Sectors</h3>
+        <div class="mono" id="sectorsBox"></div>
+      </div>
+      <div class="card">
+        <strong>Retribution Gauntlet Telemetry</strong>
+        <div class="mono" id="gauntletBox"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span id="telemetry">HP:100 SHD:100 COR:0 XP:0 LVL:1</span>
+    <span id="beacon">MENTOR: STANDBY · MODE: YT_MUSIC_ONLY</span>
+  </footer>
+
+<script>
+(() => {
+  const PREFIX = "wolf_citadel_";
+  const state = JSON.parse(localStorage.getItem(PREFIX + "state") || "null") || {
+    hp: 100, shield: 100, corruption: 0, karma: 0, xp: 0, level: 1,
+    path: "LIGHT", reverseRun: false, phantoms: 0, masterPrestige: 0,
+    px: 1, py: 6, gx: 6, gy: 1, queued: null, bpm: 128, beatCount: 0,
+    sectors: { "Aura Core": 55, "Void Spire": 45, "Echo Crater": 50 }
+  };
+  const unlockedChapters = JSON.parse(localStorage.getItem(PREFIX + "codex") || "[1]");
+  const heroes = JSON.parse(localStorage.getItem(PREFIX + "heroes") || "[]");
+
+  const saveState = () => localStorage.setItem(PREFIX + "state", JSON.stringify(state));
+
+  // Web Audio 432Hz + Chaos FM
+  let ctx = null, carrier = null, sub = null, mod = null, modGain = null, filter = null, analyser = null, radioOn = false, chaosOn = false;
+  const viz = document.getElementById("viz");
+  const vctx = viz.getContext("2d");
+
+  function startRadio() {
+    if (!ctx) {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      ctx = new AC();
+      filter = ctx.createBiquadFilter();
+      filter.type = "lowpass";
+      filter.frequency.value = 900;
+      analyser = ctx.createAnalyser();
+      analyser.fftSize = 128;
+
+      carrier = ctx.createOscillator();
+      carrier.type = "triangle";
+      carrier.frequency.value = 432;
+
+      sub = ctx.createOscillator();
+      sub.type = "sine";
+      sub.frequency.value = 54;
+
+      mod = ctx.createOscillator();
+      mod.type = "sawtooth";
+      mod.frequency.value = 7.5;
+      modGain = ctx.createGain();
+      modGain.gain.value = 0;
+
+      mod.connect(modGain);
+      modGain.connect(carrier.frequency);
+      carrier.connect(filter);
+      sub.connect(filter);
+      filter.connect(analyser);
+      analyser.connect(ctx.destination);
+
+      carrier.start(); sub.start(); mod.start();
+    }
+    if (ctx.state === "suspended") ctx.resume();
+    radioOn = true;
+    document.getElementById("radioBtn").textContent = "Radio: LIVE";
+  }
+
+  document.getElementById("radioBtn").onclick = startRadio;
+  document.getElementById("chaosBtn").onclick = () => {
+    startRadio();
+    chaosOn = !chaosOn;
+    if (modGain && filter) {
+      modGain.gain.value = chaosOn ? 140 : 0;
+      filter.frequency.value = chaosOn ? 2400 : 900;
+    }
+    document.getElementById("chaosBtn").textContent = "Chaos FM: " + (chaosOn ? "ON" : "OFF");
+  };
+
+  // Tabs
+  document.querySelectorAll("nav button").forEach(btn => {
+    btn.onclick = () => {
+      document.querySelectorAll("nav button").forEach(b => b.classList.remove("active"));
+      document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
+      btn.classList.add("active");
+      document.getElementById(btn.dataset.tab).classList.add("active");
+    };
+  });
+
+  // Load sheets_control_plane.json if available
+  fetch("./sheets_control_plane.json?t=" + Date.now()).then(r => r.json()).then(data => {
+    const sel = document.getElementById("matrixSelect");
+    (data.matrix || []).forEach(row => {
+      const opt = document.createElement("option");
+      opt.value = row.track_id;
+      opt.textContent = `${row.track_id}: ${row.title}`;
+      sel.appendChild(opt);
+    });
+    document.getElementById("planePreview").textContent = JSON.stringify({
+      provider_mode: data.provider_mode,
+      matrix_count: data.matrix_count,
+      bleed_rules_count: data.bleed_rules_count,
+      video_stems_count: data.video_stems_count
+    }, null, 2);
+  }).catch(() => {
+    document.getElementById("planePreview").textContent = "Local JSON not served yet; running offline defaults.";
+  });
+
+  // Arena & Phase Queue
+  const arena = document.getElementById("arena");
+  const actx = arena.getContext("2d");
+  const GRID = 8;
+
+  function queueMove(dx, dy) {
+    state.queued = { dx, dy };
+    logMsg(`Queued vector (${dx},${dy}) for next beat commit.`);
+  }
+
+  function rollCaptureDice() {
+    const fib = [1, 1, 2, 3, 5, 8];
+    const rolls = Array.from({ length: 6 }, () => fib[Math.floor(Math.random() * fib.length)]);
+    const sum = rolls.reduce((a, b) => a + b, 0);
+    gainXp(sum * 2, false);
+    logMsg(`Capture 6-Dice [${rolls.join(",")}] sum=${sum} -> Rift/Spark XP +${sum * 2}`);
+  }
+
+  function gainXp(baseXp, isRookieBoost) {
+    const mult = isRookieBoost ? 4 : 1;
+    state.xp += baseXp * mult;
+    while (state.xp >= state.level * 100) {
+      state.xp -= state.level * 100;
+      state.level += 1;
+    }
+  }
+
+  function commitBeat() {
+    state.beatCount += 1;
+    if (state.queued) {
+      const nx = Math.max(0, Math.min(GRID - 1, state.px + state.queued.dx));
+      const ny = Math.max(0, Math.min(GRID - 1, state.py + state.queued.dy));
+      const captured = (nx === state.gx && ny === state.gy) || (state.reverseRun && state.phantoms > 0 && state.beatCount % 3 === 0);
+      state.px = nx; state.py = ny; state.queued = null;
+      if (captured) {
+        if (state.path === "DARK") {
+          state.corruption = Math.min(100, state.corruption + 25);
+          state.phantoms = Math.min(12, state.phantoms + 2);
+        } else {
+          state.karma += 15;
+          state.shield = Math.min(100, state.shield + 10);
+        }
+        gainXp(25, false);
+        rollCaptureDice();
+      }
+      if (!state.reverseRun && state.path === "DARK" && state.corruption >= 75) {
+        state.reverseRun = true;
+        logMsg("RETRIBUTION GAUNTLET: Vectors flipped! Return to perimeter to trigger Redemption Switch.");
+      } else if (state.reverseRun && state.px <= 1 && state.py >= 6) {
+        state.reverseRun = false;
+        state.corruption = 0;
+        state.phantoms = 0;
+        state.path = "LIGHT";
+        logMsg("REDEMPTION SWITCH ACTIVATED: Corruption purged, Light restored.");
+      }
+    }
+    saveState();
+    renderHud();
+  }
+
+  function logMsg(msg) {
+    document.getElementById("combatLog").textContent = `[Beat ${state.beatCount}] ${msg}`;
+  }
+
+  window.addEventListener("keydown", e => {
+    const k = e.key.toLowerCase();
+    if (["arrowup","arrowdown","arrowleft","arrowright"," "].includes(k)) e.preventDefault();
+    if (k === "w" || k === "arrowup") queueMove(0, -1);
+    if (k === "s" || k === "arrowdown") queueMove(0, 1);
+    if (k === "a" || k === "arrowleft") queueMove(-1, 0);
+    if (k === "d" || k === "arrowright") queueMove(1, 0);
+    if (k === " ") commitBeat();
+    if (k === "v") triggerMentor();
+  });
+
+  document.querySelectorAll(".dpad button[data-dir]").forEach(b => {
+    b.onclick = () => {
+      const [dx, dy] = b.dataset.dir.split(",").map(Number);
+      queueMove(dx, dy);
+    };
+  });
+  document.getElementById("pulseBtn").onclick = commitBeat;
+  document.getElementById("diceBtn").onclick = rollCaptureDice;
+  document.getElementById("pathLight").onclick = () => { state.path = "LIGHT"; saveState(); renderHud(); };
+  document.getElementById("pathDark").onclick = () => { state.path = "DARK"; saveState(); renderHud(); };
+
+  function triggerMentor() {
+    state.masterPrestige += 50;
+    gainXp(30, true);
+    saveState();
+    document.getElementById("beacon").textContent = `MENTOR: ACTIVE (+50 PRESTIGE, 4x ROOKIE XP) · MODE: YT_MUSIC_ONLY`;
+    logMsg("Veteran Mentorship engaged: 4x rookie XP burst + Master Prestige awarded.");
+    renderHud();
+  }
+  document.getElementById("mentorBtn").onclick = triggerMentor;
+
+  // Codex
+  const chapters = {
+    1: "Ch. 1 — Supreme Law: All life is paramount. Action or inaction shapes the board.",
+    2: "Ch. 2 — The Beat Window: Queue in silence; commit when the 432 Hz pulse locks.",
+    3: "Ch. 3 — Retribution & Redemption: Every dark vector can still be reversed at the gate."
+  };
+  const chWrap = document.getElementById("chapterButtons");
+  Object.keys(chapters).forEach(ch => {
+    const btn = document.createElement("button");
+    btn.textContent = "Ch. " + ch;
+    btn.onclick = () => {
+      if (!unlockedChapters.includes(Number(ch))) unlockedChapters.push(Number(ch));
+      localStorage.setItem(PREFIX + "codex", JSON.stringify(unlockedChapters));
+      document.getElementById("chapterBody").textContent = chapters[ch];
+    };
+    chWrap.appendChild(btn);
+  });
+  document.getElementById("chapterBody").textContent = chapters[1];
+
+  // Hall of Heroes
+  function renderHeroes() {
+    document.getElementById("heroesList").textContent = heroes.length
+      ? heroes.map(h => `• ${h.callsign} — Dynasty: ${h.dynasty} (${h.path})`).join("\n")
+      : "No immortalized entries yet.";
+  }
+  document.getElementById("immortalizeBtn").onclick = () => {
+    const callsign = (document.getElementById("heroCallsign").value || "Dimensional").trim();
+    const dynasty = (document.getElementById("heroDynasty").value || "Shaffer / Hoshke").trim();
+    heroes.push({ callsign, dynasty, path: state.path, ts: new Date().toISOString() });
+    localStorage.setItem(PREFIX + "heroes", JSON.stringify(heroes));
+    renderHeroes();
+  };
+  renderHeroes();
+
+  function renderHud() {
+    document.getElementById("telemetry").textContent =
+      `PATH:${state.path} HP:${state.hp} SHD:${state.shield} COR:${state.corruption} XP:${state.xp} LVL:${state.level}`;
+    document.getElementById("sectorsBox").textContent =
+      Object.entries(state.sectors).map(([k, v]) => `${k}: ${v}% influence`).join("\n");
+    document.getElementById("gauntletBox").textContent =
+      `Reverse Run: ${state.reverseRun ? "ACTIVE" : "STANDBY"} · Phantoms: ${state.phantoms}/12 · Master Prestige: ${state.masterPrestige}`;
+  }
+
+  let lastBeat = performance.now();
+  function loop(now) {
+    const cell = arena.width / GRID;
+    actx.clearRect(0, 0, arena.width, arena.height);
+    for (let y = 0; y < GRID; y++) {
+      for (let x = 0; x < GRID; x++) {
+        actx.strokeStyle = "#1b273b";
+        actx.strokeRect(x * cell, y * cell, cell, cell);
+      }
+    }
+    actx.fillStyle = "#fbbf24";
+    actx.fillRect(state.gx * cell + 10, state.gy * cell + 10, cell - 20, cell - 20);
+    actx.fillStyle = state.path === "DARK" ? "#f43f5e" : "#4be3b5";
+    actx.beginPath();
+    actx.arc(state.px * cell + cell / 2, state.py * cell + cell / 2, cell * 0.34, 0, Math.PI * 2);
+    actx.fill();
+
+    if (analyser && radioOn) {
+      const bins = new Uint8Array(analyser.frequencyBinCount);
+      analyser.getByteFrequencyData(bins);
+      vctx.clearRect(0, 0, viz.width, viz.height);
+      const bw = viz.width / bins.length;
+      bins.forEach((v, i) => {
+        vctx.fillStyle = chaosOn ? "#f43f5e" : "#4be3b5";
+        const h = (v / 255) * viz.height;
+        vctx.fillRect(i * bw, viz.height - h, Math.max(1, bw - 1), h);
+      });
+    }
+
+    const intervalMs = (60 / state.bpm) * 1000;
+    if (now - lastBeat >= intervalMs) {
+      lastBeat = now;
+      if (state.queued) commitBeat();
+    }
+    requestAnimationFrame(loop);
+  }
+
+  renderHud();
+  requestAnimationFrame(loop);
+})();
+</script>
+  <script src="/assets/wolf_human_loop.js" defer></script>
+</body>
+</html>

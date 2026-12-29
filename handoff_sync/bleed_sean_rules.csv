@@ -1,0 +1,4 @@
+rule_id,target_id,bed_ref,bed_gain_db,duck_threshold_db,fade_in_s,fade_out_s,seam_ms,stinger_type,quarantine_flag
+RULE_A,DJ_01,BED_432_SUB,-15.0,-22.0,1.5,3.0,40,sweep,0
+RULE_B,DJ_02,BED_432_SUB,-14.0,-20.0,1.0,2.5,25,fm_burst,0
+RULE_C,PAD_CHAOS,DECK_A_B,-16.0,-24.0,0.2,1.5,15,chaos_gate,0
