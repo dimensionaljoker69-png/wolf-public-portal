@@ -105,7 +105,7 @@
     },
     {
       "id": "gen3-wife",
-      "name": "Christine L. 'Christi' Shaffer",
+      "name": "Christi Shaffer",
       "gen": "GEN III",
       "branch": "Vanguard",
       "status": "eternal",
@@ -191,7 +191,9 @@
       "branch": "Frazee-Doll",
       "status": "eternal",
       "role": "Extended Ancestor",
-      "desc": "Beloved memory in the Frazee-Doll branch."
+      "desc": "Beloved memory in the Frazee-Doll branch.",
+      "attached_under": "christi-shaffer",
+      "branch_group": "family"
     },
     {
       "id": "gen3-frazee-don",
@@ -317,7 +319,9 @@
       "branch": "Doll Branch",
       "status": "living",
       "role": "Extended Family",
-      "desc": "Doll extended branch."
+      "desc": "Doll extended branch.",
+      "attached_under": "christi-shaffer",
+      "branch_group": "family"
     },
     {
       "id": "gen4-dj",
@@ -326,7 +330,9 @@
       "branch": "Doll Branch",
       "status": "living",
       "role": "Extended Family",
-      "desc": "Doll extended branch."
+      "desc": "Doll extended branch.",
+      "attached_under": "christi-shaffer",
+      "branch_group": "family"
     },
     {
       "id": "gen4-tj",
@@ -335,7 +341,9 @@
       "branch": "Doll Branch",
       "status": "living",
       "role": "Extended Family",
-      "desc": "Doll extended branch."
+      "desc": "Doll extended branch.",
+      "attached_under": "christi-shaffer",
+      "branch_group": "family"
     },
     {
       "id": "gen4-william",
@@ -344,7 +352,9 @@
       "branch": "Doll Branch",
       "status": "living",
       "role": "Extended Family",
-      "desc": "Doll extended branch."
+      "desc": "Doll extended branch.",
+      "attached_under": "christi-shaffer",
+      "branch_group": "family"
     },
     {
       "id": "gen4-jessica",
@@ -353,7 +363,9 @@
       "branch": "Doll Branch",
       "status": "living",
       "role": "Extended Family",
-      "desc": "Doll extended branch."
+      "desc": "Doll extended branch.",
+      "attached_under": "christi-shaffer",
+      "branch_group": "family"
     },
     {
       "id": "gen4-destiny-doll",
@@ -362,7 +374,9 @@
       "branch": "Doll Branch",
       "status": "living",
       "role": "Extended Family",
-      "desc": "Doll extended branch."
+      "desc": "Doll extended branch.",
+      "attached_under": "christi-shaffer",
+      "branch_group": "family"
     },
     {
       "id": "gen4-mack",
@@ -496,7 +510,7 @@
       "notes": "Archive Records Only (Isolated)"
     },
     {
-      "name": "Christine L. 'Christi' Shaffer",
+      "name": "Christi Shaffer",
       "birth": "",
       "death": "",
       "notes": "Archive Records Only (Isolated)"
@@ -683,49 +697,63 @@
         "birth": "",
         "death": "",
         "notes": "Archive Records Only (Isolated)",
-        "visibility": "records_only"
+        "visibility": "records_only",
+        "attached_under": "christi-shaffer",
+        "branch_group": "family"
       },
       {
         "name": "Destiny Doll",
         "birth": "",
         "death": "",
         "notes": "Archive Records Only (Isolated)",
-        "visibility": "records_only"
+        "visibility": "records_only",
+        "attached_under": "christi-shaffer",
+        "branch_group": "family"
       },
       {
         "name": "Angelique Doll",
         "birth": "",
         "death": "",
         "notes": "Archive Records Only (Isolated)",
-        "visibility": "records_only"
+        "visibility": "records_only",
+        "attached_under": "christi-shaffer",
+        "branch_group": "family"
       },
       {
         "name": "D.J. Doll",
         "birth": "",
         "death": "",
         "notes": "Archive Records Only (Isolated)",
-        "visibility": "records_only"
+        "visibility": "records_only",
+        "attached_under": "christi-shaffer",
+        "branch_group": "family"
       },
       {
         "name": "T.J. Doll",
         "birth": "",
         "death": "",
         "notes": "Archive Records Only (Isolated)",
-        "visibility": "records_only"
+        "visibility": "records_only",
+        "attached_under": "christi-shaffer",
+        "branch_group": "family"
       },
       {
         "name": "William Doll",
         "birth": "",
         "death": "",
         "notes": "Archive Records Only (Isolated)",
-        "visibility": "records_only"
+        "visibility": "records_only",
+        "attached_under": "christi-shaffer",
+        "branch_group": "family"
       },
       {
         "name": "Jessica Doll",
         "birth": "",
         "death": "",
         "notes": "Archive Records Only (Isolated)",
-        "visibility": "records_only"
+        "visibility": "records_only",
+        "attached_under": "christi-shaffer",
+        "branch_group": "family"
       },
       {
         "name": "Mack Garland",
