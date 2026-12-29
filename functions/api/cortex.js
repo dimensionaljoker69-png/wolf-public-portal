@@ -3,37 +3,40 @@ export async function onRequest(context) {
   const cors = {
     "Access-Control-Allow-Origin": "*",
     "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
-    "Access-Control-Allow-Headers": "Content-Type"
+    "Access-Control-Allow-Headers": "Content-Type, Authorization, x-wolf-admin-key"
   };
 
   if (request.method === "OPTIONS") {
     return new Response(null, { status: 204, headers: cors });
   }
 
-  // WOLF_ADMIN_GATE: require admin token when configured for mutations/uplink
   const gateSecret = (env.WOLF_GATE_SECRET || "").trim();
-  const provided =
-    (request.headers.get("authorization") || "").replace(/^Bearer\s+/i, "").trim() ||
-    (request.headers.get("x-wolf-admin-key") || "").trim();
-  if (request.method !== "OPTIONS" && gateSecret && provided !== gateSecret) {
+  const authHeader = (request.headers.get("authorization") || "").replace(/^Bearer\s+/i, "").trim();
+  const adminKey = (request.headers.get("x-wolf-admin-key") || "").trim();
+  const provided = authHeader || adminKey;
+
+  if (gateSecret && provided !== gateSecret) {
     return new Response(JSON.stringify({ ok: false, error: "ADMIN_AUTH_REQUIRED" }), {
       status: 401,
-      headers: Object.assign({ "Content-Type": "application/json;charset=utf-8" }, cors),
+      headers: Object.assign({ "Content-Type": "application/json;charset=utf-8" }, cors)
     });
   }
+
   const target = (env.CORTEX_URL || "").trim();
   if (!target) {
     return new Response(JSON.stringify({ ok: false, error: "CORTEX_URL_NOT_CONFIGURED" }), {
-      status: 503,
-      headers: Object.assign({ "Content-Type": "application/json;charset=utf-8" }, cors),
+      status: 501,
+      headers: Object.assign({ "Content-Type": "application/json;charset=utf-8" }, cors)
     });
   }
-  const init = {
-    method: request.method,
-    headers: { "Content-Type": "text/plain;charset=utf-8" },
-    redirect: "follow"
-  };
 
+  const headers = new Headers();
+  const incomingType = request.headers.get("content-type");
+  headers.set("Content-Type", incomingType || "application/json;charset=utf-8");
+  if (authHeader) headers.set("Authorization", `Bearer ${authHeader}`);
+  if (adminKey) headers.set("x-wolf-admin-key", adminKey);
+
+  const init = { method: request.method, headers, redirect: "follow" };
   if (request.method !== "GET" && request.method !== "HEAD") {
     init.body = await request.text();
   }
