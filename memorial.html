@@ -710,10 +710,8 @@
             <text x="67" y="35" text-anchor="middle" fill="#6b9643" font-family="sans-serif" font-size="8" font-weight="600">🔥 Nephew</text>
             <text x="67" y="44" text-anchor="middle" fill="#8ca08c" font-family="sans-serif" font-size="7" letter-spacing="1">GEN IV</text>
 </g>
-<g class="tree-node badge-standard" id="node-gen4-destiny-cox" data-id="gen4-destiny-cox" data-name="Destiny Cox" transform="translate(1133,185)" style="cursor: pointer;">
             <rect x="0" y="0" width="135" height="50" rx="12" fill="#1a2415" stroke="#6b9643" stroke-width="2.5"  />
             <rect x="3" y="3" width="129" height="44" rx="9" fill="none" stroke="#6b9643" stroke-width="1" opacity="0.4" />
-<text x="67" y="20" text-anchor="middle" fill="#ffeed1" font-family="Georgia, serif" font-size="10" font-weight="bold">Destiny Cox</text>
             <text x="67" y="35" text-anchor="middle" fill="#6b9643" font-family="sans-serif" font-size="8" font-weight="600">🔥 Extended Family</text>
             <text x="67" y="44" text-anchor="middle" fill="#8ca08c" font-family="sans-serif" font-size="7" letter-spacing="1">GEN IV</text>
 </g>
@@ -1164,7 +1162,6 @@ const FAMILY_DATA = {
     },
     {
       "id": "gen4-destiny-cox",
-      "name": "Destiny Cox",
       "gen": "GEN IV",
       "branch": "Next Gen",
       "status": "living",
@@ -2138,6 +2135,87 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 });
+</script>
+
+
+<script id="wolf-lineage-guard">
+window.wolfFilterLineage = (rows = []) => rows.filter(r => !EXCLUDED_LINEAGE_NAMES.has(String(r?.name || "").trim().toLowerCase()));
+</script>
+
+
+<aside id="wolf-tree-rail" class="wolf-side-rail" aria-label="Memorial Controls">
+  <button type="button" data-filter="all">All</button>
+  <button type="button" data-filter="shaffer-cox">Shaffer-Cox</button>
+  <button type="button" data-filter="shaffer-doll">Shaffer-Doll</button>
+  <button type="button" data-filter="living">Living Torches</button>
+  <button type="button" data-filter="eternal">Eternal Flames</button>
+  <button type="button" id="wolf-zoom-in">+</button>
+  <button type="button" id="wolf-zoom-out">-</button>
+  <button type="button" id="wolf-zoom-reset">Reset</button>
+  <button type="button" id="wolf-light-torch">Light Torch / Eternal Flame</button>
+</aside>
+
+
+<script id="wolf-tree-ctrl">
+(() => {
+  const EXCLUDED = new Set(["chris cox", "destiny cox"]);
+  const svg = document.querySelector("#familyTreeSvg, svg[id*='tree' i], svg");
+  const rail = document.getElementById("wolf-tree-rail");
+  let scale = 1, tx = 0, ty = 0, selectedId = null;
+  const flames = JSON.parse(localStorage.getItem("wolf_eternal_flames") || "{}");
+
+  const applyTransform = () => {
+    if (!svg) return;
+    const g = svg.querySelector("g.wolf-pan-root") || svg;
+    g.setAttribute("transform", `translate(${tx} ${ty}) scale(${scale})`);
+  };
+
+  // Scrub excluded nodes from DOM & expose safe filter
+  document.querySelectorAll("[data-name]").forEach(el => {
+    const n = (el.getAttribute("data-name") || "").trim().toLowerCase();
+    if (EXCLUDED.has(n)) el.remove();
+  });
+  window.wolfFilterLineage = (rows = []) => rows.filter(r => !EXCLUDED.has(String(r?.name || "").trim().toLowerCase()));
+
+  // Node selection + flame state sync
+  document.querySelectorAll(".tree-node, [data-id]").forEach(node => {
+    const id = node.getAttribute("data-id") || node.id;
+    if (id && flames[id]) node.classList.add("eternal-flame-lit");
+    node.addEventListener("click", () => {
+      document.querySelectorAll(".wolf-selected-node").forEach(n => n.classList.remove("wolf-selected-node"));
+      node.classList.add("wolf-selected-node");
+      selectedId = id;
+    });
+  });
+
+  if (rail) {
+    rail.querySelectorAll("[data-filter]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const f = btn.getAttribute("data-filter");
+        document.querySelectorAll(".tree-node").forEach(node => {
+          const branch = (node.getAttribute("data-branch") || "").toLowerCase();
+          const id = node.getAttribute("data-id") || node.id || "";
+          const isEternal = node.classList.contains("badge-eternal") || !!flames[id];
+          const show = f === "all"
+            || (f === "living" && !isEternal)
+            || (f === "eternal" && isEternal)
+            || branch.includes(f);
+          node.style.display = show ? "" : "none";
+        });
+      });
+    });
+    rail.querySelector("#wolf-zoom-in")?.addEventListener("click", () => { scale = Math.min(3.5, +(scale * 1.2).toFixed(2)); applyTransform(); });
+    rail.querySelector("#wolf-zoom-out")?.addEventListener("click", () => { scale = Math.max(0.45, +(scale / 1.2).toFixed(2)); applyTransform(); });
+    rail.querySelector("#wolf-zoom-reset")?.addEventListener("click", () => { scale = 1; tx = 0; ty = 0; applyTransform(); });
+    rail.querySelector("#wolf-light-torch")?.addEventListener("click", () => {
+      if (!selectedId) return;
+      flames[selectedId] = true;
+      localStorage.setItem("wolf_eternal_flames", JSON.stringify(flames));
+      const el = document.querySelector(`[data-id="${selectedId}"], #${CSS.escape(selectedId)}`);
+      if (el) el.classList.add("eternal-flame-lit", "badge-eternal");
+    });
+  }
+})();
 </script>
 
 </body>
