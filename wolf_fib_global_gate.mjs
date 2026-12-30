@@ -4,7 +4,7 @@ import crypto from 'node:crypto';
 
 const FIB = [1, 1, 2, 3, 5, 8, 13, 21];
 const TARGET_EXTS = new Set(['.js', '.mjs', '.gs']);
-const IGNORE_DIRS = new Set(['node_modules', '.git', 'old_site_dump', '_backups']);
+const IGNORE_DIRS = new Set(['node_modules', '.git', 'old_site_dump', '_backups', '.backups']);
 const IGNORE_FILES = new Set(['wolf_fib_global_gate.mjs']);
 
 const RULES = [
