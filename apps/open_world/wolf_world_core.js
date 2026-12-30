@@ -87,7 +87,7 @@
     state.modalOpen = true; mTitle.textContent = v.label; modal.style.display = "block";
     if (v.id === "POKER_LOUNGE") { window.WolfPoker.deal(state, save, mBody); return; }
     if (v.id === "CITADEL_CHESS") {
-      mBody.innerHTML = `<p style="margin-bottom:10px;">Launch 3D Citadel Chess or roll a 6-Dice Tactical Clash.</p><a href="../git_prod/Zeus/apps/citadel/index.html" class="hud-btn" style="text-decoration:none;margin-right:8px;">Open 3D Citadel Chess</a><button type="button" id="b-clash" class="hud-btn warn">Roll 6-Dice Clash</button><p id="out-clash" style="margin-top:10px;color:#6ee7b7;"></p>`;
+      mBody.innerHTML = `<p style="margin-bottom:10px;">Launch 3D Citadel Chess or roll a 6-Dice Tactical Clash.</p><a href="/apps/citadel/index.html" class="hud-btn" style="text-decoration:none;margin-right:8px;">Open 3D Citadel Chess</a><button type="button" id="b-clash" class="hud-btn warn">Roll 6-Dice Clash</button><p id="out-clash" style="margin-top:10px;color:#6ee7b7;"></p>`;
       document.getElementById("b-clash").addEventListener("click", () => {
         const rolls = Array.from({ length: 6 }, () => 1 + Math.floor(Math.random() * 6));
         const sum = rolls.reduce((a, b) => a + b, 0);
