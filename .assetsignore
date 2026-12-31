@@ -37,3 +37,7 @@ WOLF_TAXONOMY_CHARTER.md
 tools/**
 *.tmp
 apps/sky_sentinel/telemetry.json
+handoff_sync
+handoff_sync/**
+scripts
+scripts/**
