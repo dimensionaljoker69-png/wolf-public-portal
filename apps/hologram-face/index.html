@@ -481,5 +481,220 @@ function drawLineFace() {
 </script>
 
 <footer id="human-contact-dock" aria-label="Human Contact and Emergency Support" style="position:fixed;left:10px;bottom:10px;z-index:24;"><details open><summary style="font-size:11px;">Human Contact / 911</summary><div>Emergency: <a href="tel:911">Call 911</a> | <a href="/help.html">Help &amp; 211</a></div></details></footer>
+
+<!-- Chaos DJ Deck (Enigma Audio / Binaural-Hemi-Sync Bridge) -->
+<section id="chaos-dj-deck" aria-label="Chaos DJ"
+  style="position:fixed;right:12px;bottom:78px;z-index:35;width:270px;max-width:calc(100vw - 24px);
+  background:rgba(8,11,14,0.92);border:1px solid #2f6f52;padding:10px;font-family:monospace;font-size:12px;color:#479c74;">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+    <strong style="color:#b59038;letter-spacing:0.06em;">CHAOS DJ</strong>
+    <span id="chaos-dj-status" style="color:#4a6f8a;">STANDBY</span>
+  </div>
+  <div style="display:flex;gap:6px;margin-bottom:6px;">
+    <button id="chaos-dj-toggle" type="button"
+      style="flex:1;background:#2f6f52;color:#080b0e;border:1px solid #479c74;padding:5px 8px;font-family:monospace;font-weight:700;cursor:pointer;">ENGAGE</button>
+    <button id="chaos-dj-drop" type="button"
+      style="background:#080b0e;color:#8c1d24;border:1px solid #8c1d24;padding:5px 8px;font-family:monospace;font-weight:700;cursor:pointer;">808 DROP</button>
+  </div>
+  <label style="display:block;color:#4a6f8a;font-size:11px;">
+    BASE HZ <span id="chaos-hz-val" style="color:#479c74;">110</span>
+    <input id="chaos-hz" type="range" min="55" max="220" value="110" style="width:100%;accent-color:#479c74;" />
+  </label>
+  <label style="display:block;color:#4a6f8a;font-size:11px;margin-top:4px;">
+    BEAT OFFSET HZ <span id="chaos-beat-val" style="color:#b59038;">7.83</span>
+    <input id="chaos-beat" type="range" min="1" max="40" step="0.5" value="7.83" style="width:100%;accent-color:#b59038;" />
+  </label>
+</section>
+<script>
+(() => {
+  const toggleBtn = document.getElementById("chaos-dj-toggle");
+  const dropBtn = document.getElementById("chaos-dj-drop");
+  const hzInput = document.getElementById("chaos-hz");
+  const beatInput = document.getElementById("chaos-beat");
+  const hzVal = document.getElementById("chaos-hz-val");
+  const beatVal = document.getElementById("chaos-beat-val");
+  const statusEl = document.getElementById("chaos-dj-status");
+  if (!toggleBtn || !hzInput || !beatInput) return;
+
+  let actx = null, oscL = null, oscR = null, gain = null, rafId = null, running = false;
+
+  const syncLabels = () => {
+    hzVal.textContent = hzInput.value;
+    beatVal.textContent = Number(beatInput.value).toFixed(2);
+    if (running && actx && oscL && oscR) {
+      const base = Number(hzInput.value);
+      const diff = Number(beatInput.value);
+      oscL.frequency.setTargetAtTime(base, actx.currentTime, 0.03);
+      oscR.frequency.setTargetAtTime(base + diff, actx.currentTime, 0.03);
+    }
+  };
+
+  const pumpMouth = () => {
+    if (!running) return;
+    const t = performance.now() * 0.006;
+    const lvl = 0.25 + Math.abs(Math.sin(t)) * 0.45;
+    try { audioLevel = lvl; mode = lvl > 0.35 ? "SPEAKING" : "IDLE"; } catch (_) {}
+    rafId = requestAnimationFrame(pumpMouth);
+  };
+
+  toggleBtn.addEventListener("click", async () => {
+    if (!running) {
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      actx = new AudioCtx();
+      const merger = actx.createChannelMerger(2);
+      gain = actx.createGain();
+      gain.gain.value = 0.06;
+
+      oscL = actx.createOscillator();
+      oscR = actx.createOscillator();
+      oscL.type = "sine";
+      oscR.type = "triangle";
+      oscL.frequency.value = Number(hzInput.value);
+      oscR.frequency.value = Number(hzInput.value) + Number(beatInput.value);
+
+      oscL.connect(merger, 0, 0);
+      oscR.connect(merger, 0, 1);
+      merger.connect(gain);
+      gain.connect(actx.destination);
+
+      oscL.start();
+      oscR.start();
+      running = true;
+      toggleBtn.textContent = "CUT";
+      statusEl.textContent = "LIVE";
+      statusEl.style.color = "#479c74";
+      pumpMouth();
+    } else {
+      running = false;
+      cancelAnimationFrame(rafId);
+      try { oscL.stop(); oscR.stop(); actx.close(); } catch (_) {}
+      actx = oscL = oscR = gain = null;
+      toggleBtn.textContent = "ENGAGE";
+      statusEl.textContent = "STANDBY";
+      statusEl.style.color = "#4a6f8a";
+      try { audioLevel = 0; mode = "IDLE"; } catch (_) {}
+    }
+  });
+
+  dropBtn?.addEventListener("click", () => {
+    if (!actx || !gain) return;
+    const now = actx.currentTime;
+    gain.gain.cancelScheduledValues(now);
+    gain.gain.setValueAtTime(0.22, now);
+    gain.gain.exponentialRampToValueAtTime(0.06, now + 0.45);
+    try { audioLevel = 0.9; mode = "SPEAKING"; } catch (_) {}
+  });
+
+  hzInput.addEventListener("input", syncLabels);
+  beatInput.addEventListener("input", syncLabels);
+  syncLabels();
+})();
+</script>
+
+
+<!-- ENIGMA_CONTROLLER_START -->
+<style>
+  body { padding-top: 56px; padding-bottom: 150px; background: #080b0e; color: #479c74; }
+  #chaos-dj-deck.collapsed .chaos-body { display: none; }
+  #chaos-dj-deck.collapsed { width: auto !important; }
+  body[data-call-signal="1"] #wolf-human-dock { border-color: #b59038 !important; }
+  body[data-human-face="1"] #enigma-dock { border-top-color: #b59038 !important; }
+</style>
+<script>
+(() => {
+  if (window.EnigmaController) return;
+  const listeners = new Set();
+  const state = {
+    mode: "IDLE",
+    audioLevel: 0,
+    callSignal: sessionStorage.getItem("wolf_enigma_call_signal") === "1",
+    humanFace: false,
+    source: "IDLE"
+  };
+
+  const applyGlobals = () => {
+    try { mode = state.mode; } catch (_) {}
+    try { audioLevel = state.audioLevel; } catch (_) {}
+    window.mode = state.mode;
+    window.audioLevel = state.audioLevel;
+    document.body.dataset.enigmaMode = state.mode;
+    document.body.dataset.callSignal = state.callSignal ? "1" : "0";
+    document.body.dataset.humanFace = state.humanFace ? "1" : "0";
+  };
+
+  window.EnigmaController = {
+    getState: () => ({ ...state }),
+    setState(patch = {}) {
+      Object.assign(state, patch);
+      state.audioLevel = Math.max(0, Math.min(1, Number(state.audioLevel) || 0));
+      applyGlobals();
+      listeners.forEach((fn) => {
+        try { fn(state); } catch (_) {}
+      });
+    },
+    pulse(level = 0.7, ms = 900, source = "PULSE") {
+      this.setState({ mode: "SPEAKING", audioLevel: level, source });
+      clearTimeout(window.__enigmaPulseTimer);
+      window.__enigmaPulseTimer = setTimeout(() => {
+        if (state.source === source) {
+          this.setState({ mode: "IDLE", audioLevel: 0, source: "IDLE" });
+        }
+      }, ms);
+    },
+    subscribe(fn) {
+      listeners.add(fn);
+      fn(state);
+      return () => listeners.delete(fn);
+    }
+  };
+
+  // Add a clean collapse toggle to Chaos DJ without removing any controls
+  const deck = document.getElementById("chaos-dj-deck");
+  const statusEl = document.getElementById("chaos-dj-status");
+  if (deck && statusEl && !document.getElementById("chaos-collapse-btn")) {
+    const wrap = Array.from(deck.children).filter((el) => el.tagName === "LABEL" || (el.tagName === "DIV" && el.querySelector("button")));
+    const body = document.createElement("div");
+    body.className = "chaos-body";
+    wrap.forEach((el) => body.appendChild(el));
+    deck.appendChild(body);
+
+    const btn = document.createElement("button");
+    btn.id = "chaos-collapse-btn";
+    btn.type = "button";
+    btn.textContent = "MIN";
+    btn.style.cssText = "margin-left:6px;background:#080b0e;color:#4a6f8a;border:1px solid #4a6f8a;padding:1px 6px;font-family:monospace;font-size:10px;cursor:pointer;";
+    btn.addEventListener("click", () => {
+      const isCollapsed = deck.classList.toggle("collapsed");
+      btn.textContent = isCollapsed ? "MAX" : "MIN";
+    });
+    statusEl.after(btn);
+  }
+
+  // Wire human-face toggle and call-signal cleanly through controller
+  const humanBtn = document.getElementById("wolf-human-toggle");
+  humanBtn?.addEventListener("click", () => {
+    const next = !state.humanFace;
+    window.EnigmaController.setState({ humanFace: next, source: next ? "HUMAN_FACE" : "IDLE" });
+    humanBtn.textContent = next ? "HOLOGRAM FACE" : "HUMAN FACE";
+  });
+
+  document.addEventListener("click", (e) => {
+    const link = e.target.closest('a[href^="tel:"]');
+    if (!link) return;
+    sessionStorage.setItem("wolf_enigma_call_signal", "1");
+    window.EnigmaController.setState({ callSignal: true, mode: "SPEAKING", audioLevel: 0.65, source: "CALL_SIGNAL" });
+  });
+
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "visible" && sessionStorage.getItem("wolf_enigma_call_signal") === "1") {
+      window.EnigmaController.setState({ callSignal: true, mode: "SPEAKING", audioLevel: 0.45, source: "CALL_SIGNAL" });
+    }
+  });
+
+  applyGlobals();
+})();
+</script>
+<!-- ENIGMA_CONTROLLER_END -->
+
 </body>
 </html>
