@@ -948,7 +948,15 @@
       font-weight: 700;
     }
     
-  </style>
+  
+/* WOLF Sticky Crisis Footer */
+footer.wolf-crisis-bar, .wolf-crisis-footer, .crisis-footer {
+  position: sticky !important;
+  bottom: 0 !important;
+  z-index: 950 !important;
+}
+
+</style>
   <link rel="stylesheet" href="/assets/wolf-feedback.css">
   <link rel="stylesheet" href="/assets/wolf-responsive.css">
   <meta property="og:site_name" content="Warriors of Light // W.O.L.F.">
@@ -1054,7 +1062,7 @@
   <link rel="stylesheet" href="wolf_polish_sprint.css">
 </head>
 <body class="wolf-has-dock wolf-sky-inverted wolf-sky-declutter">
-<nav aria-label="WOLF Quiet Cross-Sector Nav" style="max-width:980px;margin:12px auto;padding:8px 14px;background:#0b1016;border:1px solid #1e293b;border-radius:8px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;font-size:0.84rem;"><a href="index.html" style="color:#9fb0c3;text-decoration:none;">Home</a><a href="marketplace.html" style="color:#9fb0c3;text-decoration:none;">Marketplace</a><a href="logistics.html" style="color:#9fb0c3;text-decoration:none;">Logistics</a><a href="employment.html" style="color:#9fb0c3;text-decoration:none;">Shifts &amp; Jobs</a><a href="breakroom.html" style="color:#9fb0c3;text-decoration:none;">Breakroom</a><a href="executive_portfolio.html" style="color:#d4af37;text-decoration:none;">Executive Portfolio</a></nav>
+<nav aria-label="Primary Site Navigation" style="position:sticky;top:0;z-index:900;max-width:1200px;margin:0 auto 12px;padding:10px 14px;background:rgba(11,16,27,0.96);backdrop-filter:blur(8px);border-bottom:1px solid #1e293b;display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;font-size:0.88rem;"><a href="/index.html" style="color:#f8fafc;font-weight:800;text-decoration:none;letter-spacing:0.04em;">W.O.L.F.</a><div style="display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;"><a href="/help.html" style="color:#fff;background:#dc2626;padding:6px 12px;border-radius:999px;font-weight:700;text-decoration:none;">Get Help Now</a><a href="/resources.html" style="color:#e2e8f0;text-decoration:none;font-weight:600;">Benefits</a><a href="/marketplace.html" style="color:#facc15;text-decoration:none;font-weight:600;">Steel Daddies</a><a href="/memorial.html" style="color:#e2e8f0;text-decoration:none;font-weight:600;">Memorial</a><a href="/apps/sky_sentinel/index.html" style="color:#38bdf8;text-decoration:none;font-weight:600;">Sky &amp; Games</a></div></nav>
 
   <canvas id="cosmos-canvas" aria-hidden="true"></canvas>
 
@@ -1064,16 +1072,14 @@
         <div class="brand-badge" aria-hidden="true">WOLF</div>
         <div>
           <h1 id="shell-heading">Warriors of Light Foundation</h1>
-<p class="wolf-prime-lead">
-  <strong>W.O.L.F.</strong> is a free, zero-tracking safety, resource, and local dispatch hub built for real people in crisis and working folks across the Southeast.
-</p>
+<p class="wolf-prime-lead"><strong>Prime Rule — Right Fit, Never Disposable:</strong> Everyday people are never &ldquo;broken&rdquo; or throwaway. W.O.L.F. is a free, zero-tracking safety, state benefits, and local dispatch hub built for real people across the Southeast.</p>
 
 <nav class="wolf-3doors" aria-label="Primary destinations">
-  <a href="#crisis-section" class="wolf-door wolf-door-crisis">
+  <a href="/help.html" class="wolf-door wolf-door-crisis">
     I Need Help Now
-    <small>911 / 988 / 211, child safety &amp; Offline Ark</small>
+    <small>911 / 988 / 211, child safety &amp; offline survival guides</small>
   </a>
-  <a href="#resources-section" class="wolf-door wolf-door-resources">
+  <a href="/resources.html" class="wolf-door wolf-door-resources">
     I Need Resources
     <small>GA, AL, TN, FL, NC &amp; SC benefits</small>
   </a>
@@ -1111,15 +1117,7 @@
   </header>
 
   <main class="main-wrap">
-<details class="wolf-toasty-drawer" data-wolf-toasty="1">
-  <summary><span>Field Guide &amp; Telemetry Context (What / Who / How / Why)</span><span aria-hidden="true">+/-</span></summary>
-  <div class="wolf-toasty-grid">
-    <div class="wolf-toasty-card"><strong>What:</strong> Unified button arrays, full-viewport framing, and route/lineage parity checks.</div>
-    <div class="wolf-toasty-card"><strong>Who:</strong> W.O.L.F. Federation &amp; Steel Daddies operators on mobile and desktop viewports.</div>
-    <div class="wolf-toasty-card"><strong>How:</strong> Pure-Python direct uploads from testing-ground with sidecar load-budget guards.</div>
-    <div class="wolf-toasty-card"><strong>Why:</strong> Magnitude is inverse (smaller number = brighter/piercing gauge); blueshift trends shorter/approaching, redshift trends longer/receding.</div>
-  </div>
-</details>
+
 
 
 <section id="wolf-priority-one-sanctuary" style="margin:8px auto;padding:10px 14px;max-width:1200px;background:linear-gradient(135deg,#171012 0%,#0b1414 100%);border:1px solid #b59038;border-radius:10px;color:#e2ebf2;">
@@ -1131,7 +1129,7 @@
     </div>
     <div style="display:flex;flex-wrap:wrap;gap:8px;">
       <a href="sanctuary.html" style="min-height:44px;padding:8px 14px;border-radius:8px;background:#2b0b10;border:1px solid #8c1d24;color:#ffd6d9;font-size:1rem;font-weight:800;text-decoration:none;display:inline-flex;align-items:center;">Open Sanctuary &amp; Lifelines</a>
-      <a href="offline-ark/WOLF_Offline_Life_Saving_Ark.html" download="WOLF_Offline_Life_Saving_Ark.html" style="min-height:44px;padding:8px 14px;border-radius:8px;background:#11281f;border:1px solid #479c74;color:#dcf5e8;font-size:1rem;font-weight:800;text-decoration:none;display:inline-flex;align-items:center;">Save Offline Ark</a>
+      <a href="offline-ark/WOLF_Offline_Life_Saving_Ark.html" download="WOLF_Offline_Life_Saving_Ark.html" style="min-height:44px;padding:8px 14px;border-radius:8px;background:#11281f;border:1px solid #479c74;color:#dcf5e8;font-size:1rem;font-weight:800;text-decoration:none;display:inline-flex;align-items:center;">Save Offline Ark — survival guides without internet</a>
     </div>
   </div>
 </section>
@@ -1157,7 +1155,7 @@
         <button class="drawer-trigger" type="button" aria-expanded="false" aria-controls="drawer-ice-body" onclick="toggleDrawer('drawer-ice', this)">
           <div>
             <span>My Medical &amp; ICE Card (Saved Locally on This Device)</span>
-            <span class="drawer-sub" id="ice-summary-line">Tap to store blood type, medications, primary physician &amp; emergency contacts</span>
+            <span class="drawer-sub" id="ice-summary-line">Stored only on this device (never uploaded). Tap to save blood type, meds, doctor &amp; emergency contacts.</span>
           </div>
           <span class="drawer-chevron" aria-hidden="true">▾</span>
         </button>
@@ -1265,7 +1263,7 @@
         <button class="drawer-trigger" type="button" aria-expanded="false" aria-controls="drawer-portals-body" onclick="toggleDrawer('drawer-portals', this)">
           <div>
             <span>State SNAP / Medicaid Portals &amp; EBT Card Protection</span>
-            <span class="drawer-sub">Direct links to Georgia Gateway, Alabama MyDHR, TN One DHS, FL MyACCESS, NC ePASS &amp; SC DSS</span>
+            <span class="drawer-sub">Official state sites — we never collect your application. Direct links to GA, AL, TN, FL, NC &amp; SC benefits.</span>
           </div>
           <span class="drawer-chevron" aria-hidden="true">▾</span>
         </button>
@@ -1332,7 +1330,6 @@
         </div>
         <div style="display: flex; gap: 8px; flex-wrap: wrap;">
           <a class="action-btn amber" style="text-decoration: none;" href="tel:6787480033">Call 678-748-0033</a>
-          <a class="action-btn amber" style="text-decoration: none;" href="tel:6787480033">Call 678-748-0033</a>
           <button class="action-btn secondary" type="button" onclick="openBayModal(0, 'dispatch')">Request Quote / Inquiry</button>
         </div>
       </div>
@@ -1385,7 +1382,7 @@
 
       <div id="cab-lightgrid" class="cabinet-panel">
         <div class="lightgrid-wrap">
-          <h3 style="font-family: 'Cinzel', serif; color: #fde68a; margin-bottom: 4px;">TACTICAL LIGHT-GRID // RIFT RUNNER</h3>
+          <h3 style="font-family: 'Cinzel', serif; color: #fde68a; margin-bottom: 4px;">TACTICAL LIGHT-GRID // RIFT RUNNER</h3><p style="margin:0 0 8px;font-size:0.85rem;color:#94a3b8;">Arcade light-grid game</p>
           <p style="font-size: 12px; color: #9bb0c1;">Steer Dimensional Joker's neon trail (Swipe canvas, Arrow Keys/WASD, or D-pad) against the Crimson trail.</p>
           <canvas id="lightgrid-canvas" width="520" height="300"></canvas>
           <div style="display: flex; justify-content: center; gap: 8px; flex-wrap: wrap;">
@@ -1410,7 +1407,7 @@
 
       <div id="cab-dice" class="cabinet-panel">
         <div class="reader-box">
-          <h3 style="font-family: 'Cinzel', serif; color: #fde68a; margin-bottom: 6px;">6-DICE CAUSE &amp; EFFECT // RIFT MATRIX</h3>
+          <h3 style="font-family: 'Cinzel', serif; color: #fde68a; margin-bottom: 6px;">6-DICE CAUSE &amp; EFFECT // RIFT MATRIX</h3><p style="margin:0 0 8px;font-size:0.85rem;color:#94a3b8;">6-dice strategy game</p>
           <p style="font-size: 12.5px; color: #9bb0c1; margin-bottom: 12px;">Roll the 6-die chaos matrix to shift Light/Dark Rift balance and trigger Wingman or Spark Bend modifiers.</p>
           <button class="action-btn amber" type="button" onclick="rollSixDice()">Roll 6-Dice Matrix</button>
           <div id="rift-readout" style="font-family: 'Share Tech Mono', monospace; font-size: 12.5px; color: #fde68a; margin-top: 12px;">Awaiting matrix roll...</div>
@@ -1420,7 +1417,7 @@
       </div>
     </section>
   
-<section aria-label="WOLF Prime Rule" style="max-width:980px;margin:18px auto;padding:14px 18px;background:#101720;border:1px solid #38bdf8;border-radius:10px;color:#e6edf3;font-size:0.92rem;line-height:1.5;"><strong style="color:#7dd3fc;">Prime Rule — Right Fit, Never Disposable:</strong> Everyday people are never &ldquo;broken&rdquo; or throwaway. Every person and every skill has a real place when matched to the right role, the right timing, and steady learning.</section>
+
 </main>
 
   <div id="bay-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-bay-title" onclick="if(event.target===this) closeBayModal()">
@@ -2791,10 +2788,7 @@ function wolfExportIceCard() {
   </p>
 </section>
 
-<details class="wolf-operator-notes">
-  <summary>Operator Notes &amp; Field Guide</summary>
-  <p>Internal telemetry, build notes, and operator context live here so first-time visitors see a clean homepage.</p>
-</details>
+
 
 <div class="wolf-sticky-crisis" role="region" aria-label="Emergency hotlines">
   <a href="tel:911" aria-label="Call 911 Emergency">911</a>

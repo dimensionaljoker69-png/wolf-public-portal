@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /dev.html
+Disallow: /apps/admin/
+Disallow: /apps/preview/
+Sitemap: https://warriorsoflightbeastmode.com/sitemap.xml
