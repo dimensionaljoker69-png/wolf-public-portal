@@ -179,7 +179,6 @@
     </div>
   </details>
 </section>
-<script src="./assets/wolf_portal_bridge.js"></script>
 <script>
 (function(){
   const CORTEX_URL = "/api/cortex";
@@ -270,5 +269,307 @@
 <script src="assets/wolf_reactive_dispatch.js" defer></script>
   <div id="wolf-chime-pay-mount"></div>
   <script src="assets/wolf-chime-pay.js" defer></script>
+<!-- W.O.L.F. LOGISTICS CONSOLE v3 -->
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
+<section class="card" id="wolf-ops-console" style="max-width:1040px;margin:1.25rem auto;border:1px solid #334155;background:#0b110e;border-radius:10px;padding:1rem;color:#e8efe9;font-family:system-ui,-apple-system,sans-serif;">
+  <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:10px;border-bottom:1px solid #1e293b;padding-bottom:10px;">
+    <div>
+      <div style="font-size:0.75rem;letter-spacing:0.08em;color:#94a3b8;text-transform:uppercase;">Steel Daddies Logistics · Multi-Tier Dispatch Console</div>
+      <h3 style="margin:2px 0 0;color:#e2e8f0;font-size:1.15rem;">Nationwide Route Control &amp; Manifest Ledger</h3>
+      <div id="woc-meta" style="font-size:0.82rem;color:#9fb0c3;margin-top:4px;">Initializing ledger…</div>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:6px;" role="tablist" aria-label="Console Tier">
+      <button type="button" class="woc-tier" data-tier="admin" style="padding:6px 10px;border-radius:6px;border:1px solid #38bdf8;background:#0c4a6e;color:#e0f2fe;font-weight:600;cursor:pointer;">Tier 3: Dispatch</button>
+      <button type="button" class="woc-tier" data-tier="driver" style="padding:6px 10px;border-radius:6px;border:1px solid #334155;background:#0f172a;color:#cbd5e1;font-weight:600;cursor:pointer;">Tier 2: Driver</button>
+      <button type="button" class="woc-tier" data-tier="client" style="padding:6px 10px;border-radius:6px;border:1px solid #334155;background:#0f172a;color:#cbd5e1;font-weight:600;cursor:pointer;">Tier 1: Shipper QR</button>
+    </div>
+  </div>
+
+  <div id="woc-auth-banner" style="margin-top:10px;padding:8px 10px;border-radius:6px;border:1px solid #1e293b;background:#0f172a;font-size:0.82rem;color:#cbd5e1;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;">
+    <span id="woc-auth-status">Boundary: Edge Cloudflare Access governs live mutations; local ledger persists mutations in browser storage until /api/cortex sync succeeds.</span>
+    <span style="display:flex;gap:6px;align-items:center;">
+      <label for="woc-load-select" style="color:#94a3b8;">Load:</label>
+      <select id="woc-load-select" style="padding:4px 8px;border-radius:5px;border:1px solid #334155;background:#0b110e;color:#e2e8f0;"></select>
+    </span>
+  </div>
+
+  <div id="woc-admin-controls" style="margin-top:10px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;">
+    <button type="button" class="woc-lane" data-lane="all" style="padding:5px 10px;border-radius:6px;border:1px solid #22c55e;background:#14532d;color:#dcfce7;font-weight:600;cursor:pointer;">ALL LANES</button>
+    <button type="button" class="woc-lane" data-lane="commercial" style="padding:5px 10px;border-radius:6px;border:1px solid #334155;background:#0f172a;color:#cbd5e1;font-weight:600;cursor:pointer;">COMMERCIAL</button>
+    <button type="button" class="woc-lane" data-lane="medical" style="padding:5px 10px;border-radius:6px;border:1px solid #334155;background:#0f172a;color:#cbd5e1;font-weight:600;cursor:pointer;">MEDICAL</button>
+    <button type="button" class="woc-lane" data-lane="road_warrior" style="padding:5px 10px;border-radius:6px;border:1px solid #334155;background:#0f172a;color:#cbd5e1;font-weight:600;cursor:pointer;">ROAD WARRIOR</button>
+    <select id="woc-hub-select" style="padding:5px 8px;border-radius:6px;border:1px solid #334155;background:#0f172a;color:#e2e8f0;margin-left:auto;">
+      <option value="Atlanta Hub|33.7490|-84.3880|YARD_CHECKIN">Atlanta Hub (GA)</option>
+      <option value="Port of Savannah|32.0809|-81.0912|INTERMODAL_RAIL_OR_PORT">Port of Savannah (GA)</option>
+      <option value="Mobile Terminal|30.6954|-88.0399|INTERMODAL_RAIL_OR_PORT">Mobile Terminal (AL)</option>
+      <option value="Memphis Freight Hub|35.1495|-90.0490|IN_TRANSIT">Memphis Freight Hub (TN)</option>
+      <option value="Dallas Intermodal|32.7767|-96.7970|IN_TRANSIT">Dallas Intermodal (TX)</option>
+      <option value="Chicago Rail Yard|41.8781|-87.6298|INTERMODAL_RAIL_OR_PORT">Chicago Rail Yard (IL)</option>
+      <option value="Port of Los Angeles|33.7361|-118.2639|INTERMODAL_RAIL_OR_PORT">Port of Los Angeles (CA)</option>
+    </select>
+    <button type="button" id="woc-add-stop" style="padding:6px 10px;border-radius:6px;border:1px solid #22c55e;background:#14532d;color:#dcfce7;font-weight:600;cursor:pointer;">+ Stop</button>
+    <button type="button" id="woc-seq-route" style="padding:6px 10px;border-radius:6px;border:1px solid #eab308;background:#422006;color:#fef08a;font-weight:600;cursor:pointer;">Sequence</button>
+    <button type="button" id="woc-sync-cortex" style="padding:6px 10px;border-radius:6px;border:1px solid #38bdf8;background:#0c4a6e;color:#e0f2fe;font-weight:600;cursor:pointer;">Commit to /api/cortex</button>
+  </div>
+
+  <div id="woc-map-wrap" style="margin-top:10px;">
+    <div id="woc-map" style="height:410px;width:100%;border-radius:8px;border:1px solid #1e293b;background:#060a08;z-index:1;"></div>
+  </div>
+
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px;margin-top:12px;">
+    <div>
+      <div style="font-size:0.82rem;font-weight:700;color:#cbd5e1;margin-bottom:6px;">Active Legs &amp; Stop Sequence</div>
+      <div id="woc-stops" style="display:flex;flex-direction:column;gap:6px;"></div>
+    </div>
+    <div>
+      <div style="font-size:0.82rem;font-weight:700;color:#cbd5e1;margin-bottom:6px;">QR Handoff &amp; Audit Receipt</div>
+      <div style="border:1px solid #1e293b;border-radius:8px;background:#0f172a;padding:10px;font-size:0.82rem;">
+        <div id="woc-qr-url" style="word-break:break-all;color:#7dd3fc;margin-bottom:8px;"></div>
+        <div style="display:flex;gap:6px;margin-bottom:10px;">
+          <button type="button" id="woc-copy-qr" style="padding:5px 10px;border-radius:5px;border:1px solid #334155;background:#1e293b;color:#e2e8f0;cursor:pointer;">Copy Tracking Link</button>
+          <button type="button" id="woc-reset-load" style="padding:5px 10px;border-radius:5px;border:1px solid #475569;background:#0b110e;color:#cbd5e1;cursor:pointer;">Restore Baseline</button>
+        </div>
+        <div style="font-weight:600;color:#94a3b8;margin-bottom:4px;">Mutation Log (Latest First)</div>
+        <pre id="woc-audit" style="margin:0;max-height:170px;overflow:auto;background:#060a08;padding:8px;border-radius:6px;border:1px solid #1e293b;color:#86efac;font-size:0.75rem;"></pre>
+      </div>
+    </div>
+  </div>
+</section>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+<script>
+(function() {
+  const STORAGE_KEY = "wolf_logistics_v3_state";
+  const LEG_STATES = ["PICKUP_ORIGIN","IN_TRANSIT","INTERMODAL_RAIL_OR_PORT","YARD_CHECKIN","DELIVERED"];
+  const BASELINE_LOADS = {
+    "SD-204": {
+      id: "SD-204", lane: "commercial", corridor: "I-20 / I-95 -> Port of Savannah", eta: "2026-12-31 14:00 EST",
+      stops: [
+        { name: "Acworth Yard, GA", lat: 34.0659, lng: -84.6769, leg: "PICKUP_ORIGIN" },
+        { name: "Macon Staging, GA", lat: 32.8407, lng: -83.6324, leg: "IN_TRANSIT" },
+        { name: "Port of Savannah Berth 4, GA", lat: 32.0809, lng: -81.0912, leg: "YARD_CHECKIN" }
+      ]
+    },
+    "MED-118": {
+      id: "MED-118", lane: "medical", corridor: "I-75 / I-24 -> Midwest Cold-Chain", eta: "2026-12-31 08:30 EST",
+      stops: [
+        { name: "Marietta Depot, GA", lat: 33.9526, lng: -84.5499, leg: "PICKUP_ORIGIN" },
+        { name: "Chattanooga Relay, TN", lat: 35.0456, lng: -85.3097, leg: "IN_TRANSIT" },
+        { name: "Nashville Hub, TN", lat: 36.1627, lng: -86.7816, leg: "DELIVERED" }
+      ]
+    },
+    "RW-309": {
+      id: "RW-309", lane: "road_warrior", corridor: "I-20 West -> Gulf/Southwest", eta: "2027-01-02 18:00 EST",
+      stops: [
+        { name: "Douglasville Staging, GA", lat: 33.7515, lng: -84.7477, leg: "PICKUP_ORIGIN" },
+        { name: "Birmingham Corridor, AL", lat: 33.5186, lng: -86.8104, leg: "IN_TRANSIT" },
+        { name: "Dallas Terminal, TX", lat: 32.7767, lng: -96.7970, leg: "YARD_CHECKIN" }
+      ]
+    }
+  };
+
+  function loadState() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (parsed && parsed.loads) return parsed;
+      }
+    } catch (_) {}
+    return { loads: JSON.parse(JSON.stringify(BASELINE_LOADS)), audit: [] };
+  }
+
+  let state = loadState();
+  const params = new URLSearchParams(location.search);
+  let activeTier = (params.get("view") === "client" || params.get("view") === "driver") ? params.get("view") : "admin";
+  let activeLoadId = state.loads[params.get("load")] ? params.get("load") : Object.keys(state.loads)[0];
+  let activeLane = "all";
+
+  const map = L.map("woc-map").setView([35.5, -88.5], 5);
+  L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 18, attribution: "&copy; OpenStreetMap" }).addTo(map);
+  const layerGroup = L.layerGroup().addTo(map);
+
+  function miles(a, b) {
+    const R = 3958.8, r = Math.PI / 180;
+    const dLat = (b.lat - a.lat) * r, dLon = (b.lng - a.lng) * r;
+    const h = Math.sin(dLat / 2) ** 2 + Math.cos(a.lat * r) * Math.cos(b.lat * r) * Math.sin(dLon / 2) ** 2;
+    return 2 * R * Math.asin(Math.sqrt(h));
+  }
+
+  function recordAudit(action, detail) {
+    state.audit.unshift({ ts: new Date().toISOString(), tier: activeTier, load: activeLoadId, action, detail });
+    state.audit = state.audit.slice(0, 25);
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (_) {}
+  }
+
+  async function pushToCortex(payload) {
+    const cortexUrl = (typeof CORTEX_URL === "string" && CORTEX_URL) ? CORTEX_URL : "/api/cortex";
+    try {
+      const res = await fetch(cortexUrl, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload)
+      });
+      recordAudit("CORTEX_SYNC", "HTTP " + res.status + " for " + payload.load_id);
+    } catch (_) {
+      recordAudit("CORTEX_QUEUED_LOCAL", "Offline/edge gated; preserved locally for " + payload.load_id);
+    }
+  }
+
+  function render() {
+    const sel = document.getElementById("woc-load-select");
+    const ids = Object.keys(state.loads).filter(id => activeLane === "all" || activeTier !== "admin" || state.loads[id].lane === activeLane);
+    if (!ids.includes(activeLoadId)) activeLoadId = ids[0] || Object.keys(state.loads)[0];
+    sel.innerHTML = Object.keys(state.loads).map(id =>
+      "<option value='" + id + "'" + (id === activeLoadId ? " selected" : "") + ">" + id + " (" + state.loads[id].lane + ")</option>"
+    ).join("");
+
+    const load = state.loads[activeLoadId];
+    const isAdmin = activeTier === "admin";
+    const isDriver = activeTier === "driver";
+    document.getElementById("woc-admin-controls").style.display = isAdmin ? "flex" : "none";
+    document.getElementById("woc-map-wrap").style.display = activeTier === "client" ? "none" : "block";
+
+    let totalMi = 0;
+    const coords = [];
+    layerGroup.clearLayers();
+    load.stops.forEach((s, i) => {
+      coords.push([s.lat, s.lng]);
+      if (i > 0) totalMi += miles(load.stops[i - 1], s);
+      if (activeTier !== "client") {
+        const col = load.lane === "medical" ? "#f43f5e" : load.lane === "road_warrior" ? "#f59e0b" : "#22c55e";
+        L.circleMarker([s.lat, s.lng], { radius: 8, color: col, fillColor: col, fillOpacity: 0.85, weight: 2 })
+          .bindPopup("<strong>" + (i + 1) + ". " + s.name + "</strong><br/>" + s.leg)
+          .addTo(layerGroup);
+      }
+    });
+    if (coords.length > 1 && activeTier !== "client") {
+      L.polyline(coords, { color: "#38bdf8", weight: 3 }).addTo(layerGroup);
+      map.fitBounds(coords, { padding: [28, 28] });
+    }
+
+    document.getElementById("woc-meta").textContent =
+      "Load " + load.id + " · Lane: " + load.lane.toUpperCase() + " · Corridor: " + load.corridor + " · ETA: " + load.eta + " · Est. " + Math.round(totalMi).toLocaleString() + " mi";
+
+    const stopsEl = document.getElementById("woc-stops");
+    stopsEl.innerHTML = "";
+    load.stops.forEach((s, i) => {
+      const row = document.createElement("div");
+      row.style.cssText = "display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px;padding:7px 10px;border:1px solid #1e293b;border-radius:6px;background:#0f172a;font-size:0.84rem;";
+      let actions = "";
+      if (isDriver) {
+        const nextLeg = LEG_STATES[Math.min(LEG_STATES.indexOf(s.leg) + 1, LEG_STATES.length - 1)];
+        actions = "<button data-act='advance' data-i='" + i + "' style='padding:3px 8px;border-radius:4px;border:1px solid #22c55e;background:#14532d;color:#dcfce7;cursor:pointer;'>Stamp " + nextLeg + "</button>";
+      } else if (isAdmin) {
+        actions =
+          "<button data-act='up' data-i='" + i + "' style='padding:3px 7px;border-radius:4px;border:1px solid #334155;background:#1e293b;color:#e2e8f0;cursor:pointer;'>↑</button>" +
+          "<button data-act='dn' data-i='" + i + "' style='padding:3px 7px;border-radius:4px;border:1px solid #334155;background:#1e293b;color:#e2e8f0;cursor:pointer;'>↓</button>" +
+          "<button data-act='rm' data-i='" + i + "' style='padding:3px 7px;border-radius:4px;border:1px solid #7f1d1d;background:#450a0a;color:#fecaca;cursor:pointer;'>✕</button>";
+      }
+      row.innerHTML = "<span><strong>#" + (i + 1) + "</strong> " + s.name + " <span style='color:#94a3b8;'>[" + s.leg + "]</span></span><span>" + actions + "</span>";
+      stopsEl.appendChild(row);
+    });
+
+    const trackUrl = location.origin + location.pathname + "?load=" + encodeURIComponent(load.id) + "&view=client";
+    document.getElementById("woc-qr-url").textContent = trackUrl;
+    document.getElementById("woc-audit").textContent = JSON.stringify(state.audit.slice(0, 6), null, 2) || "[]";
+
+    document.querySelectorAll(".woc-tier").forEach(b => {
+      const on = b.dataset.tier === activeTier;
+      b.style.borderColor = on ? "#38bdf8" : "#334155";
+      b.style.background = on ? "#0c4a6e" : "#0f172a";
+      b.style.color = on ? "#e0f2fe" : "#cbd5e1";
+    });
+  }
+
+  document.querySelectorAll(".woc-tier").forEach(b => b.addEventListener("click", () => { activeTier = b.dataset.tier; render(); }));
+  document.querySelectorAll(".woc-lane").forEach(b => b.addEventListener("click", () => {
+    activeLane = b.dataset.lane;
+    document.querySelectorAll(".woc-lane").forEach(x => {
+      const on = x.dataset.lane === activeLane;
+      x.style.borderColor = on ? "#22c55e" : "#334155";
+      x.style.background = on ? "#14532d" : "#0f172a";
+      x.style.color = on ? "#dcfce7" : "#cbd5e1";
+    });
+    render();
+  }));
+  document.getElementById("woc-load-select").addEventListener("change", (e) => { activeLoadId = e.target.value; render(); });
+  document.getElementById("woc-stops").addEventListener("click", (e) => {
+    const btn = e.target.closest("button[data-act]");
+    if (!btn) return;
+    const i = parseInt(btn.dataset.i, 10), act = btn.dataset.act, load = state.loads[activeLoadId];
+    if (act === "advance") {
+      const idx = LEG_STATES.indexOf(load.stops[i].leg);
+      load.stops[i].leg = LEG_STATES[Math.min(idx + 1, LEG_STATES.length - 1)];
+      recordAudit("LEG_STAMP", load.stops[i].name + " -> " + load.stops[i].leg);
+    }
+    if (act === "rm" && activeTier === "admin") {
+      const removed = load.stops.splice(i, 1)[0];
+      if (removed) recordAudit("STOP_REMOVE", removed.name);
+    }
+    if (act === "up" && activeTier === "admin" && i > 0) {
+      [load.stops[i - 1], load.stops[i]] = [load.stops[i], load.stops[i - 1]];
+      recordAudit("STOP_REORDER", "Moved #" + (i + 1) + " up");
+    }
+    if (act === "dn" && activeTier === "admin" && i < load.stops.length - 1) {
+      [load.stops[i + 1], load.stops[i]] = [load.stops[i], load.stops[i + 1]];
+      recordAudit("STOP_REORDER", "Moved #" + (i + 1) + " down");
+    }
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (_) {}
+    render();
+  });
+  document.getElementById("woc-add-stop").addEventListener("click", () => {
+    if (activeTier !== "admin") return;
+    const [name, lat, lng, leg] = document.getElementById("woc-hub-select").value.split("|");
+    state.loads[activeLoadId].stops.push({ name, lat: parseFloat(lat), lng: parseFloat(lng), leg });
+    recordAudit("STOP_ADD", name);
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (_) {}
+    render();
+  });
+  document.getElementById("woc-seq-route").addEventListener("click", () => {
+    if (activeTier !== "admin") return;
+    const stops = state.loads[activeLoadId].stops;
+    if (stops.length < 3) return;
+    const ordered = [stops[0]], rem = stops.slice(1);
+    while (rem.length) {
+      const last = ordered[ordered.length - 1];
+      let bi = 0, bd = Infinity;
+      rem.forEach((c, idx) => { const d = miles(last, c); if (d < bd) { bd = d; bi = idx; } });
+      ordered.push(rem.splice(bi, 1)[0]);
+    }
+    state.loads[activeLoadId].stops = ordered;
+    recordAudit("ROUTE_SEQUENCE", "Nearest-neighbor ordered " + ordered.length + " stops");
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (_) {}
+    render();
+  });
+  document.getElementById("woc-sync-cortex").addEventListener("click", () => {
+    if (activeTier !== "admin") return;
+    const load = state.loads[activeLoadId];
+    pushToCortex({ source: "wolf_logistics_v3", load_id: load.id, lane: load.lane, stops: load.stops, audit_tail: state.audit.slice(0, 5) });
+    render();
+  });
+  document.getElementById("woc-reset-load").addEventListener("click", () => {
+    state = { loads: JSON.parse(JSON.stringify(BASELINE_LOADS)), audit: [] };
+    recordAudit("BASELINE_RESTORE", "Reset all manifests");
+    render();
+  });
+  document.getElementById("woc-copy-qr").addEventListener("click", () => {
+    const txt = document.getElementById("woc-qr-url").textContent;
+    if (navigator.clipboard) navigator.clipboard.writeText(txt).catch(() => {});
+    recordAudit("QR_LINK_COPIED", txt);
+    render();
+  });
+
+  fetch("./assets/corridor_ledger.json", { cache: "no-store" })
+    .then(r => r.ok ? r.json() : null)
+    .then(ledger => {
+      if (ledger && Array.isArray(ledger.entries) && ledger.entries.length) {
+        recordAudit("LEDGER_SCHEMA", "Loaded v" + (ledger.schema_version || "1.0") + " (" + ledger.entries.length + " entry)");
+      }
+      render();
+    })
+    .catch(() => render());
+})();
+</script>
+<!-- /W.O.L.F. LOGISTICS CONSOLE v3 -->
 </body>
 </html>

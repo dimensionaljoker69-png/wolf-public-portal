@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 set -euo pipefail
-REPO="/data/data/com.termux/files/home/git_prod/Zeus"
+REPO="$HOME/git_prod/Zeus"
 TELEMETRY="apps/sky_sentinel/telemetry.json"
 SRC_BRANCH="${1:-testing-ground}"
 DST_BRANCH="main"

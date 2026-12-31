@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Enigma — W.O.L.F. Hologram</title>
+<!-- 🌀🧬🙃☯️🫠🧬🌀#I8A🍎 -->
+<style>
+  :root {
+    --bg: #080b0e;
+    --green-dim: #2f6f52;
+    --green: #479c74;
+    --blue: #4a6f8a;
+    --crimson: #8c1d24;
+    --amber: #b59038;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--green);
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 100vh;
+    overflow: hidden;
+    padding: 16px;
+  }
+  header {
+    width: 100%;
+    max-width: 720px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--green-dim);
+    padding-bottom: 8px;
+    font-size: 13px;
+    letter-spacing: 0.08em;
+  }
+  #status-badge {
+    color: var(--amber);
+    border: 1px solid var(--amber);
+    padding: 2px 8px;
+    font-size: 11px;
+  }
+  canvas {
+    width: 100%;
+    max-width: 560px;
+    height: auto;
+    aspect-ratio: 1 / 1;
+    touch-action: none;
+  }
+  .controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+    padding-top: 8px;
+  }
+  button {
+    background: transparent;
+    color: var(--green);
+    border: 1px solid var(--green-dim);
+    padding: 8px 14px;
+    font-family: inherit;
+    font-size: 12px;
+    letter-spacing: 0.06em;
+    cursor: pointer;
+    transition: border-color 0.2s, color 0.2s;
+  }
+  button:hover, button.active {
+    border-color: var(--green);
+    color: #fff;
+    background: rgba(47, 111, 82, 0.22);
+  }
+  button.mic-on {
+    border-color: var(--crimson);
+    color: #ff6b72;
+    background: rgba(140, 29, 36, 0.22);
+  }
+</style>
+<script src="/assets/wolf_911_native_guard.js"></script>
+<script src="/assets/wolf_human_loop.js" defer></script>
+</head>
+<body>
+<nav id="wolf-human-dock" aria-label="Priority One Life Safety and Human Contact" style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding:10px 14px;margin-bottom:16px;background:#101a17;border:1px solid #2b443b;color:#dce6e1;font-size:14px;"><strong>Priority One — Life Safety &amp; Human Contact</strong><div style="display:flex;flex-wrap:wrap;gap:10px;"><a href="tel:911" style="color:#f2b8b5;font-weight:700;text-decoration:none;">Emergency: Call / Text 911</a><a href="/help.html" style="color:#9ad1c2;text-decoration:none;">Help &amp; 211 / Crisis</a><a href="mailto:dimensionaljoker69@gmail.com" style="color:#9ad1c2;text-decoration:none;">Human Contact</a></div></nav>
+
+
+
+
+
+  <header>
+    <span>ENIGMA // HOLOGRAM</span>
+    <span id="status-badge">IDLE</span>
+  </header>
+
+  <canvas id="face" width="600" height="600"></canvas>
+
+  <div class="controls">
+    <button id="btn-mic" type="button">ENABLE MIC</button>
+    <button id="btn-idle" class="active" type="button">IDLE</button>
+    <button id="btn-speak" type="button">TEST SPEAK</button>
+  </div>
+
+<script>
+const canvas = document.getElementById('face');
+const ctx = canvas.getContext('2d');
+const statusBadge = document.getElementById('status-badge');
+const btnMic = document.getElementById('btn-mic');
+const btnIdle = document.getElementById('btn-idle');
+const btnSpeak = document.getElementById('btn-speak');
+
+let mode = 'IDLE'; // IDLE | LISTENING | SPEAKING
+let targetX = 0, targetY = 0;
+let gazeX = 0, gazeY = 0;
+let t = 0;
+let blinkTimer = 0;
+let isBlinking = false;
+let audioLevel = 0;
+
+let audioCtx = null, analyser = null, freqData = null, micStream = null;
+
+function setMode(next) {
+  mode = next;
+  statusBadge.textContent = next;
+  statusBadge.style.color =
+    next === 'LISTENING' ? '#479c74' :
+    next === 'SPEAKING' ? '#8c1d24' : '#b59038';
+  statusBadge.style.borderColor = statusBadge.style.color;
+  btnIdle.classList.toggle('active', next === 'IDLE');
+  btnSpeak.classList.toggle('active', next === 'SPEAKING');
+}
+
+function updatePointer(clientX, clientY) {
+  const rect = canvas.getBoundingClientRect();
+  targetX = Math.max(-1, Math.min(1, ((clientX - rect.left) / rect.width) * 2 - 1));
+  targetY = Math.max(-1, Math.min(1, ((clientY - rect.top) / rect.height) * 2 - 1));
+}
+
+window.addEventListener('mousemove', e => updatePointer(e.clientX, e.clientY));
+window.addEventListener('touchmove', e => {
+  if (e.touches[0]) updatePointer(e.touches[0].clientX, e.touches[0].clientY);
+}, { passive: true });
+
+btnIdle.addEventListener('click', () => setMode('IDLE'));
+btnSpeak.addEventListener('click', () => setMode('SPEAKING'));
+
+btnMic.addEventListener('click', async () => {
+  if (micStream) {
+    micStream.getTracks().forEach(tr => tr.stop());
+    micStream = null;
+    analyser = null;
+    btnMic.textContent = 'ENABLE MIC';
+    btnMic.classList.remove('mic-on');
+    setMode('IDLE');
+    return;
+  }
+  try {
+    micStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    const src = audioCtx.createMediaStreamSource(micStream);
+    analyser = audioCtx.createAnalyser();
+    analyser.fftSize = 64;
+    freqData = new Uint8Array(analyser.frequencyBinCount);
+    src.connect(analyser);
+    btnMic.textContent = 'DISABLE MIC';
+    btnMic.classList.add('mic-on');
+    setMode('LISTENING');
+  } catch (err) {
+    statusBadge.textContent = 'MIC BLOCKED';
+    statusBadge.style.color = '#8c1d24';
+  }
+});
+
+function drawLineFace() {
+  const w = canvas.width, h = canvas.height;
+  const cx = w / 2, cy = h / 2;
+  ctx.clearRect(0, 0, w, h);
+  ctx.save();
+  ctx.translate(cx, cy);
+
+  // Outer reticle rings & tick ticks (muted blue + forest slate)
+  ctx.strokeStyle = "rgba(74, 111, 138, 0.35)";
+  ctx.lineWidth = 1.2;
+  ctx.beginPath();
+  ctx.arc(0, 0, 238, t * 0.2, t * 0.2 + Math.PI * 1.4);
+  ctx.stroke();
+
+  for (let a = 0; a < 360; a += 15) {
+    const rad = (a * Math.PI) / 180;
+    const r0 = a % 45 === 0 ? 214 : 222;
+    ctx.strokeStyle = a % 45 === 0 ? "rgba(71, 156, 116, 0.45)" : "rgba(74, 111, 138, 0.22)";
+    ctx.lineWidth = a % 45 === 0 ? 1.4 : 0.8;
+    ctx.beginPath();
+    ctx.moveTo(Math.cos(rad) * r0, Math.sin(rad) * r0);
+    ctx.lineTo(Math.cos(rad) * 230, Math.sin(rad) * 230);
+    ctx.stroke();
+  }
+
+  // Parametric cranial longitude & latitude shading lines
+  const latSteps = 14, lonSteps = 18;
+  for (let i = 1; i < latSteps; i++) {
+    const v = (i / latSteps) * 2 - 1; // -1 (crown) to +1 (chin)
+    const y = v * 168;
+    const halfW = Math.sqrt(Math.max(0.04, 1 - v * v * 0.86)) * (v > 0.2 ? 108 * (1 - (v - 0.2) * 0.55) : 122);
+    ctx.strokeStyle = i % 2 === 0 ? "rgba(71, 156, 116, 0.26)" : "rgba(47, 111, 82, 0.16)";
+    ctx.lineWidth = i % 3 === 0 ? 1.15 : 0.7;
+    ctx.beginPath();
+    for (let s = 0; s <= 24; s++) {
+      const u = (s / 24) * 2 - 1;
+      const x = u * halfW;
+      const zCurve = Math.cos(u * Math.PI * 0.5) * 14 * (1 - Math.abs(v) * 0.4);
+      const yy = y + zCurve * 0.25;
+      if (s === 0) ctx.moveTo(x, yy); else ctx.lineTo(x, yy);
+    }
+    ctx.stroke();
+  }
+
+  for (let j = -lonSteps; j <= lonSteps; j++) {
+    const frac = j / lonSteps;
+    const xBase = frac * 118;
+    ctx.strokeStyle = j === 0 ? "rgba(71, 156, 116, 0.55)" : "rgba(74, 111, 138, 0.22)";
+    ctx.lineWidth = j === 0 ? 1.3 : 0.75;
+    ctx.beginPath();
+    for (let i = 0; i <= 28; i++) {
+      const v = (i / 28) * 2 - 1;
+      const y = v * 168;
+      const taper = v > 0.15 ? Math.max(0.25, 1 - (v - 0.15) * 0.72) : Math.sqrt(Math.max(0.15, 1 - v * v * 0.65));
+      const cheekFlare = Math.exp(-Math.pow((v + 0.05) * 4.2, 2)) * 12 * Math.sign(frac || 1);
+      const x = xBase * taper + cheekFlare;
+      if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+    }
+    ctx.stroke();
+  }
+
+  // Primary jaw & cranial silhouette
+  ctx.strokeStyle = mainStroke || "#479c74";
+  ctx.lineWidth = 2.1;
+  ctx.beginPath();
+  ctx.moveTo(-115, -70);
+  ctx.lineTo(-105, 55);
+  ctx.lineTo(-55, 145);
+  ctx.lineTo(0, 172);
+  ctx.lineTo(55, 145);
+  ctx.lineTo(105, 55);
+  ctx.lineTo(115, -70);
+  ctx.quadraticCurveTo(0, -198, -115, -70);
+  ctx.closePath();
+  ctx.stroke();
+
+  // Brow ridges, orbital contours, cheekbones & nasolabial shading
+  [-52, 52].forEach((ex) => {
+    const dir = ex < 0 ? -1 : 1;
+    ctx.strokeStyle = "rgba(71, 156, 116, 0.85)";
+    ctx.lineWidth = 1.6;
+    ctx.beginPath();
+    ctx.moveTo(ex - dir * 34, eyeY - 18);
+    ctx.quadraticCurveTo(ex, eyeY - 28, ex + dir * 30, eyeY - 12);
+    ctx.stroke();
+
+    // Almond eye contour + lid ribs
+    ctx.beginPath();
+    ctx.moveTo(ex - 28, eyeY);
+    ctx.quadraticCurveTo(ex, eyeY - eyeH * 0.65, ex + 28, eyeY);
+    ctx.quadraticCurveTo(ex, eyeY + eyeH * 0.65, ex - 28, eyeY);
+    ctx.stroke();
+
+    for (let r = -2; r <= 2; r++) {
+      ctx.strokeStyle = "rgba(74, 111, 138, 0.35)";
+      ctx.lineWidth = 0.7;
+      ctx.beginPath();
+      ctx.moveTo(ex + r * 9, eyeY - eyeH * 0.55);
+      ctx.lineTo(ex + r * 11, eyeY + eyeH * 0.55);
+      ctx.stroke();
+    }
+
+    if (!isBlinking) {
+      ctx.strokeStyle = "#b59038";
+      ctx.lineWidth = 1.6;
+      ctx.beginPath();
+      ctx.arc(ex + gazeX * 8, eyeY + gazeY * 4, 5 + audioLevel * 3, 0, Math.PI * 2);
+      ctx.stroke();
+    }
+
+    // Cheekbone & nasolabial contour lines
+    ctx.strokeStyle = "rgba(71, 156, 116, 0.42)";
+    ctx.lineWidth = 0.9;
+    ctx.beginPath();
+    ctx.moveTo(ex + dir * 24, eyeY + 14);
+    ctx.quadraticCurveTo(ex + dir * 10, eyeY + 56, dir * 22, mouthY - 8);
+    ctx.stroke();
+  });
+
+  // Nose bridge & nostril shading
+  ctx.strokeStyle = accentStroke || "#4a6f8a";
+  ctx.lineWidth = 1.3;
+  ctx.beginPath();
+  ctx.moveTo(-8, -32);
+  ctx.lineTo(-14, 24);
+  ctx.quadraticCurveTo(0, 36, 14, 24);
+  ctx.lineTo(8, -32);
+  ctx.moveTo(-14, 24);
+  ctx.quadraticCurveTo(-22, 34, -8, 36);
+  ctx.moveTo(14, 24);
+  ctx.quadraticCurveTo(22, 34, 8, 36);
+  ctx.stroke();
+
+  // Lip contour + reactive wave
+  const mouthW = 112;
+  const segments = 36;
+  ctx.strokeStyle = mode === "SPEAKING" ? "#8c1d24" : (mainStroke || "#479c74");
+  ctx.lineWidth = 2.0;
+  ctx.beginPath();
+  for (let i = 0; i <= segments; i++) {
+    const p = i / segments;
+    const x = -mouthW / 2 + mouthW * p;
+    const arch = Math.sin(p * Math.PI) * 7;
+    const wave = Math.sin(p * 18 + t * 14) * (3 + audioLevel * 36) * (mode === "SPEAKING" ? 1 : 0.25);
+    const y = mouthY - arch * 0.35 + wave;
+    if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+  }
+  ctx.stroke();
+
+  ctx.restore();
+}
+</script>
+
+<!-- Enigma / Cerberus Chat Dock -->
+<div id="enigma-dock" style="position:fixed;left:0;right:0;bottom:0;z-index:20;background:rgba(8,11,14,0.88);border-top:1px solid #2f6f52;padding:10px 12px;font-family:monospace;color:#479c74;">
+  <div id="enigma-log" style="max-height:110px;overflow-y:auto;font-size:12px;line-height:1.35;margin-bottom:8px;color:#b8d4c8;"></div>
+  <form id="enigma-form" style="display:flex;gap:8px;align-items:center;">
+    <input id="enigma-input" type="text" placeholder="Talk to Enigma (Cerberus 8097)..." autocomplete="off"
+      style="flex:1;background:#080b0e;color:#479c74;border:1px solid #4a6f8a;padding:8px 10px;font-family:monospace;font-size:13px;outline:none;" />
+    <button type="submit"
+      style="background:#2f6f52;color:#080b0e;border:1px solid #479c74;padding:8px 14px;font-family:monospace;font-weight:bold;cursor:pointer;">SEND</button>
+  </form>
+</div>
+<script>
+(() => {
+  const ENDPOINT = "/api/enigma/chat";
+  const form = document.getElementById("enigma-form");
+  const input = document.getElementById("enigma-input");
+  const log = document.getElementById("enigma-log");
+  let speakTimer = null;
+
+  function addLine(who, text, color) {
+    const row = document.createElement("div");
+    row.style.marginBottom = "4px";
+    row.innerHTML = `<span style="color:${color};font-weight:bold;">${who}:</span> `;
+    const span = document.createElement("span");
+    span.textContent = text;
+    row.appendChild(span);
+    log.appendChild(row);
+    log.scrollTop = log.scrollHeight;
+  }
+
+  function pulseSpeak(ms) {
+    if (typeof window.mode !== "undefined") window.mode = "SPEAKING";
+    if (typeof mode !== "undefined") mode = "SPEAKING";
+    if (typeof audioLevel !== "undefined") audioLevel = 0.7;
+    clearTimeout(speakTimer);
+    speakTimer = setTimeout(() => {
+      if (typeof window.mode !== "undefined") window.mode = "IDLE";
+      if (typeof mode !== "undefined") mode = "IDLE";
+      if (typeof audioLevel !== "undefined") audioLevel = 0;
+    }, ms);
+  }
+
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const prompt = input.value.trim();
+    if (!prompt) return;
+    input.value = "";
+    addLine("DIMENSIONAL", prompt, "#b59038");
+    pulseSpeak(800);
+
+    try {
+      const res = await fetch(ENDPOINT, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          model: "gemma-4-E4B-it",
+          messages: [
+            { role: "system", content: "You are Enigma, the W.O.L.F. Citadel holographic interface speaking with Dimensional. Keep replies sharp, warm, and concise." },
+            { role: "user", content: prompt }
+          ],
+          temperature: 0.7
+        })
+      });
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      const data = await res.json();
+      const reply = data?.choices?.[0]?.message?.content?.trim() || "(empty response)";
+      addLine("ENIGMA", reply, "#479c74");
+      pulseSpeak(Math.min(4500, Math.max(1200, reply.length * 45)));
+    } catch (err) {
+      addLine("ENIGMA", `Cerberus offline/unreachable (${err.message}). Eye-tracking active.`, "#8c1d24");
+    }
+  });
+})();
+</script>
+
+<script>
+(() => {
+  const dock = document.getElementById("enigma-dock") || document.body;
+  const btnWrap = document.createElement("div");
+  btnWrap.style.cssText = "display:flex;gap:8px;align-items:center;margin-bottom:6px;font-family:monospace;font-size:12px;";
+  btnWrap.innerHTML =
+    '<button id="enigma-voice-btn" type="button" style="background:#080b0e;color:#b59038;border:1px solid #b59038;padding:6px 10px;cursor:pointer;">VOICE MOUTH: OFF</button>' +
+    '<span id="enigma-voice-meter" style="color:#479c74;">LVL 0%</span>';
+  dock.prepend(btnWrap);
+
+  const humanBtn = document.getElementById("wolf-human-toggle");
+  let humanMode = false;
+  humanBtn?.addEventListener("click", () => {
+    humanMode = !humanMode;
+    document.body.dataset.humanFace = humanMode ? "1" : "0";
+    humanBtn.textContent = humanMode ? "HOLOGRAM FACE" : "HUMAN FACE";
+    humanBtn.style.borderColor = humanMode ? "#b59038" : "#2f6f52";
+    const log = document.getElementById("enigma-log");
+    if (log) {
+      const msg = document.createElement("div");
+      msg.style.color = "#b59038";
+      msg.textContent = humanMode
+        ? "HUMAN-LOOP: Switch to live operator / WebRTC call bridge or Guardian Beacon."
+        : "ENIGMA: Back on holographic face.";
+      log.appendChild(msg);
+      log.scrollTop = log.scrollHeight;
+    }
+  });
+
+  const voiceBtn = document.getElementById("enigma-voice-btn");
+  const meter = document.getElementById("enigma-voice-meter");
+  let actx, analyser, rafId, stream, listening = false;
+
+  voiceBtn?.addEventListener("click", async () => {
+    if (listening) {
+      listening = false;
+      cancelAnimationFrame(rafId);
+      stream?.getTracks().forEach(t => t.stop());
+      actx?.close();
+      voiceBtn.textContent = "VOICE MOUTH: OFF";
+      if (meter) meter.textContent = "LVL 0%";
+      try { mode = "IDLE"; audioLevel = 0; } catch (_) {}
+      return;
+    }
+    try {
+      stream = await navigator.mediaDevices.getUserMedia({ audio: true, video: false });
+      actx = new (window.AudioContext || window.webkitAudioContext)();
+      const src = actx.createMediaStreamSource(stream);
+      analyser = actx.createAnalyser();
+      analyser.fftSize = 256;
+      src.connect(analyser);
+      const buf = new Uint8Array(analyser.frequencyBinCount);
+      listening = true;
+      voiceBtn.textContent = "VOICE MOUTH: LIVE";
+
+      const loop = () => {
+        if (!listening) return;
+        analyser.getByteTimeDomainData(buf);
+        let sum = 0;
+        for (let i = 0; i < buf.length; i++) {
+          const v = (buf[i] - 128) / 128;
+          sum += v * v;
+        }
+        const rms = Math.min(1, Math.sqrt(sum / buf.length) * 3.5);
+        try {
+          audioLevel = rms;
+          mode = rms > 0.07 ? "SPEAKING" : "IDLE";
+        } catch (_) {}
+        if (meter) meter.textContent = "LVL " + Math.round(rms * 100) + "%";
+        rafId = requestAnimationFrame(loop);
+      };
+      loop();
+    } catch (err) {
+      voiceBtn.textContent = "MIC BLOCKED";
+      if (meter) meter.textContent = err.name || "ERR";
+    }
+  });
+})();
+</script>
+
+<footer id="human-contact-dock" aria-label="Human Contact and Emergency Support" style="position:fixed;left:10px;bottom:10px;z-index:24;"><details open><summary style="font-size:11px;">Human Contact / 911</summary><div>Emergency: <a href="tel:911">Call 911</a> | <a href="/help.html">Help &amp; 211</a></div></details></footer>
+
+<!-- Chaos DJ Deck (Enigma Audio / Binaural-Hemi-Sync Bridge) -->
+<section id="chaos-dj-deck" aria-label="Chaos DJ"
+  style="position:fixed;right:12px;bottom:78px;z-index:35;width:270px;max-width:calc(100vw - 24px);
+  background:rgba(8,11,14,0.92);border:1px solid #2f6f52;padding:10px;font-family:monospace;font-size:12px;color:#479c74;">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+    <strong style="color:#b59038;letter-spacing:0.06em;">CHAOS DJ</strong>
+    <span id="chaos-dj-status" style="color:#4a6f8a;">STANDBY</span>
+  </div>
+  <div style="display:flex;gap:6px;margin-bottom:6px;">
+    <button id="chaos-dj-toggle" type="button"
+      style="flex:1;background:#2f6f52;color:#080b0e;border:1px solid #479c74;padding:5px 8px;font-family:monospace;font-weight:700;cursor:pointer;">ENGAGE</button>
+    <button id="chaos-dj-drop" type="button"
+      style="background:#080b0e;color:#8c1d24;border:1px solid #8c1d24;padding:5px 8px;font-family:monospace;font-weight:700;cursor:pointer;">808 DROP</button>
+  </div>
+  <label style="display:block;color:#4a6f8a;font-size:11px;">
+    BASE HZ <span id="chaos-hz-val" style="color:#479c74;">110</span>
+    <input id="chaos-hz" type="range" min="55" max="220" value="110" style="width:100%;accent-color:#479c74;" />
+  </label>
+  <label style="display:block;color:#4a6f8a;font-size:11px;margin-top:4px;">
+    BEAT OFFSET HZ <span id="chaos-beat-val" style="color:#b59038;">7.83</span>
+    <input id="chaos-beat" type="range" min="1" max="40" step="0.5" value="7.83" style="width:100%;accent-color:#b59038;" />
+  </label>
+</section>
+<script>
+(() => {
+  const toggleBtn = document.getElementById("chaos-dj-toggle");
+  const dropBtn = document.getElementById("chaos-dj-drop");
+  const hzInput = document.getElementById("chaos-hz");
+  const beatInput = document.getElementById("chaos-beat");
+  const hzVal = document.getElementById("chaos-hz-val");
+  const beatVal = document.getElementById("chaos-beat-val");
+  const statusEl = document.getElementById("chaos-dj-status");
+  if (!toggleBtn || !hzInput || !beatInput) return;
+
+  let actx = null, oscL = null, oscR = null, gain = null, rafId = null, running = false;
+
+  const syncLabels = () => {
+    hzVal.textContent = hzInput.value;
+    beatVal.textContent = Number(beatInput.value).toFixed(2);
+    if (running && actx && oscL && oscR) {
+      const base = Number(hzInput.value);
+      const diff = Number(beatInput.value);
+      oscL.frequency.setTargetAtTime(base, actx.currentTime, 0.03);
+      oscR.frequency.setTargetAtTime(base + diff, actx.currentTime, 0.03);
+    }
+  };
+
+  const pumpMouth = () => {
+    if (!running) return;
+    const t = performance.now() * 0.006;
+    const lvl = 0.25 + Math.abs(Math.sin(t)) * 0.45;
+    try { audioLevel = lvl; mode = lvl > 0.35 ? "SPEAKING" : "IDLE"; } catch (_) {}
+    rafId = requestAnimationFrame(pumpMouth);
+  };
+
+  toggleBtn.addEventListener("click", async () => {
+    if (!running) {
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      actx = new AudioCtx();
+      const merger = actx.createChannelMerger(2);
+      gain = actx.createGain();
+      gain.gain.value = 0.06;
+
+      oscL = actx.createOscillator();
+      oscR = actx.createOscillator();
+      oscL.type = "sine";
+      oscR.type = "triangle";
+      oscL.frequency.value = Number(hzInput.value);
+      oscR.frequency.value = Number(hzInput.value) + Number(beatInput.value);
+
+      oscL.connect(merger, 0, 0);
+      oscR.connect(merger, 0, 1);
+      merger.connect(gain);
+      gain.connect(actx.destination);
+
+      oscL.start();
+      oscR.start();
+      running = true;
+      toggleBtn.textContent = "CUT";
+      statusEl.textContent = "LIVE";
+      statusEl.style.color = "#479c74";
+      pumpMouth();
+    } else {
+      running = false;
+      cancelAnimationFrame(rafId);
+      try { oscL.stop(); oscR.stop(); actx.close(); } catch (_) {}
+      actx = oscL = oscR = gain = null;
+      toggleBtn.textContent = "ENGAGE";
+      statusEl.textContent = "STANDBY";
+      statusEl.style.color = "#4a6f8a";
+      try { audioLevel = 0; mode = "IDLE"; } catch (_) {}
+    }
+  });
+
+  dropBtn?.addEventListener("click", () => {
+    if (!actx || !gain) return;
+    const now = actx.currentTime;
+    gain.gain.cancelScheduledValues(now);
+    gain.gain.setValueAtTime(0.22, now);
+    gain.gain.exponentialRampToValueAtTime(0.06, now + 0.45);
+    try { audioLevel = 0.9; mode = "SPEAKING"; } catch (_) {}
+  });
+
+  hzInput.addEventListener("input", syncLabels);
+  beatInput.addEventListener("input", syncLabels);
+  syncLabels();
+})();
+</script>
+
+
+<!-- ENIGMA_CONTROLLER_START -->
+<style>
+  body { padding-top: 56px; padding-bottom: 150px; background: #080b0e; color: #479c74; }
+  #chaos-dj-deck.collapsed .chaos-body { display: none; }
+  #chaos-dj-deck.collapsed { width: auto !important; }
+  body[data-call-signal="1"] #wolf-human-dock { border-color: #b59038 !important; }
+  body[data-human-face="1"] #enigma-dock { border-top-color: #b59038 !important; }
+</style>
+<script>
+(() => {
+  if (window.EnigmaController) return;
+  const listeners = new Set();
+  const state = {
+    mode: "IDLE",
+    audioLevel: 0,
+    callSignal: sessionStorage.getItem("wolf_enigma_call_signal") === "1",
+    humanFace: false,
+    source: "IDLE"
+  };
+
+  const applyGlobals = () => {
+    try { mode = state.mode; } catch (_) {}
+    try { audioLevel = state.audioLevel; } catch (_) {}
+    window.mode = state.mode;
+    window.audioLevel = state.audioLevel;
+    document.body.dataset.enigmaMode = state.mode;
+    document.body.dataset.callSignal = state.callSignal ? "1" : "0";
+    document.body.dataset.humanFace = state.humanFace ? "1" : "0";
+  };
+
+  window.EnigmaController = {
+    getState: () => ({ ...state }),
+    setState(patch = {}) {
+      Object.assign(state, patch);
+      state.audioLevel = Math.max(0, Math.min(1, Number(state.audioLevel) || 0));
+      applyGlobals();
+      listeners.forEach((fn) => {
+        try { fn(state); } catch (_) {}
+      });
+    },
+    pulse(level = 0.7, ms = 900, source = "PULSE") {
+      this.setState({ mode: "SPEAKING", audioLevel: level, source });
+      clearTimeout(window.__enigmaPulseTimer);
+      window.__enigmaPulseTimer = setTimeout(() => {
+        if (state.source === source) {
+          this.setState({ mode: "IDLE", audioLevel: 0, source: "IDLE" });
+        }
+      }, ms);
+    },
+    subscribe(fn) {
+      listeners.add(fn);
+      fn(state);
+      return () => listeners.delete(fn);
+    }
+  };
+
+  // Add a clean collapse toggle to Chaos DJ without removing any controls
+  const deck = document.getElementById("chaos-dj-deck");
+  const statusEl = document.getElementById("chaos-dj-status");
+  if (deck && statusEl && !document.getElementById("chaos-collapse-btn")) {
+    const wrap = Array.from(deck.children).filter((el) => el.tagName === "LABEL" || (el.tagName === "DIV" && el.querySelector("button")));
+    const body = document.createElement("div");
+    body.className = "chaos-body";
+    wrap.forEach((el) => body.appendChild(el));
+    deck.appendChild(body);
+
+    const btn = document.createElement("button");
+    btn.id = "chaos-collapse-btn";
+    btn.type = "button";
+    btn.textContent = "MIN";
+    btn.style.cssText = "margin-left:6px;background:#080b0e;color:#4a6f8a;border:1px solid #4a6f8a;padding:1px 6px;font-family:monospace;font-size:10px;cursor:pointer;";
+    btn.addEventListener("click", () => {
+      const isCollapsed = deck.classList.toggle("collapsed");
+      btn.textContent = isCollapsed ? "MAX" : "MIN";
+    });
+    statusEl.after(btn);
+  }
+
+  // Wire human-face toggle and call-signal cleanly through controller
+  const humanBtn = document.getElementById("wolf-human-toggle");
+  humanBtn?.addEventListener("click", () => {
+    const next = !state.humanFace;
+    window.EnigmaController.setState({ humanFace: next, source: next ? "HUMAN_FACE" : "IDLE" });
+    humanBtn.textContent = next ? "HOLOGRAM FACE" : "HUMAN FACE";
+  });
+
+  document.addEventListener("click", (e) => {
+    const link = e.target.closest('a[href^="tel:"]');
+    if (!link) return;
+    sessionStorage.setItem("wolf_enigma_call_signal", "1");
+    window.EnigmaController.setState({ callSignal: true, mode: "SPEAKING", audioLevel: 0.65, source: "CALL_SIGNAL" });
+  });
+
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "visible" && sessionStorage.getItem("wolf_enigma_call_signal") === "1") {
+      window.EnigmaController.setState({ callSignal: true, mode: "SPEAKING", audioLevel: 0.45, source: "CALL_SIGNAL" });
+    }
+  });
+
+  applyGlobals();
+})();
+</script>
+<!-- ENIGMA_CONTROLLER_END -->
+
+</body>
+</html>

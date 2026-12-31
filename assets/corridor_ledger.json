@@ -20,7 +20,29 @@
       "pay_note": "/hr direct",
       "accountability_rule": "HIRING_COMPANY_ACCOUNTABLE",
       "status": "OPEN",
-      "created_utc": 1797358989
+      "created_utc": 1797358989,
+      "lane": "commercial",
+      "leg": "PICKUP_ORIGIN",
+      "origin": {
+        "label": "Acworth, GA",
+        "lat": 34.0659,
+        "lng": -84.6769
+      },
+      "destination": null
     }
+  ],
+  "schema_version": "2.0",
+  "updated_utc": 1798661102,
+  "lanes": [
+    "commercial",
+    "medical",
+    "road_warrior"
+  ],
+  "leg_states": [
+    "PICKUP_ORIGIN",
+    "IN_TRANSIT",
+    "INTERMODAL_RAIL_OR_PORT",
+    "YARD_CHECKIN",
+    "DELIVERED"
   ]
 }

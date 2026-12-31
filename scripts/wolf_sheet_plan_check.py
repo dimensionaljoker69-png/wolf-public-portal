@@ -3,7 +3,7 @@ import json
 import sys
 from pathlib import Path
 
-ROOT = Path("/data/data/com.termux/files/home/git_prod/Zeus")
+ROOT = Path(str(Path.home() / "git_prod/Zeus"))
 PLAN_PATH = ROOT / ".wolf_sheet_cleanup_plan.json"
 OUT_JSON = ROOT / ".wolf_sheet_plan_report.json"
 OUT_TSV = ROOT / ".wolf_sheet_scrub_queue.tsv"

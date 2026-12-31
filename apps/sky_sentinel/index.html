@@ -1040,6 +1040,24 @@ let sentinelPaused = true; window.__wolfSetSentinelPaused = (v)=>{ sentinelPause
   apply();
 })();
 </script>
+
+<script id="wolf-sky-sentinel-polish">
+(() => {
+  const KINDS = ["anchor_star", "mw_star", "ext_galaxy", "transient_alert"];
+  window.WOLF_SKY_LAYERS = { lines: true, deepField: true, hitRadiusPx: 14, kinds: KINDS };
+  window.wolfClassifySkyPoint = (pt = {}, idx = 0) => ({
+    ...pt,
+    kind: pt.kind || KINDS[idx % KINDS.length],
+    frame: pt.frame || ((pt.kind === "ext_galaxy" || idx % 4 === 2) ? "extragalactic" : "alt-az")
+  });
+  // Loosen common zoom/FOV clamp globals if exposed
+  if (window.SKY_ZOOM_CLAMP) {
+    window.SKY_ZOOM_CLAMP.min = Math.min(window.SKY_ZOOM_CLAMP.min ?? 0.25, 0.25);
+    window.SKY_ZOOM_CLAMP.max = Math.max(window.SKY_ZOOM_CLAMP.max ?? 12, 12);
+  }
+})();
+</script>
+
 </body>
 </html>
 
