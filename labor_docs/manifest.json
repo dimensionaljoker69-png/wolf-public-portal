@@ -1,0 +1,73 @@
+{
+  "verified_utc": "2026-12-09T19:17:37Z",
+  "jurisdiction": "Federal (OSHA / DOL / NLRB / EEOC) + State of Georgia",
+  "posters": [
+    {
+      "id": "osha_3165",
+      "title": "OSHA Job Safety & Health: It's the Law (OSHA 3165)",
+      "file": "labor_docs/posters/osha-3165.pdf",
+      "status": "UPDATED",
+      "sha256": "60088e84dc3b6b1c337ce8a65ad1a1a7c7be5912b3f7341130fa0d55c881549d",
+      "bytes": 104123
+    },
+    {
+      "id": "flsa_wh1088",
+      "title": "FLSA Minimum Wage & Overtime Notice (WH 1088)",
+      "file": "labor_docs/posters/flsa-wh1088.pdf",
+      "status": "UPDATED",
+      "sha256": "2942fd7d91bc0c6380ce937f55d2f042db4b162cb9b10e20c22536272bce1b89",
+      "bytes": 176352
+    },
+    {
+      "id": "eeoc_kyr",
+      "title": "EEOC Know Your Rights: Workplace Discrimination is Illegal",
+      "file": "labor_docs/posters/eeoc-know-your-rights.pdf",
+      "status": "UPDATED",
+      "sha256": "60241780544bcd015dd94334126057644a2ddc64a1c6d156a026c9f9a3a5b497",
+      "bytes": 505217
+    },
+    {
+      "id": "nlrb_rights",
+      "title": "NLRB Employee Rights Under the National Labor Relations Act",
+      "file": "labor_docs/posters/nlrb-employee-rights.pdf",
+      "status": "UPDATED",
+      "sha256": "ad3a9a353f8ec94582709cb3865a5a9bdcbb59adb5403be06e7778ca1a147096",
+      "bytes": 65080
+    },
+    {
+      "id": "ga_dol_ui",
+      "title": "Georgia DOL Unemployment Insurance Notice (DOL-810)",
+      "file": "labor_docs/posters/ga-dol-810.pdf",
+      "status": "UPDATED",
+      "sha256": "ac10ef53b37cdd3667471386d1d875aca83092b955e263ff35aaf1970eb4ee2d",
+      "bytes": 266920
+    }
+  ],
+  "cfr29": {
+    "issue_date": "2026-12-07",
+    "status": "OK",
+    "archives": [
+      {
+        "id": "cfr29_part1910",
+        "label": "29 CFR Part 1910 (General Industry OSHA)",
+        "file": "labor_docs/cfr29/29cfr-1910.xml",
+        "status": "UPDATED",
+        "bytes": 6720083
+      },
+      {
+        "id": "cfr29_part1926",
+        "label": "29 CFR Part 1926 (Construction & Shoring OSHA)",
+        "file": "labor_docs/cfr29/29cfr-1926.xml",
+        "status": "UPDATED",
+        "bytes": 3484621
+      },
+      {
+        "id": "cfr29_1910_266",
+        "label": "29 CFR 1910.266 (Logging & Tree Operations)",
+        "file": "labor_docs/cfr29/29cfr-1910-1910.266.xml",
+        "status": "UPDATED",
+        "bytes": 53816
+      }
+    ]
+  }
+}
