@@ -1061,7 +1061,7 @@ footer.wolf-crisis-bar, .wolf-crisis-footer, .crisis-footer {
   <script src="/assets/wolf_911_native_guard.js"></script>
   <link rel="stylesheet" href="wolf_polish_sprint.css">
 </head>
-<body class="wolf-has-dock wolf-sky-inverted wolf-sky-declutter">
+<body class="wolf-sky-inverted wolf-sky-declutter">
 <nav aria-label="Primary Site Navigation" style="position:sticky;top:0;z-index:900;max-width:1200px;margin:0 auto 12px;padding:10px 14px;background:rgba(11,16,27,0.96);backdrop-filter:blur(8px);border-bottom:1px solid #1e293b;display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;font-size:0.88rem;"><a href="/index.html" style="color:#f8fafc;font-weight:800;text-decoration:none;letter-spacing:0.04em;">W.O.L.F.</a><div style="display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;"><a href="/help.html" style="color:#fff;background:#dc2626;padding:6px 12px;border-radius:999px;font-weight:700;text-decoration:none;">Get Help Now</a><a href="/resources.html" style="color:#e2e8f0;text-decoration:none;font-weight:600;">Benefits</a><a href="/marketplace.html" style="color:#facc15;text-decoration:none;font-weight:600;">Steel Daddies</a><a href="/memorial.html" style="color:#e2e8f0;text-decoration:none;font-weight:600;">Memorial</a><a href="/apps/sky_sentinel/index.html" style="color:#38bdf8;text-decoration:none;font-weight:600;">Sky &amp; Games</a></div></nav>
 
   <canvas id="cosmos-canvas" aria-hidden="true"></canvas>
@@ -2594,7 +2594,6 @@ footer.wolf-crisis-bar, .wolf-crisis-footer, .crisis-footer {
   </script>
 <script src="/assets/wolf_human_loop.js" defer></script>
   <script src="/assets/wolf-feedback.js" defer></script>
-  <div id="wolf-chime-pay-mount"></div>
   <script src="assets/wolf-chime-pay.js" defer></script>
 
 <script id="wolf-ice-export-helpers">
@@ -2779,22 +2778,86 @@ function wolfExportIceCard() {
 
   <script type="module" src="/apps/shared/wolf_live_mounts.js"></script>
 
-<section id="why-we-built-this" class="wolf-story-section" aria-labelledby="why-heading">
-  <h2 id="why-heading">Why We Built This</h2>
-  <p>
-    Every piece of W.O.L.F. follows one Privacy Standard: <strong>protect people, respect their privacy, and zero tracking.</strong>
-    <strong>Memorial Hall</strong> keeps remembrance alive. <strong>Sky Sentinel</strong> keeps eyes on the weather and hazards.
-    <strong>Rift Runner</strong> and the Citadel arena turn play into training. All of it sits behind the crisis hub and working-class dispatch so help comes first.
-  </p>
-</section>
+<footer id="why-we-built-this" class="wolf-slim-bottom-row" aria-labelledby="why-heading">
+  <span id="why-heading" class="wolf-slim-copy"><strong>Why We Built This:</strong> Protect people, respect privacy, zero tracking &mdash; crisis hub &amp; dispatch first, Memorial Hall, Sky Sentinel &amp; training behind it.</span>
+  <div id="wolf-chime-pay-mount"></div>
+</footer>
 
 
 
-<div class="wolf-sticky-crisis" role="region" aria-label="Emergency hotlines">
-  <a href="tel:911" aria-label="Call 911 Emergency">911</a>
-  <a href="tel:988" class="crisis-988" aria-label="Call 988 Suicide and Crisis Lifeline">988</a>
-  <a href="tel:211" class="crisis-211" aria-label="Call 211 Community Resources">211</a>
-</div>
+
+<style id="wolf-home-layout-fix">
+  /* Home: single muted top strip, no bottom dock gap, slim bottom row, Leaflet height */
+  :root { --wolf-dock-clearance: 16px !important; }
+  .container { padding-bottom: 16px !important; }
+  #resource-map { min-height: 320px; width: 100%; }
+  .leaflet-container img { max-width: none !important; max-height: none !important; }
+
+  .crisis-strip .crisis-btn {
+    padding: 6px 10px;
+    border-width: 1px;
+    box-shadow: none;
+  }
+  .crisis-strip .crisis-911 {
+    background: rgba(138, 52, 52, 0.16);
+    border-color: rgba(176, 86, 86, 0.45);
+    color: #d6b2b2;
+  }
+  .crisis-strip .crisis-988 {
+    background: rgba(54, 96, 130, 0.16);
+    border-color: rgba(94, 138, 173, 0.42);
+    color: #b4c9da;
+  }
+  .crisis-strip .crisis-211 {
+    background: rgba(52, 102, 74, 0.15);
+    border-color: rgba(88, 140, 110, 0.40);
+    color: #aec7b8;
+  }
+  .crisis-strip .crisis-btn:hover,
+  .crisis-strip .crisis-btn:focus-visible {
+    filter: brightness(1.22);
+    border-color: rgba(238, 243, 247, 0.45);
+  }
+
+  #why-we-built-this.wolf-slim-bottom-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px 16px;
+    padding: 8px 14px;
+    margin: 14px auto 0;
+    max-width: 1200px;
+    border-top: 1px solid #253644;
+    background: #0b1116;
+    color: #9bb0c1;
+    font-size: 0.80rem;
+    line-height: 1.35;
+  }
+  #why-we-built-this.wolf-slim-bottom-row strong { color: #eef3f7; }
+  #why-we-built-this .wolf-slim-copy { flex: 1 1 320px; }
+  #why-we-built-this #wolf-chime-pay-mount { flex: 0 1 auto; }
+
+  #why-we-built-this .wolf-chime-details { margin: 0; }
+  #why-we-built-this .wolf-chime-summary {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 10px;
+    border: 1px solid #2b443b;
+    border-radius: 6px;
+    background: #10171f;
+    color: #b4c9da;
+    font-size: 0.78rem;
+    font-weight: 600;
+    cursor: pointer;
+    list-style: none;
+    white-space: nowrap;
+  }
+  #why-we-built-this .wolf-chime-summary::-webkit-details-marker { display: none; }
+  #why-we-built-this .wolf-chime-summary:hover { border-color: #4b7466; color: #eef3f7; }
+  #why-we-built-this .wolf-chime-details[open] { width: 100%; }
+  #why-we-built-this .wolf-chime-details[open] .wolf-chime-box { margin: 8px 0 2px; padding: 10px 12px; }
+</style>
 </body>
 </html>
 
