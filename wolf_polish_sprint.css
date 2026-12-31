@@ -6,10 +6,11 @@
   margin: 18px 0 28px;
 }
 .wolf-door {
+  position: relative;
   display: flex;
   flex-direction: column;
   justify-content: center;
-  min-height: 84px;
+  min-height: 82px;
   padding: 16px 20px;
   border-radius: 12px;
   text-decoration: none;
@@ -17,29 +18,59 @@
   font-size: 1.05rem;
   line-height: 1.3;
   border: 2px solid transparent;
-  transition: transform 0.12s ease;
+  overflow: hidden;
+  transition: transform 0.14s ease, box-shadow 0.18s ease, border-color 0.18s ease;
 }
+.wolf-door:hover { transform: translateY(-2px); }
 .wolf-door:active { transform: scale(0.98); }
 .wolf-door small {
-  font-weight: 500;
-  font-size: 0.85rem;
-  margin-top: 4px;
+  font-family: "Share Tech Mono", monospace;
+  font-weight: 400;
+  font-size: 0.82rem;
+  margin-top: 5px;
   opacity: 0.92;
+  letter-spacing: 0.02em;
 }
 .wolf-door-crisis {
-  background: #b91c1c;
+  background: linear-gradient(145deg, #b91c1c 0%, #7f1d1d 100%);
   color: #ffffff;
   border-color: #fca5a5;
+  box-shadow: 0 4px 16px rgba(220, 38, 38, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+}
+.wolf-door-crisis:hover {
+  border-color: #ffffff;
+  box-shadow: 0 6px 22px rgba(239, 68, 68, 0.55);
 }
 .wolf-door-resources {
-  background: #0f3d2e;
+  background:
+    repeating-linear-gradient(0deg, rgba(0, 255, 65, 0.04) 0px, rgba(0, 255, 65, 0.04) 1px, transparent 1px, transparent 4px),
+    linear-gradient(145deg, #064e3b 0%, #013220 100%);
   color: #ecfdf5;
-  border-color: #34d399;
+  border-color: #00ff41;
+  box-shadow: 0 4px 18px rgba(0, 255, 65, 0.2), inset 0 1px 0 rgba(57, 255, 20, 0.25);
+}
+.wolf-door-resources:hover {
+  border-color: #39ff14;
+  box-shadow: 0 6px 24px rgba(57, 255, 20, 0.42);
 }
 .wolf-door-work {
-  background: #92400e;
-  color: #fffbeb;
-  border-color: #fbbf24;
+  background:
+    repeating-linear-gradient(-45deg, rgba(255, 215, 0, 0.09) 0px, rgba(255, 215, 0, 0.09) 8px, transparent 8px, transparent 16px),
+    linear-gradient(145deg, #1c1917 0%, #0b0b0c 100%);
+  color: #FFD700;
+  border-color: #FFD700;
+  border-left: 6px solid #dc2626;
+  box-shadow: 0 4px 18px rgba(212, 175, 55, 0.24), inset 0 1px 0 rgba(255, 215, 0, 0.2);
+}
+.wolf-door-work small { color: #fef3c7; }
+.wolf-door-work:hover {
+  border-color: #fde047;
+  border-left-color: #ef4444;
+  box-shadow: 0 6px 24px rgba(255, 215, 0, 0.4);
+}
+@media (prefers-reduced-motion: reduce) {
+  .wolf-door { transition: none; }
+  .wolf-door:hover, .wolf-door:active { transform: none; }
 }
 
 /* === 2. Sticky Mobile Crisis Bar === */
