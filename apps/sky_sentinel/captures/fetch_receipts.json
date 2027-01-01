@@ -1,0 +1,26 @@
+{
+  "fetched_utc": "2027-01-01T02:04:14.927823+00:00",
+  "receipts": [
+    {
+      "filename": "noaa_goes16_suvi_195.jpg",
+      "url": "https://services.swpc.noaa.gov/images/animations/suvi/primary/195/latest.png",
+      "status": "SAVED",
+      "bytes": 700994,
+      "sha256": "e17a7e51d4960fee400a28d0667a9b674ea1c12b7da6b4feb449040164f12060"
+    },
+    {
+      "filename": "noaa_lasco_c2.jpg",
+      "url": "https://services.swpc.noaa.gov/images/animations/lasco-c2/latest.jpg",
+      "status": "SAVED",
+      "bytes": 88389,
+      "sha256": "2ea364c510d87ea48e4385a49220d496e50313ab8b23eda48b84553879a79313"
+    },
+    {
+      "filename": "nasa_apod_latest.jpg",
+      "url": "https://assets.science.nasa.gov/content/dam/science/cds/apod/apod/2026/december/LaunchpadWrapped-Orlando-StevenMadow.jpg",
+      "status": "SAVED",
+      "bytes": 1885405,
+      "sha256": "290a013bcbbeae1fe7a283deb057e855d1db1f70ddeb4715a22b2eaaf1c9a558"
+    }
+  ]
+}

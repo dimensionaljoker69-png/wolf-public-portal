@@ -1,0 +1,4 @@
+filename,path,bytes,sha256,modified_utc,sheets_status,signature
+nasa_apod_latest.jpg,captures/nasa_apod_latest.jpg,1885405,290a013bcbbeae1fe7a283deb057e855d1db1f70ddeb4715a22b2eaaf1c9a558,2027-01-01T02:04:14.924042+00:00,PENDING_INGEST,🌀🧬🙃☯️🫠🧬🌀#I8A🍎
+noaa_goes16_suvi_195.jpg,captures/noaa_goes16_suvi_195.jpg,700994,e17a7e51d4960fee400a28d0667a9b674ea1c12b7da6b4feb449040164f12060,2027-01-01T02:04:14.644042+00:00,PENDING_INGEST,🌀🧬🙃☯️🫠🧬🌀#I8A🍎
+noaa_lasco_c2.jpg,captures/noaa_lasco_c2.jpg,88389,2ea364c510d87ea48e4385a49220d496e50313ab8b23eda48b84553879a79313,2027-01-01T02:04:14.760042+00:00,PENDING_INGEST,🌀🧬🙃☯️🫠🧬🌀#I8A🍎

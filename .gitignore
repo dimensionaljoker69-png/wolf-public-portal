@@ -28,3 +28,10 @@ credentials.json
 wolf_torch_handoff_*.tar.gz
 feedback_queue.jsonl
 feedback_manifest_quarantine.jsonl
+# WOLF Sky Sentinel raw telemetry dumps
+apps/sky_sentinel/captures/swpc_kp_index.json
+apps/sky_sentinel/captures/swpc_solar_wind_mag.json
+apps/sky_sentinel/captures/swpc_solar_wind_plasma.json
+apps/sky_sentinel/captures/swpc_xray_flux.json
+apps/sky_sentinel/captures/nasa_apod_meta.json
+apps/sky_sentinel/captures/.*.tmp

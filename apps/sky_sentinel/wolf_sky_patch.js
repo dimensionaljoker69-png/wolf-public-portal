@@ -300,3 +300,242 @@ window.__WOLF_SKY_CONFIG = Object.assign({autoZoom:true,gridRings:6,gridSpokes:1
     window.wolfOnTargetSelect(extractMeta(target));
   }, true);
 })();
+
+// WOLF_3D_ZOOM_GALAXY_START
+(() => {
+  if (window.__wolf3dZoomGalaxyReady) return;
+  window.__wolf3dZoomGalaxyReady = true;
+
+  function tuneControls() {
+    const ctrl = window.controls || window.orbitControls || window.__wolfControls;
+    const cam = window.camera || window.__wolfCamera;
+    if (ctrl) {
+      ctrl.enableZoom = true;
+      ctrl.zoomSpeed = 1.25;
+      ctrl.minDistance = 0.05;
+      ctrl.maxDistance = 420;
+      ctrl.rotateSpeed = -0.45;
+      ctrl.enableDamping = true;
+      ctrl.dampingFactor = 0.08;
+      ctrl.update();
+    }
+    if (cam) {
+      cam.near = 0.01;
+      cam.far = 1200;
+      if (typeof cam.fov === "number" && cam.fov < 74) {
+        cam.fov = 76;
+      }
+      cam.updateProjectionMatrix();
+    }
+  }
+
+  function ensureDeepSkyDrawer() {
+    if (document.getElementById("wolf-deepsky-drawer")) return;
+    const details = document.createElement("details");
+    details.id = "wolf-deepsky-drawer";
+    details.style.cssText = [
+      "position:fixed",
+      "right:12px",
+      "bottom:64px",
+      "z-index:36",
+      "max-width:min(360px,calc(100vw - 24px))",
+      "background:rgba(15,23,32,0.92)",
+      "border:1px solid rgba(120,154,180,0.35)",
+      "border-radius:8px",
+      "color:#d8e1ea",
+      "font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace",
+      "font-size:12px"
+    ].join(";");
+
+    const summary = document.createElement("summary");
+    summary.textContent = "Deep-Sky & Galaxies";
+    summary.style.cssText = "padding:10px 12px;cursor:pointer;list-style:none;";
+
+    const body = document.createElement("div");
+    body.style.cssText = "padding:0 12px 12px;display:flex;flex-direction:column;gap:8px;";
+    body.innerHTML = '<div style="color:#9fb3c8;">Loading discoveries & captures...</div>';
+
+    details.append(summary, body);
+    document.body.appendChild(details);
+
+    Promise.allSettled([
+      fetch("./discoveries.json", { cache: "no-store" }).then((r) => r.ok ? r.json() : null),
+      fetch("./sky_captures_manifest.json", { cache: "no-store" }).then((r) => r.ok ? r.json() : null),
+      fetch("./captures/swpc_live_summary.json", { cache: "no-store" }).then((r) => r.ok ? r.json() : null)
+    ]).then(([discRes, capRes, swpcRes]) => {
+      const disc = discRes.status === "fulfilled" ? discRes.value : null;
+      const caps = capRes.status === "fulfilled" ? capRes.value : null;
+      const swpc = swpcRes.status === "fulfilled" ? swpcRes.value : null;
+      const items = Array.isArray(disc?.items) ? disc.items : (Array.isArray(disc) ? disc : []);
+      const capCount = Array.isArray(caps?.captures) ? caps.captures.length : 0;
+      const lines = [];
+      lines.push(`<div>Captures indexed: <strong>${capCount}</strong></div>`);
+      if (swpc) {
+        const kp = swpc.kp_latest?.Kp;
+        const mag = swpc.solar_wind_mag_latest || {};
+        const pl = swpc.solar_wind_plasma_latest || {};
+        const xr = swpc.xray_flux_latest || {};
+        const ap = swpc.apod_latest || {};
+        const fmtXray = (f) => {
+          if (typeof f !== "number" || f <= 0) return "--";
+          if (f < 1e-7) return `A${(f / 1e-8).toFixed(1)}`;
+          if (f < 1e-6) return `B${(f / 1e-7).toFixed(1)}`;
+          if (f < 1e-5) return `C${(f / 1e-6).toFixed(1)}`;
+          if (f < 1e-4) return `M${(f / 1e-5).toFixed(1)}`;
+          return `X${(f / 1e-4).toFixed(1)}`;
+        };
+        const safeText = (v) => String(v ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+        const gScale = (k) => {
+          if (typeof k !== "number") return { label: "--", color: "#9fb3c8" };
+          if (k >= 9) return { label: "G5 Extreme", color: "#f87171" };
+          if (k >= 8) return { label: "G4 Severe", color: "#f87171" };
+          if (k >= 7) return { label: "G3 Strong", color: "#fb923c" };
+          if (k >= 6) return { label: "G2 Moderate", color: "#fbbf24" };
+          if (k >= 5) return { label: "G1 Minor", color: "#fbbf24" };
+          if (k >= 4) return { label: "Active", color: "#fde047" };
+          return { label: "G0 Quiet", color: "#6ee7b7" };
+        };
+        const gs = gScale(kp);
+        const windSrc = safeText(pl.source || mag.source || "RTSW");
+        const speedStr = typeof pl.proton_speed === "number" ? `${pl.proton_speed.toFixed(0)} km/s` : "--";
+        const densStr = typeof pl.proton_density === "number" ? `${pl.proton_density.toFixed(1)} p/cc` : "--";
+        const btStr = typeof mag.bt === "number" ? `${mag.bt.toFixed(1)} nT` : "--";
+        const bzStr = typeof mag.bz_gsm === "number" ? `${mag.bz_gsm.toFixed(1)} nT` : "--";
+        const kpStr = typeof kp === "number" ? kp.toFixed(2) : "--";
+        const xrayStr = fmtXray(xr.flux);
+        const updatedUtc = typeof swpc.generated_utc === "string" ? safeText(swpc.generated_utc.slice(11, 16) + "Z") : "--";
+        const apodHref = ap.permalink || ap.url || "";
+        const apodHtml = apodHref && ap.title
+          ? `<div>APOD: <a href="${safeText(apodHref)}" target="_blank" rel="noopener noreferrer" style="color:#7fb3d5;">${safeText(ap.title)}</a></div>`
+          : "";
+        lines.push(
+          `<div style="border-top:1px solid rgba(120,154,180,0.25);padding-top:6px;display:flex;flex-direction:column;gap:2px;">` +
+          `<div style="display:flex;justify-content:space-between;align-items:center;"><strong>Space Weather (${windSrc})</strong><span style="color:#9fb3c8;font-size:11px;">${updatedUtc}</span></div>` +
+          `<div>Kp: <strong>${kpStr}</strong> <span style="color:${gs.color};">(${gs.label})</span> | X-Ray: <strong>${xrayStr}</strong></div>` +
+          `<div>Wind: <strong>${speedStr}</strong> (${densStr})</div>` +
+          `<div>IMF Bt: <strong>${btStr}</strong> | Bz: <strong>${bzStr}</strong></div>` +
+          apodHtml +
+          `</div>`
+        );
+      }
+      if (Array.isArray(caps?.captures) && caps.captures.length > 0) {
+        const safeText = (v) => String(v ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+        const thumbs = caps.captures.slice(0, 4).map((c) => {
+          const href = safeText("./" + String(c.path || "").replace(/^\.?\//, ""));
+          const label = safeText(String(c.filename || "capture").replace(/\.(jpg|jpeg|png|webp)$/i, "").replace(/^noaa_/, "").replace(/_/g, " ").toUpperCase());
+          return (
+            `<a href="${href}" target="_blank" rel="noopener noreferrer" style="display:flex;flex-direction:column;gap:2px;text-decoration:none;color:#7fb3d5;width:calc(50% - 4px);">` +
+            `<img src="${href}" alt="${label}" loading="lazy" style="width:100%;height:74px;object-fit:cover;border-radius:4px;border:1px solid rgba(120,154,180,0.3);background:#091018;" />` +
+            `<span style="font-size:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${label}</span>` +
+            `</a>`
+          );
+        }).join("");
+        lines.push(
+          `<div style="border-top:1px solid rgba(120,154,180,0.25);padding-top:6px;">` +
+          `<div style="margin-bottom:4px;"><strong>Solar Reference Captures</strong></div>` +
+          `<div style="display:flex;flex-wrap:wrap;gap:6px;">${thumbs}</div>` +
+          `</div>`
+        );
+      }
+      if (items.length === 0) {
+        lines.push('<div style="color:#9fb3c8;">No extra galaxy entries in discoveries.json yet.</div>');
+      } else {
+        for (const row of items.slice(0, 8)) {
+          const name = row.name || row.id || "Target";
+          const ra = Number(row.ra_deg ?? row.ra ?? 0);
+          const dec = Number(row.dec_deg ?? row.dec ?? 0);
+          const url = `https://aladin.cds.unistra.fr/AladinLite/?target=${encodeURIComponent(ra.toFixed(5) + " " + dec.toFixed(5))}&fov=0.35`;
+          lines.push(
+            `<div style="border-top:1px solid rgba(120,154,180,0.2);padding-top:6px;">` +
+            `<div><strong>${name}</strong> (RA ${ra.toFixed(2)}, Dec ${dec.toFixed(2)})</div>` +
+            `<a href="${url}" target="_blank" rel="noopener noreferrer" style="color:#7fb3d5;">Open AladinLite</a>` +
+            `</div>`
+          );
+        }
+      }
+      body.innerHTML = lines.join("");
+    });
+  }
+
+  window.addEventListener("DOMContentLoaded", () => {
+    tuneControls();
+    ensureDeepSkyDrawer();
+    setTimeout(tuneControls, 600);
+  });
+  window.addEventListener("resize", tuneControls);
+})();
+// WOLF_3D_ZOOM_GALAXY_END
+
+// WOLF_HUD_CLUSTER_START
+(() => {
+  if (window.__wolfHudClusterReady) return;
+  window.__wolfHudClusterReady = true;
+
+  function collapseSecondaryPanels() {
+    document.querySelectorAll("details").forEach((el) => {
+      if (el.id !== "wolf-deepsky-drawer") {
+        el.open = false;
+      }
+    });
+    const guide = document.querySelector(".guide-drawer");
+    if (guide && !guide.dataset.userToggled) {
+      guide.classList.remove("open", "active");
+    }
+  }
+
+  function ensureBottomMenuDrawer() {
+    if (document.getElementById("wolf-hud-menu-drawer")) return;
+    const details = document.createElement("details");
+    details.id = "wolf-hud-menu-drawer";
+    details.style.cssText = [
+      "position:fixed",
+      "left:12px",
+      "bottom:64px",
+      "z-index:35",
+      "max-width:min(320px,calc(100vw - 24px))",
+      "background:rgba(15,23,32,0.92)",
+      "border:1px solid rgba(120,154,180,0.32)",
+      "border-radius:8px",
+      "color:#d8e1ea",
+      "font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace",
+      "font-size:12px"
+    ].join(";");
+
+    const summary = document.createElement("summary");
+    summary.textContent = "Controls & Sheets Queue";
+    summary.style.cssText = "padding:10px 12px;cursor:pointer;list-style:none;";
+
+    const panel = document.createElement("div");
+    panel.className = "wolf-drawer-panel";
+
+    const rehomeSelectors = [".wolf-layers-bar", ".wolf-floating-pills"];
+    let moved = 0;
+    for (const sel of rehomeSelectors) {
+      document.querySelectorAll(sel).forEach((node) => {
+        if (!panel.contains(node)) {
+          node.style.position = "static";
+          node.style.inset = "auto";
+          node.style.maxWidth = "100%";
+          panel.appendChild(node);
+          moved += 1;
+        }
+      });
+    }
+
+    const status = document.createElement("div");
+    status.style.color = "#9fb3c8";
+    status.textContent = moved > 0
+      ? `Grouped ${moved} control strip(s) into drawer.`
+      : "Using native control strips.";
+    panel.appendChild(status);
+
+    details.append(summary, panel);
+    document.body.appendChild(details);
+  }
+
+  window.addEventListener("DOMContentLoaded", () => {
+    collapseSecondaryPanels();
+    ensureBottomMenuDrawer();
+  });
+})();
+// WOLF_HUD_CLUSTER_END

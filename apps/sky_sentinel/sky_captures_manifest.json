@@ -1,0 +1,33 @@
+{
+  "generated_utc": "2027-01-01T02:04:15.088950+00:00",
+  "count": 3,
+  "captures": [
+    {
+      "filename": "nasa_apod_latest.jpg",
+      "path": "captures/nasa_apod_latest.jpg",
+      "bytes": 1885405,
+      "sha256": "290a013bcbbeae1fe7a283deb057e855d1db1f70ddeb4715a22b2eaaf1c9a558",
+      "modified_utc": "2027-01-01T02:04:14.924042+00:00",
+      "sheets_status": "PENDING_INGEST",
+      "signature": "\ud83c\udf00\ud83e\uddec\ud83d\ude43\u262f\ufe0f\ud83e\udee0\ud83e\uddec\ud83c\udf00#I8A\ud83c\udf4e"
+    },
+    {
+      "filename": "noaa_goes16_suvi_195.jpg",
+      "path": "captures/noaa_goes16_suvi_195.jpg",
+      "bytes": 700994,
+      "sha256": "e17a7e51d4960fee400a28d0667a9b674ea1c12b7da6b4feb449040164f12060",
+      "modified_utc": "2027-01-01T02:04:14.644042+00:00",
+      "sheets_status": "PENDING_INGEST",
+      "signature": "\ud83c\udf00\ud83e\uddec\ud83d\ude43\u262f\ufe0f\ud83e\udee0\ud83e\uddec\ud83c\udf00#I8A\ud83c\udf4e"
+    },
+    {
+      "filename": "noaa_lasco_c2.jpg",
+      "path": "captures/noaa_lasco_c2.jpg",
+      "bytes": 88389,
+      "sha256": "2ea364c510d87ea48e4385a49220d496e50313ab8b23eda48b84553879a79313",
+      "modified_utc": "2027-01-01T02:04:14.760042+00:00",
+      "sheets_status": "PENDING_INGEST",
+      "signature": "\ud83c\udf00\ud83e\uddec\ud83d\ude43\u262f\ufe0f\ud83e\udee0\ud83e\uddec\ud83c\udf00#I8A\ud83c\udf4e"
+    }
+  ]
+}
