@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>W.O.L.F. Family Hall — Four Generations of Roots &amp; Flame</title>
+<title>Shaffer Tree of Life — Christi & Hoshkay Memorial Hall</title>
 <style>
   :root {
     --bg-void: #080b0e;
@@ -424,6 +424,78 @@
 }
 </style>
 <!-- WOLF-BRANCH-STYLE:END -->
+
+<style id="wolf-memorial-header-overlay-css">
+  body > header,
+  main > header:first-child,
+  .memorial-topbar,
+  .hall-header {
+    display: none !important;
+  }
+  .wolf-tree-header-overlay {
+    position: sticky;
+    top: 10px;
+    z-index: 25;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin: 0 auto -64px auto;
+    padding: 10px 14px;
+    max-width: min(1160px, calc(100% - 24px));
+    background: rgba(8, 11, 14, 0.72);
+    border: 1px solid rgba(181, 144, 56, 0.35);
+    border-radius: 10px;
+    backdrop-filter: blur(6px);
+    pointer-events: none;
+  }
+  .wolf-tree-header-overlay * {
+    pointer-events: auto;
+  }
+  .wolf-tree-header-title {
+    margin: 0;
+    font-family: Georgia, serif;
+    font-size: clamp(1rem, 2vw, 1.35rem);
+    letter-spacing: 0.04em;
+    color: #ffeede;
+  }
+  .wolf-tree-header-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .wolf-tree-header-btn {
+    background: rgba(47, 111, 82, 0.35);
+    color: #ffeede;
+    border: 1px solid rgba(181, 144, 56, 0.55);
+    border-radius: 6px;
+    padding: 5px 10px;
+    font-size: 0.8rem;
+    cursor: pointer;
+  }
+  .wolf-tree-header-btn:hover {
+    background: rgba(71, 156, 116, 0.45);
+  }
+</style>
+
+
+<style id="wolf-full-tree-canvas-css">
+  .tree-wrap, #tree-wrap {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-height: 92vh !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+  .tree-wrap > svg, #tree-wrap > svg {
+    width: 100% !important;
+    height: auto !important;
+    min-height: 86vh !important;
+    display: block !important;
+  }
+</style>
+
 </head>
 <body>
 <nav aria-label="Primary Site Navigation" data-wolf-global-nav="1" style="position:sticky;top:0;z-index:900;max-width:1200px;margin:0 auto 12px;padding:10px 14px;background:rgba(11,16,27,0.96);backdrop-filter:blur(8px);border-bottom:1px solid #1e293b;display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;font-size:0.88rem;font-family:system-ui,sans-serif;"><a href="/index.html" style="color:#f8fafc;font-weight:800;text-decoration:none;letter-spacing:0.04em;">W.O.L.F.</a><div style="display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;"><a href="/help.html" style="color:#fff;background:#dc2626;padding:6px 12px;border-radius:999px;font-weight:700;text-decoration:none;">Get Help Now</a><a href="/resources.html" style="color:#e2e8f0;text-decoration:none;font-weight:600;">Benefits</a><a href="/marketplace.html" style="color:#facc15;text-decoration:none;font-weight:600;">Steel Daddies</a><a href="/memorial.html" style="color:#e2e8f0;text-decoration:none;font-weight:600;">Memorial</a><a href="/apps/sky_sentinel/index.html" style="color:#38bdf8;text-decoration:none;font-weight:600;">Sky &amp; Games</a></div></nav>
@@ -434,7 +506,7 @@
 
 <header>
   <div class="sigil-banner cosmic-oak-backdrop">🌀🧬🙃☯️🫠🧬🌀#I8A🍎 • SHAFFER-COX &amp; SHAFFER LINEAGE • ETERNAL FLAME</div>
-  <h1>W.O.L.F. Hall of Family &amp; Roots</h1>
+  <h1>Shaffer Tree of Life — Christi & Hoshkay Memorial Hall</h1>
   <p class="creed">All life is paramount. Four generations of roots, living torches, and eternal stars—who we are, where we come from, and the love that binds our family.</p>
   <div class="legend-bar">
     <span class="legend-pill"><span class="dot-living"></span> Living Torch (Active Branch)</span>
@@ -3071,7 +3143,7 @@ setupGuestbook();
   </p>
   <form id="wolf-visit-candle-form" class="visitor-candle-form">
     <select id="wolf-candle-target" aria-label="Honoree">
-      <option value="Christi Shaffer &quot;Christi&quot; Shaffer">Christi Shaffer &ldquo;Christi&rdquo; Shaffer</option>
+      <option value="Christi Shaffer">Christi Shaffer</option>
       <option value="Hoshkay Lowell Shaffer">Hoshkay Lowell Shaffer (#weare6)</option>
       <option value="Richard Lowell Shaffer">Richard Lowell Shaffer</option>
       <option value="Grady Bryant Cox &amp; Wilma Pearl Cox">Grady Bryant &amp; Wilma Pearl Cox</option>
@@ -3510,5 +3582,25 @@ window.wolfFilterLineage = (rows = []) => rows.filter(r => !EXCLUDED_LINEAGE_NAM
 </script>
 
 <footer class="wolf-crisis-bar" data-wolf-crisis-bar="1" aria-label="Emergency Crisis Contacts" style="position:sticky;bottom:0;z-index:950;background:rgba(11,17,22,0.96);border-top:1px solid #253644;padding:6px 12px;display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center;font-family:system-ui,sans-serif;font-size:0.80rem;"><a href="tel:911" style="color:#d6b2b2;background:rgba(138,52,52,0.16);border:1px solid rgba(176,86,86,0.42);padding:4px 10px;border-radius:5px;font-weight:600;text-decoration:none;white-space:nowrap;">911 Emergency</a><a href="tel:988" style="color:#b4c9da;background:rgba(54,96,130,0.16);border:1px solid rgba(94,138,173,0.40);padding:4px 10px;border-radius:5px;font-weight:600;text-decoration:none;white-space:nowrap;">988 Crisis Lifeline</a><a href="tel:211" style="color:#aec7b8;background:rgba(52,102,74,0.15);border:1px solid rgba(88,140,110,0.38);padding:4px 10px;border-radius:5px;font-weight:600;text-decoration:none;white-space:nowrap;">211 Local Help</a></footer>
+
+<script id="wolf-memorial-drawer-helpers">
+(() => {
+  if (window.__wolfMemorialDrawersReady) return;
+  window.__wolfMemorialDrawersReady = true;
+  window.wolfToggleMemorialDrawer = (selector) => {
+    const el = document.querySelector(selector);
+    if (!el) return;
+    const hidden = el.hasAttribute("hidden") || getComputedStyle(el).display === "none";
+    if (hidden) {
+      el.removeAttribute("hidden");
+      el.style.display = "";
+    } else {
+      el.setAttribute("hidden", "");
+      el.style.display = "none";
+    }
+  };
+})();
+</script>
+
 </body>
 </html>
