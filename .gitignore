@@ -35,3 +35,4 @@ apps/sky_sentinel/captures/swpc_solar_wind_plasma.json
 apps/sky_sentinel/captures/swpc_xray_flux.json
 apps/sky_sentinel/captures/nasa_apod_meta.json
 apps/sky_sentinel/captures/.*.tmp
+apps/sky_sentinel/captures/daemon_heartbeat.json

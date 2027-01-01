@@ -525,6 +525,7 @@ summary.wolf-toggle {
         document.getElementById("target-title").textContent = d.id + " — " + d.shape;
         document.getElementById("target-details").innerHTML = buildPlainVerificationHTML(d);
         renderLC(d.lc, d.lcTxt); drawSpatialLock(d.pos, d);
+    window.dispatchEvent(new CustomEvent("wolf:target-selected", { detail: d }));
       }
       
 // 🌀🧬🙃☯️🫠🧬🌀#I8A🍎
@@ -642,91 +643,209 @@ function loadTargets(list) {
         { id: "WOLF-TR-003", ra: 268.0, dec: 18.5, depth_tier: "DEEP_ANOMALY", source: "SPACE 2.0", classification: "Outer-shell unmatched transient locked by Sky Sentinel triage." }
       ]));
       // WOLF_REAL_SKY_CATALOG_START
-  const REAL_CATALOG = [
-    ["Sirius", "A1V Star", 101.287, -16.716, -1.46, "8.6 ly", "Canis Major", 0x9ecbff, "Brightest star in Earth's night sky; binary with white dwarf Sirius B."],
-    ["Canopus", "A9II Bright Giant", 95.988, -52.696, -0.74, "310 ly", "Carina", 0xe6f0ff, "Second-brightest night star, used as a deep-space spacecraft navigation anchor."],
-    ["Arcturus", "K1.5III Red Giant", 213.915, 19.182, -0.05, "36.7 ly", "Bootes", 0xffba75, "Fast-moving halo giant passing through the Milky Way disk."],
-    ["Alpha Centauri", "G2V Triple System", 219.902, -60.834, -0.27, "4.37 ly", "Centaurus", 0xffe4a3, "Closest star system to the Sun, hosting red dwarf Proxima Centauri."],
-    ["Vega", "A0V Star", 279.235, 38.784, 0.03, "25.0 ly", "Lyra", 0xb8dbff, "Rapidly spinning photometric zero-point star surrounded by a dusty debris disk."],
-    ["Capella", "G8III Quadruple", 79.172, 45.998, 0.08, "42.9 ly", "Auriga", 0xffe8a6, "Two bright yellow giants orbiting each other with a distant red-dwarf pair."],
-    ["Rigel", "B8Ia Blue Supergiant", 78.634, -8.202, 0.13, "863 ly", "Orion", 0x8cc8ff, "Luminous blue supergiant illuminating the nearby Witch Head Nebula."],
-    ["Procyon", "F5IV-V Binary", 114.825, 5.225, 0.34, "11.5 ly", "Canis Minor", 0xf2f4ff, "Nearby yellow-white subgiant paired with a faint white dwarf."],
-    ["Betelgeuse", "M1-2Ia Red Supergiant", 88.793, 7.407, 0.50, "548 ly", "Orion", 0xff7b4d, "Evolved variable red supergiant expected to end in a core-collapse supernova."],
-    ["Altair", "A7V Fast Rotator", 297.696, 8.868, 0.76, "16.7 ly", "Aquila", 0xdbeeff, "Oblate star rotating in under 9 hours at the southern tip of the Summer Triangle."],
-    ["Aldebaran", "K5III Orange Giant", 68.980, 16.509, 0.86, "65.3 ly", "Taurus", 0xffa05c, "Foreground orange giant aligned with the Hyades star cluster."],
-    ["Antares", "M1.5Iab Supergiant", 247.352, -26.432, 0.96, "550 ly", "Scorpius", 0xff6644, "Massive red supergiant rivaling Mars in color at the heart of Scorpius."],
-    ["Spica", "B1III-IV Binary", 201.298, -11.161, 0.97, "250 ly", "Virgo", 0x8fc4ff, "Close pair of hot blue giants tidally distorting each other every 4 days."],
-    ["Pollux", "K0III Giant", 116.329, 28.026, 1.14, "33.8 ly", "Gemini", 0xffc680, "Nearest giant star to Earth with a confirmed gas-giant exoplanet."],
-    ["Fomalhaut", "A3V Debris Disk", 344.413, -29.622, 1.16, "25.1 ly", "Piscis Austrinus", 0xcce4ff, "Young star encircled by a sharp icy Kuiper-like dust ring."],
-    ["Deneb", "A2Ia Supergiant", 310.358, 45.280, 1.25, "2,600 ly", "Cygnus", 0xd4ebff, "One of the most intrinsically luminous stars visible to the unaided eye."],
-    ["Regulus", "B8IVn Quadruple", 152.093, 11.967, 1.35, "79.3 ly", "Leo", 0x9ecaff, "Ecliptic-grazing blue star spinning near its rotational breakup speed."],
-    ["Polaris", "F7Ib Cepheid", 37.955, 89.264, 1.98, "433 ly", "Ursa Minor", 0xfff0c2, "North celestial pole anchor and the closest classical Cepheid variable."],
-    ["Mintaka", "O9.5II Belt Star", 83.002, -0.299, 2.23, "1,200 ly", "Orion", 0x7cbfff, "Westernmost star of Orion's Belt, sitting almost directly on the celestial equator."],
-    ["Alnilam", "B0Ia Supergiant", 84.053, -1.202, 1.69, "2,000 ly", "Orion", 0x82c4ff, "Center star of Orion's Belt driving intense ultraviolet stellar winds."],
-    ["Alnitak", "O9.7Ib Triple", 85.190, -1.943, 1.77, "1,260 ly", "Orion", 0x82c4ff, "Eastern belt star lighting up the Flame and Horsehead nebulae."],
-    ["M31 Andromeda", "Spiral Galaxy", 10.685, 41.269, 3.44, "2.54 Mly", "Andromeda", 0xc084fc, "Nearest major spiral galaxy to the Milky Way, spanning over 150,000 light-years."],
-    ["M42 Orion Nebula", "Emission Nebula", 83.822, -5.391, 4.00, "1,344 ly", "Orion", 0x2dd4bf, "Closest massive star-forming region, powered by the Trapezium O-type cluster."],
-    ["M45 Pleiades", "Open Cluster", 56.750, 24.117, 1.60, "444 ly", "Taurus", 0x60a5fa, "Seven Sisters open cluster of hot B-type stars draped in blue reflection dust."],
-    ["M1 Crab Nebula", "Supernova Remnant", 83.633, 22.015, 8.40, "6,500 ly", "Taurus", 0x38bdf8, "Expanding debris of the 1054 AD supernova energized by a 30 Hz central pulsar."],
-    ["M13 Hercules Cluster", "Globular Cluster", 250.423, 36.461, 5.80, "22,200 ly", "Hercules", 0xfde047, "Ancient sphere of 300,000+ stars targeted by the 1974 Arecibo message."],
-    ["M51 Whirlpool", "Interacting Galaxy", 202.470, 47.195, 8.40, "23.5 Mly", "Canes Venatici", 0xc084fc, "Grand-design spiral galaxy actively interacting with companion NGC 5195."],
-    ["M57 Ring Nebula", "Planetary Nebula", 283.396, 33.029, 8.80, "2,570 ly", "Lyra", 0x2dd4bf, "Glowing shell of ionized gas shed by a dying Sun-like star."],
-    ["M81 Bode's Galaxy", "Spiral Galaxy", 148.888, 69.065, 6.94, "11.8 Mly", "Ursa Major", 0xc084fc, "Bright northern spiral galaxy paired with starburst neighbor M82."],
-    ["M82 Cigar Galaxy", "Starburst Galaxy", 148.968, 69.680, 8.41, "12.0 Mly", "Ursa Major", 0xf472b6, "Edge-on starburst galaxy ejecting superwinds of hot gas from its core."],
-    ["M87 Virgo A", "Elliptical + SMBH", 187.706, 12.391, 8.60, "53.5 Mly", "Virgo", 0xf97316, "Giant elliptical galaxy hosting the 6.5-billion-solar-mass black hole imaged by EHT."],
-    ["M104 Sombrero", "Spiral Galaxy", 189.998, -11.623, 8.00, "31.1 Mly", "Virgo", 0xc084fc, "Edge-on galaxy famous for its bright central bulge and dark equatorial dust lane."],
-    ["M33 Triangulum", "Spiral Galaxy", 23.462, 30.660, 5.72, "2.73 Mly", "Triangulum", 0xc084fc, "Third-largest member of the Local Group with vigorous H-II star formation."],
-    ["M16 Eagle Nebula", "Star-Forming Nebula", 274.700, -13.807, 6.00, "5,700 ly", "Serpens", 0x2dd4bf, "Active stellar nursery home to the iconic Pillars of Creation."],
-    ["M8 Lagoon Nebula", "Emission Nebula", 270.904, -24.387, 6.00, "4,100 ly", "Sagittarius", 0x2dd4bf, "Giant interstellar cloud and open cluster near the Milky Way galactic center."],
-    ["Sagittarius A*", "Galactic Core SMBH", 266.417, -29.008, 9.90, "26,670 ly", "Sagittarius", 0xfbbf24, "Supermassive black hole (~4.3 million solar masses) anchoring the Milky Way center."],
-    ["Cygnus X-1", "X-Ray Black Hole", 299.590, 35.202, 8.95, "7,200 ly", "Cygnus", 0xf87171, "Stellar-mass black hole accreting wind from a blue supergiant companion."],
-    ["Omega Centauri", "Globular Cluster", 201.697, -47.480, 3.90, "17,090 ly", "Centaurus", 0xfde047, "Largest globular cluster in the Milky Way — likely the stripped core of a dwarf galaxy."],
-    ["Carina Nebula", "Giant H-II Region", 161.265, -59.868, 1.00, "8,500 ly", "Carina", 0x2dd4bf, "Massive southern nebula housing hypergiant system Eta Carinae."],
-    ["LMC", "Dwarf Galaxy", 80.894, -69.756, 0.90, "163 kly", "Dorado", 0xa78bfa, "Large Magellanic Cloud — largest satellite galaxy orbiting the Milky Way."],
-    ["TRAPPIST-1", "M8V Exoplanet Host", 346.622, -5.041, 18.8, "40.7 ly", "Aquarius", 0xfb7185, "Ultra-cool dwarf hosting seven Earth-sized rocky worlds in resonant orbits."],
-    ["Barnard's Star", "M4V High-PM Star", 269.452, 4.693, 9.51, "5.96 ly", "Ophiuchus", 0xfb923c, "Fastest proper-motion star in Earth's sky, racing across Ophiuchus."],
-  ];
-  const catalogMeshes = [];
-  REAL_CATALOG.forEach(([name, kind, ra, dec, mag, distLy, con, col, note], idx) => {
-    const rad = R * (kind.includes("Galaxy") || kind.includes("SMBH") ? 0.96 : kind.includes("Nebula") || kind.includes("Cluster") ? 0.90 : 0.86);
-    const pos = skyToVec3(ra, dec, rad);
-    const visSize = Math.max(0.55, Math.min(1.55, 1.35 - Math.max(-1.5, Math.min(10, mag)) * 0.08));
-    const core = new THREE.Mesh(
-      new THREE.SphereGeometry(visSize, 12, 12),
-      new THREE.MeshBasicMaterial({ color: col })
-    );
-    core.position.copy(pos);
-    const halo = new THREE.Mesh(
-      new THREE.RingGeometry(visSize * 1.45, visSize * 2.15, 24),
-      new THREE.MeshBasicMaterial({ color: col, side: THREE.DoubleSide, transparent: true, opacity: 0.42, depthWrite: false })
-    );
-    halo.position.copy(pos);
-    halo.lookAt(0, 0, 0);
-    scene.add(halo);
-    const hit = new THREE.Mesh(
-      new THREE.SphereGeometry(Math.max(2.6, visSize * 2.8), 10, 10),
-      new THREE.MeshBasicMaterial({ transparent: true, opacity: 0, depthWrite: false })
-    );
-    hit.position.copy(pos);
-    hit.userData = {
-      id: "SKY-" + String(idx + 1).padStart(2, "0") + " · " + name,
-      target_id: name,
-      shape: kind + " (" + con + ")",
-      ra,
-      dec,
-      depth_tier: "CATALOG · " + distLy,
-      source: "J2000 Sky Catalog (" + con + ")",
-      classification: kind + " · mag " + mag + " · " + note,
-      dist: distLy + " | mag " + mag,
-      lc: [78, 80, 79, 81, 80, 79],
-      lcTxt: name + " (" + con + ", " + distLy + ") — " + note,
-      pos,
+  const catalogEntries = [];
+  const catalogByKey = new Map();
+  let atlasState = {
+    category: "all",
+    showConstellations: true,
+    showMilkyWay: true,
+    overheadOnly: false,
+    obsLat: 33.75,
+    obsLon: -84.39,
+    counts: { total: 0, nebula: 0, galaxy: 0, cluster: 0, extreme: 0, star: 0, constellations: 0 },
+  };
+
+  const constellationGroup = new THREE.Group();
+  scene.add(constellationGroup);
+
+  const milkyWayGroup = new THREE.Group();
+  scene.add(milkyWayGroup);
+
+  const buildMilkyWay = () => {
+    const D2R = Math.PI / 180;
+    const R2D = 180 / Math.PI;
+    const aG = 192.85948 * D2R;
+    const dG = 27.12825 * D2R;
+    const lNCP = 122.93192 * D2R;
+    const galToEq = (lDeg, bDeg) => {
+      const l = lDeg * D2R, b = bDeg * D2R;
+      const dl = lNCP - l;
+      const sinD = Math.sin(b) * Math.sin(dG) + Math.cos(b) * Math.cos(dG) * Math.cos(dl);
+      const dec = Math.asin(Math.max(-1, Math.min(1, sinD))) * R2D;
+      const y = Math.cos(b) * Math.sin(dl);
+      const x = Math.sin(b) * Math.cos(dG) - Math.cos(b) * Math.sin(dG) * Math.cos(dl);
+      const ra = ((aG + Math.atan2(y, x)) * R2D % 360 + 360) % 360;
+      return [ra, dec];
     };
-    scene.add(core);
-    scene.add(hit);
-    markers.push(hit);
-    catalogMeshes.push({ core, halo, baseScale: 1 });
-  });
+    const eqPts = [];
+    for (let l = 0; l <= 360; l += 3) {
+      const [ra, dec] = galToEq(l, 0);
+      eqPts.push(skyToVec3(ra, dec, R * 0.965));
+    }
+    milkyWayGroup.add(new THREE.Line(
+      new THREE.BufferGeometry().setFromPoints(eqPts),
+      new THREE.LineBasicMaterial({ color: 0x6b9bd2, transparent: true, opacity: 0.24, depthWrite: false })
+    ));
+    let seed = 133791;
+    const rng = () => { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; };
+    const nPts = 900;
+    const positions = new Float32Array(nPts * 3);
+    const colors = new Float32Array(nPts * 3);
+    for (let i = 0; i < nPts; i++) {
+      const l = rng() * 360;
+      const b = (rng() + rng() + rng() - 1.5) * 9.5;
+      const [ra, dec] = galToEq(l, b);
+      const v = skyToVec3(ra, dec, R * (0.955 + rng() * 0.025));
+      positions[i * 3] = v.x;
+      positions[i * 3 + 1] = v.y;
+      positions[i * 3 + 2] = v.z;
+      const bulge = Math.exp(-Math.pow(Math.min(l, 360 - l) / 48, 2));
+      const c = 0.34 + 0.36 * bulge + 0.14 * rng();
+      colors[i * 3] = c * 0.78;
+      colors[i * 3 + 1] = c * 0.88;
+      colors[i * 3 + 2] = Math.min(1, c * 1.12);
+    }
+    const g = new THREE.BufferGeometry();
+    g.setAttribute("position", new THREE.BufferAttribute(positions, 3));
+    g.setAttribute("color", new THREE.BufferAttribute(colors, 3));
+    milkyWayGroup.add(new THREE.Points(
+      g,
+      new THREE.PointsMaterial({ size: 2.3, vertexColors: true, transparent: true, opacity: 0.44, depthWrite: false })
+    ));
+  };
+  buildMilkyWay();
+
+  const computeAltAz = (raDeg, decDeg, latDeg, lonDeg) => {
+    const D2R = Math.PI / 180;
+    const R2D = 180 / Math.PI;
+    const jd = Date.now() / 86400000 + 2440587.5;
+    const d = jd - 2451545.0;
+    const gmst = ((280.46061837 + 360.98564736629 * d) % 360 + 360) % 360;
+    const lst = ((gmst + lonDeg) % 360 + 360) % 360;
+    const ha = (lst - raDeg) * D2R;
+    const dec = decDeg * D2R;
+    const lat = latDeg * D2R;
+    const sinAlt = Math.sin(dec) * Math.sin(lat) + Math.cos(dec) * Math.cos(lat) * Math.cos(ha);
+    const alt = Math.asin(Math.max(-1, Math.min(1, sinAlt)));
+    const cosAlt = Math.max(1e-6, Math.cos(alt));
+    const cosAz = Math.max(-1, Math.min(1, (Math.sin(dec) - Math.sin(alt) * Math.sin(lat)) / (cosAlt * Math.cos(lat))));
+    let az = Math.acos(cosAz) * R2D;
+    if (Math.sin(ha) > 0) az = 360 - az;
+    return { altDeg: alt * R2D, azDeg: az, above: alt > 0 };
+  };
+
+  const refreshCatalogVisibility = () => {
+    const z = typeof wolfZoom === "number" ? wolfZoom : 1.0;
+    const maxLod = atlasState.category !== "all" ? 3 : (z >= 2.2 ? 3 : z >= 1.45 ? 2 : 1);
+    const sBoost = z > 1.2 ? Math.min(2.15, 1 + (z - 1) * 0.2) : 1;
+    let visibleCount = 0;
+    let aboveCount = 0;
+    constellationGroup.visible = atlasState.showConstellations;
+    milkyWayGroup.visible = atlasState.showMilkyWay;
+    catalogEntries.forEach((e) => {
+      const aa = computeAltAz(e.item.ra, e.item.dec, atlasState.obsLat, atlasState.obsLon);
+      e.hit.userData.alt_deg = aa.altDeg;
+      e.hit.userData.az_deg = aa.azDeg;
+      e.hit.userData.above_horizon = aa.above;
+      if (aa.above) aboveCount += 1;
+      const catMatch = atlasState.category === "all" || e.item.cat === atlasState.category;
+      const lodMatch = e.item.lod <= maxLod;
+      const show = catMatch && lodMatch;
+      e.core.visible = show;
+      e.halo.visible = show;
+      e.hit.visible = show;
+      if (show) {
+        visibleCount += 1;
+        const dim = atlasState.overheadOnly && !aa.above;
+        e.core.material.transparent = dim;
+        e.core.material.opacity = dim ? 0.16 : 1.0;
+        e.halo.scale.setScalar(dim ? 0.72 : sBoost);
+        e.halo.material.opacity = dim ? 0.08 : (z > 1.5 ? 0.72 : 0.44);
+      }
+    });
+    window.dispatchEvent(new CustomEvent("wolf:atlas-ready", {
+      detail: {
+        counts: atlasState.counts,
+        category: atlasState.category,
+        showConstellations: atlasState.showConstellations,
+        showMilkyWay: atlasState.showMilkyWay,
+        overheadOnly: atlasState.overheadOnly,
+        visibleCount,
+        aboveCount,
+        obsLat: atlasState.obsLat,
+        obsLon: atlasState.obsLon,
+      },
+    }));
+  };
+
+  fetch("./deep_sky_catalog.json", { cache: "no-store" })
+    .then((r) => r.ok ? r.json() : null)
+    .then((atlas) => {
+      if (!atlas || !Array.isArray(atlas.objects)) return;
+      atlasState.counts = atlas.counts || atlasState.counts;
+      atlas.objects.forEach((item) => {
+        const col = parseInt(String(item.color || "#9ecbff").replace("#", ""), 16);
+        const rad = R * (
+          item.cat === "galaxy" || item.cat === "extreme" ? 0.96 :
+          item.cat === "nebula" || item.cat === "cluster" ? 0.90 : 0.85
+        );
+        const pos = skyToVec3(item.ra, item.dec, rad);
+        const visSize = Math.max(0.5, Math.min(1.55, 1.32 - Math.max(-1.5, Math.min(12, item.mag)) * 0.07));
+        const core = new THREE.Mesh(
+          new THREE.SphereGeometry(visSize, 10, 10),
+          new THREE.MeshBasicMaterial({ color: col })
+        );
+        core.position.copy(pos);
+        const halo = new THREE.Mesh(
+          new THREE.RingGeometry(visSize * 1.45, visSize * 2.2, 20),
+          new THREE.MeshBasicMaterial({ color: col, side: THREE.DoubleSide, transparent: true, opacity: 0.44, depthWrite: false })
+        );
+        halo.position.copy(pos);
+        halo.lookAt(0, 0, 0);
+        const hit = new THREE.Mesh(
+          new THREE.SphereGeometry(Math.max(2.6, visSize * 2.8), 10, 10),
+          new THREE.MeshBasicMaterial({ transparent: true, opacity: 0, depthWrite: false })
+        );
+        hit.position.copy(pos);
+        hit.userData = {
+          id: item.code + " · " + item.name,
+          code: item.code,
+          target_id: item.name,
+          cat: item.cat,
+          shape: item.kind + " (" + item.con + ")",
+          ra: item.ra,
+          dec: item.dec,
+          mag: item.mag,
+          depth_tier: item.cat.toUpperCase() + " · " + item.dist,
+          source: "W.O.L.F. J2000 Atlas (" + item.con + ")",
+          classification: item.kind + " · mag " + item.mag + " · " + item.note,
+          dist: item.dist + " | mag " + item.mag,
+          lc: [78, 80, 79, 81, 80, 79],
+          lcTxt: item.name + " (" + item.con + ", " + item.dist + ") — " + item.note,
+          pos,
+        };
+        scene.add(core);
+        scene.add(halo);
+        scene.add(hit);
+        markers.push(hit);
+        const entry = { item, core, halo, hit, pos };
+        catalogEntries.push(entry);
+        catalogByKey.set(String(item.code).toUpperCase(), entry);
+        catalogByKey.set(String(item.name).toUpperCase(), entry);
+      });
+      if (Array.isArray(atlas.constellations)) {
+        const lineMat = new THREE.LineBasicMaterial({ color: 0x3b82f6, transparent: true, opacity: 0.28, depthWrite: false });
+        atlas.constellations.forEach((c) => {
+          (c.segments || []).forEach(([a, b]) => {
+            const pA = skyToVec3(a[0], a[1], R * 0.94);
+            const pB = skyToVec3(b[0], b[1], R * 0.94);
+            constellationGroup.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints([pA, pB]), lineMat));
+          });
+        });
+      }
+      refreshCatalogVisibility();
+    })
+    .catch(() => {});
   // WOLF_REAL_SKY_CATALOG_END
 
   // WOLF_DOME_BRIDGE_START
@@ -770,11 +889,7 @@ function loadTargets(list) {
       controls.rotateSpeed = -0.45 / Math.sqrt(Math.max(1, wolfZoom));
     }
     camera.updateProjectionMatrix();
-    const sBoost = wolfZoom > 1.2 ? Math.min(2.1, 1 + (wolfZoom - 1) * 0.2) : 1;
-    catalogMeshes.forEach((cm) => {
-      cm.halo.scale.setScalar(sBoost);
-      cm.halo.material.opacity = wolfZoom > 1.5 ? 0.68 : 0.42;
-    });
+    refreshCatalogVisibility();
     controls.update();
     emitBridgeState();
     return wolfZoom;
@@ -827,6 +942,47 @@ function loadTargets(list) {
       return applyDomeZoom(1.0);
     },
     getState: () => ({ mode: wolfViewMode, zoom: wolfZoom, fov: camera.fov }),
+    setCategory: (cat) => {
+      atlasState.category = cat || "all";
+      refreshCatalogVisibility();
+      return atlasState.category;
+    },
+    toggleLayer: (name) => {
+      if (name === "constellations") atlasState.showConstellations = !atlasState.showConstellations;
+      if (name === "milkyway") atlasState.showMilkyWay = !atlasState.showMilkyWay;
+      if (name === "overhead") atlasState.overheadOnly = !atlasState.overheadOnly;
+      refreshCatalogVisibility();
+      return { ...atlasState };
+    },
+    setObserver: (lat, lon) => {
+      if (Number.isFinite(lat) && Number.isFinite(lon)) {
+        atlasState.obsLat = lat;
+        atlasState.obsLon = lon;
+        refreshCatalogVisibility();
+      }
+    },
+    focusObject: (key) => {
+      const entry = catalogByKey.get(String(key || "").toUpperCase());
+      if (!entry) return false;
+      if (atlasState.category !== "all" && atlasState.category !== entry.item.cat) {
+        atlasState.category = "all";
+      }
+      const dir = entry.pos.clone().normalize();
+      if (wolfViewMode === "outside-in") {
+        const dist = Math.max(150, Math.min(280, camera.position.length() || 225));
+        camera.position.copy(dir.multiplyScalar(dist));
+        controls.target.set(0, 0, 0);
+        applyDomeZoom(Math.max(1.2, wolfZoom));
+      } else {
+        camera.position.copy(dir.multiplyScalar(-0.01));
+        controls.target.set(0, 0, 0);
+        applyDomeZoom(Math.max(2.3, wolfZoom));
+      }
+      refreshCatalogVisibility();
+      selectTarget(entry.hit.userData);
+      return true;
+    },
+    getAtlasState: () => ({ ...atlasState }),
   };
 
   // True 2-finger pinch-to-zoom + wheel zoom directly on WebGL canvas
@@ -912,7 +1068,7 @@ function loadTargets(list) {
     }
     ptr.set(nx, ny);
     ray.setFromCamera(ptr, activeCam);
-    const h = ray.intersectObjects(markers, false);
+    const h = ray.intersectObjects(markers.filter((m) => m.visible !== false), false);
     if (h.length) selectTarget(h[0].object.userData);
   });
   // WOLF_DOME_BRIDGE_END
@@ -924,7 +1080,7 @@ function loadTargets(list) {
         const ro = document.getElementById("observer-readout");
         if (!navigator.geolocation) { ro.textContent = "Origin (Point 0): Geolocation unavailable"; return; }
         ro.textContent = "Origin (Point 0): Requesting opt-in GPS...";
-        navigator.geolocation.getCurrentPosition(p => { ro.textContent = "Origin (Point 0): " + p.coords.latitude.toFixed(4) + "° N, " + Math.abs(p.coords.longitude).toFixed(4) + "° W (Opt-In)"; }, () => { ro.textContent = "Origin (Point 0): Permission declined — baseline active"; });
+        navigator.geolocation.getCurrentPosition(p => { ro.textContent = "Origin (Point 0): " + p.coords.latitude.toFixed(4) + "° N, " + Math.abs(p.coords.longitude).toFixed(4) + "° W (Opt-In)"; if (window.__wolfDomeBridge?.setObserver) window.__wolfDomeBridge.setObserver(p.coords.latitude, p.coords.longitude); }, () => { ro.textContent = "Origin (Point 0): Permission declined — baseline active"; });
       });
       window.addEventListener("resize", () => {
     const w = window.innerWidth, h = window.innerHeight;

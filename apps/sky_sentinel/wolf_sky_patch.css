@@ -290,3 +290,157 @@
 .wolf-compare-tag-b { top: 108px; left: calc(50% + 12px); }
 .wolf-compare-overlay.is-portrait .wolf-compare-tag-b { top: calc(50% + 10px); left: 12px; }
 /* WOLF_DOME_BRIDGE_UI_END */
+
+/* WOLF_ATLAS_UI_START */
+.wolf-atlas-bar {
+  position: fixed;
+  top: 52px;
+  left: 10px;
+  right: 10px;
+  z-index: 33;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding: 5px 8px;
+  border-radius: 8px;
+  background: rgba(11, 18, 28, 0.86);
+  border: 1px solid rgba(120, 154, 180, 0.3);
+  backdrop-filter: blur(6px);
+  font: 500 11px/1.2 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+.wolf-atlas-bar::-webkit-scrollbar { display: none; }
+.wolf-atlas-bar button {
+  flex: 0 0 auto;
+  padding: 4px 8px;
+  border-radius: 999px;
+  border: 1px solid rgba(120, 154, 180, 0.35);
+  background: rgba(20, 32, 46, 0.85);
+  color: #cfe0ee;
+  font: inherit;
+  cursor: pointer;
+}
+.wolf-atlas-bar button.active {
+  background: rgba(45, 212, 191, 0.2);
+  border-color: #2dd4bf;
+  color: #99f6e4;
+}
+.wolf-atlas-sep {
+  flex: 0 0 auto;
+  width: 1px;
+  height: 16px;
+  background: rgba(120, 154, 180, 0.35);
+  margin: 0 2px;
+}
+.wolf-atlas-status {
+  flex: 0 0 auto;
+  margin-left: auto;
+  color: #9fb3c8;
+  font-size: 10px;
+  white-space: nowrap;
+}
+.wolf-cutout-box {
+  margin-bottom: 8px;
+  padding: 8px;
+  border-radius: 8px;
+  background: rgba(10, 16, 24, 0.92);
+  border: 1px solid rgba(120, 154, 180, 0.32);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.wolf-cutout-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  color: #d8e9f8;
+}
+.wolf-horizon-pill {
+  padding: 2px 6px;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 600;
+}
+.wolf-horizon-pill.is-up { background: rgba(52, 211, 153, 0.18); color: #6ee7b7; border: 1px solid rgba(52, 211, 153, 0.45); }
+.wolf-horizon-pill.is-down { background: rgba(248, 113, 113, 0.16); color: #fca5a5; border: 1px solid rgba(248, 113, 113, 0.4); }
+.wolf-band-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.wolf-band-row button {
+  padding: 3px 7px;
+  border-radius: 6px;
+  border: 1px solid rgba(120, 154, 180, 0.35);
+  background: rgba(22, 34, 48, 0.9);
+  color: #cbd5e1;
+  font: 500 10px/1.2 ui-monospace, Menlo, Consolas, monospace;
+  cursor: pointer;
+}
+.wolf-band-row button.active {
+  border-color: #38bdf8;
+  background: rgba(56, 189, 248, 0.22);
+  color: #bae6fd;
+}
+.wolf-cutout-frame {
+  position: relative;
+  min-height: 120px;
+  border-radius: 6px;
+  overflow: hidden;
+  background: #060a10;
+  border: 1px solid rgba(120, 154, 180, 0.25);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.wolf-cutout-img {
+  width: 100%;
+  max-height: 185px;
+  object-fit: cover;
+  display: block;
+  transition: opacity 0.2s ease;
+}
+.wolf-cutout-note {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px;
+  text-align: center;
+  font-size: 11px;
+  color: #9fb3c8;
+  background: rgba(6, 10, 16, 0.65);
+}
+.wolf-cutout-links {
+  display: flex;
+  gap: 12px;
+  font-size: 11px;
+}
+.wolf-cutout-links a { color: #7fb3d5; }
+.wolf-jump-section {
+  border-bottom: 1px solid rgba(120, 154, 180, 0.25);
+  padding-bottom: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.wolf-jump-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.wolf-jump-grid button {
+  padding: 3px 7px;
+  border-radius: 6px;
+  border: 1px solid rgba(45, 212, 191, 0.35);
+  background: rgba(15, 34, 42, 0.9);
+  color: #99f6e4;
+  font: 500 10px/1.2 ui-monospace, Menlo, Consolas, monospace;
+  cursor: pointer;
+}
+/* WOLF_ATLAS_UI_END */

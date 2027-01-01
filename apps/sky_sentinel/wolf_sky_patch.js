@@ -534,3 +534,201 @@ window.__WOLF_SKY_CONFIG = Object.assign({autoZoom:true,gridRings:6,gridSpokes:1
   });
 })();
 // WOLF_HUD_CLUSTER_END
+
+// WOLF_ATLAS_EXPANSION_START
+(() => {
+  if (window.__wolfAtlasUIReady) return;
+  window.__wolfAtlasUIReady = true;
+
+  const esc = (v) => String(v ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+  const mountAtlasBar = () => {
+    if (document.getElementById("wolfAtlasBar")) return;
+    const hud = document.querySelector(".wolf-sentinel-hud-bar");
+    const bar = document.createElement("div");
+    bar.id = "wolfAtlasBar";
+    bar.className = "wolf-atlas-bar";
+    bar.innerHTML = `
+      <button type="button" data-cat="all" class="active">All</button>
+      <button type="button" data-cat="nebula">Nebulae</button>
+      <button type="button" data-cat="galaxy">Galaxies</button>
+      <button type="button" data-cat="cluster">Clusters</button>
+      <button type="button" data-cat="extreme">Extreme</button>
+      <button type="button" data-cat="star">Stars</button>
+      <span class="wolf-atlas-sep" aria-hidden="true"></span>
+      <button type="button" data-layer="constellations" class="active">Lines</button>
+      <button type="button" data-layer="milkyway" class="active">Milky Way</button>
+      <button type="button" data-layer="overhead">Overhead</button>
+      <span id="wolfAtlasStatus" class="wolf-atlas-status">Atlas loading...</span>
+    `;
+    if (hud && hud.parentElement) {
+      hud.parentElement.insertBefore(bar, hud.nextSibling);
+    } else {
+      document.body.appendChild(bar);
+    }
+
+    bar.addEventListener("click", (e) => {
+      const catBtn = e.target.closest("button[data-cat]");
+      if (catBtn && window.__wolfDomeBridge?.setCategory) {
+        window.__wolfDomeBridge.setCategory(catBtn.dataset.cat);
+        return;
+      }
+      const layBtn = e.target.closest("button[data-layer]");
+      if (layBtn && window.__wolfDomeBridge?.toggleLayer) {
+        window.__wolfDomeBridge.toggleLayer(layBtn.dataset.layer);
+      }
+    });
+
+    window.addEventListener("wolf:atlas-ready", (e) => {
+      const d = e.detail || {};
+      const c = d.counts || {};
+      const labels = {
+        all: `All (${c.total || 134})`,
+        nebula: `Nebulae (${c.nebula || 33})`,
+        galaxy: `Galaxies (${c.galaxy || 32})`,
+        cluster: `Clusters (${c.cluster || 21})`,
+        extreme: `Extreme (${c.extreme || 17})`,
+        star: `Stars (${c.star || 31})`,
+      };
+      bar.querySelectorAll("button[data-cat]").forEach((b) => {
+        b.textContent = labels[b.dataset.cat] || b.textContent;
+        b.classList.toggle("active", b.dataset.cat === d.category);
+      });
+      bar.querySelector('button[data-layer="constellations"]')?.classList.toggle("active", !!d.showConstellations);
+      bar.querySelector('button[data-layer="milkyway"]')?.classList.toggle("active", !!d.showMilkyWay);
+      bar.querySelector('button[data-layer="overhead"]')?.classList.toggle("active", !!d.overheadOnly);
+      const st = bar.querySelector("#wolfAtlasStatus");
+      if (st) st.textContent = `${d.visibleCount ?? 0} shown · ${d.aboveCount ?? 0} overhead`;
+    });
+  };
+
+  // Multi-wavelength CDS HiPS2FITS cutout renderer on target selection
+  const SURVEYS = [
+    { id: "CDS/P/DSS2/color", label: "Optical DSS2" },
+    { id: "CDS/P/2MASS/color", label: "Near-IR 2MASS" },
+    { id: "CDS/P/allWISE/color", label: "Mid-IR WISE" },
+    { id: "CDS/P/Finkbeiner", label: "H-Alpha" },
+  ];
+
+  const defaultFovFor = (d) => {
+    const code = String(d?.code || "").toUpperCase();
+    if (["M31", "LMC", "SMC", "NGC7000", "NGC3372"].includes(code)) return 2.2;
+    if (["NGC6960", "NGC6992", "NGC2237", "IC1805", "NGC1499", "M45"].includes(code)) return 1.4;
+    if (["M57", "NGC6543", "NGC2392", "M27", "NGC7293"].includes(code)) return 0.25;
+    if (d?.cat === "nebula") return 0.9;
+    if (d?.cat === "galaxy") return 0.45;
+    if (d?.cat === "cluster") return 0.7;
+    return 0.32;
+  };
+
+  const hipsUrl = (ra, dec, fov, survey) =>
+    "https://alasky.cds.unistra.fr/hips-image-services/hips2fits" +
+    `?hips=${encodeURIComponent(survey)}&width=360&height=210&fov=${fov}` +
+    `&projection=TAN&coordsys=icrs&ra=${Number(ra).toFixed(5)}&dec=${Number(dec).toFixed(5)}&format=jpg`;
+
+  window.addEventListener("wolf:target-selected", (e) => {
+    const d = e.detail;
+    const host = document.getElementById("target-details");
+    if (!d || !host || !Number.isFinite(d.ra) || !Number.isFinite(d.dec)) return;
+
+    host.querySelector(".wolf-cutout-box")?.remove();
+    const fov = defaultFovFor(d);
+    const hasAlt = Number.isFinite(d.alt_deg);
+    const altBadge = hasAlt
+      ? `<span class="wolf-horizon-pill ${d.above_horizon ? "is-up" : "is-down"}">${d.above_horizon ? "OVERHEAD" : "BELOW HORIZON"} · Alt ${d.alt_deg.toFixed(1)}° Az ${d.az_deg.toFixed(0)}°</span>`
+      : "";
+
+    const box = document.createElement("div");
+    box.className = "wolf-cutout-box";
+    box.innerHTML = `
+      <div class="wolf-cutout-head">
+        <strong>Telescope Cutout (RA ${Number(d.ra).toFixed(3)}°, Dec ${Number(d.dec).toFixed(3)}°)</strong>
+        ${altBadge}
+      </div>
+      <div class="wolf-band-row">
+        ${SURVEYS.map((s, i) => `<button type="button" data-survey="${esc(s.id)}" class="${i === 0 ? "active" : ""}">${esc(s.label)}</button>`).join("")}
+      </div>
+      <div class="wolf-cutout-frame">
+        <img class="wolf-cutout-img" alt="${esc(d.target_id || d.id || "Sky cutout")}" loading="lazy" />
+        <div class="wolf-cutout-note">Loading live sky survey cutout...</div>
+      </div>
+      <div class="wolf-cutout-links">
+        <a href="https://aladin.cds.unistra.fr/AladinLite/?target=${encodeURIComponent(Number(d.ra).toFixed(5) + " " + Number(d.dec).toFixed(5))}&fov=${fov}" target="_blank" rel="noopener noreferrer">Open Aladin Lite</a>
+        <a href="https://skyview.gsfc.nasa.gov/current/cgi/runquery.pl?Position=${encodeURIComponent(Number(d.ra).toFixed(5) + "," + Number(d.dec).toFixed(5))}&Survey=DSS2+Red&Pixels=400&Size=${fov}" target="_blank" rel="noopener noreferrer">NASA SkyView</a>
+      </div>
+    `;
+    host.prepend(box);
+
+    const img = box.querySelector(".wolf-cutout-img");
+    const note = box.querySelector(".wolf-cutout-note");
+    const loadSurvey = (surveyId) => {
+      note.textContent = `Fetching ${surveyId.split("/")[2] || "survey"} cutout...`;
+      note.hidden = false;
+      img.style.opacity = "0.25";
+      img.onload = () => {
+        note.hidden = true;
+        img.style.opacity = "1";
+      };
+      img.onerror = () => {
+        note.textContent = "Live survey cutout unavailable offline — tap Aladin Lite or SkyView when online.";
+        note.hidden = false;
+        img.style.opacity = "0.1";
+      };
+      img.src = hipsUrl(d.ra, d.dec, fov, surveyId);
+    };
+
+    box.querySelector(".wolf-band-row")?.addEventListener("click", (ev) => {
+      const btn = ev.target.closest("button[data-survey]");
+      if (!btn) return;
+      box.querySelectorAll(".wolf-band-row button").forEach((b) => b.classList.toggle("active", b === btn));
+      loadSurvey(btn.dataset.survey);
+    });
+    loadSurvey(SURVEYS[0].id);
+  });
+
+  // Add Featured Nebulae & Deep-Sky Slew Jump buttons into the Deep-Sky drawer
+  const injectJumpShowcase = () => {
+    const drawer = document.getElementById("wolf-deepsky-drawer");
+    if (!drawer || drawer.querySelector(".wolf-jump-section")) return;
+    const body = drawer.querySelector("div");
+    if (!body) return;
+    const featured = [
+      ["M42", "Orion Nebula"],
+      ["IC434", "Horsehead"],
+      ["NGC7293", "Helix"],
+      ["NGC6960", "Veil SNR"],
+      ["M16", "Eagle / Pillars"],
+      ["M1", "Crab SNR"],
+      ["M31", "Andromeda"],
+      ["M51", "Whirlpool"],
+      ["M87", "Virgo A BH"],
+      ["SGR-A*", "Sgr A* Core"],
+      ["NGC2237", "Rosette"],
+      ["M45", "Pleiades"],
+    ];
+    const sec = document.createElement("div");
+    sec.className = "wolf-jump-section";
+    sec.innerHTML =
+      `<div><strong>Slew to Featured Deep-Sky</strong></div>` +
+      `<div class="wolf-jump-grid">` +
+      featured.map(([code, label]) => `<button type="button" data-jump="${esc(code)}">${esc(label)}</button>`).join("") +
+      `</div>`;
+    sec.addEventListener("click", (e) => {
+      const btn = e.target.closest("button[data-jump]");
+      if (!btn) return;
+      window.__wolfDomeBridge?.focusObject?.(btn.dataset.jump);
+    });
+    body.prepend(sec);
+  };
+
+  const initAtlasUI = () => {
+    mountAtlasBar();
+    setTimeout(injectJumpShowcase, 450);
+  };
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initAtlasUI, { once: true });
+  } else {
+    initAtlasUI();
+  }
+})();
+// WOLF_ATLAS_EXPANSION_END
