@@ -140,9 +140,11 @@ window.__WOLF_SKY_CONFIG = Object.assign({autoZoom:true,gridRings:6,gridSpokes:1
   hud.className = "wolf-sentinel-hud-bar";
   hud.innerHTML = `
     <button type="button" data-mode="inside">Inside Dome</button>
-    <button type="button" data-mode="outside-in">Outside-In (Proj.)</button>
-    <button type="button" data-mode="compare">Compare (Proj.)</button>
-    <span id="wolfDepthReadout" class="wolf-zoom-readout">Pinch 1.0x</span>
+    <button type="button" data-mode="outside-in">Outside-In</button>
+    <button type="button" data-mode="compare">Compare</button>
+    <button type="button" id="wolfZoomOut" aria-label="Zoom out">-</button>
+    <span id="wolfDepthReadout" class="wolf-zoom-readout">Zoom 1.0x</span>
+    <button type="button" id="wolfZoomIn" aria-label="Zoom in">+</button>
     <button type="button" id="wolfDepthReset">Reset</button>
   `;
   mount.parentElement?.insertBefore(hud, mount);
@@ -150,23 +152,41 @@ window.__WOLF_SKY_CONFIG = Object.assign({autoZoom:true,gridRings:6,gridSpokes:1
   const readout = hud.querySelector("#wolfDepthReadout");
   let zoom = 1.0;
 
+  const syncReadout = (z, mode) => {
+    zoom = Number(z) || 1.0;
+    if (readout) {
+      readout.textContent = `Zoom ${zoom.toFixed(1)}x`;
+    }
+    if (mode) {
+      mount.dataset.viewMode = mode;
+      hud.querySelectorAll("button[data-mode]").forEach((b) => b.classList.toggle("active", b.dataset.mode === mode));
+    }
+  };
+
   const applyDepthZoom = (z) => {
-    zoom = Math.max(0.5, Math.min(3.0, z));
-    if (readout) readout.textContent = `Pinch ${zoom.toFixed(1)}x`;
-    document.querySelectorAll(".depth-shell, [data-depth-layer]").forEach((el, i) => {
-      const tier = parseFloat(el.dataset.depthLayer || (i + 1));
-      const push = (zoom - 1.0) * tier * 42;
-      const scale = Math.max(0.35, 1.0 + (zoom - 1.0) * (0.28 / tier));
-      const alpha = Math.max(0.22, Math.min(1.0, 1.0 - Math.abs(zoom - 1.0) * 0.14 * (tier - 1)));
-      el.style.transform = `translateZ(${push.toFixed(1)}px) scale(${scale.toFixed(2)})`;
-      el.style.opacity = alpha.toFixed(2);
-    });
+    const clamped = Math.max(0.65, Math.min(8.0, Number(z) || 1.0));
+    if (window.__wolfDomeBridge?.setZoom) {
+      const actual = window.__wolfDomeBridge.setZoom(clamped);
+      syncReadout(actual);
+    } else {
+      syncReadout(clamped);
+    }
   };
 
   const setMode = (mode) => {
-    mount.dataset.viewMode = mode;
-    hud.querySelectorAll("button[data-mode]").forEach(b => b.classList.toggle("active", b.dataset.mode === mode));
+    if (window.__wolfDomeBridge?.setViewMode) {
+      const actual = window.__wolfDomeBridge.setViewMode(mode);
+      const st = window.__wolfDomeBridge.getState();
+      syncReadout(st.zoom, actual);
+    } else {
+      syncReadout(zoom, mode);
+    }
   };
+
+  window.addEventListener("wolf:dome-state", (e) => {
+    if (e.detail) syncReadout(e.detail.zoom, e.detail.mode);
+  });
+
   setMode("inside");
   applyDepthZoom(1.0);
 
@@ -174,41 +194,16 @@ window.__WOLF_SKY_CONFIG = Object.assign({autoZoom:true,gridRings:6,gridSpokes:1
     const btn = e.target.closest("button[data-mode]");
     if (btn) setMode(btn.dataset.mode);
   });
-  hud.querySelector("#wolfDepthReset")?.addEventListener("click", () => applyDepthZoom(1.0));
-
-  const pointers = new Map();
-  let pinchStartDist = 0;
-  let pinchStartZoom = 1.0;
-  const dist = () => {
-    const pts = [...pointers.values()];
-    return Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
-  };
-
-  mount.addEventListener("pointerdown", (e) => {
-    pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
-    if (pointers.size === 2) {
-      pinchStartDist = Math.max(1, dist());
-      pinchStartZoom = zoom;
+  hud.querySelector("#wolfZoomIn")?.addEventListener("click", () => applyDepthZoom(zoom * 1.35));
+  hud.querySelector("#wolfZoomOut")?.addEventListener("click", () => applyDepthZoom(zoom / 1.35));
+  hud.querySelector("#wolfDepthReset")?.addEventListener("click", () => {
+    if (window.__wolfDomeBridge?.resetView) {
+      const z = window.__wolfDomeBridge.resetView();
+      syncReadout(z);
+    } else {
+      applyDepthZoom(1.0);
     }
   });
-  mount.addEventListener("pointermove", (e) => {
-    if (!pointers.has(e.pointerId)) return;
-    pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
-    if (pointers.size === 2 && pinchStartDist > 0) {
-      applyDepthZoom(pinchStartZoom * (dist() / pinchStartDist));
-    }
-  });
-  const endPointer = (e) => {
-    pointers.delete(e.pointerId);
-    if (pointers.size < 2) pinchStartDist = 0;
-  };
-  mount.addEventListener("pointerup", endPointer);
-  mount.addEventListener("pointercancel", endPointer);
-
-  mount.addEventListener("wheel", (e) => {
-    e.preventDefault();
-    applyDepthZoom(zoom + (e.deltaY < 0 ? 0.12 : -0.12));
-  }, { passive: false });
 })();
 
 // WOLF_SENTINEL_TARGET_CARD_V4

@@ -318,7 +318,7 @@ summary.wolf-toggle {
     overflow: visible !important;
   }
   #dome-canvas {
-    touch-action: pan-y pinch-zoom !important;
+    touch-action: none !important;
     position: relative;
     z-index: 1;
   }
@@ -402,15 +402,20 @@ summary.wolf-toggle {
       renderer.setSize(window.innerWidth, window.innerHeight);
       const scene = new THREE.Scene();
       scene.background = new THREE.Color(0x080b0e);
-      const camera = new THREE.PerspectiveCamera(68, window.innerWidth / window.innerHeight, 0.05, 500);
+      const camera = new THREE.PerspectiveCamera(55, window.innerWidth / window.innerHeight, 0.05, 1400);
       camera.position.set(0, 0, 0.01);
       const controls = new THREE.OrbitControls(camera, renderer.domElement);
       controls.target.set(0, 0, 0); controls.enablePan = false; controls.minDistance = 0.01; controls.maxDistance = 44;
       controls.rotateSpeed = -0.45; controls.enableDamping = true; controls.dampingFactor = 0.08;
       const R = 100;
-      const domeGeo = new THREE.SphereGeometry(R, 48, 32);
-      domeGeo.scale(-1, 1, 1);
-      scene.add(new THREE.Mesh(domeGeo, new THREE.MeshBasicMaterial({ color: 0x0c131a, wireframe: true, transparent: true, opacity: 0.20 })));
+      const domeGeo = new THREE.IcosahedronGeometry(R, 3);
+  const domeMat = new THREE.MeshBasicMaterial({ color: 0x16314a, wireframe: true, transparent: true, opacity: 0.16, depthWrite: false });
+  const domeMesh = new THREE.Mesh(domeGeo, domeMat);
+  scene.add(domeMesh);
+  const outerShellMat = new THREE.MeshBasicMaterial({ color: 0x26547c, transparent: true, opacity: 0.08, side: THREE.FrontSide, depthWrite: false });
+  const outerShell = new THREE.Mesh(new THREE.IcosahedronGeometry(R * 1.01, 3), outerShellMat);
+  outerShell.visible = false;
+  scene.add(outerShell);
       function addRing(deg, col, op, radOverride) {
         const rad = THREE.MathUtils.degToRad(deg);
         const rr = radOverride || ((R - 0.8) * Math.cos(rad));
@@ -636,12 +641,281 @@ function loadTargets(list) {
         { id: "WOLF-TR-002", ra: 142.0, dec: 41.5, depth_tier: "GALACTIC_FLARE", source: "SPHEREx / Sky Sentinel", classification: "Mid-shell flaring star system with infrared excess." },
         { id: "WOLF-TR-003", ra: 268.0, dec: 18.5, depth_tier: "DEEP_ANOMALY", source: "SPACE 2.0", classification: "Outer-shell unmatched transient locked by Sky Sentinel triage." }
       ]));
-      const ray = new THREE.Raycaster(), ptr = new THREE.Vector2();
-      window.addEventListener("pointerdown", e => {
-        if (e.target.closest(".hud-top,.hud-bottom,.guide-drawer")) return;
-        ptr.x = (e.clientX / window.innerWidth) * 2 - 1; ptr.y = -(e.clientY / window.innerHeight) * 2 + 1;
-        ray.setFromCamera(ptr, camera); const h = ray.intersectObjects(markers, false); if (h.length) selectTarget(h[0].object.userData);
-      });
+      // WOLF_REAL_SKY_CATALOG_START
+  const REAL_CATALOG = [
+    ["Sirius", "A1V Star", 101.287, -16.716, -1.46, "8.6 ly", "Canis Major", 0x9ecbff, "Brightest star in Earth's night sky; binary with white dwarf Sirius B."],
+    ["Canopus", "A9II Bright Giant", 95.988, -52.696, -0.74, "310 ly", "Carina", 0xe6f0ff, "Second-brightest night star, used as a deep-space spacecraft navigation anchor."],
+    ["Arcturus", "K1.5III Red Giant", 213.915, 19.182, -0.05, "36.7 ly", "Bootes", 0xffba75, "Fast-moving halo giant passing through the Milky Way disk."],
+    ["Alpha Centauri", "G2V Triple System", 219.902, -60.834, -0.27, "4.37 ly", "Centaurus", 0xffe4a3, "Closest star system to the Sun, hosting red dwarf Proxima Centauri."],
+    ["Vega", "A0V Star", 279.235, 38.784, 0.03, "25.0 ly", "Lyra", 0xb8dbff, "Rapidly spinning photometric zero-point star surrounded by a dusty debris disk."],
+    ["Capella", "G8III Quadruple", 79.172, 45.998, 0.08, "42.9 ly", "Auriga", 0xffe8a6, "Two bright yellow giants orbiting each other with a distant red-dwarf pair."],
+    ["Rigel", "B8Ia Blue Supergiant", 78.634, -8.202, 0.13, "863 ly", "Orion", 0x8cc8ff, "Luminous blue supergiant illuminating the nearby Witch Head Nebula."],
+    ["Procyon", "F5IV-V Binary", 114.825, 5.225, 0.34, "11.5 ly", "Canis Minor", 0xf2f4ff, "Nearby yellow-white subgiant paired with a faint white dwarf."],
+    ["Betelgeuse", "M1-2Ia Red Supergiant", 88.793, 7.407, 0.50, "548 ly", "Orion", 0xff7b4d, "Evolved variable red supergiant expected to end in a core-collapse supernova."],
+    ["Altair", "A7V Fast Rotator", 297.696, 8.868, 0.76, "16.7 ly", "Aquila", 0xdbeeff, "Oblate star rotating in under 9 hours at the southern tip of the Summer Triangle."],
+    ["Aldebaran", "K5III Orange Giant", 68.980, 16.509, 0.86, "65.3 ly", "Taurus", 0xffa05c, "Foreground orange giant aligned with the Hyades star cluster."],
+    ["Antares", "M1.5Iab Supergiant", 247.352, -26.432, 0.96, "550 ly", "Scorpius", 0xff6644, "Massive red supergiant rivaling Mars in color at the heart of Scorpius."],
+    ["Spica", "B1III-IV Binary", 201.298, -11.161, 0.97, "250 ly", "Virgo", 0x8fc4ff, "Close pair of hot blue giants tidally distorting each other every 4 days."],
+    ["Pollux", "K0III Giant", 116.329, 28.026, 1.14, "33.8 ly", "Gemini", 0xffc680, "Nearest giant star to Earth with a confirmed gas-giant exoplanet."],
+    ["Fomalhaut", "A3V Debris Disk", 344.413, -29.622, 1.16, "25.1 ly", "Piscis Austrinus", 0xcce4ff, "Young star encircled by a sharp icy Kuiper-like dust ring."],
+    ["Deneb", "A2Ia Supergiant", 310.358, 45.280, 1.25, "2,600 ly", "Cygnus", 0xd4ebff, "One of the most intrinsically luminous stars visible to the unaided eye."],
+    ["Regulus", "B8IVn Quadruple", 152.093, 11.967, 1.35, "79.3 ly", "Leo", 0x9ecaff, "Ecliptic-grazing blue star spinning near its rotational breakup speed."],
+    ["Polaris", "F7Ib Cepheid", 37.955, 89.264, 1.98, "433 ly", "Ursa Minor", 0xfff0c2, "North celestial pole anchor and the closest classical Cepheid variable."],
+    ["Mintaka", "O9.5II Belt Star", 83.002, -0.299, 2.23, "1,200 ly", "Orion", 0x7cbfff, "Westernmost star of Orion's Belt, sitting almost directly on the celestial equator."],
+    ["Alnilam", "B0Ia Supergiant", 84.053, -1.202, 1.69, "2,000 ly", "Orion", 0x82c4ff, "Center star of Orion's Belt driving intense ultraviolet stellar winds."],
+    ["Alnitak", "O9.7Ib Triple", 85.190, -1.943, 1.77, "1,260 ly", "Orion", 0x82c4ff, "Eastern belt star lighting up the Flame and Horsehead nebulae."],
+    ["M31 Andromeda", "Spiral Galaxy", 10.685, 41.269, 3.44, "2.54 Mly", "Andromeda", 0xc084fc, "Nearest major spiral galaxy to the Milky Way, spanning over 150,000 light-years."],
+    ["M42 Orion Nebula", "Emission Nebula", 83.822, -5.391, 4.00, "1,344 ly", "Orion", 0x2dd4bf, "Closest massive star-forming region, powered by the Trapezium O-type cluster."],
+    ["M45 Pleiades", "Open Cluster", 56.750, 24.117, 1.60, "444 ly", "Taurus", 0x60a5fa, "Seven Sisters open cluster of hot B-type stars draped in blue reflection dust."],
+    ["M1 Crab Nebula", "Supernova Remnant", 83.633, 22.015, 8.40, "6,500 ly", "Taurus", 0x38bdf8, "Expanding debris of the 1054 AD supernova energized by a 30 Hz central pulsar."],
+    ["M13 Hercules Cluster", "Globular Cluster", 250.423, 36.461, 5.80, "22,200 ly", "Hercules", 0xfde047, "Ancient sphere of 300,000+ stars targeted by the 1974 Arecibo message."],
+    ["M51 Whirlpool", "Interacting Galaxy", 202.470, 47.195, 8.40, "23.5 Mly", "Canes Venatici", 0xc084fc, "Grand-design spiral galaxy actively interacting with companion NGC 5195."],
+    ["M57 Ring Nebula", "Planetary Nebula", 283.396, 33.029, 8.80, "2,570 ly", "Lyra", 0x2dd4bf, "Glowing shell of ionized gas shed by a dying Sun-like star."],
+    ["M81 Bode's Galaxy", "Spiral Galaxy", 148.888, 69.065, 6.94, "11.8 Mly", "Ursa Major", 0xc084fc, "Bright northern spiral galaxy paired with starburst neighbor M82."],
+    ["M82 Cigar Galaxy", "Starburst Galaxy", 148.968, 69.680, 8.41, "12.0 Mly", "Ursa Major", 0xf472b6, "Edge-on starburst galaxy ejecting superwinds of hot gas from its core."],
+    ["M87 Virgo A", "Elliptical + SMBH", 187.706, 12.391, 8.60, "53.5 Mly", "Virgo", 0xf97316, "Giant elliptical galaxy hosting the 6.5-billion-solar-mass black hole imaged by EHT."],
+    ["M104 Sombrero", "Spiral Galaxy", 189.998, -11.623, 8.00, "31.1 Mly", "Virgo", 0xc084fc, "Edge-on galaxy famous for its bright central bulge and dark equatorial dust lane."],
+    ["M33 Triangulum", "Spiral Galaxy", 23.462, 30.660, 5.72, "2.73 Mly", "Triangulum", 0xc084fc, "Third-largest member of the Local Group with vigorous H-II star formation."],
+    ["M16 Eagle Nebula", "Star-Forming Nebula", 274.700, -13.807, 6.00, "5,700 ly", "Serpens", 0x2dd4bf, "Active stellar nursery home to the iconic Pillars of Creation."],
+    ["M8 Lagoon Nebula", "Emission Nebula", 270.904, -24.387, 6.00, "4,100 ly", "Sagittarius", 0x2dd4bf, "Giant interstellar cloud and open cluster near the Milky Way galactic center."],
+    ["Sagittarius A*", "Galactic Core SMBH", 266.417, -29.008, 9.90, "26,670 ly", "Sagittarius", 0xfbbf24, "Supermassive black hole (~4.3 million solar masses) anchoring the Milky Way center."],
+    ["Cygnus X-1", "X-Ray Black Hole", 299.590, 35.202, 8.95, "7,200 ly", "Cygnus", 0xf87171, "Stellar-mass black hole accreting wind from a blue supergiant companion."],
+    ["Omega Centauri", "Globular Cluster", 201.697, -47.480, 3.90, "17,090 ly", "Centaurus", 0xfde047, "Largest globular cluster in the Milky Way — likely the stripped core of a dwarf galaxy."],
+    ["Carina Nebula", "Giant H-II Region", 161.265, -59.868, 1.00, "8,500 ly", "Carina", 0x2dd4bf, "Massive southern nebula housing hypergiant system Eta Carinae."],
+    ["LMC", "Dwarf Galaxy", 80.894, -69.756, 0.90, "163 kly", "Dorado", 0xa78bfa, "Large Magellanic Cloud — largest satellite galaxy orbiting the Milky Way."],
+    ["TRAPPIST-1", "M8V Exoplanet Host", 346.622, -5.041, 18.8, "40.7 ly", "Aquarius", 0xfb7185, "Ultra-cool dwarf hosting seven Earth-sized rocky worlds in resonant orbits."],
+    ["Barnard's Star", "M4V High-PM Star", 269.452, 4.693, 9.51, "5.96 ly", "Ophiuchus", 0xfb923c, "Fastest proper-motion star in Earth's sky, racing across Ophiuchus."],
+  ];
+  const catalogMeshes = [];
+  REAL_CATALOG.forEach(([name, kind, ra, dec, mag, distLy, con, col, note], idx) => {
+    const rad = R * (kind.includes("Galaxy") || kind.includes("SMBH") ? 0.96 : kind.includes("Nebula") || kind.includes("Cluster") ? 0.90 : 0.86);
+    const pos = skyToVec3(ra, dec, rad);
+    const visSize = Math.max(0.55, Math.min(1.55, 1.35 - Math.max(-1.5, Math.min(10, mag)) * 0.08));
+    const core = new THREE.Mesh(
+      new THREE.SphereGeometry(visSize, 12, 12),
+      new THREE.MeshBasicMaterial({ color: col })
+    );
+    core.position.copy(pos);
+    const halo = new THREE.Mesh(
+      new THREE.RingGeometry(visSize * 1.45, visSize * 2.15, 24),
+      new THREE.MeshBasicMaterial({ color: col, side: THREE.DoubleSide, transparent: true, opacity: 0.42, depthWrite: false })
+    );
+    halo.position.copy(pos);
+    halo.lookAt(0, 0, 0);
+    scene.add(halo);
+    const hit = new THREE.Mesh(
+      new THREE.SphereGeometry(Math.max(2.6, visSize * 2.8), 10, 10),
+      new THREE.MeshBasicMaterial({ transparent: true, opacity: 0, depthWrite: false })
+    );
+    hit.position.copy(pos);
+    hit.userData = {
+      id: "SKY-" + String(idx + 1).padStart(2, "0") + " · " + name,
+      target_id: name,
+      shape: kind + " (" + con + ")",
+      ra,
+      dec,
+      depth_tier: "CATALOG · " + distLy,
+      source: "J2000 Sky Catalog (" + con + ")",
+      classification: kind + " · mag " + mag + " · " + note,
+      dist: distLy + " | mag " + mag,
+      lc: [78, 80, 79, 81, 80, 79],
+      lcTxt: name + " (" + con + ", " + distLy + ") — " + note,
+      pos,
+    };
+    scene.add(core);
+    scene.add(hit);
+    markers.push(hit);
+    catalogMeshes.push({ core, halo, baseScale: 1 });
+  });
+  // WOLF_REAL_SKY_CATALOG_END
+
+  // WOLF_DOME_BRIDGE_START
+  const BASE_FOV = 55;
+  let wolfViewMode = "inside";
+  let wolfZoom = 1.0;
+  let outsideAngle = 0.45;
+  const outsideCam = new THREE.PerspectiveCamera(48, window.innerWidth / window.innerHeight, 0.5, 1600);
+  outsideCam.position.set(0, 92, 235);
+  outsideCam.lookAt(0, 0, 0);
+  controls.enableZoom = false;
+
+  const compareOverlay = document.createElement("div");
+  compareOverlay.id = "wolfCompareOverlay";
+  compareOverlay.className = "wolf-compare-overlay";
+  compareOverlay.hidden = true;
+  compareOverlay.innerHTML =
+    '<div class="wolf-compare-divider"></div>' +
+    '<span class="wolf-compare-tag wolf-compare-tag-a">INSIDE DOME</span>' +
+    '<span class="wolf-compare-tag wolf-compare-tag-b">OUTSIDE-IN ORBIT</span>';
+  document.body.appendChild(compareOverlay);
+
+  const emitBridgeState = () => {
+    window.dispatchEvent(new CustomEvent("wolf:dome-state", {
+      detail: { mode: wolfViewMode, zoom: wolfZoom, fov: camera.fov }
+    }));
+  };
+
+  const applyDomeZoom = (z) => {
+    wolfZoom = Math.max(0.65, Math.min(8.0, Number(z) || 1.0));
+    if (wolfViewMode === "outside-in") {
+      const targetDist = Math.max(125, Math.min(380, 240 / wolfZoom));
+      const dir = camera.position.clone();
+      if (dir.lengthSq() < 1) dir.set(0, 0.38, 0.92);
+      dir.normalize().multiplyScalar(targetDist);
+      camera.position.copy(dir);
+      camera.fov = 48;
+      controls.rotateSpeed = 0.65;
+    } else {
+      camera.fov = Math.max(7, Math.min(78, BASE_FOV / wolfZoom));
+      controls.rotateSpeed = -0.45 / Math.sqrt(Math.max(1, wolfZoom));
+    }
+    camera.updateProjectionMatrix();
+    const sBoost = wolfZoom > 1.2 ? Math.min(2.1, 1 + (wolfZoom - 1) * 0.2) : 1;
+    catalogMeshes.forEach((cm) => {
+      cm.halo.scale.setScalar(sBoost);
+      cm.halo.material.opacity = wolfZoom > 1.5 ? 0.68 : 0.42;
+    });
+    controls.update();
+    emitBridgeState();
+    return wolfZoom;
+  };
+
+  const applyDomeMode = (mode) => {
+    const next = (mode === "outside-in" || mode === "compare") ? mode : "inside";
+    wolfViewMode = next;
+    compareOverlay.hidden = (next !== "compare");
+    compareOverlay.classList.toggle("is-portrait", window.innerHeight > window.innerWidth);
+    if (next === "outside-in") {
+      controls.target.set(0, 0, 0);
+      controls.minDistance = 125;
+      controls.maxDistance = 380;
+      controls.rotateSpeed = 0.65;
+      outerShell.visible = true;
+      domeMat.opacity = 0.28;
+      camera.fov = 48;
+      if (camera.position.length() < 120) {
+        camera.position.set(0, 92, 235);
+      }
+      applyDomeZoom(Math.min(2.2, Math.max(0.7, wolfZoom)));
+    } else {
+      controls.target.set(0, 0, 0);
+      controls.minDistance = 0.01;
+      controls.maxDistance = 44;
+      outerShell.visible = false;
+      domeMat.opacity = 0.16;
+      if (camera.position.length() > 44) {
+        camera.position.set(0, 0, 0.01);
+      }
+      applyDomeZoom(wolfZoom);
+    }
+    emitBridgeState();
+    return wolfViewMode;
+  };
+
+  window.__wolfDomeBridge = {
+    setViewMode: applyDomeMode,
+    setZoom: applyDomeZoom,
+    stepZoom: (factor) => applyDomeZoom(wolfZoom * factor),
+    resetView: () => {
+      wolfZoom = 1.0;
+      if (wolfViewMode === "outside-in") {
+        camera.position.set(0, 92, 235);
+      } else {
+        camera.position.set(0, 0, 0.01);
+      }
+      controls.target.set(0, 0, 0);
+      return applyDomeZoom(1.0);
+    },
+    getState: () => ({ mode: wolfViewMode, zoom: wolfZoom, fov: camera.fov }),
+  };
+
+  // True 2-finger pinch-to-zoom + wheel zoom directly on WebGL canvas
+  let pinchActive = false;
+  let pinchStartDist = 0;
+  let pinchStartZoom = 1.0;
+  let lastPinchEnd = 0;
+  const touchDist = (t0, t1) => Math.hypot(t0.clientX - t1.clientX, t0.clientY - t1.clientY);
+
+  renderer.domElement.addEventListener("touchstart", (e) => {
+    if (e.touches.length === 2) {
+      e.preventDefault();
+      pinchActive = true;
+      pinchStartDist = Math.max(10, touchDist(e.touches[0], e.touches[1]));
+      pinchStartZoom = wolfZoom;
+      controls.enabled = false;
+    }
+  }, { passive: false });
+
+  renderer.domElement.addEventListener("touchmove", (e) => {
+    if (pinchActive && e.touches.length === 2) {
+      e.preventDefault();
+      const d = touchDist(e.touches[0], e.touches[1]);
+      applyDomeZoom(pinchStartZoom * (d / pinchStartDist));
+    }
+  }, { passive: false });
+
+  const endPinch = (e) => {
+    if (pinchActive && e.touches.length < 2) {
+      pinchActive = false;
+      lastPinchEnd = performance.now();
+      controls.enabled = true;
+    }
+  };
+  renderer.domElement.addEventListener("touchend", endPinch, { passive: true });
+  renderer.domElement.addEventListener("touchcancel", endPinch, { passive: true });
+
+  renderer.domElement.addEventListener("wheel", (e) => {
+    e.preventDefault();
+    applyDomeZoom(wolfZoom * (e.deltaY < 0 ? 1.16 : 0.86));
+  }, { passive: false });
+
+  // Clean tap-only raycast (never fires on drags, pinches, or HUD clicks)
+  const ray = new THREE.Raycaster(), ptr = new THREE.Vector2();
+  let tapDown = null;
+  renderer.domElement.addEventListener("pointerdown", (e) => {
+    if (e.isPrimary === false || pinchActive) return;
+    tapDown = { x: e.clientX, y: e.clientY, t: performance.now() };
+  });
+  renderer.domElement.addEventListener("pointerup", (e) => {
+    if (!tapDown || pinchActive || performance.now() - lastPinchEnd < 260) {
+      tapDown = null;
+      return;
+    }
+    const moved = Math.hypot(e.clientX - tapDown.x, e.clientY - tapDown.y);
+    tapDown = null;
+    if (moved > 12) return;
+    const rect = renderer.domElement.getBoundingClientRect();
+    let activeCam = camera;
+    let nx = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+    let ny = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+    if (wolfViewMode === "compare") {
+      const portrait = rect.height > rect.width;
+      if (portrait) {
+        const halfH = rect.height / 2;
+        const localY = e.clientY - rect.top;
+        if (localY >= halfH) {
+          activeCam = outsideCam;
+          ny = -((localY - halfH) / halfH) * 2 + 1;
+        } else {
+          ny = -(localY / halfH) * 2 + 1;
+        }
+      } else {
+        const halfW = rect.width / 2;
+        const localX = e.clientX - rect.left;
+        if (localX >= halfW) {
+          activeCam = outsideCam;
+          nx = ((localX - halfW) / halfW) * 2 - 1;
+        } else {
+          nx = (localX / halfW) * 2 - 1;
+        }
+      }
+    }
+    ptr.set(nx, ny);
+    ray.setFromCamera(ptr, activeCam);
+    const h = ray.intersectObjects(markers, false);
+    if (h.length) selectTarget(h[0].object.userData);
+  });
+  // WOLF_DOME_BRIDGE_END
       document.getElementById("btn-lock").addEventListener("click", e => { showLock = !showLock; lockGroup.visible = showLock; e.target.textContent = showLock ? "3+1 Lock: ON" : "3+1 Lock: OFF"; });
       document.getElementById("btn-guide").addEventListener("click", () => document.getElementById("guide-drawer").classList.toggle("open"));
       document.getElementById("btn-close-guide").addEventListener("click", () => document.getElementById("guide-drawer").classList.remove("open"));
@@ -652,10 +926,81 @@ function loadTargets(list) {
         ro.textContent = "Origin (Point 0): Requesting opt-in GPS...";
         navigator.geolocation.getCurrentPosition(p => { ro.textContent = "Origin (Point 0): " + p.coords.latitude.toFixed(4) + "° N, " + Math.abs(p.coords.longitude).toFixed(4) + "° W (Opt-In)"; }, () => { ro.textContent = "Origin (Point 0): Permission declined — baseline active"; });
       });
-      window.addEventListener("resize", () => { camera.aspect = window.innerWidth / window.innerHeight; camera.updateProjectionMatrix(); renderer.setSize(window.innerWidth, window.innerHeight); });
-      let t = 0;
-let sentinelPaused = true; window.__wolfSetSentinelPaused = (v)=>{ sentinelPaused = !!v; };
-      (function anim() { requestAnimationFrame(anim); if (!sentinelPaused) { t += 0.03; if (typeof starMat !== "undefined") starMat.uniforms.uTime.value = t; rings.forEach((r, i) => { const s = 1 + 0.14 * Math.sin(t + i); r.scale.set(s, s, 1); }); } controls.update(); renderer.render(scene, camera); })();
+      window.addEventListener("resize", () => {
+    const w = window.innerWidth, h = window.innerHeight;
+    renderer.setSize(w, h);
+    compareOverlay.classList.toggle("is-portrait", h > w);
+    camera.aspect = w / h;
+    camera.updateProjectionMatrix();
+    outsideCam.aspect = w / h;
+    outsideCam.updateProjectionMatrix();
+  });
+  let t = 0;
+  let sentinelPaused = true; window.__wolfSetSentinelPaused = (v)=>{ sentinelPaused = !!v; };
+  (function anim() {
+    requestAnimationFrame(anim);
+    if (!sentinelPaused) {
+      t += 0.03;
+      if (typeof starMat !== "undefined") starMat.uniforms.uTime.value = t;
+      rings.forEach((r, i) => { const s = 1 + 0.14 * Math.sin(t + i); r.scale.set(s, s, 1); });
+    }
+    controls.update();
+    const w = window.innerWidth, h = window.innerHeight;
+    if (wolfViewMode === "compare") {
+      outsideAngle += 0.0035;
+      const orbR = Math.max(150, Math.min(300, 245 / Math.max(0.8, Math.min(1.8, wolfZoom * 0.85))));
+      outsideCam.position.set(Math.sin(outsideAngle) * orbR, orbR * 0.36, Math.cos(outsideAngle) * orbR);
+      outsideCam.lookAt(0, 0, 0);
+      renderer.setScissorTest(true);
+      const portrait = h > w;
+      if (portrait) {
+        const hh = Math.floor(h / 2);
+        // Top half: Inside Dome
+        outerShell.visible = false;
+        domeMat.opacity = 0.16;
+        camera.aspect = w / Math.max(1, h - hh);
+        camera.updateProjectionMatrix();
+        renderer.setViewport(0, hh, w, h - hh);
+        renderer.setScissor(0, hh, w, h - hh);
+        renderer.render(scene, camera);
+        // Bottom half: Outside-In Orbit
+        outerShell.visible = true;
+        domeMat.opacity = 0.28;
+        outsideCam.aspect = w / Math.max(1, hh);
+        outsideCam.updateProjectionMatrix();
+        renderer.setViewport(0, 0, w, hh);
+        renderer.setScissor(0, 0, w, hh);
+        renderer.render(scene, outsideCam);
+      } else {
+        const hw = Math.floor(w / 2);
+        // Left half: Inside Dome
+        outerShell.visible = false;
+        domeMat.opacity = 0.16;
+        camera.aspect = Math.max(1, hw) / h;
+        camera.updateProjectionMatrix();
+        renderer.setViewport(0, 0, hw, h);
+        renderer.setScissor(0, 0, hw, h);
+        renderer.render(scene, camera);
+        // Right half: Outside-In Orbit
+        outerShell.visible = true;
+        domeMat.opacity = 0.28;
+        outsideCam.aspect = Math.max(1, w - hw) / h;
+        outsideCam.updateProjectionMatrix();
+        renderer.setViewport(hw, 0, w - hw, h);
+        renderer.setScissor(hw, 0, w - hw, h);
+        renderer.render(scene, outsideCam);
+      }
+      renderer.setScissorTest(false);
+    } else {
+      renderer.setScissorTest(false);
+      renderer.setViewport(0, 0, w, h);
+      if (Math.abs(camera.aspect - (w / h)) > 0.001) {
+        camera.aspect = w / h;
+        camera.updateProjectionMatrix();
+      }
+      renderer.render(scene, camera);
+    }
+  })();
     })();
   </script>
   <script src="../../assets/wolf_human_loop.js"></script>
@@ -1104,6 +1449,3 @@ let sentinelPaused = true; window.__wolfSetSentinelPaused = (v)=>{ sentinelPause
 
 </body>
 </html>
-
-/* WOLF_SKY_AUTO_ZOOM */
-window.__WOLF_SKY_CONFIG = Object.assign({autoZoom:true,gridRings:6,gridSpokes:12,cardClearancePx:132,notesNamespace:'afn_sky_'}, window.__WOLF_SKY_CONFIG || {});
