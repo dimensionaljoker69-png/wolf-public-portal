@@ -1,0 +1,36 @@
+{
+  "cadence": {
+    "pre_roll": true,
+    "mid_roll_interval_sec": 900,
+    "allow_skip_after_sec": 5
+  },
+  "spots": [
+    {
+      "id": "SPOT-CHAOS-01",
+      "title": "Dreams of Chaos — Enter the Signal",
+      "videoId": "QR-5aEL7Trs",
+      "url": "http://www.youtube.com/watch?v=QR-5aEL7Trs",
+      "cta_label": "OPEN CHANNEL 01",
+      "cta_target": "./theater.html",
+      "bay_ref": "BAY-03 Pickle Wizard"
+    },
+    {
+      "id": "SPOT-STEEL-01",
+      "title": "Steel Daddies & More — Arbor, Rigging & Shoring",
+      "videoId": "Xi6tuX5w-aM",
+      "url": "https://www.youtube.com/watch?v=Xi6tuX5w-aM",
+      "cta_label": "LOCK A QUOTE",
+      "cta_target": "./preview-poindexter.html",
+      "bay_ref": "BAY-02 Poindexter"
+    },
+    {
+      "id": "SPOT-RAE-01",
+      "title": "Rae's Flavor House — Marketplace Drop",
+      "videoId": "",
+      "url": "/apps/marketplace/raes-flavor-house/",
+      "cta_label": "VIEW STOREFRONT",
+      "cta_target": "/apps/marketplace/raes-flavor-house/",
+      "bay_ref": "RAE-01"
+    }
+  ]
+}

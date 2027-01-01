@@ -1,0 +1,72 @@
+<!doctype html>
+<!-- 🌀🧬🙃☯️🫠🧬🌀#I8A🍎 -->
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Point Dexter — Field &amp; Marketplace Preview</title>
+  <style>
+    :root { --bg:#080b0e; --panel:#0f161c; --border:#22353d; --text:#c8e6d5; --muted:#89a599; --accent:#479c74; --blue:#4a6f8a; --warm:#b59038; }
+    * { box-sizing:border-box; }
+    body { margin:0; background:var(--bg); color:var(--text); font-family:system-ui,sans-serif; padding:18px; }
+    .wrap { max-width:860px; margin:0 auto; }
+    header { display:flex; flex-wrap:wrap; justify-content:space-between; gap:10px; border-bottom:1px solid var(--border); padding-bottom:12px; margin-bottom:16px; }
+    h1 { margin:0; font-size:1.25rem; color:var(--accent); }
+    .pill { border:1px solid var(--blue); color:#9ec3db; padding:3px 9px; border-radius:999px; font-size:0.75rem; }
+    .card { background:var(--panel); border:1px solid var(--border); border-radius:8px; padding:16px; margin-bottom:14px; }
+    .promo { border-left:3px solid var(--warm); background:#0b1116; padding:10px 12px; margin-bottom:12px; font-size:0.86rem; color:var(--muted); }
+    label { display:block; font-size:0.84rem; color:var(--muted); margin-bottom:6px; }
+    select, input { width:100%; max-width:420px; background:#080b0e; color:var(--text); border:1px solid var(--border); border-radius:6px; padding:9px 10px; margin-bottom:12px; }
+    .summary { background:#0b1116; border-left:3px solid var(--accent); padding:12px; font-size:0.9rem; line-height:1.5; }
+    nav { display:flex; gap:12px; flex-wrap:wrap; font-size:0.88rem; }
+    a { color:var(--accent); }
+  </style>
+</head>
+<body>
+<div id="wolf-human-dock" data-wolf-dock="911-human-loop" style="position:sticky;top:0;z-index:9999;background:#120b0d;color:#f5f5f5;padding:6px 12px;font-size:12px;border-bottom:1px solid #8b2635;">911 / Human Loop: <a href="tel:911" style="color:#ff6b7a;">Call 911</a> · <script src="../assets/wolf_human_loop.js" defer></script></div>
+
+  <div class="wrap">
+    <header>
+      <div>
+        <h1>Point Dexter</h1>
+        <div style="color:var(--muted);font-size:0.85rem;">Field operations, dispatch &amp; Steel Daddies Marketplace placement</div>
+      </div>
+      <span class="pill">BUILD · POINT DEXTER</span>
+    </header>
+    <div class="promo">Included Partner Perk: Free placement &amp; cross-promotion inside the Steel Daddies Marketplace while we build out your live page.</div>
+    <section class="card">
+      <label for="sector">Service Sector</label>
+      <select id="sector">
+        <option value="Arborist &amp; Rigging|Tree removals, hazard limbs, debris haul-off">Arborist &amp; Rigging</option>
+        <option value="Shoring &amp; Site Prep|Temporary support, staging, ground protection">Shoring &amp; Site Prep</option>
+        <option value="Cleanup &amp; Turnover|Post-job sweep, commercial wipe-down, photo sign-off">Cleanup &amp; Turnover</option>
+        <option value="Fleet &amp; Transport|Equipment moves, corridor runs, schedule windows">Fleet &amp; Transport</option>
+      </select>
+      <label for="corridor">Corridor / City Note</label>
+      <input id="corridor" type="text" value="West &amp; North Georgia corridor" />
+      <div class="summary" id="out"></div>
+    </section>
+    <nav>
+      <a href="./index.html">Preview Hub</a>
+      <a href="./preview-burger.html">Burger</a>
+      <a href="./pickle-wizard.html">Pickle Wizard</a>
+    </nav>
+  </div>
+  <script>
+    const sector = document.getElementById("sector");
+    const corridor = document.getElementById("corridor");
+    const out = document.getElementById("out");
+    function update() {
+      const parts = sector.value.split("|");
+      const area = corridor.value.trim() || "Requested area";
+      out.innerHTML = "<strong>" + parts[0] + "</strong> — " + parts[1] + ".<br><span style='color:var(--muted);'>Target zone: " + area + " · Free Steel Daddies Marketplace listing active.</span>";
+    }
+    sector.addEventListener("change", update);
+    corridor.addEventListener("input", update);
+    update();
+  </script>
+</body>
+</html>
+<!-- 🌀🧬🙃☯️🫠🧬🌀#I8A🍎 -->
+
+<div data-wolf-human-dock="1" style="display:none;"><a href="tel:911">911</a></div>

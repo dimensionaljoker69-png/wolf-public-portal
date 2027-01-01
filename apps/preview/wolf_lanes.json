@@ -1,0 +1,10 @@
+{
+  "version": "1.0.0",
+  "cortex_hub_id": "1wkLmrFx9fg-hYeeLjGyzYmn0WS3gVmliWB_NhDuZTiI",
+  "lanes": {
+    "bays": { "locked": true, "cortex_side": "NODE_RIGHT", "storage": "wolf_packets_*" },
+    "broadcast": { "locked": false, "cortex_side": "SPLIT", "feed": "./tv_feed_v1.json" },
+    "games": { "locked": false, "cortex_side": "NODE_LEFT", "manifests": ["./citadel_combos_13.json", "./canon_bridge_36.json"] },
+    "spine": { "locked": false, "cortex_side": "NODE_LEFT", "outbox": "wolf_cortex_outbox_v1" }
+  }
+}

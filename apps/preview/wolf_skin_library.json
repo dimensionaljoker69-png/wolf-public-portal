@@ -1,0 +1,399 @@
+{
+  "version": 2,
+  "fallback": {
+    "id": "default",
+    "label": "Dreams of Chaos Standard",
+    "scrim": "rgba(10, 16, 18, 0.86)",
+    "surfaces": {
+      "portal": {
+        "bg": "",
+        "accent": "#39ff88"
+      },
+      "pool_hall": {
+        "felt": "#133b2e",
+        "rail": "#263238",
+        "wall": ""
+      },
+      "chessboard": {
+        "light": "#2d3b3e",
+        "dark": "#101618",
+        "frame": "#1f2a2d"
+      }
+    }
+  },
+  "events": [
+    {
+      "id": "christy-birthday",
+      "dates": [
+        "03-26"
+      ],
+      "label": "Christy Birthday Honor",
+      "category": "family-birthday",
+      "mode": "accent-only",
+      "scrim": "rgba(12, 18, 20, 0.87)",
+      "surfaces": {
+        "portal": {
+          "accent": "#6be4d8"
+        },
+        "pool_hall": {
+          "felt": "#15363b",
+          "rail": "#2b464b"
+        },
+        "chessboard": {
+          "light": "#2b4347",
+          "dark": "#0f1719",
+          "frame": "#223538"
+        }
+      }
+    },
+    {
+      "id": "christy-memorial",
+      "dates": [
+        "04-08"
+      ],
+      "label": "Christy Eternal Flame Cover",
+      "category": "family-memorial",
+      "mode": "cover-day",
+      "scrim": "rgba(9, 11, 16, 0.90)",
+      "surfaces": {
+        "portal": {
+          "accent": "#9bb4d6"
+        },
+        "pool_hall": {
+          "felt": "#182230",
+          "rail": "#2c3645"
+        },
+        "chessboard": {
+          "light": "#253040",
+          "dark": "#0c1017",
+          "frame": "#1c2430"
+        }
+      },
+      "exact_date": "2026-04-08"
+    },
+    {
+      "id": "red-dress-day",
+      "dates": [
+        "05-05"
+      ],
+      "label": "Indigenous History & Red Dress Day",
+      "category": "indigenous-honor",
+      "mode": "cover-day",
+      "scrim": "rgba(18, 10, 12, 0.89)",
+      "surfaces": {
+        "portal": {
+          "accent": "#c93b4b"
+        },
+        "pool_hall": {
+          "felt": "#2b151a",
+          "rail": "#4a222b"
+        },
+        "chessboard": {
+          "light": "#3d2228",
+          "dark": "#140c0e",
+          "frame": "#33191f"
+        }
+      }
+    },
+    {
+      "id": "bca-day",
+      "dates": [
+        "10-13"
+      ],
+      "label": "Breast Cancer Awareness Day",
+      "category": "awareness-day",
+      "mode": "accent-only",
+      "scrim": "rgba(14, 14, 18, 0.87)",
+      "surfaces": {
+        "portal": {
+          "accent": "#d87093"
+        },
+        "pool_hall": {
+          "felt": "#26222c",
+          "rail": "#4a3240"
+        },
+        "chessboard": {
+          "light": "#3b3038",
+          "dark": "#121014",
+          "frame": "#382631"
+        }
+      }
+    },
+    {
+      "id": "son-memorial",
+      "dates": [
+        "11-23"
+      ],
+      "label": "Son Eternal Flame Cover",
+      "category": "family-memorial",
+      "mode": "cover-day",
+      "scrim": "rgba(10, 12, 14, 0.90)",
+      "surfaces": {
+        "portal": {
+          "accent": "#7ec8e3"
+        },
+        "pool_hall": {
+          "felt": "#152730",
+          "rail": "#293d47"
+        },
+        "chessboard": {
+          "light": "#243942",
+          "dark": "#0d1215",
+          "frame": "#1a2930"
+        }
+      },
+      "exact_date": "2011-11-23"
+    },
+    {
+      "id": "us-mlk-day-2027",
+      "dates": [
+        "01-18"
+      ],
+      "exact_date": "2027-01-18",
+      "label": "Martin Luther King Jr. Day",
+      "category": "civic-holiday",
+      "mode": "accent-only",
+      "scrim": "rgba(10, 16, 18, 0.87)",
+      "surfaces": {
+        "portal": {
+          "accent": "#90caf9"
+        },
+        "pool_hall": {
+          "felt": "#152b29",
+          "rail": "#29403e"
+        },
+        "chessboard": {
+          "light": "#293b39",
+          "dark": "#0f1515",
+          "frame": "#1e2c2b"
+        }
+      }
+    },
+    {
+      "id": "us-presidents-day-2027",
+      "dates": [
+        "02-15"
+      ],
+      "exact_date": "2027-02-15",
+      "label": "Presidents' Day",
+      "category": "civic-holiday",
+      "mode": "accent-only",
+      "scrim": "rgba(10, 16, 18, 0.87)",
+      "surfaces": {
+        "portal": {
+          "accent": "#e57373"
+        },
+        "pool_hall": {
+          "felt": "#152b29",
+          "rail": "#29403e"
+        },
+        "chessboard": {
+          "light": "#293b39",
+          "dark": "#0f1515",
+          "frame": "#1e2c2b"
+        }
+      }
+    },
+    {
+      "id": "us-memorial-day-2027",
+      "dates": [
+        "05-31"
+      ],
+      "exact_date": "2027-05-31",
+      "label": "Memorial Day",
+      "category": "civic-memorial",
+      "mode": "cover-day",
+      "scrim": "rgba(10, 16, 18, 0.87)",
+      "surfaces": {
+        "portal": {
+          "accent": "#9bb4d6"
+        },
+        "pool_hall": {
+          "felt": "#152b29",
+          "rail": "#29403e"
+        },
+        "chessboard": {
+          "light": "#293b39",
+          "dark": "#0f1515",
+          "frame": "#1e2c2b"
+        }
+      }
+    },
+    {
+      "id": "us-juneteenth-2027",
+      "dates": [
+        "06-19"
+      ],
+      "exact_date": "2027-06-19",
+      "label": "Juneteenth",
+      "category": "civic-holiday",
+      "mode": "accent-only",
+      "scrim": "rgba(10, 16, 18, 0.87)",
+      "surfaces": {
+        "portal": {
+          "accent": "#f4b400"
+        },
+        "pool_hall": {
+          "felt": "#152b29",
+          "rail": "#29403e"
+        },
+        "chessboard": {
+          "light": "#293b39",
+          "dark": "#0f1515",
+          "frame": "#1e2c2b"
+        }
+      }
+    },
+    {
+      "id": "us-independence-day-2027",
+      "dates": [
+        "07-04"
+      ],
+      "exact_date": "2027-07-04",
+      "label": "Independence Day",
+      "category": "civic-holiday",
+      "mode": "accent-only",
+      "scrim": "rgba(10, 16, 18, 0.87)",
+      "surfaces": {
+        "portal": {
+          "accent": "#64b5f6"
+        },
+        "pool_hall": {
+          "felt": "#152b29",
+          "rail": "#29403e"
+        },
+        "chessboard": {
+          "light": "#293b39",
+          "dark": "#0f1515",
+          "frame": "#1e2c2b"
+        }
+      }
+    },
+    {
+      "id": "us-labor-day-2027",
+      "dates": [
+        "09-06"
+      ],
+      "exact_date": "2027-09-06",
+      "label": "Labor Day",
+      "category": "civic-holiday",
+      "mode": "accent-only",
+      "scrim": "rgba(10, 16, 18, 0.87)",
+      "surfaces": {
+        "portal": {
+          "accent": "#81c784"
+        },
+        "pool_hall": {
+          "felt": "#152b29",
+          "rail": "#29403e"
+        },
+        "chessboard": {
+          "light": "#293b39",
+          "dark": "#0f1515",
+          "frame": "#1e2c2b"
+        }
+      }
+    },
+    {
+      "id": "us-columbus-day-2027",
+      "dates": [
+        "10-11"
+      ],
+      "exact_date": "2027-10-11",
+      "label": "Columbus Day (Calendar Slot)",
+      "category": "civic-holiday",
+      "mode": "accent-only",
+      "scrim": "rgba(10, 16, 18, 0.87)",
+      "surfaces": {
+        "portal": {
+          "accent": "#ba68c8"
+        },
+        "pool_hall": {
+          "felt": "#152b29",
+          "rail": "#29403e"
+        },
+        "chessboard": {
+          "light": "#293b39",
+          "dark": "#0f1515",
+          "frame": "#1e2c2b"
+        }
+      }
+    },
+    {
+      "id": "us-veterans-day-2027",
+      "dates": [
+        "11-11"
+      ],
+      "exact_date": "2027-11-11",
+      "label": "Veterans Day",
+      "category": "civic-memorial",
+      "mode": "cover-day",
+      "scrim": "rgba(10, 16, 18, 0.87)",
+      "surfaces": {
+        "portal": {
+          "accent": "#a1887f"
+        },
+        "pool_hall": {
+          "felt": "#152b29",
+          "rail": "#29403e"
+        },
+        "chessboard": {
+          "light": "#293b39",
+          "dark": "#0f1515",
+          "frame": "#1e2c2b"
+        }
+      }
+    },
+    {
+      "id": "us-thanksgiving-2027",
+      "dates": [
+        "11-25"
+      ],
+      "exact_date": "2027-11-25",
+      "label": "Thanksgiving Day",
+      "category": "civic-holiday",
+      "mode": "accent-only",
+      "scrim": "rgba(10, 16, 18, 0.87)",
+      "surfaces": {
+        "portal": {
+          "accent": "#ffb74d"
+        },
+        "pool_hall": {
+          "felt": "#152b29",
+          "rail": "#29403e"
+        },
+        "chessboard": {
+          "light": "#293b39",
+          "dark": "#0f1515",
+          "frame": "#1e2c2b"
+        }
+      }
+    },
+    {
+      "id": "us-christmas-2027",
+      "dates": [
+        "12-25"
+      ],
+      "exact_date": "2027-12-25",
+      "label": "Christmas Day",
+      "category": "civic-holiday",
+      "mode": "accent-only",
+      "scrim": "rgba(10, 16, 18, 0.87)",
+      "surfaces": {
+        "portal": {
+          "accent": "#4db6ac"
+        },
+        "pool_hall": {
+          "felt": "#152b29",
+          "rail": "#29403e"
+        },
+        "chessboard": {
+          "light": "#293b39",
+          "dark": "#0f1515",
+          "frame": "#1e2c2b"
+        }
+      }
+    }
+  ],
+  "picture_library": []
+}

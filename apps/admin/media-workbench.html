@@ -1,0 +1,192 @@
+<!doctype html>
+<!-- 🌀🧬🙃☯️🫠🧬🌀#I8A🍎 -->
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>W.O.L.F. Admin — Dark Jester Media Workbench</title>
+  <style>
+    :root {
+      --bg: #080b0e;
+      --panel: #0f161c;
+      --border: #22353d;
+      --text: #c8e6d5;
+      --muted: #7b968c;
+      --forest: #2f6f52;
+      --punk: #479c74;
+      --blue: #4a6f8a;
+      --crimson: #8c1d24;
+      --amber: #b59038;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      padding: 16px;
+    }
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 12px;
+      margin-bottom: 16px;
+    }
+    h1 { margin: 0; font-size: 1.05rem; color: var(--punk); }
+    .badge {
+      background: rgba(140, 29, 36, 0.25);
+      border: 1px solid var(--crimson);
+      color: #f0b6ba;
+      padding: 4px 10px;
+      font-size: 0.78rem;
+      border-radius: 4px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 14px;
+    }
+    .card h2 {
+      margin: 0 0 10px;
+      font-size: 0.9rem;
+      color: var(--blue);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .lane {
+      border-left: 3px solid var(--forest);
+      background: #0b1116;
+      padding: 8px 10px;
+      margin-bottom: 8px;
+      font-size: 0.82rem;
+    }
+    .lane.audio { border-left-color: var(--amber); }
+    .lane.warn { border-left-color: var(--crimson); }
+    .controls { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+    button {
+      background: var(--forest);
+      color: var(--text);
+      border: 1px solid var(--punk);
+      border-radius: 4px;
+      padding: 8px 12px;
+      min-height: 40px;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 0.82rem;
+    }
+    button.secondary { background: #13222c; border-color: var(--blue); }
+    button.danger { background: #3b1015; border-color: var(--crimson); }
+    table { width: 100%; border-collapse: collapse; font-size: 0.8rem; }
+    th, td { border-bottom: 1px solid var(--border); padding: 8px 6px; text-align: left; }
+    th { color: var(--muted); }
+    .status-pending { color: var(--amber); }
+    .status-ok { color: var(--punk); }
+    pre {
+      background: #06090c;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 10px;
+      overflow-x: auto;
+      font-size: 0.78rem;
+      color: var(--text);
+      margin: 8px 0 0;
+    }
+    .note { color: var(--muted); font-size: 0.78rem; margin-top: 6px; }
+  </style>
+</head>
+<body>
+<div id="wolf-human-dock" data-wolf-dock="911-human-loop" style="position:sticky;top:0;z-index:9999;background:#120b0d;color:#f5f5f5;padding:6px 12px;font-size:12px;border-bottom:1px solid #8b2635;">911 / Human Loop: <a href="tel:911" style="color:#ff6b7a;">Call 911</a> · <script src="../../assets/wolf_human_loop.js" defer></script></div>
+
+  <header>
+    <div>
+      <h1>DARK JESTER // ADMIN MEDIA WORKBENCH</h1>
+      <div class="note">Split A/V rules · Zero video overlays · Termux lineage bridge</div>
+    </div>
+    <span class="badge">ADMIN-ONLY · NO CLIENT SECRETS</span>
+  </header>
+
+  <section class="grid">
+    <div class="card">
+      <h2>Lane Toy (Non-Destructive)</h2>
+      <div class="lane audio">AUDIO MASTER (Locked 48kHz) — Wolf_Mix_Master_v4.wav</div>
+      <div class="lane">VIDEO BASE (Clean Master) — <span id="videoLabel">Dreams_of_Chaos_Final_Remaster_1080p_v2_POLISHED_v4.mp4</span></div>
+      <div class="lane warn">OVERLAY GUARD — BLOCKED (Single-pass fallback only)</div>
+      <div class="controls">
+        <select id="cutSelect" style="background:#080b0e;color:var(--text);border:1px solid var(--border);padding:6px;border-radius:4px;">
+          <option value="Dreams_of_Chaos_Final_Remaster_1080p_v2_POLISHED_v4.mp4|204.60s|PENDING">Dreams of Chaos (204.60s)</option>
+          <option value="The_Other_Side_DarkJester_Pass2_MarvelYears_1080p_v2_POLISHED_v4.mp4|238.90s|PENDING">The Other Side (238.90s)</option>
+          <option value="Faded_DarkJester_1080p_v3_POLISHED_v4.mp4|198.60s|PENDING">Faded (198.60s)</option>
+          <option value="wolf_in_wolf_pants_FADE_1080p_v2_POLISHED_v4.mp4|181.90s|VISUAL_CUT_PENDING">Wolf in Wolf Pants (181.90s)</option>
+        </select>
+        <button class="secondary" id="btnCopyCmd" type="button">Copy Termux Gate Cmd</button>
+        <button class="danger" id="btnResetToy" type="button">Reset to Master</button>
+      </div>
+      <pre id="cmdBox"></pre>
+    </div>
+
+    <div class="card">
+      <h2>Hot-Folder Relay</h2>
+      <table>
+        <thead><tr><th>Folder</th><th>Role</th></tr></thead>
+        <tbody>
+          <tr><td><code>DarkJester_Masters</code></td><td class="status-ok">Read-only vault</td></tr>
+          <tr><td><code>DarkJester_Staged</code></td><td>Outbox to Filmora / editor</td></tr>
+          <tr><td><code>DarkJester_Return</code></td><td>Single-pass inbox from edit</td></tr>
+          <tr><td><code>DarkJester_Polished</code></td><td class="status-ok">Gate-verified v4 outputs</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Release Pack Ledger (v4 Snapshot)</h2>
+    <table>
+      <thead><tr><th>Cut</th><th>Spec</th><th>Duration</th><th>Upload State</th></tr></thead>
+      <tbody id="packRows"></tbody>
+    </table>
+  </section>
+
+  <script>
+    const PACK = [
+      { name: "Dreams_of_Chaos_Final_Remaster_1080p_v2_POLISHED_v4.mp4", spec: "h264 1080p yuv420p · aac 48kHz", dur: "204.60s", state: "FUTURE_UPLOAD_PENDING" },
+      { name: "The_Other_Side_DarkJester_Pass2_MarvelYears_1080p_v2_POLISHED_v4.mp4", spec: "h264 1080p yuv420p · aac 48kHz", dur: "238.90s", state: "FUTURE_UPLOAD_PENDING" },
+      { name: "Faded_DarkJester_1080p_v3_POLISHED_v4.mp4", spec: "h264 1080p yuv420p · aac 48kHz", dur: "198.60s", state: "FUTURE_UPLOAD_PENDING" },
+      { name: "wolf_in_wolf_pants_FADE_1080p_v2_POLISHED_v4.mp4", spec: "h264 1080p yuv420p · aac 48kHz", dur: "181.90s", state: "VISUAL_CUT_PENDING" }
+    ];
+    const tbody = document.getElementById("packRows");
+    PACK.forEach((item) => {
+      const tr = document.createElement("tr");
+      tr.innerHTML = "<td><code>" + item.name + "</code></td><td>" + item.spec + "</td><td>" + item.dur + "</td><td class='status-pending'>" + item.state + "</td>";
+      tbody.appendChild(tr);
+    });
+    const cutSelect = document.getElementById("cutSelect");
+    const videoLabel = document.getElementById("videoLabel");
+    const cmdBox = document.getElementById("cmdBox");
+    function syncToy() {
+      const parts = cutSelect.value.split("|");
+      videoLabel.textContent = parts[0];
+      cmdBox.textContent = 'cp "$HOME/storage/shared/Movies/DarkJester_Polished/' + parts[0] + '" "$HOME/storage/shared/Movies/DarkJester_Staged/" && "$HOME/wolf_media_gate_lineage.sh"';
+    }
+    cutSelect.addEventListener("change", syncToy);
+    document.getElementById("btnResetToy").addEventListener("click", () => { cutSelect.selectedIndex = 0; syncToy(); });
+    document.getElementById("btnCopyCmd").addEventListener("click", async () => {
+      try { await navigator.clipboard.writeText(cmdBox.textContent); } catch (_) {}
+    });
+    syncToy();
+  </script>
+</body>
+</html>
+<!-- 🌀🧬🙃☯️🫠🧬🌀#I8A🍎 -->
+
+<div data-wolf-human-dock="1" style="display:none;"><a href="tel:911">911</a></div>

@@ -1,0 +1,13 @@
+{
+  "version": "1.0.0",
+  "brains": {
+    "brain_01_main_cortex": { "role": "governance_alerts_federation", "writes_bays": false },
+    "brain_02_space_edge": { "role": "sky_sentinel_telemetry_mesh", "writes_bays": false },
+    "brain_03_bays_sheets_media": {
+      "role": "customer_bays_turbotinker_chaos_tv_fm_ledger",
+      "customer_bays_locked": true,
+      "lead_bay": "BAY-06 Turbotinker",
+      "sheet_tabs": ["BAY_LEDGER", "HOUSE_ADS_PROOF", "COMMS_QUEUE", "BUILD_MANIFESTS"]
+    }
+  }
+}

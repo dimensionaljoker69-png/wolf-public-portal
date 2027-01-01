@@ -1,0 +1,12 @@
+{
+  "page_06_broadcast": {
+    "route": "/apps/preview/chaos-broadcast.html",
+    "title": "Chaos TV & Chaos FM",
+    "role": "dedicated_media_page",
+    "isolated_from_customer_bays": true,
+    "cortex_bridge": {
+      "left": "alerts_safety_survival_sky_fm",
+      "right": "originals_news_house_spots"
+    }
+  }
+}

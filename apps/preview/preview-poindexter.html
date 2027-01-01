@@ -1,0 +1,44 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Poindexter — BAY-02 Auditor & Estimator</title></head>
+<body style="background:#080b0e;color:#e6ece8;font-family:system-ui,sans-serif;margin:0;padding:20px;">
+<div id="wolf-human-dock" data-wolf-dock="911-human-loop" style="position:sticky;top:0;z-index:9999;background:#120b0d;color:#f5f5f5;padding:6px 12px;font-size:12px;border-bottom:1px solid #8b2635;">911 / Human Loop: <a href="tel:911" style="color:#ff6b7a;">Call 911</a> · <script src="../assets/wolf_human_loop.js" defer></script></div>
+
+  <header style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #2f6f52;padding-bottom:12px;">
+    <div>
+      <h1 style="margin:0;font-size:1.35rem;">Poindexter // BAY-02</h1>
+      <p style="margin:4px 0 0;color:#479c74;">Loop Auditor, Architecture Steward & Business Estimator (No Auto-Deploy)</p>
+    </div>
+    <button id="bayToggle" type="button" style="background:#2f6f52;color:#080b0e;border:0;padding:8px 14px;font-weight:700;">CLOSE BAY</button>
+  </header>
+  <main id="bayPanel" style="margin-top:16px;display:grid;gap:14px;max-width:640px;">
+    <section style="background:#0d1216;border:1px solid #4a6f8a;padding:12px;font-size:0.9rem;">
+      <strong>Mandates:</strong> audit_loops_and_errors · ground_quotes_and_vendors · track_scope_revisions · propose_fixes_no_auto_deploy
+    </section>
+    <form id="quoteForm" style="display:grid;gap:10px;">
+      <input name="client" placeholder="Client / Job Site" required style="padding:10px;background:#11161b;color:#fff;border:1px solid #4a6f8a;">
+      <input name="scope" placeholder="Scope (e.g., 2 hazardous oaks + rigging + haul-off)" required style="padding:10px;background:#11161b;color:#fff;border:1px solid #4a6f8a;">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+        <input id="baseRate" type="number" step="50" value="1200" placeholder="Base Quote ($)" style="padding:10px;background:#11161b;color:#fff;border:1px solid #4a6f8a;">
+        <input id="depositPct" type="number" min="0" max="100" value="35" placeholder="Deposit %" style="padding:10px;background:#11161b;color:#fff;border:1px solid #4a6f8a;">
+      </div>
+      <button type="submit" style="background:#b59038;color:#080b0e;border:0;padding:10px;font-weight:700;">GENERATE & SAVE QUOTE PACKET</button>
+    </form>
+    <pre id="quoteOut" style="padding:12px;background:#0d1216;border:1px solid #4a6f8a;white-space:pre-wrap;"></pre>
+  </main>
+  <script src="./bay-engine.js"></script>
+  <script>
+    const btn = document.getElementById("bayToggle"), panel = document.getElementById("bayPanel");
+    btn.onclick = () => { const c = panel.style.display === "none"; panel.style.display = c ? "" : "none"; btn.textContent = c ? "CLOSE BAY" : "OPEN BAY"; };
+    document.getElementById("quoteForm").onsubmit = (e) => {
+      e.preventDefault();
+      const d = Object.fromEntries(new FormData(e.target).entries());
+      const base = Number(document.getElementById("baseRate").value || 0);
+      const pct = Number(document.getElementById("depositPct").value || 0);
+      const dep = Math.round(base * (pct / 100));
+      const pkt = { bay: "BAY-02 Poindexter", ts: new Date().toISOString(), client: d.client, scope: d.scope, tier: `$${base} total / $${dep} deposit (${pct}%)` };
+      WolfBay.savePacket("bay02", pkt);
+      document.getElementById("quoteOut").textContent = WolfBay.formatClientBrief(pkt);
+    };
+  </script>
+</body></html>
+
+<div data-wolf-human-dock="1" style="display:none;"><a href="tel:911">911</a></div>

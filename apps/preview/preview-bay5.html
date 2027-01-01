@@ -1,0 +1,29 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sledgehammer — Field Dispatch & Revision Bay</title></head>
+<body style="background:#080b0e;color:#e6ece8;font-family:system-ui,sans-serif;margin:0;padding:20px;">
+<div id="wolf-human-dock" data-wolf-dock="911-human-loop" style="position:sticky;top:0;z-index:9999;background:#120b0d;color:#f5f5f5;padding:6px 12px;font-size:12px;border-bottom:1px solid #8b2635;">911 / Human Loop: <a href="tel:911" style="color:#ff6b7a;">Call 911</a> · <script src="../assets/wolf_human_loop.js" defer></script></div>
+
+  <header style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #2f6f52;padding-bottom:12px;">
+    <div><h1 style="margin:0;font-size:1.35rem;">Sledgehammer — Field Dispatch & Revision Bay</h1><p style="margin:4px 0 0;color:#479c74;">Approved specs, deposit handoff & crew queue</p></div>
+    <button id="bayToggle" type="button" style="background:#2f6f52;color:#080b0e;border:0;padding:8px 14px;font-weight:700;">CLOSE BAY</button>
+  </header>
+  <main id="bayPanel" style="margin-top:16px;">
+    <form id="intakeForm" style="display:grid;gap:10px;max-width:560px;">
+      <input name="client" placeholder="Client / Property / Call" required style="padding:10px;background:#11161b;color:#fff;border:1px solid #4a6f8a;">
+      <input name="scope" placeholder="Requested build, tree/shoring/menu changes" required style="padding:10px;background:#11161b;color:#fff;border:1px solid #4a6f8a;">
+      <input name="tier" placeholder="Price tier / deposit target" style="padding:10px;background:#11161b;color:#fff;border:1px solid #4a6f8a;">
+      <button type="submit" style="background:#b59038;color:#080b0e;border:0;padding:10px;font-weight:700;">LOCK SCOPE PACKET</button>
+    </form>
+    <pre id="packetOut" style="margin-top:12px;padding:12px;background:#0d1216;border:1px solid #4a6f8a;white-space:pre-wrap;"></pre>
+  </main>
+  <script>
+    const btn = document.getElementById('bayToggle'), panel = document.getElementById('bayPanel');
+    btn.onclick = () => { const closed = panel.style.display === 'none'; panel.style.display = closed ? '' : 'none'; btn.textContent = closed ? 'CLOSE BAY' : 'OPEN BAY'; };
+    document.getElementById('intakeForm').onsubmit = (e) => {
+      e.preventDefault();
+      const d = Object.fromEntries(new FormData(e.target).entries());
+      document.getElementById('packetOut').textContent = JSON.stringify({ bay: 'Sledgehammer — Field Dispatch & Revision Bay', ts: new Date().toISOString(), ...d }, null, 2);
+    };
+  </script>
+</body></html>
+
+<div data-wolf-human-dock="1" style="display:none;"><a href="tel:911">911</a></div>

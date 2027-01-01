@@ -1,0 +1,83 @@
+<!doctype html>
+<!-- 🌀🧬🙃☯️🫠🧬🌀#I8A🍎 -->
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Customer Build 01 — Storefront Preview</title>
+  <style>
+    :root { --bg:#080b0e; --panel:#0f161c; --border:#22353d; --text:#c8e6d5; --muted:#89a599; --accent:#479c74; --warm:#b59038; }
+    * { box-sizing:border-box; }
+    body { margin:0; background:var(--bg); color:var(--text); font-family:system-ui,sans-serif; padding:18px; }
+    .wrap { max-width:860px; margin:0 auto; }
+    header { display:flex; flex-wrap:wrap; justify-content:space-between; gap:10px; border-bottom:1px solid var(--border); padding-bottom:12px; margin-bottom:16px; }
+    h1 { margin:0; font-size:1.25rem; color:var(--accent); }
+    .pill { border:1px solid var(--warm); color:var(--warm); padding:3px 9px; border-radius:999px; font-size:0.75rem; }
+    .tabs { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:14px; }
+    button { background:#13222c; color:var(--text); border:1px solid #4a6f8a; border-radius:6px; padding:8px 12px; min-height:40px; cursor:pointer; }
+    button.active { background:#2f6f52; border-color:var(--accent); }
+    .card { background:var(--panel); border:1px solid var(--border); border-radius:8px; padding:16px; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:12px; margin-top:12px; }
+    .tile { background:#0b1116; border:1px solid var(--border); border-radius:6px; padding:12px; }
+    .tile h3 { margin:0 0 6px; font-size:0.95rem; color:var(--accent); }
+    .tile p { margin:0; color:var(--muted); font-size:0.86rem; line-height:1.45; }
+    nav { margin-top:16px; display:flex; gap:12px; flex-wrap:wrap; font-size:0.88rem; }
+    a { color:var(--accent); }
+  </style>
+</head>
+<body>
+<div id="wolf-human-dock" data-wolf-dock="911-human-loop" style="position:sticky;top:0;z-index:9999;background:#120b0d;color:#f5f5f5;padding:6px 12px;font-size:12px;border-bottom:1px solid #8b2635;">911 / Human Loop: <a href="tel:911" style="color:#ff6b7a;">Call 911</a> · <script src="../assets/wolf_human_loop.js" defer></script></div>
+
+  <div class="wrap">
+    <header>
+      <div>
+        <h1>Storefront &amp; Kitchen Demo</h1>
+        <div style="color:var(--muted);font-size:0.85rem;">Interactive customer preview — layout &amp; menu flow</div>
+      </div>
+      <span class="pill">PREVIEW BUILD 01</span>
+    </header>
+    <div class="tabs" id="tabs">
+      <button class="active" data-view="featured" type="button">Featured</button>
+      <button data-view="catering" type="button">Catering &amp; Events</button>
+      <button data-view="pickup" type="button">Pickup Flow</button>
+    </div>
+    <section class="card" id="stage"></section>
+    <nav>
+      <a href="./index.html">Preview Hub</a>
+      <a href="./customer-logistics.html">Build 02: Logistics</a>
+      <a href="./customer-media-reel.html">Build 03: Media Reel</a>
+    </nav>
+  </div>
+  <script>
+    const VIEWS = {
+      featured: [
+        { title: "House Specials", desc: "Highlight signature plates, daily drops, and mobile-first photo cards." },
+        { title: "Direct Share Link", desc: "Send one HTTPS URL for remote walkthroughs without app installs." },
+        { title: "Promo Callout", desc: "Feature partner announcements right above the fold." }
+      ],
+      catering: [
+        { title: "Group Trays", desc: "Clear tier cards for crew lunches, family events, and pop-ups." },
+        { title: "Lead Capture", desc: "Simple date, headcount, and notes checklist for client review." },
+        { title: "Brand Parity", desc: "Matches the customer logo and colors while staying fast." }
+      ],
+      pickup: [
+        { title: "Window Timing", desc: "Show estimated prep windows and curb/counter instructions." },
+        { title: "Order Notes", desc: "Dietary flags and packaging requests kept front and center." },
+        { title: "Feedback Hook", desc: "Customers can flag copy or photo tweaks before launch." }
+      ]
+    };
+    const stage = document.getElementById("stage");
+    const tabs = [...document.querySelectorAll("#tabs button")];
+    function render(key) {
+      tabs.forEach(b => b.classList.toggle("active", b.dataset.view === key));
+      const cards = VIEWS[key].map(c => `<div class="tile"><h3>${c.title}</h3><p>${c.desc}</p></div>`).join("");
+      stage.innerHTML = `<div style="color:var(--muted);font-size:0.85rem;">Active view: <strong style="color:var(--text);">${key}</strong></div><div class="grid">${cards}</div>`;
+    }
+    tabs.forEach(b => b.addEventListener("click", () => render(b.dataset.view)));
+    render("featured");
+  </script>
+</body>
+</html>
+<!-- 🌀🧬🙃☯️🫠🧬🌀#I8A🍎 -->
+
+<div data-wolf-human-dock="1" style="display:none;"><a href="tel:911">911</a></div>

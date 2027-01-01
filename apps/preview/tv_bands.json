@@ -1,0 +1,98 @@
+{
+  "version": "1.0",
+  "cortex_side_default": "NODE_RIGHT",
+  "youtube_homage": {
+    "enabled": true,
+    "label": "Creator & Channel Attribution Preserved",
+    "note": "Original reels and public-domain/safety references keep source links intact."
+  },
+  "bands": [
+    {
+      "band": "BAND-01",
+      "name": "Safety & Alerts",
+      "priority": 1,
+      "cortex_side": "NODE_LEFT",
+      "slots": [
+        {
+          "id": "SAF-01",
+          "title": "Storm & Rigging Safety Briefing",
+          "mode": "local_or_embed",
+          "source_ref": ""
+        },
+        {
+          "id": "SAF-02",
+          "title": "Emergency & Aid Quick-Card",
+          "mode": "card",
+          "source_ref": "911 / 988 / 211"
+        }
+      ]
+    },
+    {
+      "band": "BAND-02",
+      "name": "Warrior Survival",
+      "priority": 2,
+      "cortex_side": "NODE_LEFT",
+      "slots": [
+        {
+          "id": "SUR-01",
+          "title": "Field Shelter, Water & Firecraft",
+          "mode": "local_or_embed",
+          "source_ref": ""
+        },
+        {
+          "id": "SUR-02",
+          "title": "Offline ZIM / Plant & Fungi Guide",
+          "mode": "archive_link",
+          "source_ref": ""
+        }
+      ]
+    },
+    {
+      "band": "BAND-03",
+      "name": "Broadcast & Multi-News",
+      "priority": 3,
+      "cortex_side": "NODE_RIGHT",
+      "slots": [
+        {
+          "id": "NWS-01",
+          "title": "Multi-Desk News Wall",
+          "mode": "curated_m3u",
+          "source_ref": ""
+        }
+      ]
+    },
+    {
+      "band": "BAND-04",
+      "name": "Dreams of Chaos & Originals",
+      "priority": 4,
+      "cortex_side": "NODE_RIGHT",
+      "slots": [
+        {
+          "id": "DOC-01",
+          "title": "dreams-of-chaos-intro",
+          "mode": "youtube_embed",
+          "source_ref": "QR-5aEL7Trs"
+        }
+      ]
+    },
+    {
+      "band": "BAND-05",
+      "name": "Sky Sentinel & Radio",
+      "priority": 5,
+      "cortex_side": "NODE_LEFT",
+      "slots": [
+        {
+          "id": "SKY-01",
+          "title": "Polar / Solar / Radio Telemetry",
+          "mode": "telemetry_feed",
+          "source_ref": ""
+        }
+      ]
+    }
+  ],
+  "brand": {
+    "tv": "Chaos TV",
+    "fm": "Chaos FM",
+    "tagline": "Multi-dimensional broadcast, survival & bay signal"
+  }
+}

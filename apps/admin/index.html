@@ -1,0 +1,32 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>W.O.L.F. Admin Gate</title><link rel="stylesheet" href="../preview/wolf_skin.css"></head>
+<body class="wolf-site-skin" style="margin:0;padding:14px;display:grid;gap:12px;">
+<div id="wolf-human-dock" data-wolf-dock="911-human-loop" style="position:sticky;top:0;z-index:9999;background:#120b0d;color:#f5f5f5;padding:6px 12px;font-size:12px;border-bottom:1px solid #8b2635;">911 / Human Loop: <a href="tel:911" style="color:#ff6b7a;">Call 911</a> · <script src="../../assets/wolf_human_loop.js" defer></script></div>
+
+  <div id="wolf-walker-hud"></div>
+  <div id="wolf-admin-gate"></div>
+  <script src="../preview/wolf_alerts.js"></script>
+  <script src="../preview/wolf_alert_hooks.js"></script>
+  <script src="../preview/cortex_bridge.js"></script>
+  <script src="../preview/brain03_sheet_sync.js"></script>
+  <script src="../preview/organism_funnel.js"></script>
+  <script src="../preview/sidecar_shield_mimic.js"></script>
+  <script src="../preview/sidecar_nd_mimic.js"></script>
+  <script src="../preview/sidecar_add_walker_hud.js"></script>
+  <script src="./field_admin_gate.js"></script>
+  <script>
+    if (window.WolfWalkerHUD) WolfWalkerHUD.mount("#wolf-walker-hud");
+    WolfFieldAdminGate.mount("#wolf-admin-gate");
+  </script>
+
+    <div id="fnExportBar" style="display:flex;gap:8px;padding:0 12px 12px;">
+      <button id="fnExportJSON" type="button" style="background:#0d1216;color:#e6ece8;border:1px solid #4a6f8a;padding:6px 10px;cursor:pointer;">Copy JSON</button>
+      <button id="fnExportCSV" type="button" style="background:#0d1216;color:#479c74;border:1px solid #2f6f52;padding:6px 10px;cursor:pointer;">Copy CSV</button>
+    </div>
+    <script>
+      document.getElementById("fnExportJSON")?.addEventListener("click", () => navigator.clipboard?.writeText(WolfFieldAdminGate.exportJSON()).catch(() => {}));
+      document.getElementById("fnExportCSV")?.addEventListener("click", () => navigator.clipboard?.writeText(WolfFieldAdminGate.exportCSV()).catch(() => {}));
+    </script>
+    
+</body></html>
+
+<div data-wolf-human-dock="1" style="display:none;"><a href="tel:911">911</a></div>

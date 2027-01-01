@@ -1,0 +1,99 @@
+{
+  "system": "WOL_CITADEL_13_COMBO",
+  "version": "1.0",
+  "buttons": [
+    "LP",
+    "MP",
+    "HP",
+    "LK",
+    "MK",
+    "HK",
+    "RIFT",
+    "GUARD",
+    "SWAP",
+    "ECHO",
+    "PULSE",
+    "SURGE",
+    "OMEGA"
+  ],
+  "combos": [
+    {
+      "id": "C-01",
+      "name": "Iron Root Breaker",
+      "input": "LP -> MP -> HP",
+      "tag": "opener"
+    },
+    {
+      "id": "C-02",
+      "name": "Timber Rig Sweep",
+      "input": "LK -> MK -> HK",
+      "tag": "low"
+    },
+    {
+      "id": "C-03",
+      "name": "Rift Rift Step",
+      "input": "RIFT -> LP -> SWAP",
+      "tag": "mobility"
+    },
+    {
+      "id": "C-04",
+      "name": "Cerberus Jaw Lock",
+      "input": "GUARD -> HP -> PULSE",
+      "tag": "punish"
+    },
+    {
+      "id": "C-05",
+      "name": "Hemi-Sync Drift",
+      "input": "ECHO -> MK -> LP",
+      "tag": "anti_air"
+    },
+    {
+      "id": "C-06",
+      "name": "Fracture Line",
+      "input": "MP -> HK -> SURGE",
+      "tag": "mid"
+    },
+    {
+      "id": "C-07",
+      "name": "Canopy Vault",
+      "input": "LK -> RIFT -> HK",
+      "tag": "overhead"
+    },
+    {
+      "id": "C-08",
+      "name": "Ledger Toll",
+      "input": "PULSE -> MP -> HP",
+      "tag": "meter"
+    },
+    {
+      "id": "C-09",
+      "name": "Swirl Escape",
+      "input": "GUARD -> SWAP -> RIFT",
+      "tag": "escape"
+    },
+    {
+      "id": "C-10",
+      "name": "432 Resonance",
+      "input": "ECHO -> PULSE -> SURGE",
+      "tag": "setup"
+    },
+    {
+      "id": "C-11",
+      "name": "Steel Shoring Slam",
+      "input": "HP -> SURGE -> HK",
+      "tag": "corner"
+    },
+    {
+      "id": "C-12",
+      "name": "Chaos Broadcast Cut",
+      "input": "SWAP -> ECHO -> OMEGA",
+      "tag": "cancel"
+    },
+    {
+      "id": "C-13",
+      "name": "God King 00-Infinity",
+      "input": "RIFT -> GUARD -> ECHO -> SURGE -> OMEGA",
+      "tag": "finisher"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "version": "1.0.0",
+  "brand": { "tv": "Chaos TV", "fm": "Chaos FM" },
+  "cortex_hub_id": "1wkLmrFx9fg-hYeeLjGyzYmn0WS3gVmliWB_NhDuZTiI",
+  "items": [
+    {
+      "id": "DOC-01",
+      "band": "BAND-04",
+      "title": "Dreams of Chaos — Intro Reel",
+      "cortex_side": "NODE_RIGHT",
+      "playback": { "type": "youtube_embed", "videoId": "QR-5aEL7Trs", "hls_url": "" },
+      "house_spot_ref": "SPOT-CHAOS-01"
+    },
+    {
+      "id": "SAF-01",
+      "band": "BAND-01",
+      "title": "Storm & Rigging Safety Briefing",
+      "cortex_side": "NODE_LEFT",
+      "playback": { "type": "hls", "videoId": "", "hls_url": "" },
+      "house_spot_ref": "SPOT-STEEL-01"
+    }
+  ]
+}

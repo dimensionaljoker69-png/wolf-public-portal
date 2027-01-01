@@ -1,0 +1,21 @@
+{
+  "version": "1.0.0",
+  "customer_bays_locked": true,
+  "site_bays": [
+    {
+      "bay": "BAY-06",
+      "name": "Turbotinker",
+      "hero_origin": "Halls of Hero",
+      "status": "existing_hero",
+      "role": "Architecture, Build Integration & Feed Wiring",
+      "cortex_side": "NODE_LEFT",
+      "targets": [
+        "./tv_feed_v1.json",
+        "./tv_bands.json",
+        "./wolf_lanes.json",
+        "./citadel_combos_13.json",
+        "./canon_bridge_36.json"
+      ]
+    }
+  ]
+}

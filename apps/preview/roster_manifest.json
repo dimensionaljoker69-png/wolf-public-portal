@@ -1,0 +1,64 @@
+{
+  "channel_01": {
+    "title": "Dreams of Chaos \u2014 Channel 01",
+    "youtube_url": "http://www.youtube.com/watch?v=QR-5aEL7Trs",
+    "video_id": "QR-5aEL7Trs",
+    "end_card": "ARCHITECTS OF ENLIGHTENMENT // SIGNAL HELD \u2014 NEXT REEL QUEUED"
+  },
+  "marketplace_locked": [
+    {
+      "id": "BAY-01",
+      "name": "Ian-Credible Tree Service",
+      "route": "/apps/marketplace/"
+    },
+    {
+      "id": "RAE-01",
+      "name": "Rae's Flavor House & Burger",
+      "route": "/apps/marketplace/raes-flavor-house/"
+    }
+  ],
+  "customer_bays": [
+    {
+      "bay": "BAY-02",
+      "callsign": "Poindexter",
+      "role": "Loop Auditor, Architecture Steward & Business Estimator",
+      "file": "preview-poindexter.html",
+      "mode": "estimator",
+      "mandates": [
+        "audit_loops_and_errors",
+        "ground_quotes_and_vendors",
+        "track_scope_revisions",
+        "propose_fixes_no_auto_deploy"
+      ]
+    },
+    {
+      "bay": "BAY-03",
+      "callsign": "Pickle Wizard",
+      "role": "Promo Reels & Custom Edits",
+      "file": "pickle-wizard.html",
+      "mode": "media"
+    },
+    {
+      "bay": "BAY-04",
+      "callsign": "Slapjack",
+      "role": "Live 3-Way Co-Design & Quote Bay",
+      "file": "preview-bay4.html",
+      "mode": "codesign_live"
+    },
+    {
+      "bay": "BAY-05",
+      "callsign": "Sledgehammer",
+      "role": "Field Dispatch & Revision Queue",
+      "file": "preview-bay5.html",
+      "mode": "dispatch_queue"
+    }
+  ],
+  "story_roster_additions": [
+    "Tux the Beast",
+    "Poindexter",
+    "Burger",
+    "Pickle Wizard",
+    "Slapjack",
+    "Sledgehammer"
+  ]
+}
