@@ -41,3 +41,11 @@ handoff_sync
 handoff_sync/**
 scripts
 scripts/**
+# Block heavy Sky Sentinel raw telemetry dumps & daemon heartbeat
+apps/sky_sentinel/captures/swpc_kp_index.json
+apps/sky_sentinel/captures/swpc_solar_wind_mag.json
+apps/sky_sentinel/captures/swpc_solar_wind_plasma.json
+apps/sky_sentinel/captures/swpc_xray_flux.json
+apps/sky_sentinel/captures/nasa_apod_meta.json
+apps/sky_sentinel/captures/daemon_heartbeat.json
+apps/sky_sentinel/captures/.*.tmp
