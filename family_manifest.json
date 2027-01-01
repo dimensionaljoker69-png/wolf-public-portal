@@ -1,35 +1,35 @@
 {
   "signature": "🌀🧬🙃☯️🫠🧬🌀#I8A🍎",
-  "updated_utc": "2026-12-26T21:50:00Z",
+  "updated_utc": "2027-01-01T00:38:08Z",
   "hall_title": "W.O.L.F. Hall of Family Lineage & Eternal Flame",
   "family_creed": "All life is paramount. Four generations of roots, living torches, and eternal stars.",
   "members": [
     {
       "id": "gen1-paternal-gf",
-      "name": "Shaffer Grandfather",
+      "name": "Ralph G. Shaffer",
       "gen": "GEN I",
       "branch": "Paternal Root",
       "status": "eternal",
       "role": "Paternal Grandfather",
-      "desc": "Patriarchal root of the Shaffer line whose endurance and spirit carry forward."
+      "desc": "Shaffer Grandfather; married Alberta Rose Jul 21, 1937; Kalamazoo, MI."
     },
     {
       "id": "gen1-paternal-gm",
-      "name": "Shaffer Grandmother",
+      "name": "Alberta (Rose) Shaffer",
       "gen": "GEN I",
       "branch": "Paternal Root",
       "status": "eternal",
       "role": "Paternal Grandmother",
-      "desc": "Matriarchal anchor of the Shaffer branch, remembered with gratitude and honor."
+      "desc": "Shaffer Grandmother ('Wandering Flower'); born Portsmouth, OH; Kalamazoo, MI."
     },
     {
       "id": "gen1-perham",
-      "name": "Minnie A. Perham",
+      "name": "Minnie Alma Parham",
       "gen": "GEN I",
-      "branch": "Paternal Ancestor",
+      "branch": "Cox-Parham Roots",
       "status": "eternal",
-      "role": "Paternal Great-Grandmother",
-      "desc": "Cherished elder of the foundational Shaffer lineage."
+      "role": "Maternal Ancestor",
+      "desc": "Born AL; daughter of Young Postell Parham & Anna Eliza Terry; legacy spelling 'Minnie A. Perham'."
     },
     {
       "id": "gen1-maternal-gf",
@@ -274,7 +274,7 @@
       "branch": "The Sons",
       "status": "living",
       "role": "Son",
-      "desc": "Youngest torchbearer, surrounded by brotherhood and love."
+      "desc": "Hendrix Lowel Shaffer — cherished grandson of Christi & Anandaji Shaffer; Next Generation Torch."
     },
     {
       "id": "gen4-aila",
@@ -304,22 +304,13 @@
       "desc": "Next generation Cox line."
     },
     {
-      "id": "gen4-kris-cox",
-      "name": "Kris Cox",
-      "gen": "GEN IV",
-      "branch": "Next Gen",
-      "status": "living",
-      "role": "Extended Family",
-      "desc": "Next generation Cox line."
-    },
-    {
       "id": "gen4-angelique",
       "name": "Angelique Doll",
       "gen": "GEN IV",
       "branch": "Doll Branch",
-      "status": "living",
-      "role": "Extended Family",
-      "desc": "Doll extended branch.",
+      "status": "eternal",
+      "role": "Eternal Flame",
+      "desc": "Sister of Christi Shaffer; daughter of Ralph William Doll & Deborah Trapp; preceded Destiny (2025) & Christi (2026).",
       "attached_under": "christi-shaffer",
       "branch_group": "family"
     },
@@ -369,12 +360,12 @@
     },
     {
       "id": "gen4-destiny-doll",
-      "name": "Destiny Doll",
+      "name": "Destiny Danielle Doll",
       "gen": "GEN IV",
       "branch": "Doll Branch",
-      "status": "living",
-      "role": "Extended Family",
-      "desc": "Doll extended branch.",
+      "status": "eternal",
+      "role": "Eternal Flame",
+      "desc": "Sister of Christi Shaffer; daughter of Ralph William Doll & Deborah Trapp; mother of Kawliga & Dominick Cox.",
       "attached_under": "christi-shaffer",
       "branch_group": "family"
     },
@@ -458,26 +449,404 @@
       "status": "active_seat",
       "role": "Active Seat",
       "desc": "Active Seat • Sentinel & Keeper of the Flame."
+    },
+    {
+      "id": "gen3-karen-morris",
+      "name": "Karen Morris",
+      "gen": "GEN III",
+      "branch": "Morris Branch",
+      "status": "living",
+      "role": "Mother",
+      "desc": "Mother of Tapring Morris and Kira Morris."
+    },
+    {
+      "id": "gen4-tapring-morris",
+      "name": "Tapring Morris",
+      "gen": "GEN IV",
+      "branch": "Morris Branch",
+      "status": "living",
+      "role": "Extended Family",
+      "desc": "Child of Karen Morris."
+    },
+    {
+      "id": "gen4-kira-morris",
+      "name": "Kira Morris",
+      "gen": "GEN IV",
+      "branch": "Morris Branch",
+      "status": "living",
+      "role": "Extended Family",
+      "desc": "Child of Karen Morris."
+    },
+    {
+      "id": "gen0-william-rose",
+      "name": "William A. Rose",
+      "gen": "GEN 0",
+      "branch": "Shaffer-Rose Roots",
+      "status": "eternal",
+      "role": "Great-Great-Grandfather",
+      "desc": "Father of Alberta (Rose) Shaffer; Portsmouth, OH."
+    },
+    {
+      "id": "gen0-maryetta-rose",
+      "name": "Maryetta Sparks Rose",
+      "gen": "GEN 0",
+      "branch": "Shaffer-Rose Roots",
+      "status": "eternal",
+      "role": "Great-Great-Grandmother",
+      "desc": "Mother of Alberta (Rose) Shaffer; Portsmouth, OH."
+    },
+    {
+      "id": "gen2-ronald-shaffer",
+      "name": "Ronald L. Shaffer",
+      "gen": "GEN II",
+      "branch": "Shaffer Branch",
+      "status": "eternal",
+      "role": "Paternal Uncle",
+      "desc": "Son of Ralph G. & Alberta (Rose) Shaffer; brother of Richard Lowell Shaffer."
+    },
+    {
+      "id": "gen0-louis-aden-cox",
+      "name": "Louis Aden Cox",
+      "gen": "GEN 0",
+      "branch": "Cox Roots",
+      "status": "eternal",
+      "role": "Great-Great-Grandfather",
+      "desc": "Father of Grady Bryant Cox; husband of Lillian Crow; Alabama."
+    },
+    {
+      "id": "gen0-lillian-crow-cox",
+      "name": "Lillian Crow Cox",
+      "gen": "GEN 0",
+      "branch": "Cox-Crow Roots",
+      "status": "eternal",
+      "role": "Great-Great-Grandmother",
+      "desc": "Mother of Grady Bryant Cox; daughter of Abner Nunn Crow & Martha L. Vest."
+    },
+    {
+      "id": "gen0-young-postell-parham",
+      "name": "Young Postell Parham",
+      "gen": "GEN 0",
+      "branch": "Parham Roots",
+      "status": "eternal",
+      "role": "Parham Patriarch",
+      "desc": "Father of Minnie Alma Parham and Lucille Geneva Parham; Alabama."
+    },
+    {
+      "id": "gen0-anna-eliza-parham",
+      "name": "Anna Eliza Terry Parham",
+      "gen": "GEN 0",
+      "branch": "Parham Roots",
+      "status": "eternal",
+      "role": "Parham Matriarch",
+      "desc": "Mother of Minnie Alma Parham and Lucille Geneva Parham; Alabama."
+    },
+    {
+      "id": "gen2-grady-bryant-cox-jr",
+      "name": "Grady Bryant Cox Jr.",
+      "gen": "GEN II",
+      "branch": "Cox Branch",
+      "status": "eternal",
+      "role": "Cox Branch",
+      "desc": "Son of Grady Bryant Cox; brother of Benjamin Harrison Cox; Alabama."
+    },
+    {
+      "id": "gen2-benjamin-harrison-cox",
+      "name": "Benjamin Harrison Cox",
+      "gen": "GEN II",
+      "branch": "Cox Branch",
+      "status": "eternal",
+      "role": "Cox Branch",
+      "desc": "Son of Grady Bryant Cox & Minnie Alma Parham; born AL, d. TX."
+    },
+    {
+      "id": "gen2-willmer-d-cox",
+      "name": "Willmer D. Cox",
+      "gen": "GEN II",
+      "branch": "Cox Branch",
+      "status": "eternal",
+      "role": "Cox Branch",
+      "desc": "Son of Grady Bryant Cox; brother of Benjamin Harrison Cox; Alabama."
+    },
+    {
+      "id": "gen2-gilbert-cox",
+      "name": "Gilbert Cox",
+      "gen": "GEN II",
+      "branch": "Cox Branch",
+      "status": "eternal",
+      "role": "Cox Branch",
+      "desc": "Son of Grady Bryant Cox; brother of Benjamin Harrison Cox; Alabama."
+    },
+    {
+      "id": "gen0-delbert-d-frazee-sr",
+      "name": "Delbert D. Frazee Sr.",
+      "gen": "GEN 0",
+      "branch": "Frazee Roots",
+      "status": "eternal",
+      "role": "Frazee Patriarch",
+      "desc": "Father of Delbert Donald Frazee; husband of Dixie Whitlock."
+    },
+    {
+      "id": "gen0-dixie-whitlock-frazee",
+      "name": "Dixie Whitlock Frazee",
+      "gen": "GEN 0",
+      "branch": "Frazee-Whitlock Roots",
+      "status": "eternal",
+      "role": "Frazee Matriarch",
+      "desc": "Mother of Delbert Donald Frazee; wife of Delbert D. Frazee Sr."
+    },
+    {
+      "id": "gen1-albert-vernon-smith",
+      "name": "Albert Vernon Smith",
+      "gen": "GEN I",
+      "branch": "Smith Branch",
+      "status": "eternal",
+      "role": "Great-Uncle",
+      "desc": "Brother of Edith Nell Smith Frazee (Vernon Smith); Lincoln Park & Taylor, MI."
+    },
+    {
+      "id": "gen1-randall-smith",
+      "name": "Randall Smith",
+      "gen": "GEN I",
+      "branch": "Smith Branch",
+      "status": "living",
+      "role": "Great-Uncle",
+      "desc": "Brother of Edith Nell Smith Frazee & Albert Vernon Smith; Taylor, MI."
+    },
+    {
+      "id": "gen1-mavis-smith",
+      "name": "Mavis Smith",
+      "gen": "GEN I",
+      "branch": "Smith Branch",
+      "status": "eternal",
+      "role": "Smith Branch",
+      "desc": "Sibling of Edith Nell Smith Frazee & Albert Vernon Smith."
+    },
+    {
+      "id": "gen1-doris-whitlock",
+      "name": "Doris Whitlock",
+      "gen": "GEN I",
+      "branch": "Smith Branch",
+      "status": "eternal",
+      "role": "Great-Aunt",
+      "desc": "Sister of Edith Nell Smith Frazee & Albert Vernon Smith."
+    },
+    {
+      "id": "gen1-charles-smith",
+      "name": "Charles Smith",
+      "gen": "GEN I",
+      "branch": "Smith Branch",
+      "status": "eternal",
+      "role": "Great-Uncle",
+      "desc": "Brother of Edith Nell Smith Frazee & Albert Vernon Smith."
+    },
+    {
+      "id": "gen1-john-hudson-doll",
+      "name": "John Hudson Doll",
+      "gen": "GEN I",
+      "branch": "Doll Roots",
+      "status": "eternal",
+      "role": "Doll Patriarch",
+      "desc": "Father of Ralph William Doll & Grace Louise Doll Yount; Miami, FL."
+    },
+    {
+      "id": "gen1-grace-louise-lewis-doll",
+      "name": "Grace Louise Lewis Doll",
+      "gen": "GEN I",
+      "branch": "Doll-Lewis Roots",
+      "status": "eternal",
+      "role": "Doll Matriarch",
+      "desc": "Mother of Ralph William Doll & Grace Louise Doll Yount; Miami, FL."
+    },
+    {
+      "id": "gen2-ralph-william-doll",
+      "name": "Ralph William Doll",
+      "gen": "GEN II",
+      "branch": "Doll Branch",
+      "status": "eternal",
+      "role": "Father-in-Law • U.S. Navy",
+      "desc": "Father of Christi Shaffer, Destiny Doll, Angelique Doll, Mandy Hardy, D.J. Doll, William Doll & Michelle Winters."
+    },
+    {
+      "id": "gen2-grace-doll-yount",
+      "name": "Grace Louise Doll Yount",
+      "gen": "GEN II",
+      "branch": "Doll Branch",
+      "status": "eternal",
+      "role": "Aunt",
+      "desc": "Sister of Ralph William Doll; wife of late Gary Julian Yount; Keystone Heights, FL."
+    },
+    {
+      "id": "gen2-john-doll",
+      "name": "John Doll",
+      "gen": "GEN II",
+      "branch": "Doll Branch",
+      "status": "eternal",
+      "role": "Uncle",
+      "desc": "Brother of Ralph William Doll; son of John Hudson & Grace Louise Lewis Doll."
+    },
+    {
+      "id": "gen2-maude-mckinnon",
+      "name": "Maude 'Cookie' McKinnon",
+      "gen": "GEN II",
+      "branch": "Doll Branch",
+      "status": "living",
+      "role": "Aunt",
+      "desc": "Sister of Ralph William Doll & Grace Louise Doll Yount; Columbus / Ft. Benning, GA."
+    },
+    {
+      "id": "gen2-henry-doll",
+      "name": "Henry Doll",
+      "gen": "GEN II",
+      "branch": "Doll Branch",
+      "status": "living",
+      "role": "Uncle",
+      "desc": "Brother of Ralph William Doll & Grace Louise Doll Yount; wife Connie Doll; Florida."
+    },
+    {
+      "id": "gen3-michelle-winters",
+      "name": "Michelle Winters",
+      "gen": "GEN III",
+      "branch": "Doll Branch",
+      "status": "living",
+      "role": "Sister-in-Law",
+      "desc": "Daughter of Ralph William Doll; sister/half-sister of Christi Shaffer; Pennsylvania."
+    },
+    {
+      "id": "gen4-kawliga-cox",
+      "name": "Kawliga Cox",
+      "gen": "GEN IV",
+      "branch": "Doll-Cox Branch",
+      "status": "living",
+      "role": "Nephew",
+      "desc": "Son of Destiny Danielle Doll; nephew of Christi Shaffer; Temple, GA."
+    },
+    {
+      "id": "gen4-dominick-cox",
+      "name": "Dominick Cox",
+      "gen": "GEN IV",
+      "branch": "Doll-Cox Branch",
+      "status": "living",
+      "role": "Nephew",
+      "desc": "Son of Destiny Danielle Doll; nephew of Christi Shaffer; Temple, GA."
+    },
+    {
+      "id": "gen4-lexi-parkinson",
+      "name": "Lexi Parkinson",
+      "gen": "GEN IV",
+      "branch": "Shaffer Partners",
+      "status": "living",
+      "role": "Extended Family",
+      "desc": "Partner of Huemito Shaffer (Christine Shaffer Apr 2026 memorial record)."
+    },
+    {
+      "id": "gen4-alana-schleutker",
+      "name": "Alana Schleutker",
+      "gen": "GEN IV",
+      "branch": "Shaffer Partners",
+      "status": "living",
+      "role": "Extended Family",
+      "desc": "Partner of Kaedyn Shaffer (Christine Shaffer Apr 2026 memorial record)."
+    },
+    {
+      "id": "gen4-madison-fleming",
+      "name": "Madison Fleming",
+      "gen": "GEN IV",
+      "branch": "Shaffer Partners",
+      "status": "living",
+      "role": "Extended Family",
+      "desc": "Partner of Kyler Shaffer (Christine Shaffer Apr 2026 memorial record)."
+    },
+    {
+      "id": "nigi-dimensional-joker",
+      "name": "Dimensional Joker",
+      "gen": "NiGi/Nijii",
+      "branch": "W.O.L.F. Federation & Dreams of Chaos",
+      "status": "active_seat",
+      "role": "Architect • Book & Fed",
+      "desc": "Anandaji Shaffer — Reality Bending Architect of Dark Jester Studios, Dreams of Chaos, and W.O.L.F. Federation Citadel."
+    },
+    {
+      "id": "nigi-laala-tassida-rebus",
+      "name": "La'ala (Tassida Rebus)",
+      "gen": "NiGi/Nijii",
+      "branch": "Dreams of Chaos / NiGi Line",
+      "status": "tribute",
+      "role": "NiGi/Nijii Line",
+      "desc": "Primary NiGi/Nijii line anchored in W.O.L.F. Memorial Hall lore."
+    },
+    {
+      "id": "nigi-mini-legion",
+      "name": "Mini-Legion",
+      "gen": "NiGi/Nijii",
+      "branch": "Dreams of Chaos / NiGi Arc",
+      "status": "tribute",
+      "role": "Book & NiGi Arc",
+      "desc": "Origin pole of the Mini-Legion to Father Time NiGi/Nijii narrative arc."
+    },
+    {
+      "id": "nigi-father-time",
+      "name": "Father Time",
+      "gen": "NiGi/Nijii",
+      "branch": "Dreams of Chaos / NiGi Arc",
+      "status": "tribute",
+      "role": "Book & NiGi Arc",
+      "desc": "Culmination pole of the Mini-Legion to Father Time NiGi/Nijii narrative arc."
+    },
+    {
+      "id": "nigi-wol-division",
+      "name": "Warriors of Light",
+      "gen": "NiGi/Nijii",
+      "branch": "Dreams of Chaos & W.O.L.F. Federation",
+      "status": "tribute",
+      "role": "WOL A & B • Book/Fed",
+      "desc": "Warriors of Light (WOL A & B) — Dreams of Chaos archive divisions and W.O.L.F. Prime Rule: Right Fit, Never Disposable."
+    },
+    {
+      "id": "nigi-wod-division",
+      "name": "Warriors of Darkness",
+      "gen": "NiGi/Nijii",
+      "branch": "Dreams of Chaos",
+      "status": "tribute",
+      "role": "WOD • Book Faction",
+      "desc": "Warriors of Darkness (WOD) — shadow counterpart faction in Dreams of Chaos: Through the Prism of Reality."
+    },
+    {
+      "id": "nigi-wolf-federation",
+      "name": "W.O.L.F. Federation",
+      "gen": "NiGi/Nijii",
+      "branch": "W.O.L.F. Federation Citadel",
+      "status": "tribute",
+      "role": "Citadel • Bays 01-06",
+      "desc": "Warriors of Light Federation Citadel — Steel Daddies, Dark Jester Studios, Sky Sentinel, Bays 01-06 (Arbor, Shoring, C&J Cleaning, Open Exchange, Road Warrior Logistics, OSHA Compliance)."
+    },
+    {
+      "id": "nigi-ian-credible-tree",
+      "name": "BAY-01 Ian-Credible",
+      "gen": "NiGi/Nijii",
+      "branch": "W.O.L.F. Federation",
+      "status": "tribute",
+      "role": "Federation Arbor Ops",
+      "desc": "BAY-01 // Ian-Credible Tree (HEAVY-ARB) — 24/7 Storm Ready Arbor & Rigging operations linked to brother Ian Shaffer."
     }
   ],
   "gedcom_archive": [
     {
-      "name": "Shaffer Grandfather",
+      "name": "Ralph G. Shaffer",
       "birth": "",
-      "death": "",
-      "notes": "Archive Records Only (Isolated)"
+      "death": "Apr 21, 1986",
+      "notes": "Shaffer Grandfather (Resolved via Alberta Shaffer 2013 Kalamazoo Gazette obit; d. Apr 21, 1986)"
     },
     {
-      "name": "Shaffer Grandmother",
-      "birth": "",
-      "death": "",
-      "notes": "Archive Records Only (Isolated)"
+      "name": "Alberta (Rose) Shaffer",
+      "birth": "Jan 17, 1913",
+      "death": "Jan 14, 2013",
+      "notes": "Shaffer Grandmother ('Wandering Flower', Cherokee heritage; Mt. Ever-Rest Memorial Park, Kalamazoo, MI)"
     },
     {
       "name": "Grady Bryant Cox",
-      "birth": "",
-      "death": "",
-      "notes": "Archive Records Only (Isolated)"
+      "birth": "Nov 29, 1899",
+      "death": "Jan 22, 1958",
+      "notes": "Son of Louis Aden Cox & Lillian Crow; buried Roselawn Gardens of Memory, Decatur, Morgan Co., AL"
     },
     {
       "name": "Wilma Pearl Cox (née Thrasher)",
@@ -511,15 +880,15 @@
     },
     {
       "name": "Christi Shaffer",
-      "birth": "",
-      "death": "",
-      "notes": "Archive Records Only (Isolated)"
+      "birth": "Dec 12, 1981",
+      "death": "Apr 8, 2026",
+      "notes": "Christine L. 'Christi' (Doll) Shaffer; daughter of Ralph William Doll & Deborah Trapp; Villa Rica, GA"
     },
     {
       "name": "Hoshkay Lowell Shaffer",
-      "birth": "",
-      "death": "",
-      "notes": "Archive Records Only (Isolated)"
+      "birth": "Jan 28, 2008",
+      "death": "Nov 23, 2011",
+      "notes": "Firstborn Son (#weare6); born & d. Carrollton, GA; son of Anandaji & Christine Doll Shaffer"
     },
     {
       "name": "Huemito",
@@ -543,25 +912,25 @@
       "name": "Hendrix",
       "birth": "",
       "death": "",
-      "notes": "Archive Records Only (Isolated)"
+      "notes": "Hendrix Lowel Shaffer — cherished grandson (Christine Shaffer Apr 2026 obit)"
     },
     {
       "name": "Aila Revis",
       "birth": "",
       "death": "",
-      "notes": "Archive Records Only (Isolated)"
+      "notes": "Aila Shaffer-Cox (Revis) — daughter of Leila Revis"
     },
     {
       "name": "Ethan Revis",
       "birth": "",
       "death": "",
-      "notes": "Archive Records Only (Isolated)"
+      "notes": "Ethan Shaffer-Cox (Revis) — son of Leila Revis"
     },
     {
-      "name": "Minnie A. Perham",
-      "birth": "",
+      "name": "Minnie Alma Parham",
+      "birth": "abt. 1901",
       "death": "",
-      "notes": "Archive Records Only (Isolated)"
+      "notes": "Cox-Parham Line (Compiled FamilySearch spelling Parham; formerly listed as Minnie A. Perham; Morgan Co., AL)"
     },
     {
       "name": "Barbara Vasser",
@@ -589,21 +958,21 @@
     },
     {
       "name": "Delbert Donald Frazee",
-      "birth": "",
-      "death": "",
-      "notes": "Archive Records Only (Isolated)"
+      "birth": "Aug 24, 1931",
+      "death": "Jan 8, 2002",
+      "notes": "Son of Delbert D. Frazee Sr. & Dixie Whitlock; buried Hepsabah Cemetery, Heflin, Cleburne Co., AL"
     },
     {
       "name": "Edith Nell Smith Frazee",
-      "birth": "",
-      "death": "",
-      "notes": "Archive Records Only (Isolated)"
+      "birth": "Apr 27, 1937",
+      "death": "Oct 27, 2013",
+      "notes": "Native of MO, raised Taylor, MI; buried Hepsabah Cemetery, Heflin, Cleburne Co., AL"
     },
     {
       "name": "Donna Frazee",
       "birth": "",
-      "death": "",
-      "notes": "Archive Records Only (Isolated)"
+      "death": "bef. Oct 27, 2013",
+      "notes": "Sister of Deborah Frazee Trapp; daughter of Delbert Donald & Edith Nell Frazee"
     },
     {
       "name": "Donald Frazee",
@@ -621,16 +990,10 @@
       "name": "Dawn Folsom",
       "birth": "",
       "death": "",
-      "notes": "Archive Records Only (Isolated)"
+      "notes": "Sister of Deborah Trapp (Edith Frazee 2013 obit names Mary Folsom of Sanderson, FL; likely same sister)"
     },
     {
       "name": "Delanne Frazee",
-      "birth": "",
-      "death": "",
-      "notes": "Archive Records Only (Isolated)"
-    },
-    {
-      "name": "Kris Cox",
       "birth": "",
       "death": "",
       "notes": "Archive Records Only (Isolated)"
@@ -645,7 +1008,313 @@
       "name": "Dwight Hardy",
       "birth": "",
       "death": "",
-      "notes": "Archive Records Only (Isolated)"
+      "notes": "Husband of Mandy Hardy (listed as Carson Hardy in Ralph Doll 2018 obit)"
+    },
+    {
+      "name": "Karen Morris",
+      "birth": "",
+      "death": "",
+      "notes": "Morris Branch — Mother of Tapring & Kira Morris"
+    },
+    {
+      "name": "Tapring Morris",
+      "birth": "",
+      "death": "",
+      "notes": "Morris Branch — Child of Karen Morris"
+    },
+    {
+      "name": "Kira Morris",
+      "birth": "",
+      "death": "",
+      "notes": "Morris Branch — Child of Karen Morris"
+    },
+    {
+      "name": "Leila Revis",
+      "birth": "",
+      "death": "",
+      "notes": "Revis / Shaffer-Cox Branch — Mother of Aila & Ethan"
+    },
+    {
+      "name": "Destiny Danielle Doll",
+      "birth": "May 8, 1983",
+      "death": "Aug 29, 2025",
+      "notes": "Born Riverdale, GA; d. Temple, GA (age 42); J. Collins Funeral Home"
+    },
+    {
+      "name": "Angelique Doll",
+      "birth": "",
+      "death": "bef. Aug 29, 2025",
+      "notes": "Passed between Jul 28, 2018 (Ralph Doll obit) and Aug 29, 2025 (Destiny Doll obit)"
+    },
+    {
+      "name": "D.J. Doll",
+      "birth": "",
+      "death": "",
+      "notes": "Donald 'D.J.' Doll — brother of Christi Shaffer; Morristown, TN"
+    },
+    {
+      "name": "T.J. Doll",
+      "birth": "",
+      "death": "",
+      "notes": "T.J. (Toni) Doll — wife of D.J. Doll; Morristown, TN"
+    },
+    {
+      "name": "William Doll",
+      "birth": "",
+      "death": "",
+      "notes": "William Ralph Doll — brother of Christi Shaffer; Temple / Villa Rica, GA"
+    },
+    {
+      "name": "Jessica Doll",
+      "birth": "",
+      "death": "",
+      "notes": "Wife of William Doll (Deborah Trapp 2015 obit)"
+    },
+    {
+      "name": "Mack Garland",
+      "birth": "",
+      "death": "",
+      "notes": "Brother of Christi Shaffer / son of Deborah Trapp; Florida"
+    },
+    {
+      "name": "Kathy Garland",
+      "birth": "",
+      "death": "",
+      "notes": "Wife of Mack Garland; Florida"
+    },
+    {
+      "name": "William A. Rose",
+      "birth": "",
+      "death": "",
+      "notes": "Shaffer-Rose Roots — Portsmouth, OH (Alberta Shaffer Jan 2013 Kalamazoo Gazette obit)"
+    },
+    {
+      "name": "Maryetta Sparks Rose",
+      "birth": "",
+      "death": "",
+      "notes": "Shaffer-Rose Roots — née Sparks; Portsmouth, OH (Alberta Shaffer Jan 2013 Kalamazoo Gazette obit)"
+    },
+    {
+      "name": "Ronald L. Shaffer",
+      "birth": "",
+      "death": "1977",
+      "notes": "Shaffer Branch — preceded mother Alberta Shaffer in death in 1977 (Kalamazoo, MI)"
+    },
+    {
+      "name": "Louis Aden Cox",
+      "birth": "1875",
+      "death": "1930",
+      "notes": "Cox Roots — Morgan Co., AL (Compiled WikiTree Crow-1532 & Cox profiles)"
+    },
+    {
+      "name": "Lillian Crow Cox",
+      "birth": "Aug 4, 1876",
+      "death": "Oct 22, 1939",
+      "notes": "Cox-Crow Roots — buried Johnson Chapel Cemetery, Danville, Morgan Co., AL"
+    },
+    {
+      "name": "Young Postell Parham",
+      "birth": "abt. 1875",
+      "death": "",
+      "notes": "Parham Roots — husband of Anna Eliza Terry (Compiled FamilySearch GDQN-P7Q)"
+    },
+    {
+      "name": "Anna Eliza Terry Parham",
+      "birth": "abt. 1877",
+      "death": "",
+      "notes": "Parham Roots — née Terry; wife of Young Postell Parham (Compiled FamilySearch GDQN-P7Q)"
+    },
+    {
+      "name": "Grady Bryant Cox Jr.",
+      "birth": "",
+      "death": "",
+      "notes": "Cox Branch — historical collateral (Compiled FamilySearch GMHL-ZJ5; exact dates pending)"
+    },
+    {
+      "name": "Benjamin Harrison Cox",
+      "birth": "1923",
+      "death": "1977",
+      "notes": "Cox Branch — m. Lacey Florence Collins Dec 23, 1941; 1940 Trinity, Morgan Co., AL"
+    },
+    {
+      "name": "Willmer D. Cox",
+      "birth": "",
+      "death": "",
+      "notes": "Cox Branch — historical collateral (Compiled FamilySearch GMHL-ZJ5; exact dates pending)"
+    },
+    {
+      "name": "Gilbert Cox",
+      "birth": "",
+      "death": "",
+      "notes": "Cox Branch — historical collateral (Compiled FamilySearch GMHL-ZJ5; exact dates pending)"
+    },
+    {
+      "name": "Delbert D. Frazee Sr.",
+      "birth": "",
+      "death": "",
+      "notes": "Frazee Roots — Hepsabah Cemetery transcription, Cleburne Co., AL"
+    },
+    {
+      "name": "Dixie Whitlock Frazee",
+      "birth": "",
+      "death": "",
+      "notes": "Frazee-Whitlock Roots — née Whitlock; Hepsabah Cemetery transcription, Cleburne Co., AL"
+    },
+    {
+      "name": "Albert Vernon Smith",
+      "birth": "Mar 3, 1928",
+      "death": "Aug 17, 2020",
+      "notes": "Smith Branch — age 92; Howe-Peterson obit & Edith Nell Frazee 2013 obit"
+    },
+    {
+      "name": "Randall Smith",
+      "birth": "",
+      "death": "",
+      "notes": "Smith Branch — surviving brother per 2013 Edith Frazee & 2020 Albert Smith obits"
+    },
+    {
+      "name": "Mavis Smith",
+      "birth": "",
+      "death": "bef. Aug 17, 2020",
+      "notes": "Smith Branch — preceded brother Albert Vernon Smith in death (Howe-Peterson obit)"
+    },
+    {
+      "name": "Doris Whitlock",
+      "birth": "",
+      "death": "bef. Aug 17, 2020",
+      "notes": "Smith Branch — preceded brother Albert Vernon Smith in death (Howe-Peterson obit)"
+    },
+    {
+      "name": "Charles Smith",
+      "birth": "",
+      "death": "bef. Aug 17, 2020",
+      "notes": "Smith Branch — preceded brother Albert Vernon Smith in death (Howe-Peterson obit)"
+    },
+    {
+      "name": "John Hudson Doll",
+      "birth": "",
+      "death": "bef. Jul 28, 2018",
+      "notes": "Doll Roots — husband of Grace Louise Lewis (Ralph Doll & Grace Yount 2018 obits)"
+    },
+    {
+      "name": "Grace Louise Lewis Doll",
+      "birth": "",
+      "death": "bef. Jul 28, 2018",
+      "notes": "Doll-Lewis Roots — née Lewis; wife of John Hudson Doll (2018 obits)"
+    },
+    {
+      "name": "Ralph William Doll",
+      "birth": "Jan 27, 1955",
+      "death": "Jul 28, 2018",
+      "notes": "Doll Branch — born Miami, FL; d. Buchanan, GA (age 63); 4-yr U.S. Navy veteran (Jones-Wynn obit)"
+    },
+    {
+      "name": "Grace Louise Doll Yount",
+      "birth": "Jul 5, 1943",
+      "death": "Nov 3, 2018",
+      "notes": "Doll Branch — age 74; buried Keystone Heights Cemetery, FL (Jones-Gallagher obit)"
+    },
+    {
+      "name": "John Doll",
+      "birth": "",
+      "death": "bef. Jul 28, 2018",
+      "notes": "Doll Branch — preceded Ralph William Doll in death (Jones-Wynn 2018 obit)"
+    },
+    {
+      "name": "Maude 'Cookie' McKinnon",
+      "birth": "",
+      "death": "",
+      "notes": "Doll Branch — spelled McKinnen in Ralph 2018 obit, McKinnon in Grace 2018 obit"
+    },
+    {
+      "name": "Henry Doll",
+      "birth": "",
+      "death": "",
+      "notes": "Doll Branch — Morristown / Bronson, FL (Ralph Doll & Grace Yount 2018 obits)"
+    },
+    {
+      "name": "Michelle Winters",
+      "birth": "",
+      "death": "",
+      "notes": "Doll Branch — surviving daughter in Ralph William Doll Jul 2018 obit"
+    },
+    {
+      "name": "Kawliga Cox",
+      "birth": "",
+      "death": "",
+      "notes": "Doll-Cox Branch — surviving son in Destiny Danielle Doll Aug 2025 obit"
+    },
+    {
+      "name": "Dominick Cox",
+      "birth": "",
+      "death": "",
+      "notes": "Doll-Cox Branch — surviving son in Destiny Danielle Doll Aug 2025 obit"
+    },
+    {
+      "name": "Lexi Parkinson",
+      "birth": "",
+      "death": "",
+      "notes": "Shaffer Partners — listed with Huemito Shaffer in Christine Shaffer Apr 2026 obit"
+    },
+    {
+      "name": "Alana Schleutker",
+      "birth": "",
+      "death": "",
+      "notes": "Shaffer Partners — listed with Kaedyn Shaffer in Christine Shaffer Apr 2026 obit"
+    },
+    {
+      "name": "Madison Fleming",
+      "birth": "",
+      "death": "",
+      "notes": "Shaffer Partners — listed with Kyler Shaffer in Christine Shaffer Apr 2026 obit"
+    },
+    {
+      "name": "Dimensional Joker",
+      "birth": "",
+      "death": "",
+      "notes": "NiGi/Nijii — Dreams of Chaos & W.O.L.F. Federation Principal Architect"
+    },
+    {
+      "name": "La'ala (Tassida Rebus)",
+      "birth": "",
+      "death": "",
+      "notes": "NiGi/Nijii — Book & Lore Line: La'ala (Tassida Rebus)"
+    },
+    {
+      "name": "Mini-Legion",
+      "birth": "",
+      "death": "",
+      "notes": "NiGi/Nijii — Arc Origin (Mini-Legion -> Father Time)"
+    },
+    {
+      "name": "Father Time",
+      "birth": "",
+      "death": "",
+      "notes": "NiGi/Nijii — Arc Culmination (Mini-Legion -> Father Time)"
+    },
+    {
+      "name": "Warriors of Light",
+      "birth": "",
+      "death": "",
+      "notes": "NiGi/Nijii — Dreams of Chaos Sections 2-3 (WOL A & WOL B) & W.O.L.F. Federation"
+    },
+    {
+      "name": "Warriors of Darkness",
+      "birth": "",
+      "death": "",
+      "notes": "NiGi/Nijii — Dreams of Chaos Section 4 (WOD)"
+    },
+    {
+      "name": "W.O.L.F. Federation",
+      "birth": "",
+      "death": "",
+      "notes": "NiGi/Nijii — W.O.L.F. Federation Citadel & 6 Operational Bays"
+    },
+    {
+      "name": "BAY-01 Ian-Credible",
+      "birth": "",
+      "death": "",
+      "notes": "NiGi/Nijii — W.O.L.F. Federation BAY-01 Arbor Ops"
     }
   ],
   "accounts_7": [
@@ -687,8 +1356,49 @@
   ],
   "lore_layers": {
     "branch": "NiGi/Nijii",
-    "line": "La&#39;ala (Tassida Rebus)",
-    "arc": "Mini-Legion -> Father Time"
+    "line": "La'ala (Tassida Rebus)",
+    "arc": "Mini-Legion -> Father Time",
+    "book_title": "Dreams of Chaos: Through the Prism of Reality",
+    "book_archive_url": "/apps/ebook/dreams-of-chaos/",
+    "federation_name": "Warriors of Light Federation Citadel (W.O.L.F. Federation)",
+    "federation_bays": [
+      {
+        "bay": "BAY-01",
+        "name": "Ian-Credible Tree",
+        "tag": "HEAVY-ARB",
+        "scope": "Arbor & Rigging"
+      },
+      {
+        "bay": "BAY-02",
+        "name": "Shoring & Scaffold",
+        "tag": "LOAD-MAX",
+        "scope": "Structural Load & Access"
+      },
+      {
+        "bay": "BAY-03",
+        "name": "C&J Cleaning",
+        "tag": "SAN-OPS",
+        "scope": "Facility Ops & Turnover"
+      },
+      {
+        "bay": "BAY-04",
+        "name": "Open Exchange",
+        "tag": "OPEN-GRID",
+        "scope": "W.O.L.F. Labor Worldwide"
+      },
+      {
+        "bay": "BAY-05",
+        "name": "Road Warrior Logistics",
+        "tag": "CONVOY",
+        "scope": "Freight & Heavy Haul"
+      },
+      {
+        "bay": "BAY-06",
+        "name": "Break Room Compliance",
+        "tag": "OSHA-STD",
+        "scope": "Worker Rights & Welfare"
+      }
+    ]
   },
   "records_only_archive": {
     "doll_garland_records": [
