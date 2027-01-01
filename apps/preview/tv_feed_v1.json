@@ -1,23 +1,141 @@
 {
   "version": "1.0.0",
-  "brand": { "tv": "Chaos TV", "fm": "Chaos FM" },
+  "brand": {
+    "tv": "Chaos TV",
+    "fm": "Chaos FM"
+  },
   "cortex_hub_id": "1wkLmrFx9fg-hYeeLjGyzYmn0WS3gVmliWB_NhDuZTiI",
   "items": [
     {
       "id": "DOC-01",
       "band": "BAND-04",
-      "title": "Dreams of Chaos — Intro Reel",
+      "title": "Dreams of Chaos \u2014 Intro Reel",
       "cortex_side": "NODE_RIGHT",
-      "playback": { "type": "youtube_embed", "videoId": "QR-5aEL7Trs", "hls_url": "" },
-      "house_spot_ref": "SPOT-CHAOS-01"
+      "playback": {
+        "type": "youtube_embed",
+        "videoId": "QR-5aEL7Trs",
+        "hls_url": ""
+      },
+      "house_spot_ref": "SPOT-CHAOS-01",
+      "duration_sec": 180,
+      "ad_cues_sec": []
     },
     {
       "id": "SAF-01",
       "band": "BAND-01",
       "title": "Storm & Rigging Safety Briefing",
       "cortex_side": "NODE_LEFT",
-      "playback": { "type": "hls", "videoId": "", "hls_url": "" },
-      "house_spot_ref": "SPOT-STEEL-01"
+      "playback": {
+        "type": "hls",
+        "videoId": "",
+        "hls_url": ""
+      },
+      "house_spot_ref": "SPOT-STEEL-01",
+      "duration_sec": 180,
+      "ad_cues_sec": []
     }
-  ]
+  ],
+  "survival_schema": {
+    "version": 1,
+    "fields": [
+      "category",
+      "severity",
+      "region",
+      "source_ref"
+    ]
+  },
+  "abuse_schema": {
+    "version": 1,
+    "fields": [
+      "report_id",
+      "channel",
+      "status",
+      "timestamp"
+    ]
+  },
+  "fast_config": {
+    "mode": "hybrid_linear_vod",
+    "epg_epoch_utc": "2027-01-01T00:00:00Z",
+    "default_bumper_ref": "SPOT-CHAOS-01",
+    "ad_pod_policy": "house_first"
+  },
+  "house_spots": {
+    "SPOT-CHAOS-01": {
+      "title": "Dreams of Chaos \u2014 Commercial Spot",
+      "cta_label": "Enter Portal",
+      "cta_url": "https://www.warriorsoflightbeastmode.com/",
+      "cadence_sec": 900,
+      "modes": [
+        "tv",
+        "radio",
+        "reader",
+        "learn",
+        "help"
+      ]
+    },
+    "SPOT-STEEL-01": {
+      "title": "Steel Daddies & Open Dispatch",
+      "cta_label": "Field & Safety",
+      "cta_url": "/sanctuary.html",
+      "cadence_sec": 1800,
+      "modes": [
+        "tv",
+        "help"
+      ]
+    }
+  },
+  "ergonomics_routes": [
+    {
+      "id": "tv",
+      "label": "Watch TV",
+      "target": "/apps/preview/chaos-broadcast.html"
+    },
+    {
+      "id": "music",
+      "label": "Listen",
+      "target": "/?mode=chaos-fm"
+    },
+    {
+      "id": "read",
+      "label": "Read Book",
+      "target": "/?mode=dreams-of-chaos"
+    },
+    {
+      "id": "learn",
+      "label": "Learn",
+      "target": "/resources.html"
+    },
+    {
+      "id": "help",
+      "label": "Get Help",
+      "target": "/sanctuary.html"
+    }
+  ],
+  "public_media_registry": {
+    "policy": "official_links_or_licensed_embeds_only",
+    "nationwide_targets": [
+      {
+        "id": "PBS-NAT",
+        "name": "PBS (Official Portal / Partnership)",
+        "scope": "national",
+        "mode": "external_or_partner"
+      },
+      {
+        "id": "GPB-GA",
+        "name": "Georgia Public Broadcasting",
+        "scope": "state_ga",
+        "mode": "external_or_partner"
+      },
+      {
+        "id": "ARCHIVE-OPEN",
+        "name": "Internet Archive Moving Image (CC/PD)",
+        "scope": "open",
+        "mode": "curated_manifest"
+      }
+    ],
+    "outreach_template": {
+      "subject": "Warrior TV / W.O.L.F. \u2014 Community & Public Media Partnership Inquiry",
+      "focus": "Attribution, life-safety routing, underwriting/donation info, no stream scraping"
+    }
+  }
 }
