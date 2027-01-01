@@ -304,6 +304,126 @@
 
 </style>
   <script src="/assets/wolf_911_native_guard.js"></script>
+<!-- WOLF-BRANCH-STYLE:START -->
+<style id="wolf-branch-dock-style">
+#wolf-branch-dock {
+  margin: 14px auto 20px;
+  padding: 12px 14px;
+  max-width: 1180px;
+  background: rgba(14, 24, 18, 0.94);
+  border: 1px solid rgba(212, 154, 59, 0.55);
+  border-radius: 10px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+  color: #f2e8cf;
+}
+#wolf-branch-dock .wolf-dock-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+#wolf-branch-dock .wolf-step-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+#wolf-branch-dock .wolf-dock-status {
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: #f3c669;
+  letter-spacing: 0.02em;
+}
+#wolf-branch-dock .wolf-dock-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+#wolf-branch-dock .wolf-dock-subrow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(212, 154, 59, 0.25);
+}
+#wolf-branch-dock .wolf-dock-subrow[hidden] {
+  display: none;
+}
+#wolf-branch-dock .wolf-sub-label {
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #9ec0a6;
+  margin-right: 4px;
+}
+#wolf-branch-dock button {
+  appearance: none;
+  min-height: 38px;
+  padding: 7px 13px;
+  border-radius: 7px;
+  border: 1px solid rgba(212, 154, 59, 0.45);
+  background: rgba(24, 40, 30, 0.95);
+  color: #f2e8cf;
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease, transform 0.12s ease;
+}
+#wolf-branch-dock button:hover {
+  background: rgba(42, 68, 50, 0.98);
+  border-color: #f3c669;
+}
+#wolf-branch-dock button.active {
+  background: #d49a3b;
+  border-color: #ffe09a;
+  color: #101913;
+}
+#wolf-branch-dock button.wolf-sub-btn {
+  min-height: 32px;
+  padding: 5px 11px;
+  font-size: 0.82rem;
+  background: rgba(18, 30, 23, 0.95);
+}
+#wolf-branch-dock button.wolf-sub-btn.active {
+  background: #2f7d57;
+  border-color: #7ee2b0;
+  color: #f8fff9;
+}
+#wolf-branch-dock .wolf-count {
+  opacity: 0.82;
+  font-size: 0.8em;
+  margin-left: 4px;
+}
+#treeOfLifeSvg {
+  transform-origin: center center;
+  transition: transform 0.22s ease;
+}
+#treeOfLifeSvg .tree-node {
+  transition: opacity 0.18s ease;
+}
+@media (max-width: 640px) {
+  #wolf-branch-dock {
+    padding: 10px;
+  }
+  #wolf-branch-dock .wolf-dock-row,
+  #wolf-branch-dock .wolf-dock-subrow {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding-bottom: 4px;
+    -webkit-overflow-scrolling: touch;
+  }
+  #wolf-branch-dock button {
+    flex: 0 0 auto;
+    white-space: nowrap;
+  }
+}
+</style>
+<!-- WOLF-BRANCH-STYLE:END -->
 </head>
 <body>
 <nav aria-label="Primary Site Navigation" data-wolf-global-nav="1" style="position:sticky;top:0;z-index:900;max-width:1200px;margin:0 auto 12px;padding:10px 14px;background:rgba(11,16,27,0.96);backdrop-filter:blur(8px);border-bottom:1px solid #1e293b;display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;font-size:0.88rem;font-family:system-ui,sans-serif;"><a href="/index.html" style="color:#f8fafc;font-weight:800;text-decoration:none;letter-spacing:0.04em;">W.O.L.F.</a><div style="display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;"><a href="/help.html" style="color:#fff;background:#dc2626;padding:6px 12px;border-radius:999px;font-weight:700;text-decoration:none;">Get Help Now</a><a href="/resources.html" style="color:#e2e8f0;text-decoration:none;font-weight:600;">Benefits</a><a href="/marketplace.html" style="color:#facc15;text-decoration:none;font-weight:600;">Steel Daddies</a><a href="/memorial.html" style="color:#e2e8f0;text-decoration:none;font-weight:600;">Memorial</a><a href="/apps/sky_sentinel/index.html" style="color:#38bdf8;text-decoration:none;font-weight:600;">Sky &amp; Games</a></div></nav>
@@ -487,224 +607,224 @@
 <path d="M 840 800 C 800 680, 770 550, 770 470" fill="none" stroke="#3b2716" stroke-width="3"/>
 <path d="M 840 800 C 890 700, 950 600, 950 530" fill="none" stroke="#3b2716" stroke-width="3"/>
 </g>
-<g class="tree-node badge-standard" id="node-gen1-paternal-gf" data-id="gen1-paternal-gf" data-name="Ralph G. Shaffer" transform="translate(183,995)" style="cursor: pointer;">
+<g class="tree-node badge-standard" id="node-gen1-paternal-gf" data-id="gen1-paternal-gf" data-name="Ralph G. Shaffer" transform="translate(183,995)" style="cursor: pointer;" data-branch="Paternal Root" data-layer="core" data-subbranch="Paternal Root" data-gen="GEN I" data-status="eternal">
             <rect x="0" y="0" width="135" height="50" rx="12" fill="#231a10" stroke="#d49a3b" stroke-width="2.5"  />
             <rect x="3" y="3" width="129" height="44" rx="9" fill="none" stroke="#d49a3b" stroke-width="1" opacity="0.4" />
 <text x="67" y="20" text-anchor="middle" fill="#ffeed1" font-family="Georgia, serif" font-size="10" font-weight="bold">Ralph G. Shaffer</text>
             <text x="67" y="35" text-anchor="middle" fill="#d49a3b" font-family="sans-serif" font-size="8" font-weight="600">Paternal Grandfather</text>
             <text x="67" y="44" text-anchor="middle" fill="#c9b38c" font-family="sans-serif" font-size="7" letter-spacing="1">GEN I</text>
 </g>
-<g class="tree-node badge-standard" id="node-gen1-paternal-gm" data-id="gen1-paternal-gm" data-name="Alberta (Rose) Shaffer" transform="translate(363,1005)" style="cursor: pointer;">
+<g class="tree-node badge-standard" id="node-gen1-paternal-gm" data-id="gen1-paternal-gm" data-name="Alberta (Rose) Shaffer" transform="translate(363,1005)" style="cursor: pointer;" data-branch="Paternal Root" data-layer="core" data-subbranch="Paternal Root" data-gen="GEN I" data-status="eternal">
             <rect x="0" y="0" width="135" height="50" rx="12" fill="#231a10" stroke="#d49a3b" stroke-width="2.5"  />
             <rect x="3" y="3" width="129" height="44" rx="9" fill="none" stroke="#d49a3b" stroke-width="1" opacity="0.4" />
 <text x="67" y="20" text-anchor="middle" fill="#ffeed1" font-family="Georgia, serif" font-size="10" font-weight="bold">Alberta (Rose) Shaffer</text>
             <text x="67" y="35" text-anchor="middle" fill="#d49a3b" font-family="sans-serif" font-size="8" font-weight="600">Wandering Flower</text>
             <text x="67" y="44" text-anchor="middle" fill="#c9b38c" font-family="sans-serif" font-size="7" letter-spacing="1">GEN I</text>
 </g>
-<g class="tree-node badge-standard" id="node-gen1-perham" data-id="gen1-perham" data-name="Minnie Alma Parham" transform="translate(133,1090)" style="cursor: pointer;">
+<g class="tree-node badge-standard" id="node-gen1-perham" data-id="gen1-perham" data-name="Minnie Alma Parham" transform="translate(133,1090)" style="cursor: pointer;" data-branch="Cox-Parham Roots" data-layer="cox" data-subbranch="Cox-Parham Roots" data-gen="GEN I" data-status="eternal">
             <rect x="0" y="0" width="135" height="50" rx="12" fill="#231a10" stroke="#d49a3b" stroke-width="2.5"  />
             <rect x="3" y="3" width="129" height="44" rx="9" fill="none" stroke="#d49a3b" stroke-width="1" opacity="0.4" />
 <text x="67" y="20" text-anchor="middle" fill="#ffeed1" font-family="Georgia, serif" font-size="10" font-weight="bold">Minnie Alma Parham</text>
             <text x="67" y="35" text-anchor="middle" fill="#d49a3b" font-family="sans-serif" font-size="8" font-weight="600">Cox-Parham Roots</text>
             <text x="67" y="44" text-anchor="middle" fill="#c9b38c" font-family="sans-serif" font-size="7" letter-spacing="1">GEN I</text>
 </g>
-<g class="tree-node badge-standard" id="node-gen1-maternal-gf" data-id="gen1-maternal-gf" data-name="Grady Bryant Cox" transform="translate(633,1010)" style="cursor: pointer;">
+<g class="tree-node badge-standard" id="node-gen1-maternal-gf" data-id="gen1-maternal-gf" data-name="Grady Bryant Cox" transform="translate(633,1010)" style="cursor: pointer;" data-branch="Maternal Root" data-layer="core" data-subbranch="Maternal Root" data-gen="GEN I" data-status="eternal">
             <rect x="0" y="0" width="135" height="50" rx="12" fill="#231a10" stroke="#d49a3b" stroke-width="2.5"  />
             <rect x="3" y="3" width="129" height="44" rx="9" fill="none" stroke="#d49a3b" stroke-width="1" opacity="0.4" />
 <text x="67" y="20" text-anchor="middle" fill="#ffeed1" font-family="Georgia, serif" font-size="10" font-weight="bold">Grady Bryant Cox</text>
             <text x="67" y="35" text-anchor="middle" fill="#d49a3b" font-family="sans-serif" font-size="8" font-weight="600">⭐ Maternal Grandfather</text>
             <text x="67" y="44" text-anchor="middle" fill="#8ca08c" font-family="sans-serif" font-size="7" letter-spacing="1">GEN I</text>
 </g>
-<g class="tree-node badge-standard" id="node-gen1-maternal-gm" data-id="gen1-maternal-gm" data-name="Wilma Pearl Cox (née Thrasher)" transform="translate(823,1010)" style="cursor: pointer;">
+<g class="tree-node badge-standard" id="node-gen1-maternal-gm" data-id="gen1-maternal-gm" data-name="Wilma Pearl Cox (née Thrasher)" transform="translate(823,1010)" style="cursor: pointer;" data-branch="Maternal Root" data-layer="core" data-subbranch="Maternal Root" data-gen="GEN I" data-status="eternal">
             <rect x="0" y="0" width="135" height="50" rx="12" fill="#231a10" stroke="#d49a3b" stroke-width="2.5"  />
             <rect x="3" y="3" width="129" height="44" rx="9" fill="none" stroke="#d49a3b" stroke-width="1" opacity="0.4" />
 <text x="67" y="20" text-anchor="middle" fill="#ffeed1" font-family="Georgia, serif" font-size="10" font-weight="bold">Wilma Pearl Cox (née Thrasher)</text>
             <text x="67" y="35" text-anchor="middle" fill="#d49a3b" font-family="sans-serif" font-size="8" font-weight="600">⭐ Maternal Grandmother</text>
             <text x="67" y="44" text-anchor="middle" fill="#8ca08c" font-family="sans-serif" font-size="7" letter-spacing="1">GEN I</text>
 </g>
-<g class="tree-node badge-standard" id="node-gen1-frazee-dd" data-id="gen1-frazee-dd" data-name="Delbert Donald Frazee" transform="translate(1003,1005)" style="cursor: pointer;">
+<g class="tree-node badge-standard" id="node-gen1-frazee-dd" data-id="gen1-frazee-dd" data-name="Delbert Donald Frazee" transform="translate(1003,1005)" style="cursor: pointer;" data-branch="Frazee Root" data-layer="frazee-smith" data-subbranch="Frazee Root" data-gen="GEN I" data-status="eternal">
             <rect x="0" y="0" width="135" height="50" rx="12" fill="#231a10" stroke="#d49a3b" stroke-width="2.5"  />
             <rect x="3" y="3" width="129" height="44" rx="9" fill="none" stroke="#d49a3b" stroke-width="1" opacity="0.4" />
 <text x="67" y="20" text-anchor="middle" fill="#ffeed1" font-family="Georgia, serif" font-size="10" font-weight="bold">Delbert Donald Frazee</text>
             <text x="67" y="35" text-anchor="middle" fill="#d49a3b" font-family="sans-serif" font-size="8" font-weight="600">⭐ Maternal Ancestor</text>
             <text x="67" y="44" text-anchor="middle" fill="#8ca08c" font-family="sans-serif" font-size="7" letter-spacing="1">GEN I</text>
 </g>
-<g class="tree-node badge-standard" id="node-gen1-frazee-en" data-id="gen1-frazee-en" data-name="Edith Nell Smith Frazee" transform="translate(1163,1035)" style="cursor: pointer;">
+<g class="tree-node badge-standard" id="node-gen1-frazee-en" data-id="gen1-frazee-en" data-name="Edith Nell Smith Frazee" transform="translate(1163,1035)" style="cursor: pointer;" data-branch="Frazee Root" data-layer="frazee-smith" data-subbranch="Frazee Root" data-gen="GEN I" data-status="eternal">
             <rect x="0" y="0" width="135" height="50" rx="12" fill="#231a10" stroke="#d49a3b" stroke-width="2.5"  />
             <rect x="3" y="3" width="129" height="44" rx="9" fill="none" stroke="#d49a3b" stroke-width="1" opacity="0.4" />
 <text x="67" y="20" text-anchor="middle" fill="#ffeed1" font-family="Georgia, serif" font-size="10" font-weight="bold">Edith Nell Smith Frazee</text>
             <text x="67" y="35" text-anchor="middle" fill="#d49a3b" font-family="sans-serif" font-size="8" font-weight="600">⭐ Maternal Ancestor</text>
             <text x="67" y="44" text-anchor="middle" fill="#8ca08c" font-family="sans-serif" font-size="7" letter-spacing="1">GEN I</text>
 </g>
-<g class="tree-node badge-standard" id="node-gen1-frazee-donna" data-id="gen1-frazee-donna" data-name="Donna Frazee" transform="translate(1083,1100)" style="cursor: pointer;">
+<g class="tree-node badge-standard" id="node-gen1-frazee-donna" data-id="gen1-frazee-donna" data-name="Donna Frazee" transform="translate(1083,1100)" style="cursor: pointer;" data-branch="Frazee Root" data-layer="frazee-smith" data-subbranch="Frazee Root" data-gen="GEN I" data-status="eternal">
             <rect x="0" y="0" width="135" height="50" rx="12" fill="#231a10" stroke="#d49a3b" stroke-width="2.5"  />
             <rect x="3" y="3" width="129" height="44" rx="9" fill="none" stroke="#d49a3b" stroke-width="1" opacity="0.4" />
 <text x="67" y="20" text-anchor="middle" fill="#ffeed1" font-family="Georgia, serif" font-size="10" font-weight="bold">Donna Frazee</text>
             <text x="67" y="35" text-anchor="middle" fill="#d49a3b" font-family="sans-serif" font-size="8" font-weight="600">⭐ Maternal Ancestor</text>
             <text x="67" y="44" text-anchor="middle" fill="#8ca08c" font-family="sans-serif" font-size="7" letter-spacing="1">GEN I</text>
 </g>
-<g class="tree-node badge-pillar" id="node-gen2-father" data-id="gen2-father" data-name="Richard Lowell Shaffer" transform="translate(473,763)" style="cursor: pointer;">
+<g class="tree-node badge-pillar" id="node-gen2-father" data-id="gen2-father" data-name="Richard Lowell Shaffer" transform="translate(473,763)" style="cursor: pointer;" data-branch="Pillar" data-layer="core" data-subbranch="Pillar" data-gen="GEN II" data-status="eternal">
             <rect x="0" y="0" width="175" height="75" rx="12" fill="#3a2818" stroke="#e5a93c" stroke-width="2.5" filter="url(#badge-glow-eternal)" />
             <rect x="3" y="3" width="169" height="69" rx="9" fill="none" stroke="#e5a93c" stroke-width="1" opacity="0.4" />
 <text x="87" y="24" text-anchor="middle" fill="#ffeed1" font-family="Georgia, serif" font-size="12" font-weight="bold">Richard Lowell Shaffer</text>
             <text x="87" y="42" text-anchor="middle" fill="#e5a93c" font-family="sans-serif" font-size="9" font-weight="600">⭐ Father & Patriarch</text>
             <text x="87" y="56" text-anchor="middle" fill="#a8bda8" font-family="sans-serif" font-size="8" letter-spacing="1">GEN II</text>
 </g>
-<g class="tree-node badge-pillar" id="node-gen2-mother" data-id="gen2-mother" data-name="Melissa Shaffer" transform="translate(753,763)" style="cursor: pointer;">
+<g class="tree-node badge-pillar" id="node-gen2-mother" data-id="gen2-mother" data-name="Melissa Shaffer" transform="translate(753,763)" style="cursor: pointer;" data-branch="Pillar" data-layer="core" data-subbranch="Pillar" data-gen="GEN II" data-status="living">
             <rect x="0" y="0" width="175" height="75" rx="12" fill="#2d3522" stroke="#84b553" stroke-width="2.5" filter="url(#badge-glow-living)" />
             <rect x="3" y="3" width="169" height="69" rx="9" fill="none" stroke="#84b553" stroke-width="1" opacity="0.4" />
 <text x="87" y="24" text-anchor="middle" fill="#ffeed1" font-family="Georgia, serif" font-size="12" font-weight="bold">Melissa Shaffer</text>
             <text x="87" y="42" text-anchor="middle" fill="#84b553" font-family="sans-serif" font-size="9" font-weight="600">🔥 Mother & Heart</text>
             <text x="87" y="56" text-anchor="middle" fill="#a8bda8" font-family="sans-serif" font-size="8" letter-spacing="1">GEN II</text>
 </g>
-<g class="tree-node badge-core" id="node-gen3-self" data-id="gen3-self" data-name="Anandaji Shaffer" transform="translate(375,498)" style="cursor: pointer;">
+<g class="tree-node badge-core" id="node-gen3-self" data-id="gen3-self" data-name="Anandaji Shaffer" transform="translate(375,498)" style="cursor: pointer;" data-branch="Vanguard" data-layer="core" data-subbranch="Vanguard" data-gen="GEN III" data-status="living">
             <rect x="0" y="0" width="150" height="65" rx="12" fill="#232e18" stroke="#96c963" stroke-width="2.5" filter="url(#badge-glow-living)" />
             <rect x="3" y="3" width="144" height="59" rx="9" fill="none" stroke="#96c963" stroke-width="1" opacity="0.4" />
 <text x="75" y="24" text-anchor="middle" fill="#ffeed1" font-family="Georgia, serif" font-size="12" font-weight="bold">Anandaji Shaffer</text>
             <text x="75" y="42" text-anchor="middle" fill="#96c963" font-family="sans-serif" font-size="9" font-weight="600">🔥 Self / Father / Architect</text>
             <text x="75" y="56" text-anchor="middle" fill="#a8bda8" font-family="sans-serif" font-size="8" letter-spacing="1">GEN III</text>
 </g>
-<g class="tree-node badge-core" id="node-gen3-wife" data-id="gen3-wife" data-name="Christi Shaffer" transform="translate(555,438)" style="cursor: pointer;">
+<g class="tree-node badge-core" id="node-gen3-wife" data-id="gen3-wife" data-name="Christi Shaffer" transform="translate(555,438)" style="cursor: pointer;" data-branch="Vanguard" data-layer="core" data-subbranch="Vanguard" data-gen="GEN III" data-status="eternal">
             <rect x="0" y="0" width="150" height="65" rx="12" fill="#3a2614" stroke="#ffcf66" stroke-width="2.5" filter="url(#badge-glow-eternal)" />
             <rect x="3" y="3" width="144" height="59" rx="9" fill="none" stroke="#ffcf66" stroke-width="1" opacity="0.4" />
 <text x="75" y="24" text-anchor="middle" fill="#ffeed1" font-family="Georgia, serif" font-size="12" font-weight="bold">Christi Shaffer</text>
             <text x="75" y="42" text-anchor="middle" fill="#ffcf66" font-family="sans-serif" font-size="9" font-weight="600">⭐ Beloved Wife & Mother</text>
             <text x="75" y="56" text-anchor="middle" fill="#a8bda8" font-family="sans-serif" font-size="8" letter-spacing="1">GEN III</text>
 </g>
-<g class="tree-node badge-standard" id="node-gen3-brother" data-id="gen3-brother" data-name="Ian Shaffer" transform="translate(703,445)" style="cursor: pointer;">
+<g class="tree-node badge-standard" id="node-gen3-brother" data-id="gen3-brother" data-name="Ian Shaffer" transform="translate(703,445)" style="cursor: pointer;" data-branch="Vanguard" data-layer="core" data-subbranch="Vanguard" data-gen="GEN III" data-status="living">
             <rect x="0" y="0" width="135" height="50" rx="12" fill="#1a2415" stroke="#6b9643" stroke-width="2.5"  />
             <rect x="3" y="3" width="129" height="44" rx="9" fill="none" stroke="#6b9643" stroke-width="1" opacity="0.4" />
 <text x="67" y="20" text-anchor="middle" fill="#ffeed1" font-family="Georgia, serif" font-size="10" font-weight="bold">Ian Shaffer</text>
             <text x="67" y="35" text-anchor="middle" fill="#6b9643" font-family="sans-serif" font-size="8" font-weight="600">🔥 Brother</text>
             <text x="67" y="44" text-anchor="middle" fill="#8ca08c" font-family="sans-serif" font-size="7" letter-spacing="1">GEN III</text>
 </g>
-<g class="tree-node badge-standard" id="node-gen3-leila" data-id="gen3-leila" data-name="Leila Revis" transform="translate(883,505)" style="cursor: pointer;">
+<g class="tree-node badge-standard" id="node-gen3-leila" data-id="gen3-leila" data-name="Leila Revis" transform="translate(883,505)" style="cursor: pointer;" data-branch="Vanguard" data-layer="core" data-subbranch="Vanguard" data-gen="GEN III" data-status="living">
             <rect x="0" y="0" width="135" height="50" rx="12" fill="#1a2415" stroke="#6b9643" stroke-width="2.5"  />
             <rect x="3" y="3" width="129" height="44" rx="9" fill="none" stroke="#6b9643" stroke-width="1" opacity="0.4" />
 <text x="67" y="20" text-anchor="middle" fill="#ffeed1" font-family="Georgia, serif" font-size="10" font-weight="bold">Leila Revis</text>
             <text x="67" y="35" text-anchor="middle" fill="#6b9643" font-family="sans-serif" font-size="8" font-weight="600">🔥 Mother of Aila & Ethan</text>
             <text x="67" y="44" text-anchor="middle" fill="#8ca08c" font-family="sans-serif" font-size="7" letter-spacing="1">GEN III</text>
 </g>
-<g class="tree-node badge-standard" id="node-gen3-mandy" data-id="gen3-mandy" data-name="Mandy Hardy" transform="translate(193,445)" style="cursor: pointer;">
+<g class="tree-node badge-standard" id="node-gen3-mandy" data-id="gen3-mandy" data-name="Mandy Hardy" transform="translate(193,445)" style="cursor: pointer;" data-branch="Hardy Branch" data-layer="shaffer" data-subbranch="Hardy Branch" data-gen="GEN III" data-status="living">
             <rect x="0" y="0" width="135" height="50" rx="12" fill="#1a2415" stroke="#6b9643" stroke-width="2.5"  />
             <rect x="3" y="3" width="129" height="44" rx="9" fill="none" stroke="#6b9643" stroke-width="1" opacity="0.4" />
 <text x="67" y="20" text-anchor="middle" fill="#ffeed1" font-family="Georgia, serif" font-size="10" font-weight="bold">Mandy Hardy</text>
             <text x="67" y="35" text-anchor="middle" fill="#6b9643" font-family="sans-serif" font-size="8" font-weight="600">🔥 Extended Family</text>
             <text x="67" y="44" text-anchor="middle" fill="#8ca08c" font-family="sans-serif" font-size="7" letter-spacing="1">GEN III</text>
 </g>
-<g class="tree-node badge-standard" id="node-gen3-dwight" data-id="gen3-dwight" data-name="Dwight Hardy" transform="translate(83,465)" style="cursor: pointer;">
+<g class="tree-node badge-standard" id="node-gen3-dwight" data-id="gen3-dwight" data-name="Dwight Hardy" transform="translate(83,465)" style="cursor: pointer;" data-branch="Hardy Branch" data-layer="shaffer" data-subbranch="Hardy Branch" data-gen="GEN III" data-status="living">
             <rect x="0" y="0" width="135" height="50" rx="12" fill="#1a2415" stroke="#6b9643" stroke-width="2.5"  />
             <rect x="3" y="3" width="129" height="44" rx="9" fill="none" stroke="#6b9643" stroke-width="1" opacity="0.4" />
 <text x="67" y="20" text-anchor="middle" fill="#ffeed1" font-family="Georgia, serif" font-size="10" font-weight="bold">Dwight Hardy</text>
             <text x="67" y="35" text-anchor="middle" fill="#6b9643" font-family="sans-serif" font-size="8" font-weight="600">🔥 Extended Family</text>
             <text x="67" y="44" text-anchor="middle" fill="#8ca08c" font-family="sans-serif" font-size="7" letter-spacing="1">GEN III</text>
 </g>
-<g class="tree-node badge-standard" id="node-gen3-barbara" data-id="gen3-barbara" data-name="Barbara Vasser" transform="translate(53,545)" style="cursor: pointer;">
+<g class="tree-node badge-standard" id="node-gen3-barbara" data-id="gen3-barbara" data-name="Barbara Vasser" transform="translate(53,545)" style="cursor: pointer;" data-branch="Vasser Branch" data-layer="shaffer" data-subbranch="Vasser Branch" data-gen="GEN III" data-status="living">
             <rect x="0" y="0" width="135" height="50" rx="12" fill="#1a2415" stroke="#6b9643" stroke-width="2.5"  />
             <rect x="3" y="3" width="129" height="44" rx="9" fill="none" stroke="#6b9643" stroke-width="1" opacity="0.4" />
 <text x="67" y="20" text-anchor="middle" fill="#ffeed1" font-family="Georgia, serif" font-size="10" font-weight="bold">Barbara Vasser</text>
             <text x="67" y="35" text-anchor="middle" fill="#6b9643" font-family="sans-serif" font-size="8" font-weight="600">🔥 Extended Family</text>
             <text x="67" y="44" text-anchor="middle" fill="#8ca08c" font-family="sans-serif" font-size="7" letter-spacing="1">GEN III</text>
 </g>
-<g class="tree-node badge-standard" id="node-gen3-paige" data-id="gen3-paige" data-name="Paige Vasser" transform="translate(113,615)" style="cursor: pointer;">
+<g class="tree-node badge-standard" id="node-gen3-paige" data-id="gen3-paige" data-name="Paige Vasser" transform="translate(113,615)" style="cursor: pointer;" data-branch="Vasser Branch" data-layer="shaffer" data-subbranch="Vasser Branch" data-gen="GEN III" data-status="living">
             <rect x="0" y="0" width="135" height="50" rx="12" fill="#1a2415" stroke="#6b9643" stroke-width="2.5"  />
             <rect x="3" y="3" width="129" height="44" rx="9" fill="none" stroke="#6b9643" stroke-width="1" opacity="0.4" />
 <text x="67" y="20" text-anchor="middle" fill="#ffeed1" font-family="Georgia, serif" font-size="10" font-weight="bold">Paige Vasser</text>
             <text x="67" y="35" text-anchor="middle" fill="#6b9643" font-family="sans-serif" font-size="8" font-weight="600">🔥 Extended Family</text>
             <text x="67" y="44" text-anchor="middle" fill="#8ca08c" font-family="sans-serif" font-size="7" letter-spacing="1">GEN III</text>
 </g>
-<g class="tree-node badge-standard" id="node-gen3-brianna" data-id="gen3-brianna" data-name="Brianna Vasser" transform="translate(203,595)" style="cursor: pointer;">
+<g class="tree-node badge-standard" id="node-gen3-brianna" data-id="gen3-brianna" data-name="Brianna Vasser" transform="translate(203,595)" style="cursor: pointer;" data-branch="Vasser Branch" data-layer="shaffer" data-subbranch="Vasser Branch" data-gen="GEN III" data-status="living">
             <rect x="0" y="0" width="135" height="50" rx="12" fill="#1a2415" stroke="#6b9643" stroke-width="2.5"  />
             <rect x="3" y="3" width="129" height="44" rx="9" fill="none" stroke="#6b9643" stroke-width="1" opacity="0.4" />
 <text x="67" y="20" text-anchor="middle" fill="#ffeed1" font-family="Georgia, serif" font-size="10" font-weight="bold">Brianna Vasser</text>
             <text x="67" y="35" text-anchor="middle" fill="#6b9643" font-family="sans-serif" font-size="8" font-weight="600">🔥 Extended Family</text>
             <text x="67" y="44" text-anchor="middle" fill="#8ca08c" font-family="sans-serif" font-size="7" letter-spacing="1">GEN III</text>
 </g>
-<g class="tree-node badge-standard" id="node-gen3-jordan" data-id="gen3-jordan" data-name="Jordan" transform="translate(263,525)" style="cursor: pointer;">
+<g class="tree-node badge-standard" id="node-gen3-jordan" data-id="gen3-jordan" data-name="Jordan" transform="translate(263,525)" style="cursor: pointer;" data-branch="Extended" data-layer="shaffer" data-subbranch="Extended" data-gen="GEN III" data-status="living">
             <rect x="0" y="0" width="135" height="50" rx="12" fill="#1a2415" stroke="#6b9643" stroke-width="2.5"  />
             <rect x="3" y="3" width="129" height="44" rx="9" fill="none" stroke="#6b9643" stroke-width="1" opacity="0.4" />
 <text x="67" y="20" text-anchor="middle" fill="#ffeed1" font-family="Georgia, serif" font-size="10" font-weight="bold">Jordan</text>
             <text x="67" y="35" text-anchor="middle" fill="#6b9643" font-family="sans-serif" font-size="8" font-weight="600">🔥 Extended Family</text>
             <text x="67" y="44" text-anchor="middle" fill="#8ca08c" font-family="sans-serif" font-size="7" letter-spacing="1">GEN III</text>
 </g>
-<g class="tree-node badge-standard" id="node-gen3-frazee-deb" data-id="gen3-frazee-deb" data-name="Deborah Lanell Frazee Trapp (Doll)" transform="translate(1183,525)" style="cursor: pointer;">
+<g class="tree-node badge-standard" id="node-gen3-frazee-deb" data-id="gen3-frazee-deb" data-name="Deborah Lanell Frazee Trapp (Doll)" transform="translate(1183,525)" style="cursor: pointer;" data-branch="Frazee-Doll" data-layer="doll" data-subbranch="Frazee-Doll" data-gen="GEN III" data-status="eternal">
             <rect x="0" y="0" width="135" height="50" rx="12" fill="#231a10" stroke="#d49a3b" stroke-width="2.5"  />
             <rect x="3" y="3" width="129" height="44" rx="9" fill="none" stroke="#d49a3b" stroke-width="1" opacity="0.4" />
 <text x="67" y="20" text-anchor="middle" fill="#ffeed1" font-family="Georgia, serif" font-size="10" font-weight="bold">Deborah Lanell Frazee Trapp (Doll)</text>
             <text x="67" y="35" text-anchor="middle" fill="#d49a3b" font-family="sans-serif" font-size="8" font-weight="600">⭐ Extended Ancestor</text>
             <text x="67" y="44" text-anchor="middle" fill="#8ca08c" font-family="sans-serif" font-size="7" letter-spacing="1">GEN III</text>
 </g>
-<g class="tree-node badge-standard" id="node-gen3-frazee-don" data-id="gen3-frazee-don" data-name="Donald Frazee" transform="translate(1013,445)" style="cursor: pointer;">
+<g class="tree-node badge-standard" id="node-gen3-frazee-don" data-id="gen3-frazee-don" data-name="Donald Frazee" transform="translate(1013,445)" style="cursor: pointer;" data-branch="Frazee Branch" data-layer="frazee-smith" data-subbranch="Frazee Branch" data-gen="GEN III" data-status="living">
             <rect x="0" y="0" width="135" height="50" rx="12" fill="#1a2415" stroke="#6b9643" stroke-width="2.5"  />
             <rect x="3" y="3" width="129" height="44" rx="9" fill="none" stroke="#6b9643" stroke-width="1" opacity="0.4" />
 <text x="67" y="20" text-anchor="middle" fill="#ffeed1" font-family="Georgia, serif" font-size="10" font-weight="bold">Donald Frazee</text>
             <text x="67" y="35" text-anchor="middle" fill="#6b9643" font-family="sans-serif" font-size="8" font-weight="600">🔥 Extended Family</text>
             <text x="67" y="44" text-anchor="middle" fill="#8ca08c" font-family="sans-serif" font-size="7" letter-spacing="1">GEN III</text>
 </g>
-<g class="tree-node badge-standard" id="node-gen3-frazee-angela" data-id="gen3-frazee-angela" data-name="Angela Frazee" transform="translate(1113,455)" style="cursor: pointer;">
+<g class="tree-node badge-standard" id="node-gen3-frazee-angela" data-id="gen3-frazee-angela" data-name="Angela Frazee" transform="translate(1113,455)" style="cursor: pointer;" data-branch="Frazee Branch" data-layer="frazee-smith" data-subbranch="Frazee Branch" data-gen="GEN III" data-status="living">
             <rect x="0" y="0" width="135" height="50" rx="12" fill="#1a2415" stroke="#6b9643" stroke-width="2.5"  />
             <rect x="3" y="3" width="129" height="44" rx="9" fill="none" stroke="#6b9643" stroke-width="1" opacity="0.4" />
 <text x="67" y="20" text-anchor="middle" fill="#ffeed1" font-family="Georgia, serif" font-size="10" font-weight="bold">Angela Frazee</text>
             <text x="67" y="35" text-anchor="middle" fill="#6b9643" font-family="sans-serif" font-size="8" font-weight="600">🔥 Extended Family</text>
             <text x="67" y="44" text-anchor="middle" fill="#8ca08c" font-family="sans-serif" font-size="7" letter-spacing="1">GEN III</text>
 </g>
-<g class="tree-node badge-standard" id="node-gen3-folsom-dawn" data-id="gen3-folsom-dawn" data-name="Dawn Folsom" transform="translate(1153,595)" style="cursor: pointer;">
+<g class="tree-node badge-standard" id="node-gen3-folsom-dawn" data-id="gen3-folsom-dawn" data-name="Dawn Folsom" transform="translate(1153,595)" style="cursor: pointer;" data-branch="Extended" data-layer="shaffer" data-subbranch="Extended" data-gen="GEN III" data-status="living">
             <rect x="0" y="0" width="135" height="50" rx="12" fill="#1a2415" stroke="#6b9643" stroke-width="2.5"  />
             <rect x="3" y="3" width="129" height="44" rx="9" fill="none" stroke="#6b9643" stroke-width="1" opacity="0.4" />
 <text x="67" y="20" text-anchor="middle" fill="#ffeed1" font-family="Georgia, serif" font-size="10" font-weight="bold">Dawn Folsom</text>
             <text x="67" y="35" text-anchor="middle" fill="#6b9643" font-family="sans-serif" font-size="8" font-weight="600">🔥 Extended Family</text>
             <text x="67" y="44" text-anchor="middle" fill="#8ca08c" font-family="sans-serif" font-size="7" letter-spacing="1">GEN III</text>
 </g>
-<g class="tree-node badge-standard" id="node-gen3-frazee-delanne" data-id="gen3-frazee-delanne" data-name="Delanne Frazee" transform="translate(1043,575)" style="cursor: pointer;">
+<g class="tree-node badge-standard" id="node-gen3-frazee-delanne" data-id="gen3-frazee-delanne" data-name="Delanne Frazee" transform="translate(1043,575)" style="cursor: pointer;" data-branch="Frazee Branch" data-layer="frazee-smith" data-subbranch="Frazee Branch" data-gen="GEN III" data-status="living">
             <rect x="0" y="0" width="135" height="50" rx="12" fill="#1a2415" stroke="#6b9643" stroke-width="2.5"  />
             <rect x="3" y="3" width="129" height="44" rx="9" fill="none" stroke="#6b9643" stroke-width="1" opacity="0.4" />
 <text x="67" y="20" text-anchor="middle" fill="#ffeed1" font-family="Georgia, serif" font-size="10" font-weight="bold">Delanne Frazee</text>
             <text x="67" y="35" text-anchor="middle" fill="#6b9643" font-family="sans-serif" font-size="8" font-weight="600">🔥 Extended Family</text>
             <text x="67" y="44" text-anchor="middle" fill="#8ca08c" font-family="sans-serif" font-size="7" letter-spacing="1">GEN III</text>
 </g>
-<g class="tree-node badge-core" id="node-gen4-hoshkay" data-id="gen4-hoshkay" data-name="Hoshkay Lowell Shaffer" transform="translate(345,178)" style="cursor: pointer;">
+<g class="tree-node badge-core" id="node-gen4-hoshkay" data-id="gen4-hoshkay" data-name="Hoshkay Lowell Shaffer" transform="translate(345,178)" style="cursor: pointer;" data-branch="The Sons" data-layer="core" data-subbranch="The Sons" data-gen="GEN IV" data-status="eternal">
             <rect x="0" y="0" width="150" height="65" rx="12" fill="#3a2614" stroke="#ffcf66" stroke-width="2.5" filter="url(#badge-glow-eternal)" />
             <rect x="3" y="3" width="144" height="59" rx="9" fill="none" stroke="#ffcf66" stroke-width="1" opacity="0.4" />
 <text x="75" y="24" text-anchor="middle" fill="#ffeed1" font-family="Georgia, serif" font-size="12" font-weight="bold">Hoshkay Lowell Shaffer</text>
             <text x="75" y="42" text-anchor="middle" fill="#ffcf66" font-family="sans-serif" font-size="9" font-weight="600">⭐ Firstborn Son • #weare6</text>
             <text x="75" y="56" text-anchor="middle" fill="#a8bda8" font-family="sans-serif" font-size="8" letter-spacing="1">GEN IV</text>
 </g>
-<g class="tree-node badge-standard" id="node-gen4-huemito" data-id="gen4-huemito" data-name="Huemito" transform="translate(473,135)" style="cursor: pointer;">
+<g class="tree-node badge-standard" id="node-gen4-huemito" data-id="gen4-huemito" data-name="Huemito" transform="translate(473,135)" style="cursor: pointer;" data-branch="The Sons" data-layer="core" data-subbranch="The Sons" data-gen="GEN IV" data-status="living">
             <rect x="0" y="0" width="135" height="50" rx="12" fill="#1a2415" stroke="#6b9643" stroke-width="2.5"  />
             <rect x="3" y="3" width="129" height="44" rx="9" fill="none" stroke="#6b9643" stroke-width="1" opacity="0.4" />
 <text x="67" y="20" text-anchor="middle" fill="#ffeed1" font-family="Georgia, serif" font-size="10" font-weight="bold">Huemito</text>
             <text x="67" y="35" text-anchor="middle" fill="#6b9643" font-family="sans-serif" font-size="8" font-weight="600">🔥 Son</text>
             <text x="67" y="44" text-anchor="middle" fill="#8ca08c" font-family="sans-serif" font-size="7" letter-spacing="1">GEN IV</text>
 </g>
-<g class="tree-node badge-standard" id="node-gen4-kaedyn" data-id="gen4-kaedyn" data-name="Kaedyn" transform="translate(543,85)" style="cursor: pointer;">
+<g class="tree-node badge-standard" id="node-gen4-kaedyn" data-id="gen4-kaedyn" data-name="Kaedyn" transform="translate(543,85)" style="cursor: pointer;" data-branch="The Sons" data-layer="core" data-subbranch="The Sons" data-gen="GEN IV" data-status="living">
             <rect x="0" y="0" width="135" height="50" rx="12" fill="#1a2415" stroke="#6b9643" stroke-width="2.5"  />
             <rect x="3" y="3" width="129" height="44" rx="9" fill="none" stroke="#6b9643" stroke-width="1" opacity="0.4" />
 <text x="67" y="20" text-anchor="middle" fill="#ffeed1" font-family="Georgia, serif" font-size="10" font-weight="bold">Kaedyn</text>
             <text x="67" y="35" text-anchor="middle" fill="#6b9643" font-family="sans-serif" font-size="8" font-weight="600">🔥 Son</text>
             <text x="67" y="44" text-anchor="middle" fill="#8ca08c" font-family="sans-serif" font-size="7" letter-spacing="1">GEN IV</text>
 </g>
-<g class="tree-node badge-standard" id="node-gen4-kyler" data-id="gen4-kyler" data-name="Kyler" transform="translate(723,85)" style="cursor: pointer;">
+<g class="tree-node badge-standard" id="node-gen4-kyler" data-id="gen4-kyler" data-name="Kyler" transform="translate(723,85)" style="cursor: pointer;" data-branch="The Sons" data-layer="core" data-subbranch="The Sons" data-gen="GEN IV" data-status="living">
             <rect x="0" y="0" width="135" height="50" rx="12" fill="#1a2415" stroke="#6b9643" stroke-width="2.5"  />
             <rect x="3" y="3" width="129" height="44" rx="9" fill="none" stroke="#6b9643" stroke-width="1" opacity="0.4" />
 <text x="67" y="20" text-anchor="middle" fill="#ffeed1" font-family="Georgia, serif" font-size="10" font-weight="bold">Kyler</text>
             <text x="67" y="35" text-anchor="middle" fill="#6b9643" font-family="sans-serif" font-size="8" font-weight="600">🔥 Son</text>
             <text x="67" y="44" text-anchor="middle" fill="#8ca08c" font-family="sans-serif" font-size="7" letter-spacing="1">GEN IV</text>
 </g>
-<g class="tree-node badge-standard" id="node-gen4-hendrix" data-id="gen4-hendrix" data-name="Hendrix" transform="translate(793,135)" style="cursor: pointer;">
+<g class="tree-node badge-standard" id="node-gen4-hendrix" data-id="gen4-hendrix" data-name="Hendrix" transform="translate(793,135)" style="cursor: pointer;" data-branch="The Sons" data-layer="core" data-subbranch="The Sons" data-gen="GEN IV" data-status="living">
             <rect x="0" y="0" width="135" height="50" rx="12" fill="#1a2415" stroke="#6b9643" stroke-width="2.5"  />
             <rect x="3" y="3" width="129" height="44" rx="9" fill="none" stroke="#6b9643" stroke-width="1" opacity="0.4" />
 <text x="67" y="20" text-anchor="middle" fill="#ffeed1" font-family="Georgia, serif" font-size="10" font-weight="bold">Hendrix</text>
             <text x="67" y="35" text-anchor="middle" fill="#6b9643" font-family="sans-serif" font-size="8" font-weight="600">🔥 Son</text>
             <text x="67" y="44" text-anchor="middle" fill="#8ca08c" font-family="sans-serif" font-size="7" letter-spacing="1">GEN IV</text>
 </g>
-<g class="tree-node badge-standard" id="node-gen4-aila" data-id="gen4-aila" data-name="Aila Shaffer-Cox" transform="translate(913,185)" style="cursor: pointer;">
+<g class="tree-node badge-standard" id="node-gen4-aila" data-id="gen4-aila" data-name="Aila Shaffer-Cox" transform="translate(913,185)" style="cursor: pointer;" data-branch="Next Gen" data-layer="core" data-subbranch="Next Gen" data-gen="GEN IV" data-status="living">
             <rect x="0" y="0" width="135" height="50" rx="12" fill="#1a2415" stroke="#6b9643" stroke-width="2.5"  />
             <rect x="3" y="3" width="129" height="44" rx="9" fill="none" stroke="#6b9643" stroke-width="1" opacity="0.4" />
 <text x="67" y="20" text-anchor="middle" fill="#ffeed1" font-family="Georgia, serif" font-size="10" font-weight="bold">Aila Shaffer-Cox</text>
             <text x="67" y="35" text-anchor="middle" fill="#6b9643" font-family="sans-serif" font-size="8" font-weight="600">🔥 Niece</text>
             <text x="67" y="44" text-anchor="middle" fill="#8ca08c" font-family="sans-serif" font-size="7" letter-spacing="1">GEN IV</text>
 </g>
-<g class="tree-node badge-standard" id="node-gen4-ethan" data-id="gen4-ethan" data-name="Ethan Shaffer-Cox" transform="translate(1023,225)" style="cursor: pointer;">
+<g class="tree-node badge-standard" id="node-gen4-ethan" data-id="gen4-ethan" data-name="Ethan Shaffer-Cox" transform="translate(1023,225)" style="cursor: pointer;" data-branch="Next Gen" data-layer="core" data-subbranch="Next Gen" data-gen="GEN IV" data-status="living">
             <rect x="0" y="0" width="135" height="50" rx="12" fill="#1a2415" stroke="#6b9643" stroke-width="2.5"  />
             <rect x="3" y="3" width="129" height="44" rx="9" fill="none" stroke="#6b9643" stroke-width="1" opacity="0.4" />
 <text x="67" y="20" text-anchor="middle" fill="#ffeed1" font-family="Georgia, serif" font-size="10" font-weight="bold">Ethan Shaffer-Cox</text>
@@ -716,114 +836,114 @@
             <text x="67" y="35" text-anchor="middle" fill="#6b9643" font-family="sans-serif" font-size="8" font-weight="600">🔥 Extended Family</text>
             <text x="67" y="44" text-anchor="middle" fill="#8ca08c" font-family="sans-serif" font-size="7" letter-spacing="1">GEN IV</text>
 </g>
-<g class="tree-node badge-standard" id="node-gen3-karen-morris" data-id="gen3-karen-morris" data-name="Karen Morris" transform="translate(870,438)" style="cursor: pointer;">
+<g class="tree-node badge-standard" id="node-gen3-karen-morris" data-id="gen3-karen-morris" data-name="Karen Morris" transform="translate(870,438)" style="cursor: pointer;" data-branch="Morris Branch" data-layer="shaffer" data-subbranch="Morris Branch" data-gen="GEN III" data-status="living">
       <rect x="0" y="0" width="135" height="50" rx="12" fill="#1a2415" stroke="#6b9643" stroke-width="2.5" />
       <rect x="3" y="3" width="129" height="44" rx="9" fill="none" stroke="#6b9643" stroke-width="1" opacity="0.4" />
       <text x="67" y="20" text-anchor="middle" fill="#ffeed1" font-family="Georgia, serif" font-size="10" font-weight="bold">Karen Morris</text>
       <text x="67" y="35" text-anchor="middle" fill="#6b9643" font-family="sans-serif" font-size="8" font-weight="600">Mother</text>
       <text x="67" y="44" text-anchor="middle" fill="#8ca08c" font-family="sans-serif" font-size="7" letter-spacing="1">GEN III</text>
 </g>
-<g class="tree-node badge-standard" id="node-gen4-tapring-morris" data-id="gen4-tapring-morris" data-name="Tapring Morris" transform="translate(1073,135)" style="cursor: pointer;">
+<g class="tree-node badge-standard" id="node-gen4-tapring-morris" data-id="gen4-tapring-morris" data-name="Tapring Morris" transform="translate(1073,135)" style="cursor: pointer;" data-branch="Morris Branch" data-layer="shaffer" data-subbranch="Morris Branch" data-gen="GEN IV" data-status="living">
       <rect x="0" y="0" width="135" height="50" rx="12" fill="#1a2415" stroke="#6b9643" stroke-width="2.5" />
       <rect x="3" y="3" width="129" height="44" rx="9" fill="none" stroke="#6b9643" stroke-width="1" opacity="0.4" />
       <text x="67" y="20" text-anchor="middle" fill="#ffeed1" font-family="Georgia, serif" font-size="10" font-weight="bold">Tapring Morris</text>
       <text x="67" y="35" text-anchor="middle" fill="#6b9643" font-family="sans-serif" font-size="8" font-weight="600">Extended Family</text>
       <text x="67" y="44" text-anchor="middle" fill="#8ca08c" font-family="sans-serif" font-size="7" letter-spacing="1">GEN IV</text>
 </g>
-<g class="tree-node badge-standard" id="node-gen4-kira-morris" data-id="gen4-kira-morris" data-name="Kira Morris" transform="translate(1220,135)" style="cursor: pointer;">
+<g class="tree-node badge-standard" id="node-gen4-kira-morris" data-id="gen4-kira-morris" data-name="Kira Morris" transform="translate(1220,135)" style="cursor: pointer;" data-branch="Morris Branch" data-layer="shaffer" data-subbranch="Morris Branch" data-gen="GEN IV" data-status="living">
       <rect x="0" y="0" width="135" height="50" rx="12" fill="#1a2415" stroke="#6b9643" stroke-width="2.5" />
       <rect x="3" y="3" width="129" height="44" rx="9" fill="none" stroke="#6b9643" stroke-width="1" opacity="0.4" />
       <text x="67" y="20" text-anchor="middle" fill="#ffeed1" font-family="Georgia, serif" font-size="10" font-weight="bold">Kira Morris</text>
       <text x="67" y="35" text-anchor="middle" fill="#6b9643" font-family="sans-serif" font-size="8" font-weight="600">Extended Family</text>
       <text x="67" y="44" text-anchor="middle" fill="#8ca08c" font-family="sans-serif" font-size="7" letter-spacing="1">GEN IV</text>
 </g>
-<g class="tree-node badge-standard" id="node-gen4-angelique" data-id="gen4-angelique" data-name="Angelique Doll" transform="translate(93,225)" style="cursor: pointer;">
+<g class="tree-node badge-standard" id="node-gen4-angelique" data-id="gen4-angelique" data-name="Angelique Doll" transform="translate(93,225)" style="cursor: pointer;" data-branch="Doll Branch" data-layer="doll" data-subbranch="Doll Branch" data-gen="GEN IV" data-status="eternal">
             <rect x="0" y="0" width="135" height="50" rx="12" fill="#241d10" stroke="#d4a64a" stroke-width="2.5"  />
             <rect x="3" y="3" width="129" height="44" rx="9" fill="none" stroke="#d4a64a" stroke-width="1" opacity="0.4" />
 <text x="67" y="20" text-anchor="middle" fill="#ffeed1" font-family="Georgia, serif" font-size="10" font-weight="bold">Angelique Doll</text>
             <text x="67" y="35" text-anchor="middle" fill="#e6c373" font-family="sans-serif" font-size="8" font-weight="600">Eternal Flame</text>
             <text x="67" y="44" text-anchor="middle" fill="#c9b38c" font-family="sans-serif" font-size="7" letter-spacing="1">GEN IV</text>
 </g>
-<g class="tree-node badge-standard" id="node-gen4-dj" data-id="gen4-dj" data-name="D.J. Doll" transform="translate(43,285)" style="cursor: pointer;">
+<g class="tree-node badge-standard" id="node-gen4-dj" data-id="gen4-dj" data-name="D.J. Doll" transform="translate(43,285)" style="cursor: pointer;" data-branch="Doll Branch" data-layer="doll" data-subbranch="Doll Branch" data-gen="GEN IV" data-status="living">
             <rect x="0" y="0" width="135" height="50" rx="12" fill="#1a2415" stroke="#6b9643" stroke-width="2.5"  />
             <rect x="3" y="3" width="129" height="44" rx="9" fill="none" stroke="#6b9643" stroke-width="1" opacity="0.4" />
 <text x="67" y="20" text-anchor="middle" fill="#ffeed1" font-family="Georgia, serif" font-size="10" font-weight="bold">D.J. Doll</text>
             <text x="67" y="35" text-anchor="middle" fill="#6b9643" font-family="sans-serif" font-size="8" font-weight="600">🔥 Extended Family</text>
             <text x="67" y="44" text-anchor="middle" fill="#8ca08c" font-family="sans-serif" font-size="7" letter-spacing="1">GEN IV</text>
 </g>
-<g class="tree-node badge-standard" id="node-gen4-tj" data-id="gen4-tj" data-name="T.J. Doll" transform="translate(153,305)" style="cursor: pointer;">
+<g class="tree-node badge-standard" id="node-gen4-tj" data-id="gen4-tj" data-name="T.J. Doll" transform="translate(153,305)" style="cursor: pointer;" data-branch="Doll Branch" data-layer="doll" data-subbranch="Doll Branch" data-gen="GEN IV" data-status="living">
             <rect x="0" y="0" width="135" height="50" rx="12" fill="#1a2415" stroke="#6b9643" stroke-width="2.5"  />
             <rect x="3" y="3" width="129" height="44" rx="9" fill="none" stroke="#6b9643" stroke-width="1" opacity="0.4" />
 <text x="67" y="20" text-anchor="middle" fill="#ffeed1" font-family="Georgia, serif" font-size="10" font-weight="bold">T.J. Doll</text>
             <text x="67" y="35" text-anchor="middle" fill="#6b9643" font-family="sans-serif" font-size="8" font-weight="600">🔥 Extended Family</text>
             <text x="67" y="44" text-anchor="middle" fill="#8ca08c" font-family="sans-serif" font-size="7" letter-spacing="1">GEN IV</text>
 </g>
-<g class="tree-node badge-standard" id="node-gen4-william" data-id="gen4-william" data-name="William Doll" transform="translate(213,255)" style="cursor: pointer;">
+<g class="tree-node badge-standard" id="node-gen4-william" data-id="gen4-william" data-name="William Doll" transform="translate(213,255)" style="cursor: pointer;" data-branch="Doll Branch" data-layer="doll" data-subbranch="Doll Branch" data-gen="GEN IV" data-status="living">
             <rect x="0" y="0" width="135" height="50" rx="12" fill="#1a2415" stroke="#6b9643" stroke-width="2.5"  />
             <rect x="3" y="3" width="129" height="44" rx="9" fill="none" stroke="#6b9643" stroke-width="1" opacity="0.4" />
 <text x="67" y="20" text-anchor="middle" fill="#ffeed1" font-family="Georgia, serif" font-size="10" font-weight="bold">William Doll</text>
             <text x="67" y="35" text-anchor="middle" fill="#6b9643" font-family="sans-serif" font-size="8" font-weight="600">🔥 Extended Family</text>
             <text x="67" y="44" text-anchor="middle" fill="#8ca08c" font-family="sans-serif" font-size="7" letter-spacing="1">GEN IV</text>
 </g>
-<g class="tree-node badge-standard" id="node-gen4-jessica" data-id="gen4-jessica" data-name="Jessica Doll" transform="translate(273,315)" style="cursor: pointer;">
+<g class="tree-node badge-standard" id="node-gen4-jessica" data-id="gen4-jessica" data-name="Jessica Doll" transform="translate(273,315)" style="cursor: pointer;" data-branch="Doll Branch" data-layer="doll" data-subbranch="Doll Branch" data-gen="GEN IV" data-status="living">
             <rect x="0" y="0" width="135" height="50" rx="12" fill="#1a2415" stroke="#6b9643" stroke-width="2.5"  />
             <rect x="3" y="3" width="129" height="44" rx="9" fill="none" stroke="#6b9643" stroke-width="1" opacity="0.4" />
 <text x="67" y="20" text-anchor="middle" fill="#ffeed1" font-family="Georgia, serif" font-size="10" font-weight="bold">Jessica Doll</text>
             <text x="67" y="35" text-anchor="middle" fill="#6b9643" font-family="sans-serif" font-size="8" font-weight="600">🔥 Extended Family</text>
             <text x="67" y="44" text-anchor="middle" fill="#8ca08c" font-family="sans-serif" font-size="7" letter-spacing="1">GEN IV</text>
 </g>
-<g class="tree-node badge-standard" id="node-gen4-destiny-doll" data-id="gen4-destiny-doll" data-name="Destiny Danielle Doll" transform="translate(153,185)" style="cursor: pointer;">
+<g class="tree-node badge-standard" id="node-gen4-destiny-doll" data-id="gen4-destiny-doll" data-name="Destiny Danielle Doll" transform="translate(153,185)" style="cursor: pointer;" data-branch="Doll Branch" data-layer="doll" data-subbranch="Doll Branch" data-gen="GEN IV" data-status="eternal">
             <rect x="0" y="0" width="135" height="50" rx="12" fill="#241d10" stroke="#d4a64a" stroke-width="2.5"  />
             <rect x="3" y="3" width="129" height="44" rx="9" fill="none" stroke="#d4a64a" stroke-width="1" opacity="0.4" />
 <text x="67" y="20" text-anchor="middle" fill="#ffeed1" font-family="Georgia, serif" font-size="10" font-weight="bold">Destiny Danielle Doll</text>
             <text x="67" y="35" text-anchor="middle" fill="#e6c373" font-family="sans-serif" font-size="8" font-weight="600">Eternal Flame</text>
             <text x="67" y="44" text-anchor="middle" fill="#c9b38c" font-family="sans-serif" font-size="7" letter-spacing="1">GEN IV</text>
 </g>
-<g class="tree-node badge-standard" id="node-gen4-mack" data-id="gen4-mack" data-name="Mack Garland" transform="translate(863,295)" style="cursor: pointer;">
+<g class="tree-node badge-standard" id="node-gen4-mack" data-id="gen4-mack" data-name="Mack Garland" transform="translate(863,295)" style="cursor: pointer;" data-branch="Garland Branch" data-layer="shaffer" data-subbranch="Garland Branch" data-gen="GEN IV" data-status="living">
             <rect x="0" y="0" width="135" height="50" rx="12" fill="#1a2415" stroke="#6b9643" stroke-width="2.5"  />
             <rect x="3" y="3" width="129" height="44" rx="9" fill="none" stroke="#6b9643" stroke-width="1" opacity="0.4" />
 <text x="67" y="20" text-anchor="middle" fill="#ffeed1" font-family="Georgia, serif" font-size="10" font-weight="bold">Mack Garland</text>
             <text x="67" y="35" text-anchor="middle" fill="#6b9643" font-family="sans-serif" font-size="8" font-weight="600">🔥 Extended Family</text>
             <text x="67" y="44" text-anchor="middle" fill="#8ca08c" font-family="sans-serif" font-size="7" letter-spacing="1">GEN IV</text>
 </g>
-<g class="tree-node badge-standard" id="node-gen4-kathy" data-id="gen4-kathy" data-name="Kathy Garland" transform="translate(963,315)" style="cursor: pointer;">
+<g class="tree-node badge-standard" id="node-gen4-kathy" data-id="gen4-kathy" data-name="Kathy Garland" transform="translate(963,315)" style="cursor: pointer;" data-branch="Garland Branch" data-layer="shaffer" data-subbranch="Garland Branch" data-gen="GEN IV" data-status="living">
             <rect x="0" y="0" width="135" height="50" rx="12" fill="#1a2415" stroke="#6b9643" stroke-width="2.5"  />
             <rect x="3" y="3" width="129" height="44" rx="9" fill="none" stroke="#6b9643" stroke-width="1" opacity="0.4" />
 <text x="67" y="20" text-anchor="middle" fill="#ffeed1" font-family="Georgia, serif" font-size="10" font-weight="bold">Kathy Garland</text>
             <text x="67" y="35" text-anchor="middle" fill="#6b9643" font-family="sans-serif" font-size="8" font-weight="600">🔥 Extended Family</text>
             <text x="67" y="44" text-anchor="middle" fill="#8ca08c" font-family="sans-serif" font-size="7" letter-spacing="1">GEN IV</text>
 </g>
-<g class="tree-node badge-tribute" id="node-trib-lame-duck" data-id="trib-lame-duck" data-name="Lame Duck" transform="translate(413,1140)" style="cursor: pointer;">
+<g class="tree-node badge-tribute" id="node-trib-lame-duck" data-id="trib-lame-duck" data-name="Lame Duck" transform="translate(413,1140)" style="cursor: pointer;" data-branch="Guardian" data-layer="federation-lore" data-subbranch="Guardian" data-gen="Tribute" data-status="tribute">
             <rect x="0" y="0" width="75" height="30" rx="12" fill="#161b17" stroke="#526d56" stroke-width="2.5"  />
             <rect x="3" y="3" width="69" height="24" rx="9" fill="none" stroke="#526d56" stroke-width="1" opacity="0.4" />
 <text x="37" y="20" text-anchor="middle" fill="#d0dfd4" font-family="sans-serif" font-size="10" font-weight="bold">Lame Duck</text>
 </g>
-<g class="tree-node badge-tribute" id="node-trib-ld" data-id="trib-ld" data-name="LD" transform="translate(488,1160)" style="cursor: pointer;">
+<g class="tree-node badge-tribute" id="node-trib-ld" data-id="trib-ld" data-name="LD" transform="translate(488,1160)" style="cursor: pointer;" data-branch="Guardian" data-layer="federation-lore" data-subbranch="Guardian" data-gen="Tribute" data-status="tribute">
             <rect x="0" y="0" width="75" height="30" rx="12" fill="#161b17" stroke="#526d56" stroke-width="2.5"  />
             <rect x="3" y="3" width="69" height="24" rx="9" fill="none" stroke="#526d56" stroke-width="1" opacity="0.4" />
 <text x="37" y="20" text-anchor="middle" fill="#d0dfd4" font-family="sans-serif" font-size="10" font-weight="bold">LD</text>
 </g>
-<g class="tree-node badge-tribute" id="node-trib-littled" data-id="trib-littled" data-name="little d" transform="translate(563,1165)" style="cursor: pointer;">
+<g class="tree-node badge-tribute" id="node-trib-littled" data-id="trib-littled" data-name="little d" transform="translate(563,1165)" style="cursor: pointer;" data-branch="Guardian" data-layer="federation-lore" data-subbranch="Guardian" data-gen="Tribute" data-status="tribute">
             <rect x="0" y="0" width="75" height="30" rx="12" fill="#161b17" stroke="#526d56" stroke-width="2.5"  />
             <rect x="3" y="3" width="69" height="24" rx="9" fill="none" stroke="#526d56" stroke-width="1" opacity="0.4" />
 <text x="37" y="20" text-anchor="middle" fill="#d0dfd4" font-family="sans-serif" font-size="10" font-weight="bold">little d</text>
 </g>
-<g class="tree-node badge-tribute" id="node-trib-og" data-id="trib-og" data-name="OG" transform="translate(638,1170)" style="cursor: pointer;">
+<g class="tree-node badge-tribute" id="node-trib-og" data-id="trib-og" data-name="OG" transform="translate(638,1170)" style="cursor: pointer;" data-branch="Guardian" data-layer="federation-lore" data-subbranch="Guardian" data-gen="Tribute" data-status="tribute">
             <rect x="0" y="0" width="75" height="30" rx="12" fill="#161b17" stroke="#526d56" stroke-width="2.5"  />
             <rect x="3" y="3" width="69" height="24" rx="9" fill="none" stroke="#526d56" stroke-width="1" opacity="0.4" />
 <text x="37" y="20" text-anchor="middle" fill="#d0dfd4" font-family="sans-serif" font-size="10" font-weight="bold">OG</text>
 </g>
-<g class="tree-node badge-tribute" id="node-trib-enigma" data-id="trib-enigma" data-name="Enigma" transform="translate(703,1170)" style="cursor: pointer;">
+<g class="tree-node badge-tribute" id="node-trib-enigma" data-id="trib-enigma" data-name="Enigma" transform="translate(703,1170)" style="cursor: pointer;" data-branch="Guardian" data-layer="federation-lore" data-subbranch="Guardian" data-gen="Tribute" data-status="tribute">
             <rect x="0" y="0" width="75" height="30" rx="12" fill="#161b17" stroke="#526d56" stroke-width="2.5"  />
             <rect x="3" y="3" width="69" height="24" rx="9" fill="none" stroke="#526d56" stroke-width="1" opacity="0.4" />
 <text x="37" y="20" text-anchor="middle" fill="#d0dfd4" font-family="sans-serif" font-size="10" font-weight="bold">Enigma</text>
 </g>
-<g class="tree-node badge-tribute" id="node-trib-mirror" data-id="trib-mirror" data-name="Mirror" transform="translate(773,1160)" style="cursor: pointer;">
+<g class="tree-node badge-tribute" id="node-trib-mirror" data-id="trib-mirror" data-name="Mirror" transform="translate(773,1160)" style="cursor: pointer;" data-branch="Guardian" data-layer="federation-lore" data-subbranch="Guardian" data-gen="Tribute" data-status="tribute">
             <rect x="0" y="0" width="75" height="30" rx="12" fill="#161b17" stroke="#526d56" stroke-width="2.5"  />
             <rect x="3" y="3" width="69" height="24" rx="9" fill="none" stroke="#526d56" stroke-width="1" opacity="0.4" />
 <text x="37" y="20" text-anchor="middle" fill="#d0dfd4" font-family="sans-serif" font-size="10" font-weight="bold">Mirror</text>
 </g>
-<g class="tree-node badge-tribute" id="node-trib-you" data-id="trib-you" data-name="You" transform="translate(848,1140)" style="cursor: pointer;">
+<g class="tree-node badge-tribute" id="node-trib-you" data-id="trib-you" data-name="You" transform="translate(848,1140)" style="cursor: pointer;" data-branch="Guardian" data-layer="federation-lore" data-subbranch="Guardian" data-gen="Tribute" data-status="active_seat">
             <rect x="0" y="0" width="75" height="30" rx="12" fill="#161b17" stroke="#4da6ff" stroke-width="2.5"  />
             <rect x="3" y="3" width="69" height="24" rx="9" fill="none" stroke="#4da6ff" stroke-width="1" opacity="0.4" />
 <text x="37" y="20" text-anchor="middle" fill="#d0dfd4" font-family="sans-serif" font-size="10" font-weight="bold">You</text>
@@ -847,217 +967,217 @@
   <g id="wolf-expanded-lineage-layer">
     <line x1="44" y1="1210" x2="1356" y2="1210" stroke="#d4a64a" stroke-width="1.2" opacity="0.45" />
     <text x="700" y="1232" text-anchor="middle" fill="#e6c373" font-family="Georgia, serif" font-size="13" font-weight="bold" letter-spacing="1.5">VERIFIED LINEAGE EXPANSION • GEN 0 ROOTS, COLLATERALS &amp; NEXT-GEN (31)</text>
-    <g class="tree-node badge-standard" id="node-gen0-william-rose" data-id="gen0-william-rose" data-name="William A. Rose" transform="translate(44,1246)" style="cursor: pointer;">
+    <g class="tree-node badge-standard" id="node-gen0-william-rose" data-id="gen0-william-rose" data-name="William A. Rose" transform="translate(44,1246)" style="cursor: pointer;" data-branch="Shaffer-Rose Roots" data-layer="shaffer" data-subbranch="Shaffer-Rose Roots" data-gen="GEN 0" data-status="eternal">
       <rect x="0" y="0" width="135" height="50" rx="12" fill="#241d10" stroke="#d4a64a" stroke-width="2.5" />
       <rect x="3" y="3" width="129" height="44" rx="9" fill="none" stroke="#d4a64a" stroke-width="1" opacity="0.4" />
       <text x="67" y="20" text-anchor="middle" fill="#ffeed1" font-family="Georgia, serif" font-size="9.5" font-weight="bold">William A. Rose</text>
       <text x="67" y="35" text-anchor="middle" fill="#e6c373" font-family="sans-serif" font-size="7.8" font-weight="600">Great-Great-Grandfather</text>
       <text x="67" y="44" text-anchor="middle" fill="#c9b38c" font-family="sans-serif" font-size="7" letter-spacing="1">GEN 0</text>
     </g>
-    <g class="tree-node badge-standard" id="node-gen0-maryetta-rose" data-id="gen0-maryetta-rose" data-name="Maryetta Sparks Rose" transform="translate(191,1246)" style="cursor: pointer;">
+    <g class="tree-node badge-standard" id="node-gen0-maryetta-rose" data-id="gen0-maryetta-rose" data-name="Maryetta Sparks Rose" transform="translate(191,1246)" style="cursor: pointer;" data-branch="Shaffer-Rose Roots" data-layer="shaffer" data-subbranch="Shaffer-Rose Roots" data-gen="GEN 0" data-status="eternal">
       <rect x="0" y="0" width="135" height="50" rx="12" fill="#241d10" stroke="#d4a64a" stroke-width="2.5" />
       <rect x="3" y="3" width="129" height="44" rx="9" fill="none" stroke="#d4a64a" stroke-width="1" opacity="0.4" />
       <text x="67" y="20" text-anchor="middle" fill="#ffeed1" font-family="Georgia, serif" font-size="9.5" font-weight="bold">Maryetta Sparks Rose</text>
       <text x="67" y="35" text-anchor="middle" fill="#e6c373" font-family="sans-serif" font-size="7.8" font-weight="600">Great-Great-Grandmother</text>
       <text x="67" y="44" text-anchor="middle" fill="#c9b38c" font-family="sans-serif" font-size="7" letter-spacing="1">GEN 0</text>
     </g>
-    <g class="tree-node badge-standard" id="node-gen2-ronald-shaffer" data-id="gen2-ronald-shaffer" data-name="Ronald L. Shaffer" transform="translate(338,1246)" style="cursor: pointer;">
+    <g class="tree-node badge-standard" id="node-gen2-ronald-shaffer" data-id="gen2-ronald-shaffer" data-name="Ronald L. Shaffer" transform="translate(338,1246)" style="cursor: pointer;" data-branch="Shaffer Branch" data-layer="shaffer" data-subbranch="Shaffer Branch" data-gen="GEN II" data-status="eternal">
       <rect x="0" y="0" width="135" height="50" rx="12" fill="#241d10" stroke="#d4a64a" stroke-width="2.5" />
       <rect x="3" y="3" width="129" height="44" rx="9" fill="none" stroke="#d4a64a" stroke-width="1" opacity="0.4" />
       <text x="67" y="20" text-anchor="middle" fill="#ffeed1" font-family="Georgia, serif" font-size="9.5" font-weight="bold">Ronald L. Shaffer</text>
       <text x="67" y="35" text-anchor="middle" fill="#e6c373" font-family="sans-serif" font-size="7.8" font-weight="600">Paternal Uncle</text>
       <text x="67" y="44" text-anchor="middle" fill="#c9b38c" font-family="sans-serif" font-size="7" letter-spacing="1">GEN II</text>
     </g>
-    <g class="tree-node badge-standard" id="node-gen0-louis-aden-cox" data-id="gen0-louis-aden-cox" data-name="Louis Aden Cox" transform="translate(485,1246)" style="cursor: pointer;">
+    <g class="tree-node badge-standard" id="node-gen0-louis-aden-cox" data-id="gen0-louis-aden-cox" data-name="Louis Aden Cox" transform="translate(485,1246)" style="cursor: pointer;" data-branch="Cox Roots" data-layer="cox" data-subbranch="Cox Roots" data-gen="GEN 0" data-status="eternal">
       <rect x="0" y="0" width="135" height="50" rx="12" fill="#241d10" stroke="#d4a64a" stroke-width="2.5" />
       <rect x="3" y="3" width="129" height="44" rx="9" fill="none" stroke="#d4a64a" stroke-width="1" opacity="0.4" />
       <text x="67" y="20" text-anchor="middle" fill="#ffeed1" font-family="Georgia, serif" font-size="9.5" font-weight="bold">Louis Aden Cox</text>
       <text x="67" y="35" text-anchor="middle" fill="#e6c373" font-family="sans-serif" font-size="7.8" font-weight="600">Great-Great-Grandfather</text>
       <text x="67" y="44" text-anchor="middle" fill="#c9b38c" font-family="sans-serif" font-size="7" letter-spacing="1">GEN 0</text>
     </g>
-    <g class="tree-node badge-standard" id="node-gen0-lillian-crow-cox" data-id="gen0-lillian-crow-cox" data-name="Lillian Crow Cox" transform="translate(632,1246)" style="cursor: pointer;">
+    <g class="tree-node badge-standard" id="node-gen0-lillian-crow-cox" data-id="gen0-lillian-crow-cox" data-name="Lillian Crow Cox" transform="translate(632,1246)" style="cursor: pointer;" data-branch="Cox-Crow Roots" data-layer="cox" data-subbranch="Cox-Crow Roots" data-gen="GEN 0" data-status="eternal">
       <rect x="0" y="0" width="135" height="50" rx="12" fill="#241d10" stroke="#d4a64a" stroke-width="2.5" />
       <rect x="3" y="3" width="129" height="44" rx="9" fill="none" stroke="#d4a64a" stroke-width="1" opacity="0.4" />
       <text x="67" y="20" text-anchor="middle" fill="#ffeed1" font-family="Georgia, serif" font-size="9.5" font-weight="bold">Lillian Crow Cox</text>
       <text x="67" y="35" text-anchor="middle" fill="#e6c373" font-family="sans-serif" font-size="7.8" font-weight="600">Great-Great-Grandmother</text>
       <text x="67" y="44" text-anchor="middle" fill="#c9b38c" font-family="sans-serif" font-size="7" letter-spacing="1">GEN 0</text>
     </g>
-    <g class="tree-node badge-standard" id="node-gen0-young-postell-parham" data-id="gen0-young-postell-parham" data-name="Young Postell Parham" transform="translate(779,1246)" style="cursor: pointer;">
+    <g class="tree-node badge-standard" id="node-gen0-young-postell-parham" data-id="gen0-young-postell-parham" data-name="Young Postell Parham" transform="translate(779,1246)" style="cursor: pointer;" data-branch="Parham Roots" data-layer="cox" data-subbranch="Parham Roots" data-gen="GEN 0" data-status="eternal">
       <rect x="0" y="0" width="135" height="50" rx="12" fill="#241d10" stroke="#d4a64a" stroke-width="2.5" />
       <rect x="3" y="3" width="129" height="44" rx="9" fill="none" stroke="#d4a64a" stroke-width="1" opacity="0.4" />
       <text x="67" y="20" text-anchor="middle" fill="#ffeed1" font-family="Georgia, serif" font-size="9.5" font-weight="bold">Young Postell Parham</text>
       <text x="67" y="35" text-anchor="middle" fill="#e6c373" font-family="sans-serif" font-size="7.8" font-weight="600">Parham Patriarch</text>
       <text x="67" y="44" text-anchor="middle" fill="#c9b38c" font-family="sans-serif" font-size="7" letter-spacing="1">GEN 0</text>
     </g>
-    <g class="tree-node badge-standard" id="node-gen0-anna-eliza-parham" data-id="gen0-anna-eliza-parham" data-name="Anna Eliza Terry Parham" transform="translate(926,1246)" style="cursor: pointer;">
+    <g class="tree-node badge-standard" id="node-gen0-anna-eliza-parham" data-id="gen0-anna-eliza-parham" data-name="Anna Eliza Terry Parham" transform="translate(926,1246)" style="cursor: pointer;" data-branch="Parham Roots" data-layer="cox" data-subbranch="Parham Roots" data-gen="GEN 0" data-status="eternal">
       <rect x="0" y="0" width="135" height="50" rx="12" fill="#241d10" stroke="#d4a64a" stroke-width="2.5" />
       <rect x="3" y="3" width="129" height="44" rx="9" fill="none" stroke="#d4a64a" stroke-width="1" opacity="0.4" />
       <text x="67" y="20" text-anchor="middle" fill="#ffeed1" font-family="Georgia, serif" font-size="9.5" font-weight="bold">Anna Eliza Terry Parh…</text>
       <text x="67" y="35" text-anchor="middle" fill="#e6c373" font-family="sans-serif" font-size="7.8" font-weight="600">Parham Matriarch</text>
       <text x="67" y="44" text-anchor="middle" fill="#c9b38c" font-family="sans-serif" font-size="7" letter-spacing="1">GEN 0</text>
     </g>
-    <g class="tree-node badge-standard" id="node-gen2-grady-bryant-cox-jr" data-id="gen2-grady-bryant-cox-jr" data-name="Grady Bryant Cox Jr." transform="translate(1073,1246)" style="cursor: pointer;">
+    <g class="tree-node badge-standard" id="node-gen2-grady-bryant-cox-jr" data-id="gen2-grady-bryant-cox-jr" data-name="Grady Bryant Cox Jr." transform="translate(1073,1246)" style="cursor: pointer;" data-branch="Cox Branch" data-layer="cox" data-subbranch="Cox Branch" data-gen="GEN II" data-status="eternal">
       <rect x="0" y="0" width="135" height="50" rx="12" fill="#241d10" stroke="#d4a64a" stroke-width="2.5" />
       <rect x="3" y="3" width="129" height="44" rx="9" fill="none" stroke="#d4a64a" stroke-width="1" opacity="0.4" />
       <text x="67" y="20" text-anchor="middle" fill="#ffeed1" font-family="Georgia, serif" font-size="9.5" font-weight="bold">Grady Bryant Cox Jr.</text>
       <text x="67" y="35" text-anchor="middle" fill="#e6c373" font-family="sans-serif" font-size="7.8" font-weight="600">Cox Branch</text>
       <text x="67" y="44" text-anchor="middle" fill="#c9b38c" font-family="sans-serif" font-size="7" letter-spacing="1">GEN II</text>
     </g>
-    <g class="tree-node badge-standard" id="node-gen2-benjamin-harrison-cox" data-id="gen2-benjamin-harrison-cox" data-name="Benjamin Harrison Cox" transform="translate(1220,1246)" style="cursor: pointer;">
+    <g class="tree-node badge-standard" id="node-gen2-benjamin-harrison-cox" data-id="gen2-benjamin-harrison-cox" data-name="Benjamin Harrison Cox" transform="translate(1220,1246)" style="cursor: pointer;" data-branch="Cox Branch" data-layer="cox" data-subbranch="Cox Branch" data-gen="GEN II" data-status="eternal">
       <rect x="0" y="0" width="135" height="50" rx="12" fill="#241d10" stroke="#d4a64a" stroke-width="2.5" />
       <rect x="3" y="3" width="129" height="44" rx="9" fill="none" stroke="#d4a64a" stroke-width="1" opacity="0.4" />
       <text x="67" y="20" text-anchor="middle" fill="#ffeed1" font-family="Georgia, serif" font-size="9.5" font-weight="bold">Benjamin Harrison Cox</text>
       <text x="67" y="35" text-anchor="middle" fill="#e6c373" font-family="sans-serif" font-size="7.8" font-weight="600">Cox Branch</text>
       <text x="67" y="44" text-anchor="middle" fill="#c9b38c" font-family="sans-serif" font-size="7" letter-spacing="1">GEN II</text>
     </g>
-    <g class="tree-node badge-standard" id="node-gen2-willmer-d-cox" data-id="gen2-willmer-d-cox" data-name="Willmer D. Cox" transform="translate(44,1312)" style="cursor: pointer;">
+    <g class="tree-node badge-standard" id="node-gen2-willmer-d-cox" data-id="gen2-willmer-d-cox" data-name="Willmer D. Cox" transform="translate(44,1312)" style="cursor: pointer;" data-branch="Cox Branch" data-layer="cox" data-subbranch="Cox Branch" data-gen="GEN II" data-status="eternal">
       <rect x="0" y="0" width="135" height="50" rx="12" fill="#241d10" stroke="#d4a64a" stroke-width="2.5" />
       <rect x="3" y="3" width="129" height="44" rx="9" fill="none" stroke="#d4a64a" stroke-width="1" opacity="0.4" />
       <text x="67" y="20" text-anchor="middle" fill="#ffeed1" font-family="Georgia, serif" font-size="9.5" font-weight="bold">Willmer D. Cox</text>
       <text x="67" y="35" text-anchor="middle" fill="#e6c373" font-family="sans-serif" font-size="7.8" font-weight="600">Cox Branch</text>
       <text x="67" y="44" text-anchor="middle" fill="#c9b38c" font-family="sans-serif" font-size="7" letter-spacing="1">GEN II</text>
     </g>
-    <g class="tree-node badge-standard" id="node-gen2-gilbert-cox" data-id="gen2-gilbert-cox" data-name="Gilbert Cox" transform="translate(191,1312)" style="cursor: pointer;">
+    <g class="tree-node badge-standard" id="node-gen2-gilbert-cox" data-id="gen2-gilbert-cox" data-name="Gilbert Cox" transform="translate(191,1312)" style="cursor: pointer;" data-branch="Cox Branch" data-layer="cox" data-subbranch="Cox Branch" data-gen="GEN II" data-status="eternal">
       <rect x="0" y="0" width="135" height="50" rx="12" fill="#241d10" stroke="#d4a64a" stroke-width="2.5" />
       <rect x="3" y="3" width="129" height="44" rx="9" fill="none" stroke="#d4a64a" stroke-width="1" opacity="0.4" />
       <text x="67" y="20" text-anchor="middle" fill="#ffeed1" font-family="Georgia, serif" font-size="9.5" font-weight="bold">Gilbert Cox</text>
       <text x="67" y="35" text-anchor="middle" fill="#e6c373" font-family="sans-serif" font-size="7.8" font-weight="600">Cox Branch</text>
       <text x="67" y="44" text-anchor="middle" fill="#c9b38c" font-family="sans-serif" font-size="7" letter-spacing="1">GEN II</text>
     </g>
-    <g class="tree-node badge-standard" id="node-gen0-delbert-d-frazee-sr" data-id="gen0-delbert-d-frazee-sr" data-name="Delbert D. Frazee Sr." transform="translate(338,1312)" style="cursor: pointer;">
+    <g class="tree-node badge-standard" id="node-gen0-delbert-d-frazee-sr" data-id="gen0-delbert-d-frazee-sr" data-name="Delbert D. Frazee Sr." transform="translate(338,1312)" style="cursor: pointer;" data-branch="Frazee Roots" data-layer="frazee-smith" data-subbranch="Frazee Roots" data-gen="GEN 0" data-status="eternal">
       <rect x="0" y="0" width="135" height="50" rx="12" fill="#241d10" stroke="#d4a64a" stroke-width="2.5" />
       <rect x="3" y="3" width="129" height="44" rx="9" fill="none" stroke="#d4a64a" stroke-width="1" opacity="0.4" />
       <text x="67" y="20" text-anchor="middle" fill="#ffeed1" font-family="Georgia, serif" font-size="9.5" font-weight="bold">Delbert D. Frazee Sr.</text>
       <text x="67" y="35" text-anchor="middle" fill="#e6c373" font-family="sans-serif" font-size="7.8" font-weight="600">Frazee Patriarch</text>
       <text x="67" y="44" text-anchor="middle" fill="#c9b38c" font-family="sans-serif" font-size="7" letter-spacing="1">GEN 0</text>
     </g>
-    <g class="tree-node badge-standard" id="node-gen0-dixie-whitlock-frazee" data-id="gen0-dixie-whitlock-frazee" data-name="Dixie Whitlock Frazee" transform="translate(485,1312)" style="cursor: pointer;">
+    <g class="tree-node badge-standard" id="node-gen0-dixie-whitlock-frazee" data-id="gen0-dixie-whitlock-frazee" data-name="Dixie Whitlock Frazee" transform="translate(485,1312)" style="cursor: pointer;" data-branch="Frazee-Whitlock Roots" data-layer="frazee-smith" data-subbranch="Frazee-Whitlock Roots" data-gen="GEN 0" data-status="eternal">
       <rect x="0" y="0" width="135" height="50" rx="12" fill="#241d10" stroke="#d4a64a" stroke-width="2.5" />
       <rect x="3" y="3" width="129" height="44" rx="9" fill="none" stroke="#d4a64a" stroke-width="1" opacity="0.4" />
       <text x="67" y="20" text-anchor="middle" fill="#ffeed1" font-family="Georgia, serif" font-size="9.5" font-weight="bold">Dixie Whitlock Frazee</text>
       <text x="67" y="35" text-anchor="middle" fill="#e6c373" font-family="sans-serif" font-size="7.8" font-weight="600">Frazee Matriarch</text>
       <text x="67" y="44" text-anchor="middle" fill="#c9b38c" font-family="sans-serif" font-size="7" letter-spacing="1">GEN 0</text>
     </g>
-    <g class="tree-node badge-standard" id="node-gen1-albert-vernon-smith" data-id="gen1-albert-vernon-smith" data-name="Albert Vernon Smith" transform="translate(632,1312)" style="cursor: pointer;">
+    <g class="tree-node badge-standard" id="node-gen1-albert-vernon-smith" data-id="gen1-albert-vernon-smith" data-name="Albert Vernon Smith" transform="translate(632,1312)" style="cursor: pointer;" data-branch="Smith Branch" data-layer="frazee-smith" data-subbranch="Smith Branch" data-gen="GEN I" data-status="eternal">
       <rect x="0" y="0" width="135" height="50" rx="12" fill="#241d10" stroke="#d4a64a" stroke-width="2.5" />
       <rect x="3" y="3" width="129" height="44" rx="9" fill="none" stroke="#d4a64a" stroke-width="1" opacity="0.4" />
       <text x="67" y="20" text-anchor="middle" fill="#ffeed1" font-family="Georgia, serif" font-size="9.5" font-weight="bold">Albert Vernon Smith</text>
       <text x="67" y="35" text-anchor="middle" fill="#e6c373" font-family="sans-serif" font-size="7.8" font-weight="600">Great-Uncle</text>
       <text x="67" y="44" text-anchor="middle" fill="#c9b38c" font-family="sans-serif" font-size="7" letter-spacing="1">GEN I</text>
     </g>
-    <g class="tree-node badge-standard" id="node-gen1-randall-smith" data-id="gen1-randall-smith" data-name="Randall Smith" transform="translate(779,1312)" style="cursor: pointer;">
+    <g class="tree-node badge-standard" id="node-gen1-randall-smith" data-id="gen1-randall-smith" data-name="Randall Smith" transform="translate(779,1312)" style="cursor: pointer;" data-branch="Smith Branch" data-layer="frazee-smith" data-subbranch="Smith Branch" data-gen="GEN I" data-status="living">
       <rect x="0" y="0" width="135" height="50" rx="12" fill="#1a2415" stroke="#6b9643" stroke-width="2.5" />
       <rect x="3" y="3" width="129" height="44" rx="9" fill="none" stroke="#6b9643" stroke-width="1" opacity="0.4" />
       <text x="67" y="20" text-anchor="middle" fill="#ffeed1" font-family="Georgia, serif" font-size="9.5" font-weight="bold">Randall Smith</text>
       <text x="67" y="35" text-anchor="middle" fill="#8cc657" font-family="sans-serif" font-size="7.8" font-weight="600">Great-Uncle</text>
       <text x="67" y="44" text-anchor="middle" fill="#8ca08c" font-family="sans-serif" font-size="7" letter-spacing="1">GEN I</text>
     </g>
-    <g class="tree-node badge-standard" id="node-gen1-mavis-smith" data-id="gen1-mavis-smith" data-name="Mavis Smith" transform="translate(926,1312)" style="cursor: pointer;">
+    <g class="tree-node badge-standard" id="node-gen1-mavis-smith" data-id="gen1-mavis-smith" data-name="Mavis Smith" transform="translate(926,1312)" style="cursor: pointer;" data-branch="Smith Branch" data-layer="frazee-smith" data-subbranch="Smith Branch" data-gen="GEN I" data-status="eternal">
       <rect x="0" y="0" width="135" height="50" rx="12" fill="#241d10" stroke="#d4a64a" stroke-width="2.5" />
       <rect x="3" y="3" width="129" height="44" rx="9" fill="none" stroke="#d4a64a" stroke-width="1" opacity="0.4" />
       <text x="67" y="20" text-anchor="middle" fill="#ffeed1" font-family="Georgia, serif" font-size="9.5" font-weight="bold">Mavis Smith</text>
       <text x="67" y="35" text-anchor="middle" fill="#e6c373" font-family="sans-serif" font-size="7.8" font-weight="600">Smith Branch</text>
       <text x="67" y="44" text-anchor="middle" fill="#c9b38c" font-family="sans-serif" font-size="7" letter-spacing="1">GEN I</text>
     </g>
-    <g class="tree-node badge-standard" id="node-gen1-doris-whitlock" data-id="gen1-doris-whitlock" data-name="Doris Whitlock" transform="translate(1073,1312)" style="cursor: pointer;">
+    <g class="tree-node badge-standard" id="node-gen1-doris-whitlock" data-id="gen1-doris-whitlock" data-name="Doris Whitlock" transform="translate(1073,1312)" style="cursor: pointer;" data-branch="Smith Branch" data-layer="frazee-smith" data-subbranch="Smith Branch" data-gen="GEN I" data-status="eternal">
       <rect x="0" y="0" width="135" height="50" rx="12" fill="#241d10" stroke="#d4a64a" stroke-width="2.5" />
       <rect x="3" y="3" width="129" height="44" rx="9" fill="none" stroke="#d4a64a" stroke-width="1" opacity="0.4" />
       <text x="67" y="20" text-anchor="middle" fill="#ffeed1" font-family="Georgia, serif" font-size="9.5" font-weight="bold">Doris Whitlock</text>
       <text x="67" y="35" text-anchor="middle" fill="#e6c373" font-family="sans-serif" font-size="7.8" font-weight="600">Great-Aunt</text>
       <text x="67" y="44" text-anchor="middle" fill="#c9b38c" font-family="sans-serif" font-size="7" letter-spacing="1">GEN I</text>
     </g>
-    <g class="tree-node badge-standard" id="node-gen1-charles-smith" data-id="gen1-charles-smith" data-name="Charles Smith" transform="translate(1220,1312)" style="cursor: pointer;">
+    <g class="tree-node badge-standard" id="node-gen1-charles-smith" data-id="gen1-charles-smith" data-name="Charles Smith" transform="translate(1220,1312)" style="cursor: pointer;" data-branch="Smith Branch" data-layer="frazee-smith" data-subbranch="Smith Branch" data-gen="GEN I" data-status="eternal">
       <rect x="0" y="0" width="135" height="50" rx="12" fill="#241d10" stroke="#d4a64a" stroke-width="2.5" />
       <rect x="3" y="3" width="129" height="44" rx="9" fill="none" stroke="#d4a64a" stroke-width="1" opacity="0.4" />
       <text x="67" y="20" text-anchor="middle" fill="#ffeed1" font-family="Georgia, serif" font-size="9.5" font-weight="bold">Charles Smith</text>
       <text x="67" y="35" text-anchor="middle" fill="#e6c373" font-family="sans-serif" font-size="7.8" font-weight="600">Great-Uncle</text>
       <text x="67" y="44" text-anchor="middle" fill="#c9b38c" font-family="sans-serif" font-size="7" letter-spacing="1">GEN I</text>
     </g>
-    <g class="tree-node badge-standard" id="node-gen1-john-hudson-doll" data-id="gen1-john-hudson-doll" data-name="John Hudson Doll" transform="translate(44,1378)" style="cursor: pointer;">
+    <g class="tree-node badge-standard" id="node-gen1-john-hudson-doll" data-id="gen1-john-hudson-doll" data-name="John Hudson Doll" transform="translate(44,1378)" style="cursor: pointer;" data-branch="Doll Roots" data-layer="doll" data-subbranch="Doll Roots" data-gen="GEN I" data-status="eternal">
       <rect x="0" y="0" width="135" height="50" rx="12" fill="#241d10" stroke="#d4a64a" stroke-width="2.5" />
       <rect x="3" y="3" width="129" height="44" rx="9" fill="none" stroke="#d4a64a" stroke-width="1" opacity="0.4" />
       <text x="67" y="20" text-anchor="middle" fill="#ffeed1" font-family="Georgia, serif" font-size="9.5" font-weight="bold">John Hudson Doll</text>
       <text x="67" y="35" text-anchor="middle" fill="#e6c373" font-family="sans-serif" font-size="7.8" font-weight="600">Doll Patriarch</text>
       <text x="67" y="44" text-anchor="middle" fill="#c9b38c" font-family="sans-serif" font-size="7" letter-spacing="1">GEN I</text>
     </g>
-    <g class="tree-node badge-standard" id="node-gen1-grace-louise-lewis-doll" data-id="gen1-grace-louise-lewis-doll" data-name="Grace Louise Lewis Doll" transform="translate(191,1378)" style="cursor: pointer;">
+    <g class="tree-node badge-standard" id="node-gen1-grace-louise-lewis-doll" data-id="gen1-grace-louise-lewis-doll" data-name="Grace Louise Lewis Doll" transform="translate(191,1378)" style="cursor: pointer;" data-branch="Doll-Lewis Roots" data-layer="doll" data-subbranch="Doll-Lewis Roots" data-gen="GEN I" data-status="eternal">
       <rect x="0" y="0" width="135" height="50" rx="12" fill="#241d10" stroke="#d4a64a" stroke-width="2.5" />
       <rect x="3" y="3" width="129" height="44" rx="9" fill="none" stroke="#d4a64a" stroke-width="1" opacity="0.4" />
       <text x="67" y="20" text-anchor="middle" fill="#ffeed1" font-family="Georgia, serif" font-size="9.5" font-weight="bold">Grace Louise Lewis Do…</text>
       <text x="67" y="35" text-anchor="middle" fill="#e6c373" font-family="sans-serif" font-size="7.8" font-weight="600">Doll Matriarch</text>
       <text x="67" y="44" text-anchor="middle" fill="#c9b38c" font-family="sans-serif" font-size="7" letter-spacing="1">GEN I</text>
     </g>
-    <g class="tree-node badge-standard" id="node-gen2-ralph-william-doll" data-id="gen2-ralph-william-doll" data-name="Ralph William Doll" transform="translate(338,1378)" style="cursor: pointer;">
+    <g class="tree-node badge-standard" id="node-gen2-ralph-william-doll" data-id="gen2-ralph-william-doll" data-name="Ralph William Doll" transform="translate(338,1378)" style="cursor: pointer;" data-branch="Doll Branch" data-layer="doll" data-subbranch="Doll Branch" data-gen="GEN II" data-status="eternal">
       <rect x="0" y="0" width="135" height="50" rx="12" fill="#241d10" stroke="#d4a64a" stroke-width="2.5" />
       <rect x="3" y="3" width="129" height="44" rx="9" fill="none" stroke="#d4a64a" stroke-width="1" opacity="0.4" />
       <text x="67" y="20" text-anchor="middle" fill="#ffeed1" font-family="Georgia, serif" font-size="9.5" font-weight="bold">Ralph William Doll</text>
       <text x="67" y="35" text-anchor="middle" fill="#e6c373" font-family="sans-serif" font-size="7.8" font-weight="600">Father-in-Law • U.S. Na…</text>
       <text x="67" y="44" text-anchor="middle" fill="#c9b38c" font-family="sans-serif" font-size="7" letter-spacing="1">GEN II</text>
     </g>
-    <g class="tree-node badge-standard" id="node-gen2-grace-doll-yount" data-id="gen2-grace-doll-yount" data-name="Grace Louise Doll Yount" transform="translate(485,1378)" style="cursor: pointer;">
+    <g class="tree-node badge-standard" id="node-gen2-grace-doll-yount" data-id="gen2-grace-doll-yount" data-name="Grace Louise Doll Yount" transform="translate(485,1378)" style="cursor: pointer;" data-branch="Doll Branch" data-layer="doll" data-subbranch="Doll Branch" data-gen="GEN II" data-status="eternal">
       <rect x="0" y="0" width="135" height="50" rx="12" fill="#241d10" stroke="#d4a64a" stroke-width="2.5" />
       <rect x="3" y="3" width="129" height="44" rx="9" fill="none" stroke="#d4a64a" stroke-width="1" opacity="0.4" />
       <text x="67" y="20" text-anchor="middle" fill="#ffeed1" font-family="Georgia, serif" font-size="9.5" font-weight="bold">Grace Louise Doll You…</text>
       <text x="67" y="35" text-anchor="middle" fill="#e6c373" font-family="sans-serif" font-size="7.8" font-weight="600">Aunt</text>
       <text x="67" y="44" text-anchor="middle" fill="#c9b38c" font-family="sans-serif" font-size="7" letter-spacing="1">GEN II</text>
     </g>
-    <g class="tree-node badge-standard" id="node-gen2-john-doll" data-id="gen2-john-doll" data-name="John Doll" transform="translate(632,1378)" style="cursor: pointer;">
+    <g class="tree-node badge-standard" id="node-gen2-john-doll" data-id="gen2-john-doll" data-name="John Doll" transform="translate(632,1378)" style="cursor: pointer;" data-branch="Doll Branch" data-layer="doll" data-subbranch="Doll Branch" data-gen="GEN II" data-status="eternal">
       <rect x="0" y="0" width="135" height="50" rx="12" fill="#241d10" stroke="#d4a64a" stroke-width="2.5" />
       <rect x="3" y="3" width="129" height="44" rx="9" fill="none" stroke="#d4a64a" stroke-width="1" opacity="0.4" />
       <text x="67" y="20" text-anchor="middle" fill="#ffeed1" font-family="Georgia, serif" font-size="9.5" font-weight="bold">John Doll</text>
       <text x="67" y="35" text-anchor="middle" fill="#e6c373" font-family="sans-serif" font-size="7.8" font-weight="600">Uncle</text>
       <text x="67" y="44" text-anchor="middle" fill="#c9b38c" font-family="sans-serif" font-size="7" letter-spacing="1">GEN II</text>
     </g>
-    <g class="tree-node badge-standard" id="node-gen2-maude-mckinnon" data-id="gen2-maude-mckinnon" data-name="Maude &#x27;Cookie&#x27; McKinnon" transform="translate(779,1378)" style="cursor: pointer;">
+    <g class="tree-node badge-standard" id="node-gen2-maude-mckinnon" data-id="gen2-maude-mckinnon" data-name="Maude &#x27;Cookie&#x27; McKinnon" transform="translate(779,1378)" style="cursor: pointer;" data-branch="Doll Branch" data-layer="doll" data-subbranch="Doll Branch" data-gen="GEN II" data-status="living">
       <rect x="0" y="0" width="135" height="50" rx="12" fill="#1a2415" stroke="#6b9643" stroke-width="2.5" />
       <rect x="3" y="3" width="129" height="44" rx="9" fill="none" stroke="#6b9643" stroke-width="1" opacity="0.4" />
       <text x="67" y="20" text-anchor="middle" fill="#ffeed1" font-family="Georgia, serif" font-size="9.5" font-weight="bold">Maude &#x27;Cookie&#x27; McKinn…</text>
       <text x="67" y="35" text-anchor="middle" fill="#8cc657" font-family="sans-serif" font-size="7.8" font-weight="600">Aunt</text>
       <text x="67" y="44" text-anchor="middle" fill="#8ca08c" font-family="sans-serif" font-size="7" letter-spacing="1">GEN II</text>
     </g>
-    <g class="tree-node badge-standard" id="node-gen2-henry-doll" data-id="gen2-henry-doll" data-name="Henry Doll" transform="translate(926,1378)" style="cursor: pointer;">
+    <g class="tree-node badge-standard" id="node-gen2-henry-doll" data-id="gen2-henry-doll" data-name="Henry Doll" transform="translate(926,1378)" style="cursor: pointer;" data-branch="Doll Branch" data-layer="doll" data-subbranch="Doll Branch" data-gen="GEN II" data-status="living">
       <rect x="0" y="0" width="135" height="50" rx="12" fill="#1a2415" stroke="#6b9643" stroke-width="2.5" />
       <rect x="3" y="3" width="129" height="44" rx="9" fill="none" stroke="#6b9643" stroke-width="1" opacity="0.4" />
       <text x="67" y="20" text-anchor="middle" fill="#ffeed1" font-family="Georgia, serif" font-size="9.5" font-weight="bold">Henry Doll</text>
       <text x="67" y="35" text-anchor="middle" fill="#8cc657" font-family="sans-serif" font-size="7.8" font-weight="600">Uncle</text>
       <text x="67" y="44" text-anchor="middle" fill="#8ca08c" font-family="sans-serif" font-size="7" letter-spacing="1">GEN II</text>
     </g>
-    <g class="tree-node badge-standard" id="node-gen3-michelle-winters" data-id="gen3-michelle-winters" data-name="Michelle Winters" transform="translate(1073,1378)" style="cursor: pointer;">
+    <g class="tree-node badge-standard" id="node-gen3-michelle-winters" data-id="gen3-michelle-winters" data-name="Michelle Winters" transform="translate(1073,1378)" style="cursor: pointer;" data-branch="Doll Branch" data-layer="doll" data-subbranch="Doll Branch" data-gen="GEN III" data-status="living">
       <rect x="0" y="0" width="135" height="50" rx="12" fill="#1a2415" stroke="#6b9643" stroke-width="2.5" />
       <rect x="3" y="3" width="129" height="44" rx="9" fill="none" stroke="#6b9643" stroke-width="1" opacity="0.4" />
       <text x="67" y="20" text-anchor="middle" fill="#ffeed1" font-family="Georgia, serif" font-size="9.5" font-weight="bold">Michelle Winters</text>
       <text x="67" y="35" text-anchor="middle" fill="#8cc657" font-family="sans-serif" font-size="7.8" font-weight="600">Sister-in-Law</text>
       <text x="67" y="44" text-anchor="middle" fill="#8ca08c" font-family="sans-serif" font-size="7" letter-spacing="1">GEN III</text>
     </g>
-    <g class="tree-node badge-standard" id="node-gen4-kawliga-cox" data-id="gen4-kawliga-cox" data-name="Kawliga Cox" transform="translate(1220,1378)" style="cursor: pointer;">
+    <g class="tree-node badge-standard" id="node-gen4-kawliga-cox" data-id="gen4-kawliga-cox" data-name="Kawliga Cox" transform="translate(1220,1378)" style="cursor: pointer;" data-branch="Doll-Cox Branch" data-layer="doll" data-subbranch="Doll-Cox Branch" data-gen="GEN IV" data-status="living">
       <rect x="0" y="0" width="135" height="50" rx="12" fill="#1a2415" stroke="#6b9643" stroke-width="2.5" />
       <rect x="3" y="3" width="129" height="44" rx="9" fill="none" stroke="#6b9643" stroke-width="1" opacity="0.4" />
       <text x="67" y="20" text-anchor="middle" fill="#ffeed1" font-family="Georgia, serif" font-size="9.5" font-weight="bold">Kawliga Cox</text>
       <text x="67" y="35" text-anchor="middle" fill="#8cc657" font-family="sans-serif" font-size="7.8" font-weight="600">Nephew</text>
       <text x="67" y="44" text-anchor="middle" fill="#8ca08c" font-family="sans-serif" font-size="7" letter-spacing="1">GEN IV</text>
     </g>
-    <g class="tree-node badge-standard" id="node-gen4-dominick-cox" data-id="gen4-dominick-cox" data-name="Dominick Cox" transform="translate(412,1444)" style="cursor: pointer;">
+    <g class="tree-node badge-standard" id="node-gen4-dominick-cox" data-id="gen4-dominick-cox" data-name="Dominick Cox" transform="translate(412,1444)" style="cursor: pointer;" data-branch="Doll-Cox Branch" data-layer="doll" data-subbranch="Doll-Cox Branch" data-gen="GEN IV" data-status="living">
       <rect x="0" y="0" width="135" height="50" rx="12" fill="#1a2415" stroke="#6b9643" stroke-width="2.5" />
       <rect x="3" y="3" width="129" height="44" rx="9" fill="none" stroke="#6b9643" stroke-width="1" opacity="0.4" />
       <text x="67" y="20" text-anchor="middle" fill="#ffeed1" font-family="Georgia, serif" font-size="9.5" font-weight="bold">Dominick Cox</text>
       <text x="67" y="35" text-anchor="middle" fill="#8cc657" font-family="sans-serif" font-size="7.8" font-weight="600">Nephew</text>
       <text x="67" y="44" text-anchor="middle" fill="#8ca08c" font-family="sans-serif" font-size="7" letter-spacing="1">GEN IV</text>
     </g>
-    <g class="tree-node badge-standard" id="node-gen4-lexi-parkinson" data-id="gen4-lexi-parkinson" data-name="Lexi Parkinson" transform="translate(559,1444)" style="cursor: pointer;">
+    <g class="tree-node badge-standard" id="node-gen4-lexi-parkinson" data-id="gen4-lexi-parkinson" data-name="Lexi Parkinson" transform="translate(559,1444)" style="cursor: pointer;" data-branch="Shaffer Partners" data-layer="shaffer" data-subbranch="Shaffer Partners" data-gen="GEN IV" data-status="living">
       <rect x="0" y="0" width="135" height="50" rx="12" fill="#1a2415" stroke="#6b9643" stroke-width="2.5" />
       <rect x="3" y="3" width="129" height="44" rx="9" fill="none" stroke="#6b9643" stroke-width="1" opacity="0.4" />
       <text x="67" y="20" text-anchor="middle" fill="#ffeed1" font-family="Georgia, serif" font-size="9.5" font-weight="bold">Lexi Parkinson</text>
       <text x="67" y="35" text-anchor="middle" fill="#8cc657" font-family="sans-serif" font-size="7.8" font-weight="600">Extended Family</text>
       <text x="67" y="44" text-anchor="middle" fill="#8ca08c" font-family="sans-serif" font-size="7" letter-spacing="1">GEN IV</text>
     </g>
-    <g class="tree-node badge-standard" id="node-gen4-alana-schleutker" data-id="gen4-alana-schleutker" data-name="Alana Schleutker" transform="translate(706,1444)" style="cursor: pointer;">
+    <g class="tree-node badge-standard" id="node-gen4-alana-schleutker" data-id="gen4-alana-schleutker" data-name="Alana Schleutker" transform="translate(706,1444)" style="cursor: pointer;" data-branch="Shaffer Partners" data-layer="shaffer" data-subbranch="Shaffer Partners" data-gen="GEN IV" data-status="living">
       <rect x="0" y="0" width="135" height="50" rx="12" fill="#1a2415" stroke="#6b9643" stroke-width="2.5" />
       <rect x="3" y="3" width="129" height="44" rx="9" fill="none" stroke="#6b9643" stroke-width="1" opacity="0.4" />
       <text x="67" y="20" text-anchor="middle" fill="#ffeed1" font-family="Georgia, serif" font-size="9.5" font-weight="bold">Alana Schleutker</text>
       <text x="67" y="35" text-anchor="middle" fill="#8cc657" font-family="sans-serif" font-size="7.8" font-weight="600">Extended Family</text>
       <text x="67" y="44" text-anchor="middle" fill="#8ca08c" font-family="sans-serif" font-size="7" letter-spacing="1">GEN IV</text>
     </g>
-    <g class="tree-node badge-standard" id="node-gen4-madison-fleming" data-id="gen4-madison-fleming" data-name="Madison Fleming" transform="translate(853,1444)" style="cursor: pointer;">
+    <g class="tree-node badge-standard" id="node-gen4-madison-fleming" data-id="gen4-madison-fleming" data-name="Madison Fleming" transform="translate(853,1444)" style="cursor: pointer;" data-branch="Shaffer Partners" data-layer="shaffer" data-subbranch="Shaffer Partners" data-gen="GEN IV" data-status="living">
       <rect x="0" y="0" width="135" height="50" rx="12" fill="#1a2415" stroke="#6b9643" stroke-width="2.5" />
       <rect x="3" y="3" width="129" height="44" rx="9" fill="none" stroke="#6b9643" stroke-width="1" opacity="0.4" />
       <text x="67" y="20" text-anchor="middle" fill="#ffeed1" font-family="Georgia, serif" font-size="9.5" font-weight="bold">Madison Fleming</text>
@@ -1066,56 +1186,56 @@
     </g>
     <line x1="44" y1="1514" x2="1356" y2="1514" stroke="#38bdf8" stroke-width="1.2" opacity="0.45" />
     <text x="700" y="1534" text-anchor="middle" fill="#7dd3fc" font-family="Georgia, serif" font-size="13" font-weight="bold" letter-spacing="1.5">NiGi / Nijii • DREAMS OF CHAOS BOOK &amp; W.O.L.F. FEDERATION CITADEL (8)</text>
-    <g class="tree-node badge-standard" id="node-nigi-dimensional-joker" data-id="nigi-dimensional-joker" data-name="Dimensional Joker" transform="translate(118,1548)" style="cursor: pointer;">
+    <g class="tree-node badge-standard" id="node-nigi-dimensional-joker" data-id="nigi-dimensional-joker" data-name="Dimensional Joker" transform="translate(118,1548)" style="cursor: pointer;" data-branch="W.O.L.F. Federation &amp; Dreams of Chaos" data-layer="federation-lore" data-subbranch="W.O.L.F. Federation &amp; Dreams of Chaos" data-gen="NiGi/Nijii" data-status="active_seat">
       <rect x="0" y="0" width="135" height="50" rx="12" fill="#0e2230" stroke="#38bdf8" stroke-width="2.5" />
       <rect x="3" y="3" width="129" height="44" rx="9" fill="none" stroke="#38bdf8" stroke-width="1" opacity="0.4" />
       <text x="67" y="20" text-anchor="middle" fill="#ffeed1" font-family="Georgia, serif" font-size="9.5" font-weight="bold">Dimensional Joker</text>
       <text x="67" y="35" text-anchor="middle" fill="#7dd3fc" font-family="sans-serif" font-size="7.8" font-weight="600">Architect • Book &amp; Fed</text>
       <text x="67" y="44" text-anchor="middle" fill="#94a3b8" font-family="sans-serif" font-size="7" letter-spacing="1">NiGi/Nijii</text>
     </g>
-    <g class="tree-node badge-standard" id="node-nigi-laala-tassida-rebus" data-id="nigi-laala-tassida-rebus" data-name="La&#x27;ala (Tassida Rebus)" transform="translate(265,1548)" style="cursor: pointer;">
+    <g class="tree-node badge-standard" id="node-nigi-laala-tassida-rebus" data-id="nigi-laala-tassida-rebus" data-name="La&#x27;ala (Tassida Rebus)" transform="translate(265,1548)" style="cursor: pointer;" data-branch="Dreams of Chaos / NiGi Line" data-layer="federation-lore" data-subbranch="Dreams of Chaos / NiGi Line" data-gen="NiGi/Nijii" data-status="tribute">
       <rect x="0" y="0" width="135" height="50" rx="12" fill="#0e2230" stroke="#38bdf8" stroke-width="2.5" />
       <rect x="3" y="3" width="129" height="44" rx="9" fill="none" stroke="#38bdf8" stroke-width="1" opacity="0.4" />
       <text x="67" y="20" text-anchor="middle" fill="#ffeed1" font-family="Georgia, serif" font-size="9.5" font-weight="bold">La&#x27;ala (Tassida Rebus)</text>
       <text x="67" y="35" text-anchor="middle" fill="#7dd3fc" font-family="sans-serif" font-size="7.8" font-weight="600">NiGi/Nijii Line</text>
       <text x="67" y="44" text-anchor="middle" fill="#94a3b8" font-family="sans-serif" font-size="7" letter-spacing="1">NiGi/Nijii</text>
     </g>
-    <g class="tree-node badge-standard" id="node-nigi-mini-legion" data-id="nigi-mini-legion" data-name="Mini-Legion" transform="translate(412,1548)" style="cursor: pointer;">
+    <g class="tree-node badge-standard" id="node-nigi-mini-legion" data-id="nigi-mini-legion" data-name="Mini-Legion" transform="translate(412,1548)" style="cursor: pointer;" data-branch="Dreams of Chaos / NiGi Arc" data-layer="federation-lore" data-subbranch="Dreams of Chaos / NiGi Arc" data-gen="NiGi/Nijii" data-status="tribute">
       <rect x="0" y="0" width="135" height="50" rx="12" fill="#0e2230" stroke="#38bdf8" stroke-width="2.5" />
       <rect x="3" y="3" width="129" height="44" rx="9" fill="none" stroke="#38bdf8" stroke-width="1" opacity="0.4" />
       <text x="67" y="20" text-anchor="middle" fill="#ffeed1" font-family="Georgia, serif" font-size="9.5" font-weight="bold">Mini-Legion</text>
       <text x="67" y="35" text-anchor="middle" fill="#7dd3fc" font-family="sans-serif" font-size="7.8" font-weight="600">Book &amp; NiGi Arc</text>
       <text x="67" y="44" text-anchor="middle" fill="#94a3b8" font-family="sans-serif" font-size="7" letter-spacing="1">NiGi/Nijii</text>
     </g>
-    <g class="tree-node badge-standard" id="node-nigi-father-time" data-id="nigi-father-time" data-name="Father Time" transform="translate(559,1548)" style="cursor: pointer;">
+    <g class="tree-node badge-standard" id="node-nigi-father-time" data-id="nigi-father-time" data-name="Father Time" transform="translate(559,1548)" style="cursor: pointer;" data-branch="Dreams of Chaos / NiGi Arc" data-layer="federation-lore" data-subbranch="Dreams of Chaos / NiGi Arc" data-gen="NiGi/Nijii" data-status="tribute">
       <rect x="0" y="0" width="135" height="50" rx="12" fill="#0e2230" stroke="#38bdf8" stroke-width="2.5" />
       <rect x="3" y="3" width="129" height="44" rx="9" fill="none" stroke="#38bdf8" stroke-width="1" opacity="0.4" />
       <text x="67" y="20" text-anchor="middle" fill="#ffeed1" font-family="Georgia, serif" font-size="9.5" font-weight="bold">Father Time</text>
       <text x="67" y="35" text-anchor="middle" fill="#7dd3fc" font-family="sans-serif" font-size="7.8" font-weight="600">Book &amp; NiGi Arc</text>
       <text x="67" y="44" text-anchor="middle" fill="#94a3b8" font-family="sans-serif" font-size="7" letter-spacing="1">NiGi/Nijii</text>
     </g>
-    <g class="tree-node badge-standard" id="node-nigi-wol-division" data-id="nigi-wol-division" data-name="Warriors of Light" transform="translate(706,1548)" style="cursor: pointer;">
+    <g class="tree-node badge-standard" id="node-nigi-wol-division" data-id="nigi-wol-division" data-name="Warriors of Light" transform="translate(706,1548)" style="cursor: pointer;" data-branch="Dreams of Chaos &amp; W.O.L.F. Federation" data-layer="federation-lore" data-subbranch="Dreams of Chaos &amp; W.O.L.F. Federation" data-gen="NiGi/Nijii" data-status="tribute">
       <rect x="0" y="0" width="135" height="50" rx="12" fill="#0e2230" stroke="#38bdf8" stroke-width="2.5" />
       <rect x="3" y="3" width="129" height="44" rx="9" fill="none" stroke="#38bdf8" stroke-width="1" opacity="0.4" />
       <text x="67" y="20" text-anchor="middle" fill="#ffeed1" font-family="Georgia, serif" font-size="9.5" font-weight="bold">Warriors of Light</text>
       <text x="67" y="35" text-anchor="middle" fill="#7dd3fc" font-family="sans-serif" font-size="7.8" font-weight="600">WOL A &amp; B • Book/Fed</text>
       <text x="67" y="44" text-anchor="middle" fill="#94a3b8" font-family="sans-serif" font-size="7" letter-spacing="1">NiGi/Nijii</text>
     </g>
-    <g class="tree-node badge-standard" id="node-nigi-wod-division" data-id="nigi-wod-division" data-name="Warriors of Darkness" transform="translate(853,1548)" style="cursor: pointer;">
+    <g class="tree-node badge-standard" id="node-nigi-wod-division" data-id="nigi-wod-division" data-name="Warriors of Darkness" transform="translate(853,1548)" style="cursor: pointer;" data-branch="Dreams of Chaos" data-layer="federation-lore" data-subbranch="Dreams of Chaos" data-gen="NiGi/Nijii" data-status="tribute">
       <rect x="0" y="0" width="135" height="50" rx="12" fill="#0e2230" stroke="#38bdf8" stroke-width="2.5" />
       <rect x="3" y="3" width="129" height="44" rx="9" fill="none" stroke="#38bdf8" stroke-width="1" opacity="0.4" />
       <text x="67" y="20" text-anchor="middle" fill="#ffeed1" font-family="Georgia, serif" font-size="9.5" font-weight="bold">Warriors of Darkness</text>
       <text x="67" y="35" text-anchor="middle" fill="#7dd3fc" font-family="sans-serif" font-size="7.8" font-weight="600">WOD • Book Faction</text>
       <text x="67" y="44" text-anchor="middle" fill="#94a3b8" font-family="sans-serif" font-size="7" letter-spacing="1">NiGi/Nijii</text>
     </g>
-    <g class="tree-node badge-standard" id="node-nigi-wolf-federation" data-id="nigi-wolf-federation" data-name="W.O.L.F. Federation" transform="translate(1000,1548)" style="cursor: pointer;">
+    <g class="tree-node badge-standard" id="node-nigi-wolf-federation" data-id="nigi-wolf-federation" data-name="W.O.L.F. Federation" transform="translate(1000,1548)" style="cursor: pointer;" data-branch="W.O.L.F. Federation Citadel" data-layer="federation-lore" data-subbranch="W.O.L.F. Federation Citadel" data-gen="NiGi/Nijii" data-status="tribute">
       <rect x="0" y="0" width="135" height="50" rx="12" fill="#0e2230" stroke="#38bdf8" stroke-width="2.5" />
       <rect x="3" y="3" width="129" height="44" rx="9" fill="none" stroke="#38bdf8" stroke-width="1" opacity="0.4" />
       <text x="67" y="20" text-anchor="middle" fill="#ffeed1" font-family="Georgia, serif" font-size="9.5" font-weight="bold">W.O.L.F. Federation</text>
       <text x="67" y="35" text-anchor="middle" fill="#7dd3fc" font-family="sans-serif" font-size="7.8" font-weight="600">Citadel • Bays 01-06</text>
       <text x="67" y="44" text-anchor="middle" fill="#94a3b8" font-family="sans-serif" font-size="7" letter-spacing="1">NiGi/Nijii</text>
     </g>
-    <g class="tree-node badge-standard" id="node-nigi-ian-credible-tree" data-id="nigi-ian-credible-tree" data-name="BAY-01 Ian-Credible" transform="translate(1147,1548)" style="cursor: pointer;">
+    <g class="tree-node badge-standard" id="node-nigi-ian-credible-tree" data-id="nigi-ian-credible-tree" data-name="BAY-01 Ian-Credible" transform="translate(1147,1548)" style="cursor: pointer;" data-branch="W.O.L.F. Federation" data-layer="federation-lore" data-subbranch="W.O.L.F. Federation" data-gen="NiGi/Nijii" data-status="tribute">
       <rect x="0" y="0" width="135" height="50" rx="12" fill="#0e2230" stroke="#38bdf8" stroke-width="2.5" />
       <rect x="3" y="3" width="129" height="44" rx="9" fill="none" stroke="#38bdf8" stroke-width="1" opacity="0.4" />
       <text x="67" y="20" text-anchor="middle" fill="#ffeed1" font-family="Georgia, serif" font-size="9.5" font-weight="bold">BAY-01 Ian-Credible</text>
@@ -1126,6 +1246,21 @@
 </svg>
     </div>
     <div id="treeTooltip" style="position: absolute; display: none; background: rgba(22,34,26,0.95); border: 2px solid #d49a3b; border-radius: 8px; padding: 10px 14px; color: #fff; font-family: sans-serif; font-size: 12px; max-width: 260px; pointer-events: none; z-index: 1000; box-shadow: 0 4px 12px rgba(0,0,0,0.6);"></div>
+<!-- WOLF-BRANCH-DOCK:START -->
+<section id="wolf-branch-dock" aria-label="Family Tree Branch Navigation">
+  <div class="wolf-dock-top">
+    <div class="wolf-step-group">
+      <button type="button" id="wolf-branch-prev">&#9664; Prev Branch</button>
+      <button type="button" id="wolf-branch-next">Next Branch &#9654;</button>
+      <button type="button" id="wolf-branch-fit">Zoom to Branch</button>
+      <button type="button" id="wolf-branch-reset">Reset View</button>
+    </div>
+    <div id="wolf-branch-status" class="wolf-dock-status">Loading tree layers...</div>
+  </div>
+  <div id="wolf-layer-row" class="wolf-dock-row" role="tablist" aria-label="Tree Layers"></div>
+  <div id="wolf-subbranch-row" class="wolf-dock-subrow" hidden aria-label="Branch Trail"></div>
+</section>
+<!-- WOLF-BRANCH-DOCK:END -->
 </div>
 
   <h2 class="section-title">Living Torches &amp; Eternal Tributes</h2>
@@ -3122,15 +3257,35 @@ window.wolfFilterLineage = (rows = []) => rows.filter(r => !EXCLUDED_LINEAGE_NAM
 <script id="wolf-tree-ctrl">
 (() => {
   const EXCLUDED = new Set(["chris cox", "kris cox", "destiny cox"]);
-  const svg = document.querySelector("#familyTreeSvg, svg[id*='tree' i], svg");
+  const svg = document.querySelector("#treeOfLifeSvg, #familyTreeSvg, svg[id*='tree' i], svg");
   const rail = document.getElementById("wolf-tree-rail");
+  const dock = document.getElementById("wolf-branch-dock");
+  const layerRow = document.getElementById("wolf-layer-row");
+  const subRow = document.getElementById("wolf-subbranch-row");
+  const statusEl = document.getElementById("wolf-branch-status");
+
   let scale = 1, tx = 0, ty = 0, selectedId = null;
   const flames = JSON.parse(localStorage.getItem("wolf_eternal_flames") || "{}");
 
+  const LAYER_META = [
+    ["core", "Core & Trunk"],
+    ["shaffer", "Shaffer & Kin"],
+    ["cox", "Cox & Parham"],
+    ["doll", "Doll Line"],
+    ["frazee-smith", "Frazee & Smith"],
+    ["federation-lore", "Guardians & Lore"],
+    ["extended", "Extended Roots"],
+    ["all", "Full Canopy"],
+  ];
+
   const applyTransform = () => {
     if (!svg) return;
-    const g = svg.querySelector("g.wolf-pan-root") || svg;
-    g.setAttribute("transform", `translate(${tx} ${ty}) scale(${scale})`);
+    const g = svg.querySelector("g.wolf-pan-root");
+    if (g) {
+      g.setAttribute("transform", `translate(${tx} ${ty}) scale(${scale})`);
+    } else {
+      svg.style.transform = `translate(${tx}px, ${ty}px) scale(${scale})`;
+    }
   };
 
   // Scrub excluded nodes from DOM & expose safe filter
@@ -3138,7 +3293,11 @@ window.wolfFilterLineage = (rows = []) => rows.filter(r => !EXCLUDED_LINEAGE_NAM
     const n = (el.getAttribute("data-name") || "").trim().toLowerCase();
     if (EXCLUDED.has(n)) el.remove();
   });
-  window.wolfFilterLineage = (rows = []) => rows.filter(r => !EXCLUDED.has(String(r?.name || "").trim().toLowerCase()));
+  window.wolfFilterLineage = (rows = []) =>
+    rows.filter(r => !EXCLUDED.has(String(r?.name || "").trim().toLowerCase()));
+
+  const getTreeNodes = () =>
+    svg ? Array.from(svg.querySelectorAll(".tree-node")) : Array.from(document.querySelectorAll(".tree-node"));
 
   // Node selection + flame state sync
   document.querySelectorAll(".tree-node, [data-id]").forEach(node => {
@@ -3151,25 +3310,194 @@ window.wolfFilterLineage = (rows = []) => rows.filter(r => !EXCLUDED_LINEAGE_NAM
     });
   });
 
+  const nodes = getTreeNodes();
+  const layerCounts = {};
+  const subBranchesByLayer = {};
+  nodes.forEach(node => {
+    const layer = (node.getAttribute("data-layer") || "extended").trim();
+    const sub = (node.getAttribute("data-subbranch") || node.getAttribute("data-branch") || "General").trim();
+    layerCounts[layer] = (layerCounts[layer] || 0) + 1;
+    if (!subBranchesByLayer[layer]) subBranchesByLayer[layer] = new Map();
+    subBranchesByLayer[layer].set(sub, (subBranchesByLayer[layer].get(sub) || 0) + 1);
+  });
+
+  const activeLayers = LAYER_META.filter(([key]) => key === "all" || (layerCounts[key] || 0) > 0);
+  const steppableLayers = activeLayers.filter(([key]) => key !== "all");
+  let currentLayer = steppableLayers.length ? steppableLayers[0][0] : "all";
+  let currentSub = "all";
+
+  const resetView = () => {
+    scale = 1;
+    tx = 0;
+    ty = 0;
+    applyTransform();
+  };
+
+  const fitVisibleBranch = () => {
+    if (!svg) return;
+    const visible = getTreeNodes().filter(n => n.style.display !== "none");
+    if (!visible.length) {
+      resetView();
+      return;
+    }
+    let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
+    visible.forEach(n => {
+      try {
+        const b = n.getBBox();
+        const tf = n.getAttribute("transform") || "";
+        const m = tf.match(/translate\(\s*([-\d.]+)[,\s]+([-\d.]+)\s*\)/i);
+        const ox = m ? parseFloat(m[1]) : 0;
+        const oy = m ? parseFloat(m[2]) : 0;
+        minX = Math.min(minX, b.x + ox);
+        minY = Math.min(minY, b.y + oy);
+        maxX = Math.max(maxX, b.x + b.width + ox);
+        maxY = Math.max(maxY, b.y + b.height + oy);
+      } catch (_) {}
+    });
+    if (!isFinite(minX)) {
+      resetView();
+      return;
+    }
+    const vb = (svg.getAttribute("viewBox") || "0 0 1400 1650").split(/\s+/).map(Number);
+    const vbW = vb[2] || 1400;
+    const vbH = vb[3] || 1650;
+    const bw = Math.max(180, maxX - minX + 120);
+    const bh = Math.max(180, maxY - minY + 120);
+    const nextScale = Math.max(1, Math.min(2.4, Math.min(vbW / bw, vbH / bh)));
+    const cx = (minX + maxX) / 2;
+    const cy = (minY + maxY) / 2;
+    const rect = svg.getBoundingClientRect();
+    const pxPerUnitX = (rect.width || vbW) / vbW;
+    const pxPerUnitY = (rect.height || vbH) / vbH;
+    scale = +nextScale.toFixed(2);
+    tx = Math.round((vbW / 2 - cx) * pxPerUnitX * (scale * 0.55));
+    ty = Math.round((vbH / 2 - cy) * pxPerUnitY * (scale * 0.55));
+    applyTransform();
+  };
+
+  const renderSubRow = () => {
+    if (!subRow) return;
+    subRow.innerHTML = "";
+    const subMap = currentLayer !== "all" ? subBranchesByLayer[currentLayer] : null;
+    if (!subMap || subMap.size <= 1) {
+      subRow.hidden = true;
+      return;
+    }
+    subRow.hidden = false;
+    const label = document.createElement("span");
+    label.className = "wolf-sub-label";
+    label.textContent = "Branch Trail:";
+    subRow.appendChild(label);
+
+    const entries = [["all", `All (${layerCounts[currentLayer] || 0})`]];
+    Array.from(subMap.entries())
+      .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
+      .forEach(([subName, cnt]) => entries.push([subName, `${subName} (${cnt})`]));
+
+    entries.forEach(([val, text]) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "wolf-sub-btn" + (currentSub === val ? " active" : "");
+      btn.textContent = text;
+      btn.addEventListener("click", () => applyLayerFilter(currentLayer, val));
+      subRow.appendChild(btn);
+    });
+  };
+
+  const applyLayerFilter = (layerKey, subKey = "all") => {
+    currentLayer = layerKey;
+    currentSub = subKey;
+    let shown = 0;
+
+    getTreeNodes().forEach(node => {
+      const nl = (node.getAttribute("data-layer") || "extended").trim();
+      const ns = (node.getAttribute("data-subbranch") || node.getAttribute("data-branch") || "General").trim();
+      const match =
+        layerKey === "all" ||
+        (nl === layerKey && (subKey === "all" || ns === subKey));
+      node.style.display = match ? "" : "none";
+      if (match) shown += 1;
+    });
+
+    if (layerRow) {
+      layerRow.querySelectorAll("button[data-layer-btn]").forEach(b => {
+        b.classList.toggle("active", b.getAttribute("data-layer-btn") === layerKey);
+      });
+    }
+    renderSubRow();
+
+    if (statusEl) {
+      const meta = activeLayers.find(([k]) => k === layerKey);
+      const stepIdx = steppableLayers.findIndex(([k]) => k === layerKey);
+      const layerTitle = meta ? meta[1] : layerKey;
+      const prefix = stepIdx >= 0 ? `Layer ${stepIdx + 1}/${steppableLayers.length}` : "Overview";
+      const trail = subKey !== "all" ? ` -> ${subKey}` : "";
+      statusEl.textContent = `${prefix} · ${layerTitle}${trail} (${shown} shown)`;
+    }
+  };
+
+  if (dock && layerRow) {
+    layerRow.innerHTML = "";
+    activeLayers.forEach(([key, label]) => {
+      const count = key === "all" ? nodes.length : (layerCounts[key] || 0);
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.setAttribute("data-layer-btn", key);
+      btn.innerHTML = `${label}<span class="wolf-count">(${count})</span>`;
+      btn.addEventListener("click", () => {
+        resetView();
+        applyLayerFilter(key, "all");
+      });
+      layerRow.appendChild(btn);
+    });
+
+    const stepBy = (delta) => {
+      if (!steppableLayers.length) return;
+      const idx = steppableLayers.findIndex(([k]) => k === currentLayer);
+      const nextIdx = idx < 0
+        ? (delta > 0 ? 0 : steppableLayers.length - 1)
+        : (idx + delta + steppableLayers.length) % steppableLayers.length;
+      resetView();
+      applyLayerFilter(steppableLayers[nextIdx][0], "all");
+    };
+
+    document.getElementById("wolf-branch-prev")?.addEventListener("click", () => stepBy(-1));
+    document.getElementById("wolf-branch-next")?.addEventListener("click", () => stepBy(1));
+    document.getElementById("wolf-branch-fit")?.addEventListener("click", fitVisibleBranch);
+    document.getElementById("wolf-branch-reset")?.addEventListener("click", resetView);
+
+    applyLayerFilter(currentLayer, "all");
+  }
+
   if (rail) {
     rail.querySelectorAll("[data-filter]").forEach(btn => {
       btn.addEventListener("click", () => {
-        const f = btn.getAttribute("data-filter");
-        document.querySelectorAll(".tree-node").forEach(node => {
+        const f = (btn.getAttribute("data-filter") || "all").toLowerCase();
+        let shown = 0;
+        getTreeNodes().forEach(node => {
           const branch = (node.getAttribute("data-branch") || "").toLowerCase();
+          const layer = (node.getAttribute("data-layer") || "").toLowerCase();
+          const status = (node.getAttribute("data-status") || "").toLowerCase();
           const id = node.getAttribute("data-id") || node.id || "";
-          const isEternal = node.classList.contains("badge-eternal") || !!flames[id];
-          const show = f === "all"
-            || (f === "living" && !isEternal)
-            || (f === "eternal" && isEternal)
-            || branch.includes(f);
+          const isEternal = status === "eternal" || node.classList.contains("badge-eternal") || !!flames[id];
+          const show =
+            f === "all" ||
+            (f === "living" && !isEternal) ||
+            (f === "eternal" && isEternal) ||
+            (f === "shaffer-cox" && (layer === "core" || layer === "shaffer" || layer === "cox" || branch.includes("shaffer") || branch.includes("cox"))) ||
+            (f === "shaffer-doll" && (layer === "doll" || branch.includes("doll"))) ||
+            branch.includes(f);
           node.style.display = show ? "" : "none";
+          if (show) shown += 1;
         });
+        if (statusEl) {
+          statusEl.textContent = `Rail Filter · ${btn.textContent.trim()} (${shown} shown)`;
+        }
       });
     });
     rail.querySelector("#wolf-zoom-in")?.addEventListener("click", () => { scale = Math.min(3.5, +(scale * 1.2).toFixed(2)); applyTransform(); });
     rail.querySelector("#wolf-zoom-out")?.addEventListener("click", () => { scale = Math.max(0.45, +(scale / 1.2).toFixed(2)); applyTransform(); });
-    rail.querySelector("#wolf-zoom-reset")?.addEventListener("click", () => { scale = 1; tx = 0; ty = 0; applyTransform(); });
+    rail.querySelector("#wolf-zoom-reset")?.addEventListener("click", resetView);
     rail.querySelector("#wolf-light-torch")?.addEventListener("click", () => {
       if (!selectedId) return;
       flames[selectedId] = true;
