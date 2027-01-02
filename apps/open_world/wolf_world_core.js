@@ -27,7 +27,8 @@
     { id: "CODEX_SHRINE", x: 560, y: 1800, color: "#34d399", label: "Dreams of Chaos Codex Shrine" },
     { id: "RIFT_GATE", x: 1800, y: 1800, color: "#22d3ee", label: "Aries Dimensional Rift Gate" },
     { id: "REDEMPTION_SWITCH", x: 3000, y: 1800, color: "#f43f5e", label: "Redemption Switch (Purge Corruption)" },
-    { id: "HALL_OF_HEROES", x: 3000, y: 3000, color: "#fde047", label: "Hall of Heroes Ascension Plinth" }
+    { id: "HALL_OF_HEROES", x: 3000, y: 3000, color: "#fde047", label: "Hall of Heroes Ascension Plinth" },
+  { id: "POOL_HALL", x: 600, y: 1800, color: "#22c55e", label: "Pool Hall & 36 Chambers" }
   ];
 
   let ac = null, gain = null, fmGain = null, radioOn = false, fmOn = false;
@@ -86,6 +87,7 @@
     if (!v) { state.toast = "Move closer to a glowing district node."; return; }
     state.modalOpen = true; mTitle.textContent = v.label; modal.style.display = "block";
     if (v.id === "POKER_LOUNGE") { window.WolfPoker.deal(state, save, mBody); return; }
+  if (v.id === "POOL_HALL") { if (window.WolfWorldAddons && typeof window.WolfWorldAddons.renderPoolHall === "function") { window.WolfWorldAddons.renderPoolHall(state, save, mBody); } else { const d20 = 1 + Math.floor(Math.random() * 20); mBody.innerHTML = `<p>Pool Hall &amp; 36 Chambers — AD&amp;D Check d20=${d20}</p>`; } return; }
     if (v.id === "CITADEL_CHESS") {
       mBody.innerHTML = `<p style="margin-bottom:10px;">Launch 3D Citadel Chess or roll a 6-Dice Tactical Clash.</p><a href="/apps/citadel/index.html" class="hud-btn" style="text-decoration:none;margin-right:8px;">Open 3D Citadel Chess</a><button type="button" id="b-clash" class="hud-btn warn">Roll 6-Dice Clash</button><p id="out-clash" style="margin-top:10px;color:#6ee7b7;"></p>`;
       document.getElementById("b-clash").addEventListener("click", () => {

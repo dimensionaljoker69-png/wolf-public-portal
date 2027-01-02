@@ -1,0 +1,8 @@
+{
+  "system": "DNC",
+  "deck_id": "wolf_dnc_bestiary_v1",
+  "division": "games/citadel-3d",
+  "save_namespace": "wolf_citadel_",
+  "factions": ["Chaos Court", "Iron Canopy", "Signal & Static", "Vault & Ledger", "Hollow Choir", "Apex Sanctum"],
+  "creatures": []
+}
