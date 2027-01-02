@@ -437,3 +437,64 @@ body.wolf-ch-active canvas {
   .wch-status { display: none; }
   #wolf-ch-toasts { right: 8px; left: 8px; width: auto; }
 }
+
+:root {
+  --wolf-bar-thickness: 6px;
+  --wolf-rail-width: clamp(56px, 13vw, 80px);
+  --wolf-bar-radius: 999px;
+}
+
+.wolf-hud-bar,
+.wolf-meter-track,
+.wolf-divider-bar {
+  min-height: var(--wolf-bar-thickness);
+  border-radius: var(--wolf-bar-radius);
+}
+
+.wolf-sky-drawer,
+.wolf-side-rail {
+  width: var(--wolf-rail-width);
+  max-width: calc(100vw - 12px);
+  box-sizing: border-box;
+}
+
+.wolf-tree-dock {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: flex-start;
+  max-width: 100%;
+}
+
+.wolf-tree-branch {
+  position: relative;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 6px;
+  background: rgba(14, 18, 24, 0.86);
+}
+
+.wolf-tree-branch > summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 5px 10px;
+  min-height: 28px;
+  font-size: 12px;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.wolf-tree-menu {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 4px;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.wolf-tree-menu button {
+  padding: 4px 8px;
+  min-height: 26px;
+  font-size: 11px;
+  text-align: left;
+  border-radius: 4px;
+}
