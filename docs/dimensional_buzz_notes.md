@@ -7,4 +7,5 @@
 - Search bar: Isolated lane clear of fixed docks and overlays.
 - Gaming 20x6 ("100"): 20 rolls x 6 dice per commitment burst (capture-only chess, pool breaks/deciders, poker all-ins, karma spikes). Vanity tag: 100.
 - Branch discipline: testing-ground holds active engineering; main stays untouched until explicit sign-off.
+- Build notice (admin/canon): Apologies for the glitches—treat live bumps as part of the build, never a reason to hide history.
 🌀🧬🙃☯️🫠🧬🌀#I8A🍎
