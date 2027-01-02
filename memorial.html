@@ -1339,7 +1339,7 @@
   <div class="filter-bar">
     <button class="filter-btn active" data-filter="all">All Generations</button>
     <button class="filter-btn" data-filter="roots">Roots &amp; Pillars (Gen I–II)</button>
-    <button class="filter-btn" data-filter="living">Living Torches</button>
+    <button class="filter-btn" data-filter="living" style="display:none" aria-hidden="true">Living Torches</button>
     <button class="filter-btn" data-filter="eternal">Eternal Flames</button>
     <button class="filter-btn" data-filter="gen4">The Sons (Gen IV)</button>
   </div>
@@ -3317,7 +3317,7 @@ window.wolfFilterLineage = (rows = []) => rows.filter(r => !EXCLUDED_LINEAGE_NAM
   <button type="button" data-filter="all">All</button>
   <button type="button" data-filter="shaffer-cox">Shaffer-Cox</button>
   <button type="button" data-filter="shaffer-doll">Shaffer-Doll</button>
-  <button type="button" data-filter="living">Living Torches</button>
+  <button type="button" data-filter="living" style="display:none" aria-hidden="true">Living Torches</button>
   <button type="button" data-filter="eternal">Eternal Flames</button>
   <button type="button" id="wolf-zoom-in">+</button>
   <button type="button" id="wolf-zoom-out">-</button>
@@ -3613,7 +3613,7 @@ window.wolfFilterLineage = (rows = []) => rows.filter(r => !EXCLUDED_LINEAGE_NAM
   body.memorial-tree-only #inscription-section,
   body.memorial-tree-only #lore-layers-section { display: none !important; }
   #memorial-tree-stage { position: fixed; inset: var(--nav-h, 56px) 0 var(--dock-h) 0; overflow: hidden; }
-  #memorial-bottom-dock { position: fixed; left: 0; right: 0; bottom: 0; z-index: 60; pointer-events: none; }
+  #memorial-bottom-dock { position: fixed; left: 0; right: 0; bottom: 0; z-index: 60; pointer-events: auto; }
   .dock-bar { pointer-events: auto; height: var(--dock-h); display: flex; gap: 6px; padding: 8px 10px; overflow-x: auto; background: rgba(9,12,18,.96); border-top: 1px solid rgba(255,255,255,.14); }
   .dock-btn, .dock-overflow-btn { flex: 0 0 auto; height: 100%; padding: 0 12px; border-radius: 8px; border: 1px solid rgba(255,255,255,.18); background: #141a24; color: #f3f5f8; font: 600 12px/1 system-ui,sans-serif; white-space: nowrap; cursor: pointer; }
   .dock-menu { pointer-events: auto; display: none; position: fixed; left: 10px; right: 10px; bottom: var(--dock-h); max-height: 60dvh; overflow-y: auto; padding: 14px; border-radius: 12px 12px 0 0; background: #0d1118; border: 1px solid rgba(255,255,255,.18); border-bottom: none; }
@@ -3681,6 +3681,27 @@ window.wolfFilterLineage = (rows = []) => rows.filter(r => !EXCLUDED_LINEAGE_NAM
 <script>(() => {
   window.toggleWolfBw3dShade = () => document.body.classList.toggle('wolf-bw-3d-shade');
 })();</script>
+
+
+<script id="WOLF_MEMORIAL_TREE_LOCK">
+(function(){
+  const cleanText = (v) => (v === undefined || v === null || String(v).trim() === "undefined") ? "" : String(v);
+  window.wolfCleanField = cleanText;
+  function lockTree(){
+    document.querySelectorAll('[data-filter="living"], .tributes-grid, #living-torches-section, .archive-list, #records-archive').forEach((el) => {
+      const sec = el.closest("section, .section, .panel") || el;
+      if (sec && !sec.querySelector("#tree-canvas, svg")) sec.style.display = "none";
+    });
+    const dock = document.getElementById("memorial-bottom-dock");
+    if (dock) dock.style.pointerEvents = "auto";
+  }
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", lockTree, { once: true });
+  } else {
+    lockTree();
+  }
+})();
+</script>
 
 </body>
 </html>

@@ -1603,5 +1603,37 @@ function loadTargets(list) {
 })();
 </script>
 
+
+<script id="WOLF_SENTINEL_SAFE_HOOK">
+(function(){
+  function arm(){
+    const canvas = document.getElementById("dome-canvas");
+    if (canvas) {
+      canvas.style.pointerEvents = "auto";
+      canvas.style.touchAction = "none";
+    }
+    document.querySelectorAll(".hud-top-button, .hud-bottom button, #hud-bottom button, #list-drawer button, .filter-btn, [data-target], [data-action]").forEach((el) => {
+      el.style.pointerEvents = "auto";
+    });
+    const dock = document.getElementById("memorial-bottom-dock");
+    if (dock) dock.style.pointerEvents = "auto";
+    window.__WOLF_SENTINEL_ARMED = true;
+  }
+  window.addEventListener("error", (ev) => {
+    window.__WOLF_SENTINEL_ERR = String((ev && ev.message) || ev || "unknown");
+    arm();
+  });
+  window.addEventListener("unhandledrejection", (ev) => {
+    window.__WOLF_SENTINEL_ERR = String((ev && ev.reason && ev.reason.message) || (ev && ev.reason) || "rejection");
+    arm();
+  });
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", arm, { once: true });
+  } else {
+    arm();
+  }
+})();
+</script>
+
 </body>
 </html>
