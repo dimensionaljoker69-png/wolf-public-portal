@@ -68,4 +68,19 @@ export function applyVolleyToGame({ game, volley, physics }) {
     audioPad: verdict.leadAudioPad,
   };
 }
+
+export function buildVolleyEnvelope({ game, volley, canonRef = "docs/dimensional_buzz_notes.md", physics }) {
+  const applied = applyVolleyToGame({ game, volley, physics });
+  return {
+    schema: "wolf.volley.100.v1",
+    game,
+    canonRef,
+    roll_uuid: volley.roll_uuid,
+    vanity: volley.vanity || "100",
+    seed: volley.seed,
+    verdict: volley.verdict,
+    applied,
+  };
+}
+
 // 🌀🧬🙃☯️🫠🧬🌀#I8A🍎
