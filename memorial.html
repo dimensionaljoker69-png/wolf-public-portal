@@ -3670,5 +3670,17 @@ window.wolfFilterLineage = (rows = []) => rows.filter(r => !EXCLUDED_LINEAGE_NAM
   };
 })();</script>
 
+
+<!-- WOLF_BW_3D_SHADE_TOGGLE -->
+<style id="wolf-bw-3d-shade-css">
+  body.wolf-bw-3d-shade { filter: grayscale(1) contrast(1.25); }
+  body.wolf-bw-3d-shade #treeOfLifeSvg .tree-node {
+    filter: drop-shadow(3px 5px 0px #000000);
+  }
+</style>
+<script>(() => {
+  window.toggleWolfBw3dShade = () => document.body.classList.toggle('wolf-bw-3d-shade');
+})();</script>
+
 </body>
 </html>
