@@ -1,0 +1,6 @@
+{
+  "schema": "wolf.warrior.media_slot.v1",
+  "status": "external_remaster_pending",
+  "bw_filter_hint": "hue=s=0,eq=contrast=1.25",
+  "canon": "wolf-bw-3d-shade"
+}
