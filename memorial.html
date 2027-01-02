@@ -3602,5 +3602,73 @@ window.wolfFilterLineage = (rows = []) => rows.filter(r => !EXCLUDED_LINEAGE_NAM
 })();
 </script>
 
+
+<!-- MEMORIAL_BOTTOM_DOCK_DROP_DOWN_PATCH -->
+<style>
+  :root { --dock-h: 56px; }
+  body.memorial-tree-only { overflow: hidden; height: 100dvh; margin: 0; }
+  body.memorial-tree-only .memorial-inline-panel,
+  body.memorial-tree-only #archive-section,
+  body.memorial-tree-only #candle-section,
+  body.memorial-tree-only #inscription-section,
+  body.memorial-tree-only #lore-layers-section { display: none !important; }
+  #memorial-tree-stage { position: fixed; inset: var(--nav-h, 56px) 0 var(--dock-h) 0; overflow: hidden; }
+  #memorial-bottom-dock { position: fixed; left: 0; right: 0; bottom: 0; z-index: 60; pointer-events: none; }
+  .dock-bar { pointer-events: auto; height: var(--dock-h); display: flex; gap: 6px; padding: 8px 10px; overflow-x: auto; background: rgba(9,12,18,.96); border-top: 1px solid rgba(255,255,255,.14); }
+  .dock-btn, .dock-overflow-btn { flex: 0 0 auto; height: 100%; padding: 0 12px; border-radius: 8px; border: 1px solid rgba(255,255,255,.18); background: #141a24; color: #f3f5f8; font: 600 12px/1 system-ui,sans-serif; white-space: nowrap; cursor: pointer; }
+  .dock-menu { pointer-events: auto; display: none; position: fixed; left: 10px; right: 10px; bottom: var(--dock-h); max-height: 60dvh; overflow-y: auto; padding: 14px; border-radius: 12px 12px 0 0; background: #0d1118; border: 1px solid rgba(255,255,255,.18); border-bottom: none; }
+  .dock-menu.open { display: block; }
+  .overflow-grid { display: flex; flex-wrap: wrap; gap: 8px; }
+  .overflow-item-btn { padding: 8px 12px; border-radius: 8px; border: 1px solid rgba(255,255,255,.18); background: #161d29; color: #eef2f7; font: 500 12px/1.2 system-ui,sans-serif; cursor: pointer; }
+</style>
+<div id="memorial-bottom-dock" data-dock>
+  <div class="dock-menu" id="menu-torches" role="region" aria-label="Torches dropdown"></div>
+  <div class="dock-menu" id="menu-archive" role="region" aria-label="Archive dropdown"></div>
+  <div class="dock-menu" id="menu-candles" role="region" aria-label="Candles dropdown"></div>
+  <div class="dock-menu" id="menu-lore" role="region" aria-label="Lore and 7-Account dropdown"></div>
+  <div class="dock-menu" id="menu-overflow" role="region" aria-label="Overflow buttons dropdown">
+    <div class="overflow-grid" id="overflow-buttons"></div>
+    <div id="overflow-detail" style="margin-top:12px;"></div>
+  </div>
+  <div class="dock-bar">
+    <button class="dock-btn" type="button" data-menu="menu-torches" aria-expanded="false">Torches &#9662;</button>
+    <button class="dock-btn" type="button" data-menu="menu-archive" aria-expanded="false">Archive &#9662;</button>
+    <button class="dock-btn" type="button" data-menu="menu-candles" aria-expanded="false">Candles &amp; Inscribe &#9662;</button>
+    <button class="dock-btn" type="button" data-menu="menu-lore" aria-expanded="false">Lore / 7-Acct &#9662;</button>
+    <button class="dock-overflow-btn" type="button" data-menu="menu-overflow" aria-expanded="false">Overflow (<span id="overflow-count">0</span>) &#9662;</button>
+  </div>
+</div>
+<script>(() => {
+  document.body.classList.add('memorial-tree-only');
+  const dock = document.getElementById('memorial-bottom-dock');
+  const buttons = [...dock.querySelectorAll('[data-menu]')];
+  const menus = [...dock.querySelectorAll('.dock-menu')];
+  const closeAll = () => { menus.forEach(m => m.classList.remove('open')); buttons.forEach(b => b.setAttribute('aria-expanded','false')); };
+  buttons.forEach(btn => btn.addEventListener('click', e => {
+    e.stopPropagation();
+    const target = document.getElementById(btn.dataset.menu);
+    const open = target.classList.contains('open');
+    closeAll();
+    if (!open) { target.classList.add('open'); btn.setAttribute('aria-expanded','true'); }
+  }));
+  document.addEventListener('click', e => { if (!dock.contains(e.target)) closeAll(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeAll(); });
+  for (const [src, dst] of [['#torches-panel','menu-torches'],['#archive-panel','menu-archive'],['#candles-panel','menu-candles'],['#lore-panel','menu-lore']]) {
+    const a = document.querySelector(src), b = document.getElementById(dst);
+    if (a && b) b.appendChild(a);
+  }
+  window.routeMemorialOverflow = (records = []) => {
+    const grid = document.getElementById('overflow-buttons'), detail = document.getElementById('overflow-detail'), cnt = document.getElementById('overflow-count');
+    if (!grid || !cnt) return;
+    grid.innerHTML = ''; detail.innerHTML = ''; cnt.textContent = String(records.length);
+    records.forEach(r => {
+      const btn = document.createElement('button');
+      btn.type = 'button'; btn.className = 'overflow-item-btn'; btn.textContent = r.name || r.id;
+      btn.onclick = () => { detail.textContent = `${r.name || r.id}: ${r.meta || r.status || 'Overflow record'}`; };
+      grid.appendChild(btn);
+    });
+  };
+})();</script>
+
 </body>
 </html>
